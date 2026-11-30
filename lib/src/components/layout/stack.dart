@@ -53,22 +53,20 @@ class Stack extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    const baseClass = 'naki-stack';
-    final effectiveClasses = joinClasses([?classes, baseClass]);
     final alignStyles = NakiAlignProps.mapGridAlignment(alignment, fit);
+
+    final effectiveStyles = {
+      ...alignStyles,
+      'width': ?width?.cssText,
+      'height': ?height?.cssText,
+    };
 
     return StackScope(
       child: .element(
         tag: 'naki-stack',
         key: key,
-        classes: effectiveClasses,
-        styles: Styles(
-          raw: {
-            'width': ?width?.cssText,
-            'height': ?height?.cssText,
-            ...alignStyles,
-          },
-        ),
+        classes: classes,
+        styles: Styles(raw: effectiveStyles),
         children: children,
       ),
     );

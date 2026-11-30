@@ -978,6 +978,7 @@ class _CalendarState extends State<Calendar>
                         ? 'Date range picker'
                         : 'Date and time picker',
                     'tabindex': '-1',
+                    ...placementAttributes,
                   },
                   [
                     // Date picker

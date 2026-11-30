@@ -176,6 +176,9 @@ enum CrossAxisAlignment {
 
   /// Align the children along their baselines.
   baseline,
+
+  /// Items are positioned in the normal flow.
+  normal,
 }
 
 /// How much space should be occupied by the main

@@ -56,9 +56,6 @@ class Container extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    const baseClass = 'naki-container';
-    final effectiveClasses = joinClasses([?classes, baseClass]);
-
     final effectiveStyles = {
       'height': ?height?.cssText,
       'width': ?width?.cssText,
@@ -69,7 +66,7 @@ class Container extends StatelessComponent {
     return .element(
       key: key,
       tag: 'naki-container',
-      classes: effectiveClasses,
+      classes: classes,
       styles: Styles(raw: effectiveStyles),
       children: [?child],
     );

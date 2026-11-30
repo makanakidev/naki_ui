@@ -110,10 +110,27 @@ class _AutoCompleteFieldState extends State<AutoCompleteField>
   final _filteredOptions = ValueNotifier<List<String>>([]);
   int? _activeOptionIndex;
 
+  // the open menu sits in the top layer, so no scrolling ancestor clips it
+  final _lift = TopLayerLift(freezeWidth: true);
+
   @override
   void setState(VoidCallback fn) {
-    if (mounted && kIsWeb) super.setState(fn);
+    if (!mounted || !kIsWeb) return;
+    super.setState(fn);
+    _syncLift();
   }
+
+  /// Lifts the menu while it shows options and lowers it once it closes.
+  void _syncLift() => onComponentRendered(() {
+    if (!mounted) return;
+
+    final menu = document.getElementById('${_id}_options') as HTMLElement?;
+    if (_filteredOptions.value.isNotEmpty && menu != null) {
+      _lift.lift(menu);
+    } else {
+      _lift.lower();
+    }
+  });
 
   @override
   void initState() {
@@ -125,6 +142,7 @@ class _AutoCompleteFieldState extends State<AutoCompleteField>
   void dispose() {
     NakiDebounce.cancel('autocomplete_$_id');
     _filteredOptions.dispose();
+    _lift.lower();
     super.dispose();
   }
 
@@ -280,13 +298,14 @@ class _AutoCompleteFieldState extends State<AutoCompleteField>
           return section(
             id: '${_id}_options',
             classes: 'naki-autocomplete-menu',
-            attributes: const {'role': 'listbox'},
+            attributes: {'role': 'listbox', ..._lift.attributes},
             styles: Styles(
               raw: {
                 Tokens.current.dropdownMenuHeight.name: ?dropdownHeight,
                 Tokens.current.dropdownMenuBgColor.name: ?dropdownBgColor,
                 Tokens.current.dropdownOptionPadding.name: ?optionPadding,
                 Tokens.current.dropdownOptionFontSize.name: ?optionFontSize,
+                ..._lift.styles,
               },
             ),
             filteredOptions.indexed

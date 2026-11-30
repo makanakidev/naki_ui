@@ -6,6 +6,7 @@ import '../../models/styling/index.dart';
 import '../../utilities/enums/index.dart';
 import '../../utilities/extensions/index.dart';
 
+import '../../utilities/helpers/index.dart';
 import '../layout/index.dart' show SizedBox;
 
 import 'styles.dart';

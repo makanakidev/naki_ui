@@ -76,16 +76,17 @@ final target = await showModalBottomSheet<String>(
   ),
 );
 
-// Modal date, date-range, and time pickers (prefer Navigator.pop; closeDatePicker/closeDateRangePicker/closeTimePicker also work).
+// Modal date, date-range, time, and date-and-time pickers (prefer Navigator.pop; closeDatePicker/closeDateRangePicker/closeTimePicker/closeDateAndTimePicker also work).
 final pickedDate = await showDatePicker(
   context: context,
   initialDate: DateTime.now(),
 );
 final pickedRange = await showDateRangePicker(context: context);
 final pickedTime = await showTimePicker(context: context);
+final pickedDateTime = await showDateAndTimePicker(context: context);
 ```
 
-- Prefer `Navigator.pop(context, result)` over `closeDialog`, `closeModalBottomSheet`, `closeDatePicker`, `closeDateRangePicker`, and `closeTimePicker`, passing the `context` the builder receives (not the page's context).
+- Prefer `Navigator.pop(context, result)` over `closeDialog`, `closeModalBottomSheet`, `closeDatePicker`, `closeDateRangePicker`, `closeTimePicker`, and `closeDateAndTimePicker`, passing the `context` the builder receives (not the page's context).
 - Leave `controller` out of a `Snackbar` or `Dialog` passed to these functions.
 - Check `mounted` after `await` before using the page's `context` again.
 

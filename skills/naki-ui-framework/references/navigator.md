@@ -28,7 +28,7 @@ final saved = await Navigator.push<bool>(
 
 ## Precedence of `Navigator.pop`
 
-1. If `context` sits inside an active modal overlay (`showDialog`, `showModalBottomSheet`, `showDatePicker`, `showDateRangePicker`, `showTimePicker`, or declarative `Dialog`, `BottomSheet`, and modal `Drawer`), `Navigator.pop(context, result)` closes that overlay first and resolves its returned `Future` with `result`.
+1. If `context` sits inside an active modal overlay (`showDialog`, `showModalBottomSheet`, `showDatePicker`, `showDateRangePicker`, `showTimePicker`, `showDateAndTimePicker`, or declarative `Dialog`, `BottomSheet`, and modal `Drawer`), `Navigator.pop(context, result)` closes that overlay first and resolves its returned `Future` with `result`.
 2. Otherwise, if the nearest `Navigator` has imperative routes (`canPop() == true`), it pops the top `NakiRoute` and completes `route.completed` with `result`.
 3. Otherwise, inside `NakiApp.router`, it delegates to `RouterState.back()` (just as unmatched `pushNamed` and `pushReplacementNamed` delegate to `RouterState.push` and `RouterState.replace`).
 

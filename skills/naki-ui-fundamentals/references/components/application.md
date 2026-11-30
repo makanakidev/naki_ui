@@ -82,7 +82,7 @@ final saved = await Navigator.push<bool>(
 );
 ```
 
-When called inside an active overlay (`showDialog`, `showModalBottomSheet`, `showDatePicker`, `showDateRangePicker`, `showTimePicker`, or declarative `Dialog`, `BottomSheet`, and modal `Drawer`), `Navigator.pop` closes that overlay first before popping imperative routes or delegating to `RouterState.back()`.
+When called inside an active overlay (`showDialog`, `showModalBottomSheet`, `showDatePicker`, `showDateRangePicker`, `showTimePicker`, `showDateAndTimePicker`, or declarative `Dialog`, `BottomSheet`, and modal `Drawer`), `Navigator.pop` closes that overlay first before popping imperative routes or delegating to `RouterState.back()`.
 
 ## PageNotFound
 

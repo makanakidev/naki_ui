@@ -73,7 +73,7 @@ The children list must not be empty. Set `direction: Direction.horizontal` only 
 
 ## AutoCompleteField
 
-Filter a fixed list while the user types and receive the selected string.
+Filter a fixed list while the user types and receive the selected string. The open suggestion menu sits in the browser's top layer, so a parent with `overflow: hidden` or `auto` never clips it.
 
 ```dart
 AutoCompleteField(

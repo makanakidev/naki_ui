@@ -22,5 +22,6 @@ export 'collection_helpers.dart';
 part 'browser_and_seo_helpers.dart';
 part 'dom_and_collection_helpers.dart';
 part 'theme_helpers.dart';
+part 'top_layer_helpers.dart';
 part 'validation_helpers.dart';
 part 'viewport_and_placement_helpers.dart';

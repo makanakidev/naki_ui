@@ -136,25 +136,20 @@ class _AlignState extends State<Align> with NakiStatefulMixin {
   @override
   Component build(BuildContext context) {
     final alignment = NakiAlignProps.mapAlignment(component.alignment);
-    final width = _width?.toPx;
-    final height = _height?.toPx;
 
-    const baseClass = 'naki-align';
-    final effectiveClasses = joinClasses([?component.classes, baseClass]);
+    final effectiveStyles = {
+      'overflow': ?(_isOverflowing ? 'hidden' : null),
+      'width': ?_width?.toPx,
+      'height': ?_height?.toPx,
+      ...alignment,
+    };
 
     return .element(
       tag: 'naki-align',
       key: component.key,
       id: _id,
-      classes: effectiveClasses,
-      styles: Styles(
-        raw: {
-          'overflow': ?(_isOverflowing ? 'hidden' : null),
-          'width': ?width,
-          'height': ?height,
-          ...alignment,
-        },
-      ),
+      classes: component.classes,
+      styles: Styles(raw: effectiveStyles),
       children: [component.child],
     );
   }

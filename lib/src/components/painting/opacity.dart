@@ -32,12 +32,11 @@ class Opacity extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    return .element(
-      tag: 'naki-opacity',
+    return .wrapElement(
       key: key,
       classes: classes,
       styles: Styles(raw: {'opacity': opacity.clamp(0.0, 1.0).toCleanString}),
-      children: [child],
+      child: child,
     );
   }
 }

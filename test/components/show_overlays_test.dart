@@ -525,7 +525,7 @@ void main() {
       );
       await _settle();
 
-      expect(_query('naki-dialog'), isNotNull);
+      expect(_query('.naki-dialog'), isNotNull);
       expect(_query('.naki-date-picker'), isNotNull);
 
       final dayButton = _query('.naki-calendar-date[aria-pressed="true"]');
@@ -542,7 +542,7 @@ void main() {
 
       expect(await future, DateTime(2026, 6, 15));
       await _settle(400);
-      expect(_query('naki-dialog'), isNull);
+      expect(_query('.naki-dialog'), isNull);
     });
 
     testClient('showDatePicker resolves null on Cancel', (tester) async {
@@ -623,6 +623,66 @@ void main() {
       okButton.click();
 
       expect(await future, initial);
+    });
+
+    web.HTMLElement footerAction(int index) =>
+        web.document
+                .querySelectorAll('.naki-calendar-footer .naki-calendar-action')
+                .item(index)
+            as web.HTMLElement;
+
+    testClient('showDateAndTimePicker submits the date at its initial time', (
+      tester,
+    ) async {
+      late BuildContext shell;
+      tester.pumpComponent(_shell((context) => shell = context));
+      await _settle();
+
+      final initial = DateTime(2026, 6, 15, 14, 30);
+      final future = showDateAndTimePicker(
+        context: shell,
+        initialDate: initial,
+        firstDate: DateTime(2026, 1, 1),
+        lastDate: DateTime(2026, 12, 31),
+      );
+      await _settle();
+
+      expect(_query('.naki-date-picker'), isNotNull);
+      expect(footerAction(0).textContent, contains('2:30 PM'));
+
+      footerAction(2).click();
+
+      expect(await future, initial);
+    });
+
+    testClient('showDateAndTimePicker steps to time and back to date', (
+      tester,
+    ) async {
+      late BuildContext shell;
+      tester.pumpComponent(_shell((context) => shell = context));
+      await _settle();
+
+      final future = showDateAndTimePicker(
+        context: shell,
+        initialDate: DateTime(2026, 6, 15, 9, 5),
+      );
+      await _settle();
+
+      footerAction(0).click();
+      await _settle();
+      expect(_query('.naki-time-picker'), isNotNull);
+      expect(_query('.naki-date-picker'), isNull);
+
+      // the time step's Cancel returns to the date
+      footerAction(1).click();
+      await _settle();
+      expect(_query('.naki-date-picker'), isNotNull);
+
+      footerAction(0).click();
+      await _settle();
+      footerAction(2).click();
+
+      expect(await future, DateTime(2026, 6, 15, 9, 5));
     });
   });
 

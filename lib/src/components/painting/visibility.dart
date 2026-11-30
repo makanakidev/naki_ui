@@ -43,15 +43,10 @@ class Visibility extends StatelessComponent {
     if (!visible && !maintainState) return replacement;
 
     final Component effectiveChild = !visible && maintainState
-        ? .wrapElement(classes: 'hide', child: child)
-        : child;
+        ? .wrapElement(classes: joinClasses(['hide', ?classes]), child: child)
+        : .wrapElement(classes: classes, child: child);
 
-    return .element(
-      tag: 'naki-visibility',
-      key: key,
-      classes: classes,
-      children: [effectiveChild],
-    );
+    return effectiveChild;
   }
 
   static List<StyleRule> get styles => PaintingStyles.visibility;

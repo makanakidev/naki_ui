@@ -16,7 +16,7 @@ class ClipRect extends StatelessComponent {
   final Component child;
 
   /// Radius data for curved clipping edges.
-  final BorderRadiusData? borderRadius;
+  final BorderRadiusData borderRadius;
 
   /// Optional CSS classes added to the clip rect component.
   final String? classes;
@@ -25,20 +25,18 @@ class ClipRect extends StatelessComponent {
   const ClipRect({
     super.key,
     required this.child,
-    this.borderRadius,
+    required this.borderRadius,
     this.classes,
   });
 
   @override
   Component build(BuildContext context) {
-    return .element(
-      tag: 'naki-cliprect',
+    final effectiveStyles = {'overflow': 'clip', ...borderRadius.props};
+    return .wrapElement(
       key: key,
       classes: classes,
-      styles: Styles(raw: {...?borderRadius?.props}),
-      children: [child],
+      styles: Styles(raw: effectiveStyles),
+      child: child,
     );
   }
-
-  static List<StyleRule> get styles => PaintingStyles.clipRect;
 }

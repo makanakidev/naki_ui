@@ -44,19 +44,17 @@ class SafeArea extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     final styles = Css.nakiSafeAreaStyles;
-
     return .element(
       tag: 'naki-safearea',
       key: key,
       classes: classes,
       styles: Styles(
         raw: {
+          'display': 'block',
           'padding-top': ?(top ? styles['padding-top'] : null),
           'padding-left': ?(left ? styles['padding-left'] : null),
           'padding-right': ?(right ? styles['padding-right'] : null),
           'padding-bottom': ?(bottom ? styles['padding-bottom'] : null),
-          'display': 'block',
-          'box-sizing': 'border-box',
         },
       ),
       children: [child],

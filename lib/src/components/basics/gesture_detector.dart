@@ -60,8 +60,8 @@ class GestureDetector extends StatelessComponent {
       };
     }
 
-    return .element(
-      tag: 'naki-gesture',
+    return .wrapElement(
+      key: key,
       classes: classes,
       attributes: {
         if (isClickable) ...{'role': semanticRole ?? 'button', 'tabindex': '0'},
@@ -69,10 +69,10 @@ class GestureDetector extends StatelessComponent {
         ...?attributes,
       },
       styles: Styles(
-        raw: {'display': 'inline-block', if (isClickable) 'cursor': 'pointer'},
+        raw: {if (isClickable) 'cursor': 'pointer'},
       ),
       events: handlers,
-      children: [child],
+      child: child,
     );
   }
 }

@@ -47,18 +47,16 @@ class ColoredBox extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    return .element(
-      tag: 'naki-coloredbox',
+    return .wrapElement(
       key: key,
       classes: classes,
       styles: Styles(
         raw: {
-          'display': 'block',
           'background-color': ?color?.value,
           ...?gradient?.props,
         },
       ),
-      children: [child],
+      child: child,
     );
   }
 }

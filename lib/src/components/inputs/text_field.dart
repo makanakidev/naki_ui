@@ -463,7 +463,7 @@ class TextField extends StatelessComponent with NakiStatelessMixin {
         },
         child: Container(
           classes: baseClass,
-          height: height,
+          height: height ?? Dim.auto,
           width: effectiveWidth,
           decoration: BoxDecoration(
             border: border,

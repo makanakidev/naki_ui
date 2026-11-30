@@ -160,10 +160,27 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
   bool _hasSearchFocus = false;
   bool _showUpward = false;
 
+  // the open menu sits in the top layer, so no scrolling ancestor clips it
+  final _lift = TopLayerLift(freezeWidth: true);
+
   @override
   void setState(VoidCallback fn) {
-    if (mounted && kIsWeb) super.setState(fn);
+    if (!mounted || !kIsWeb) return;
+    super.setState(fn);
+    _syncLift();
   }
+
+  /// Lifts the menu once it opens and lowers it once it has faded out.
+  void _syncLift() => onComponentRendered(() {
+    if (!mounted) return;
+
+    final menu = _optionsKey.currentNode;
+    if (_isOpen && menu != null) {
+      _lift.lift(menu);
+    } else {
+      _lift.lowerLater();
+    }
+  });
 
   @override
   void initState() {
@@ -204,6 +221,7 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
       _showUpward = false;
       _activeOption = null;
 
+      _lift.lower();
       _filteredOptions.value = [];
       _options = _buildOptions();
 
@@ -218,6 +236,7 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
   void dispose() {
     NakiDebounce.cancel('search_$_id');
     _filteredOptions.dispose();
+    _lift.lower();
     super.dispose();
   }
 
@@ -301,6 +320,7 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
     // if dropdown is being opened
     if (willOpen) {
       _resetSearch();
+      _lift.lower();
       _setPosition();
     }
 
@@ -598,6 +618,7 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
         'role': 'listbox',
         'data-value': ?_selectedOption.value?.toString(),
         'data-searchable': ?(component.enableSearch ? '' : null),
+        ..._lift.attributes,
       },
       styles: Styles(
         raw: {
@@ -610,6 +631,7 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
           Tokens.current.selectedItemBgColor.name: ?selectedOptionBgColor,
           Tokens.current.selectedItemColor.name: ?selectedOptionFontColor,
           ...?triggerBorder,
+          ..._lift.styles,
         },
       ),
       [

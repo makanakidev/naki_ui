@@ -39,13 +39,10 @@ class AspectRatio extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    const baseClass = 'naki-aspectratio';
-    final effectiveClasses = joinClasses([?classes, baseClass]);
-
     return .element(
       key: key,
       tag: 'naki-aspectratio',
-      classes: effectiveClasses,
+      classes: classes,
       styles: Styles(raw: {'aspect-ratio': (aspectRatio ?? ratio).css}),
       children: [child],
     );

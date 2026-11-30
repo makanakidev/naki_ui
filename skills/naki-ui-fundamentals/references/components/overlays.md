@@ -2,7 +2,7 @@
 
 Create each `OverlayController` once in state, pass it to the overlay, and dispose it from the same owner. Overlay behavior requires client execution.
 
-For a one-off snackbar, dialog, sheet, or date/time picker, use `showSnackbar`, `showDialog`, `showCustomDialog`, `showModalBottomSheet`, `showDatePicker`, `showDateRangePicker`, or `showTimePicker` instead. They need no controller, only a `NakiApp`, `Navigator`, or `Scaffold` above `context`.
+For a one-off snackbar, dialog, sheet, or date/time picker, use `showSnackbar`, `showDialog`, `showCustomDialog`, `showModalBottomSheet`, `showDatePicker`, `showDateRangePicker`, `showTimePicker`, or `showDateAndTimePicker` instead. They need no controller, only a `NakiApp`, `Navigator`, or `Scaffold` above `context`.
 
 ```dart
 class _OverlayPageState extends State<OverlayPage> {
@@ -66,7 +66,7 @@ Tooltip(
 )
 ```
 
-Provide either `text` or `content`. Like `Popover`, a tooltip flips and slides to stay inside the safe areas and the Scaffold's bars, and its arrow keeps pointing at the child. Tooltips must not contain essential information unavailable through another interaction, and the wrapped control still needs its own accessible name.
+Provide either `text` or `content`. Like `Popover`, a tooltip flips and slides to stay inside the safe areas and the Scaffold's bars, and its arrow keeps pointing at the child. While open, popovers and tooltips sit in the browser's top layer, so a parent with `overflow: hidden` or `auto` never clips them; they follow the child as it scrolls. Tooltips must not contain essential information unavailable through another interaction, and the wrapped control still needs its own accessible name.
 
 ## Dialog
 
@@ -179,11 +179,11 @@ final target = await showModalBottomSheet<String>(
 );
 ```
 
-Prefer `Navigator.pop(context, result)` over `closeDialog`, `closeModalBottomSheet`, `closeDatePicker`, `closeDateRangePicker`, and `closeTimePicker`, using the builder's `context`, not the page's.
+Prefer `Navigator.pop(context, result)` over `closeDialog`, `closeModalBottomSheet`, `closeDatePicker`, `closeDateRangePicker`, `closeTimePicker`, and `closeDateAndTimePicker`, using the builder's `context`, not the page's.
 
 ## Date & Time Pickers
 
-Show modal calendar pickers without an inline `Calendar` trigger using `showDatePicker`, `showDateRangePicker`, and `showTimePicker`:
+Show modal calendar pickers without an inline `Calendar` trigger using `showDatePicker`, `showDateRangePicker`, `showTimePicker`, and `showDateAndTimePicker`:
 
 ```dart
 final pickedDate = await showDatePicker(
@@ -203,9 +203,18 @@ final pickedTime = await showTimePicker(
   context: context,
   initialTime: DateTime.now(),
 );
+
+final pickedDateTime = await showDateAndTimePicker(
+  context: context,
+  initialDate: DateTime.now(),
+  firstDate: DateTime(2000),
+  lastDate: DateTime(2100),
+);
 ```
 
-Close programmatically via `Navigator.pop(context, result)` (preferred) or `closeDatePicker(context, date)`, `closeDateRangePicker(context, days)`, and `closeTimePicker(context, time)`.
+Close programmatically via `Navigator.pop(context, result)` (preferred) or `closeDatePicker(context, date)`, `closeDateRangePicker(context, days)`, `closeTimePicker(context, time)`, and `closeDateAndTimePicker(context, dateTime)`.
+
+`showDateAndTimePicker` opens on the date grid, like `Calendar` with `CalendarType.both`. The footer's time button opens the time step, whose Cancel returns to the date; Submit from either step completes with the selected date at the selected time (starting from `initialDate`'s time, or now).
 
 `Dialog`, `BottomSheet` and `Drawer` animate with Material 3 motion: a dialog grows in over 500ms and closes in 150ms, and sheets and drawers slide in over 210ms and out over 120ms. Don't add your own open or close animations to them.
 

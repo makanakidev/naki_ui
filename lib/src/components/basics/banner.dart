@@ -16,14 +16,14 @@ part of 'index.dart';
 class Banner extends StatelessComponent {
   /// This is the main component that is always displayed.
   ///
-  /// It is usually a title component but can be any other component.
+  /// It is usually a text component but can be any other component.
   final Component? primary;
 
-  /// Optional component displayed below the [primary] component.
+  /// Optional component displayed below [primary].
   final Component? secondary;
 
   /// Optional list of action components such as buttons or icons
-  /// displayed below the [primary] and [secondary] components.
+  /// displayed below [primary] and [secondary].
   final List<Component>? actions;
 
   /// Severity status (info, success, warning, error, neutral).

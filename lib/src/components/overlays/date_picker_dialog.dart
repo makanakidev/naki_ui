@@ -1,13 +1,17 @@
 part of 'index.dart';
 
-/// Dialog body used by [showDatePicker] and [showDateRangePicker],
-/// reusing [Calendar]'s header, year/month picker, and day grid.
+/// Dialog body used by [showDatePicker], [showDateRangePicker] and
+/// [showDateAndTimePicker], reusing [Calendar]'s header, year/month
+/// picker, day grid and time picker.
 class NakiDatePickerDialog extends StatefulComponent {
   final DateTime? initialDate;
   final List<DateTime>? initialDateRange;
   final DateTime firstDate;
   final DateTime lastDate;
   final bool isRange;
+
+  /// Whether a time step follows the date, as in [CalendarType.both].
+  final bool includeTime;
   final String title;
   final bool barrierDismissible;
   final Color? backgroundColor;
@@ -21,6 +25,7 @@ class NakiDatePickerDialog extends StatefulComponent {
     required this.firstDate,
     required this.lastDate,
     required this.isRange,
+    this.includeTime = false,
     required this.title,
     required this.barrierDismissible,
     this.backgroundColor,
@@ -40,6 +45,10 @@ class _NakiDatePickerDialogState extends State<NakiDatePickerDialog>
   late List<DateTime> _selectedDates;
   late DateTime _visibleDate;
   bool _showYear = false;
+
+  /// The time step is showing instead of the date grid.
+  bool _pickTime = false;
+  late Duration _selectedTime;
 
   DateTime get _minDate => DateTime(
     component.firstDate.year,
@@ -65,12 +74,20 @@ class _NakiDatePickerDialogState extends State<NakiDatePickerDialog>
   @override
   void initState() {
     super.initState();
+
     syncVisibility(true, rebuild: false);
     _selectedDates = _resolveInitialDates();
+
+    final now = DateTime.now();
+    final base = component.initialDate ?? now;
+
+    _selectedTime = Duration(
+      hours: base.hour,
+      minutes: base.minute,
+    );
+
     _visibleDate = _clampMonth(
-      _selectedDates.isNotEmpty
-          ? _selectedDates.first
-          : component.initialDate ?? DateTime.now(),
+      _selectedDates.isNotEmpty ? _selectedDates.first : base,
     );
   }
 
@@ -135,19 +152,49 @@ class _NakiDatePickerDialogState extends State<NakiDatePickerDialog>
 
   String _previewText() {
     if (_selectedDates.isEmpty) return '';
-    if (!component.isRange) return _selectedDates.first.toDdMmmYyyy;
+
+    if (!component.isRange) {
+      final date = _selectedDates.first.toDdMmmYyyy;
+      return component.includeTime ? '$date, ${_timePreview()}' : date;
+    }
+
     return _selectedDates.first.asRange(_selectedDates.last);
   }
 
   void _confirm(BuildContext context) {
     if (component.isRange) {
       if (_selectedDates.isEmpty) return;
+
       final range = _selectedDates.first.daysThrough(_selectedDates.last);
       _exit(() => Navigator.pop<List<DateTime>>(context, range));
       return;
     }
 
-    _exit(() => Navigator.pop<DateTime>(context, _selectedDates.firstOrNull));
+    final date = _selectedDates.firstOrNull;
+    final result = date == null || !component.includeTime
+        ? date
+        : DateTime(
+            date.year,
+            date.month,
+            date.day,
+            _selectedTime.inHours % 24,
+            _selectedTime.inMinutes.remainder(60),
+          );
+
+    _exit(() => Navigator.pop<DateTime>(context, result));
+  }
+
+  /// 12-hour preview of the selected time, e.g. `1:27 PM`,
+  /// as [Calendar] shows it.
+  String _timePreview() {
+    final hr = _selectedTime.inHours % 24;
+    final mins = _selectedTime.inMinutes
+        .remainder(60)
+        .toString()
+        .padLeft(2, '0');
+
+    final displayHr = hr % 12 == 0 ? 12 : hr % 12;
+    return '$displayHr:$mins ${hr < 12 ? 'AM' : 'PM'}';
   }
 
   void _exit(VoidCallback action) {
@@ -211,125 +258,162 @@ class _NakiDatePickerDialogState extends State<NakiDatePickerDialog>
             'tabindex': '-1',
           },
           [
-            Column(
-              classes: 'naki-date-picker',
-              spacing: 12,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  spacing: 10,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: NakiText(
-                        component.title,
-                        classes: 'naki-calendar-title',
-                        style: const TextStyle(truncate: true),
+            if (_pickTime)
+              NakiCalendarTimePicker(
+                calendarId: _id,
+                titleText: component.title,
+                timePreview: _timePreview(),
+                selectedTime: _selectedTime,
+                disabled: false,
+                onTimeChanged: (time) => setState(() => _selectedTime = time),
+                onClear: () => setState(() => _selectedTime = Duration.zero),
+                onCancel: () => setState(() => _pickTime = false),
+                onConfirm: () => _confirm(context),
+              )
+            else
+              Column(
+                classes: 'naki-date-picker',
+                spacing: 12,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    spacing: 10,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: NakiText(
+                          component.title,
+                          classes: 'naki-calendar-title',
+                          style: const TextStyle(truncate: true),
+                        ),
                       ),
-                    ),
 
-                    if (preview.isNotEmpty)
-                      NakiText(
-                        preview,
-                        classes: 'naki-calendar-picker-preview',
-                        style: component.isRange
-                            ? null
-                            : TextStyle(
-                                fontSize: Dim.variable(
-                                  Tokens.current.fontSizeMd.name,
-                                  defaultValue: Tokens.current.fontSizeMd.value,
+                      if (preview.isNotEmpty)
+                        NakiText(
+                          preview,
+                          classes: 'naki-calendar-picker-preview',
+                          style: component.isRange
+                              ? null
+                              : TextStyle(
+                                  fontSize: Dim.variable(
+                                    Tokens.current.fontSizeMd.name,
+                                    defaultValue:
+                                        Tokens.current.fontSizeMd.value,
+                                  ),
                                 ),
-                              ),
-                      ),
-                  ],
-                ),
+                        ),
+                    ],
+                  ),
 
-                NakiCalendarHeader(
-                  visibleDate: _visibleDate,
-                  minDate: _minDate,
-                  maxDate: _maxDate,
-                  showYear: _showYear,
-                  onPreviousMonth: () => _toggleMonth(),
-                  onNextMonth: () => _toggleMonth(true),
-                  onToggleYearPicker: () =>
-                      setState(() => _showYear = !_showYear),
-                  yearMonthPopover: NakiCalendarYearMonthPicker(
+                  NakiCalendarHeader(
                     visibleDate: _visibleDate,
                     minDate: _minDate,
                     maxDate: _maxDate,
-                    years: _years,
-                    onYearChanged: (year) => setState(() {
-                      _visibleDate = _clampMonth(
-                        DateTime(year, _visibleDate.month),
-                      );
-                    }),
-                    onJumpToMonth: (date) => setState(() {
-                      _visibleDate = DateTime(date.year, date.month, 1);
-                      _showYear = false;
-                    }),
-                  ),
-                  onCloseYearPicker: () => setState(() => _showYear = false),
-                ),
-
-                NakiCalendarGrid(
-                  calendarId: _id,
-                  daysInMonth: daysInMonth,
-                  isMultiDayRange:
-                      component.isRange && _selectedDates.length == 2,
-                  rangeStart: _selectedDates.length == 2
-                      ? _selectedDates.first
-                      : null,
-                  rangeEnd: _selectedDates.length == 2
-                      ? _selectedDates.last
-                      : null,
-                  onSelectDate: _updateSelection,
-                ),
-
-                Row(
-                  classes: 'naki-calendar-footer',
-                  spacing: 10,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Button.text(
-                      'Clear',
-                      classes: 'naki-calendar-action',
-                      disabled: !hasSelection,
-                      backgroundColor: Colors.transparent,
-                      disabledBackgroundColor: Colors.transparent,
-                      foregroundColor: context.subtitleColor,
-                      onTap: () => setState(() {
-                        _selectedDates = [];
-                        _visibleDate = DateTime.now();
+                    showYear: _showYear,
+                    onPreviousMonth: () => _toggleMonth(),
+                    onNextMonth: () => _toggleMonth(true),
+                    onToggleYearPicker: () =>
+                        setState(() => _showYear = !_showYear),
+                    yearMonthPopover: NakiCalendarYearMonthPicker(
+                      visibleDate: _visibleDate,
+                      minDate: _minDate,
+                      maxDate: _maxDate,
+                      years: _years,
+                      onYearChanged: (year) => setState(() {
+                        _visibleDate = _clampMonth(
+                          DateTime(year, _visibleDate.month),
+                        );
+                      }),
+                      onJumpToMonth: (date) => setState(() {
+                        _visibleDate = DateTime(date.year, date.month, 1);
+                        _showYear = false;
                       }),
                     ),
+                    onCloseYearPicker: () => setState(() => _showYear = false),
+                  ),
 
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
+                  NakiCalendarGrid(
+                    calendarId: _id,
+                    daysInMonth: daysInMonth,
+                    isMultiDayRange:
+                        component.isRange && _selectedDates.length == 2,
+                    rangeStart: _selectedDates.length == 2
+                        ? _selectedDates.first
+                        : null,
+                    rangeEnd: _selectedDates.length == 2
+                        ? _selectedDates.last
+                        : null,
+                    onSelectDate: _updateSelection,
+                  ),
+
+                  Row(
+                    classes: 'naki-calendar-footer',
+                    spacing: 10,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      if (component.includeTime)
                         Button.text(
-                          'Cancel',
+                          _timePreview(),
                           classes: 'naki-calendar-action',
-                          backgroundColor: Colors.transparent,
                           foregroundColor: context.textColor,
-                          onTap: () => _exit(() => Navigator.pop(context)),
-                        ),
-
+                          backgroundColor: Colors.transparent,
+                          border: BorderData(
+                            color: context.primaryColor,
+                            radius: BorderRadiusData.all(
+                              Dim.variable(
+                                Tokens.current.paddingXs.name,
+                                defaultValue: Tokens.current.paddingXs.value,
+                              ),
+                            ),
+                          ),
+                          onTap: () => setState(() {
+                            _pickTime = true;
+                            if (_selectedDates.isEmpty) {
+                              _selectedDates = [_visibleDate];
+                            }
+                          }),
+                        )
+                      else
                         Button.text(
-                          'Submit',
+                          'Clear',
                           classes: 'naki-calendar-action',
-                          disabled: !hasSelection || _isRangePending,
+                          disabled: !hasSelection,
                           backgroundColor: Colors.transparent,
                           disabledBackgroundColor: Colors.transparent,
-                          foregroundColor: context.primaryColor,
-                          style: const TextStyle(fontWeight: FontWeight.w600),
-                          onTap: () => _confirm(context),
+                          foregroundColor: context.subtitleColor,
+                          onTap: () => setState(() {
+                            _selectedDates = [];
+                            _visibleDate = DateTime.now();
+                          }),
                         ),
-                      ],
-                    ),
-                  ],
-                ),
-              ],
-            ),
+
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Button.text(
+                            'Cancel',
+                            classes: 'naki-calendar-action',
+                            backgroundColor: Colors.transparent,
+                            foregroundColor: context.textColor,
+                            onTap: () => _exit(() => Navigator.pop(context)),
+                          ),
+
+                          Button.text(
+                            'Submit',
+                            classes: 'naki-calendar-action',
+                            disabled: !hasSelection || _isRangePending,
+                            backgroundColor: Colors.transparent,
+                            disabledBackgroundColor: Colors.transparent,
+                            foregroundColor: context.primaryColor,
+                            style: const TextStyle(fontWeight: FontWeight.w600),
+                            onTap: () => _confirm(context),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ],
+              ),
           ],
         ),
       ],

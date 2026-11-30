@@ -95,7 +95,7 @@ Set `label` directly. The component renders and associates its internal label.
 
 ## Dropdown
 
-Select one `DropdownItem<T>` from a menu.
+Select one `DropdownItem<T>` from a menu. The open menu sits in the browser's top layer, so a parent with `overflow: hidden` or `auto` never clips it.
 
 ```dart
 Dropdown<String>(

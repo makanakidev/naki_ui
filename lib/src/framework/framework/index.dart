@@ -11,7 +11,7 @@ import 'package:universal_web/web.dart'
 
 import '../../styles/text_style.dart';
 import '../../utilities/helpers/index.dart'
-    show listenTapOutside, onComponentRendered, overlayBounds;
+    show TopLayerLift, listenTapOutside, onComponentRendered, overlayBounds;
 
 import '../overlay_stack.dart';
 

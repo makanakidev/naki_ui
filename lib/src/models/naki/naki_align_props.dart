@@ -34,6 +34,8 @@ class NakiAlignProps {
         return 'stretch';
       case CrossAxisAlignment.baseline:
         return 'baseline';
+      case CrossAxisAlignment.normal:
+        return 'normal';
     }
   }
 

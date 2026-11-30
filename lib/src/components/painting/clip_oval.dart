@@ -22,13 +22,12 @@ class ClipOval extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    return .element(
-      tag: 'naki-clipoval',
+    final effectiveStyles = {'overflow': 'clip', 'border-radius': '999px'};
+    return .wrapElement(
       key: key,
       classes: classes,
-      children: [child],
+      styles: Styles(raw: effectiveStyles),
+      child: child,
     );
   }
-
-  static List<StyleRule> get styles => PaintingStyles.clipOval;
 }

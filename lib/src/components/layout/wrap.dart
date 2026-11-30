@@ -54,9 +54,6 @@ class Wrap extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    const baseClass = 'naki-wrap';
-    final effectiveClasses = joinClasses([?classes, baseClass]);
-
     final justify = NakiAlignProps.mapMainAxisAlignment(alignment);
     final align = NakiAlignProps.mapCrossAxisAlignment(crossAxisAlignment);
     final isHoriz = direction == Direction.horizontal;
@@ -64,7 +61,7 @@ class Wrap extends StatelessComponent {
     return .element(
       tag: 'naki-wrap',
       key: key,
-      classes: effectiveClasses,
+      classes: classes,
       styles: Styles(
         raw: {
           'flex-direction': isHoriz ? 'row' : 'column',

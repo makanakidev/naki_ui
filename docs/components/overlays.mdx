@@ -179,7 +179,8 @@ final target = await showModalBottomSheet<String>(
 ## Date & Time Pickers
 
 Show modal calendar pickers without mounting an inline `Calendar` field using
-`showDatePicker`, `showDateRangePicker`, and `showTimePicker`:
+`showDatePicker`, `showDateRangePicker`, `showTimePicker`, and
+`showDateAndTimePicker`:
 
 ```dart
 final pickedDate = await showDatePicker(
@@ -199,19 +200,36 @@ final pickedTime = await showTimePicker(
   context: context,
   initialTime: DateTime.now(),
 );
+
+final pickedDateTime = await showDateAndTimePicker(
+  context: context,
+  initialDate: DateTime.now(),
+  firstDate: DateTime(2000),
+  lastDate: DateTime(2100),
+);
 ```
 
 Each function returns a `Future` that completes with the confirmed selection
 (`DateTime?` or `List<DateTime>?`) or `null` when cancelled or dismissed. Prefer
 `Navigator.pop(context, result)` to dismiss with a result programmatically
-(`closeDatePicker`, `closeDateRangePicker`, and `closeTimePicker` are also
-available).
+(`closeDatePicker`, `closeDateRangePicker`, `closeTimePicker`, and
+`closeDateAndTimePicker` are also available).
+
+`showDateAndTimePicker` opens on the date grid, like `Calendar` with
+`CalendarType.both`. The footer's time button opens the time step, whose
+Cancel returns to the date. Submitting from either step completes with the
+selected date at the selected time, starting from `initialDate`'s time or the
+current time.
 
 ---
 
 ## `Popover` & `Tooltip`
 
-Anchored contextual flyouts and hover tooltips:
+Anchored contextual flyouts and hover tooltips.
+
+While open, popovers and tooltips sit in the browser's top layer, so a parent with `overflow: hidden` or `auto` (a scrolling `Dialog` body, a `Card`, a `ListView`) never clips them. They follow their child as it scrolls, and hide while it is scrolled out of view.
+
+Examples:
 
 ```dart
 // Popover shown on hover or focus

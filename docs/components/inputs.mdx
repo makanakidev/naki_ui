@@ -90,7 +90,9 @@ FormBuilder(
 
 ## `AutoCompleteField`
 
-Text field with dynamic autocomplete dropdown suggestions:
+Text field with dynamic autocomplete dropdown suggestions. The open suggestion menu sits in the browser's top layer, so a parent with `overflow: hidden` or `auto` never clips it.
+
+Example:
 
 ```dart
 AutoCompleteField(
@@ -128,7 +130,9 @@ SegmentedInput(
 
 ## `Calendar`
 
-Date, time, and date range selection component:
+Date, time, and date range selection component. The open picker sits in the browser's top layer, so a parent with `overflow: hidden` or `auto` never clips it.
+
+Example:
 
 ```dart
 Calendar(

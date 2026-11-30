@@ -2,6 +2,7 @@
 
 ### Added
 
+- Added `showDateAndTimePicker` and `closeDateAndTimePicker`: a modal date picker followed by a time step, like `Calendar` with `CalendarType.both`, completing with the selected date at the selected time.
 - Added `NavigatorState.currentRoute` to inspect the active top-most route on a `Navigator`.
 - Added `builder` to the default `NakiApp` constructor and updated `NakiApp.router(builder: ...)` to wrap the root `Navigator`, so inherited components returned from `builder` are accessible across routes, pushed `NakiRoute`s, and overlays (e.g. `Dialog`, `BottomSheet`).
 
@@ -11,6 +12,7 @@
 
 ### Fixed
 
+- Fixed `Dropdown`, `AutoCompleteField`, `Popover`, `Tooltip` and `Calendar` overlays being clipped inside containers with `overflow: hidden` or `auto`, such as a scrolling `Dialog` body. An open overlay now moves into the browser's top layer, above every `z-index`, and follows its anchor as the page or container scrolls. Browsers without the Popover API keep the previous behavior.
 - Fixed `showSnackbar` missing the active `ScaffoldState` (and `AppBar` / `BottomNavigationBar` offsets) when called with a scoped `Navigator` / `NakiPageRoute` context or any `BuildContext` positioned above `Scaffold`.
 
 ## 1.0.8

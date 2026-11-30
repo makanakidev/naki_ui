@@ -93,7 +93,9 @@ Slider(
 
 ## `Dropdown`
 
-Selectable menu with typed options and section headers:
+Selectable menu with typed options and section headers. The open menu sits in the browser's top layer, so a parent with `overflow: hidden` or `auto`, such as a scrolling `Dialog` body, never clips it.
+
+Example:
 
 ```dart
 Dropdown<String>(

@@ -224,42 +224,40 @@ class _ExpansionPanelListState extends State<ExpansionPanelList> {
           ),
           [
             // Header button
-            .wrapElement(
-              child: Button(
-                id: headerId,
-                classes: 'naki-expansion-panel__header',
-                child: Row(
-                  classes: 'naki-expansion-panel__header-content',
-                  spacing: 12,
-                  children: [
-                    Expanded(
-                      child: Row(
-                        spacing: 10,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          ?panel.leading,
-                          DefaultTextStyle(
-                            child: header,
-                            style: const TextStyle(truncate: true),
-                          ),
-                        ],
-                      ),
+            Button(
+              id: headerId,
+              classes: 'naki-expansion-panel__header',
+              padding: panel.headerPadding,
+              child: Row(
+                classes: 'naki-expansion-panel__header-content',
+                spacing: 12,
+                children: [
+                  Expanded(
+                    child: Row(
+                      spacing: 10,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        ?panel.leading,
+                        DefaultTextStyle(
+                          child: header,
+                          style: const TextStyle(truncate: true),
+                        ),
+                      ],
                     ),
+                  ),
 
-                    trailing,
-                  ],
-                ),
-                hoverColor: panel.backgroundColor ?? Colors.transparent,
-                disabled: panel.disabled,
-                attributes: {
-                  'aria-expanded': '$isExpanded',
-                  'aria-controls': bodyId,
-                },
-                onTap: panel.canTapOnHeader && !panel.disabled
-                    ? () => _handleToggle(i)
-                    : null,
+                  trailing,
+                ],
               ),
-              styles: Styles(raw: panel.headerPadding?.pProps),
+              hoverColor: panel.backgroundColor ?? Colors.transparent,
+              disabled: panel.disabled,
+              attributes: {
+                'aria-expanded': '$isExpanded',
+                'aria-controls': bodyId,
+              },
+              onTap: panel.canTapOnHeader && !panel.disabled
+                  ? () => _handleToggle(i)
+                  : null,
             ),
 
             // Collapsible body

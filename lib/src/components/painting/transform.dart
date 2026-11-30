@@ -116,17 +116,15 @@ class Transform extends StatelessComponent {
         : null;
 
     final effectiveStyles = {
-      'display': 'inline-block',
       'transform': transform,
       'transform-origin': ?transformOriginValue,
     };
 
-    return .element(
-      tag: 'naki-transform',
+    return .wrapElement(
       key: key,
       classes: classes,
       styles: Styles(raw: effectiveStyles),
-      children: [child],
+      child: child,
     );
   }
 }

@@ -34,14 +34,11 @@ class RotatedBox extends StatelessComponent {
   Component build(BuildContext context) {
     final degrees = (quarterTurns % 4) * 90;
 
-    return .element(
-      tag: 'naki-rotatedbox',
+    return .wrapElement(
       key: key,
       classes: classes,
-      styles: Styles(
-        raw: {'display': 'inline-block', 'transform': 'rotate(${degrees}deg)'},
-      ),
-      children: [child],
+      styles: Styles(raw: {'transform': 'rotate(${degrees}deg)'}),
+      child: child,
     );
   }
 }

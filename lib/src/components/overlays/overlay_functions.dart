@@ -420,6 +420,74 @@ Future<DateTime?> showTimePicker({
 void closeTimePicker(BuildContext context, [DateTime? result]) =>
     _closeWithResult(context, result, 'closeTimePicker', 'showTimePicker');
 
+/// Shows a modal dialog containing a calendar date picker followed by a
+/// time picker, as [Calendar] does with [CalendarType.both], and
+/// completes with the selected date and time, or `null` if cancelled or
+/// dismissed.
+///
+/// The date step's time button opens the time step, and the time step's
+/// Cancel returns to the date. Submitting from either step completes with
+/// the selected date at the selected time. The time starts at
+/// [initialDate]'s time, or the current time without one.
+///
+/// ### Example
+/// ```dart
+/// final dateTime = await showDateAndTimePicker(
+///   context: context,
+///   initialDate: DateTime.now(),
+///   firstDate: DateTime(2000),
+///   lastDate: DateTime(2100),
+/// );
+/// ```
+Future<DateTime?> showDateAndTimePicker({
+  required BuildContext context,
+  DateTime? initialDate,
+  DateTime? firstDate,
+  DateTime? lastDate,
+  String title = 'Select date and time',
+  bool barrierDismissible = true,
+  Color? backgroundColor,
+  Color? barrierColor,
+  String semanticLabel = 'Date and time picker',
+}) {
+  final minDate =
+      firstDate ?? DateTime.now().subtract(const Duration(days: 365 * 10));
+  final maxDate = lastDate ?? DateTime.now().add(const Duration(days: 365 * 5));
+  assert(
+    !minDate.isAfter(maxDate),
+    'firstDate ($minDate) must not be after lastDate ($maxDate).',
+  );
+
+  return _showWithResult<DateTime>(
+    context,
+    'showDateAndTimePicker',
+    NakiDatePickerDialog(
+      initialDate: initialDate,
+      firstDate: minDate,
+      lastDate: maxDate,
+      isRange: false,
+      includeTime: true,
+      title: title,
+      barrierDismissible: barrierDismissible,
+      backgroundColor: backgroundColor,
+      barrierColor: barrierColor,
+      semanticLabel: semanticLabel,
+    ),
+  );
+}
+
+/// Closes the date and time picker [context] belongs to, completing its
+/// [showDateAndTimePicker] future with [result].
+///
+/// Use [Navigator.pop] unless you want a picker-specific helper.
+void closeDateAndTimePicker(BuildContext context, [DateTime? result]) =>
+    _closeWithResult(
+      context,
+      result,
+      'closeDateAndTimePicker',
+      'showDateAndTimePicker',
+    );
+
 /// Mounts [overlay] in the host and completes with the value
 /// it closed with.
 Future<T?> _showWithResult<T>(

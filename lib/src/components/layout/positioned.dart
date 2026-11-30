@@ -209,13 +209,10 @@ class Positioned extends StatelessComponent {
     final stack = StackScope.of(context);
     assert(stack != null, 'Positioned must be a direct child of Stack.');
 
-    const baseClass = 'naki-positioned';
-    final effectiveClasses = joinClasses([?classes, baseClass]);
-
     return .element(
       tag: 'naki-positioned',
       key: key,
-      classes: effectiveClasses,
+      classes: classes,
       styles: Styles(
         raw: {
           'top': ?top?.cssText,

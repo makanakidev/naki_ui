@@ -426,7 +426,7 @@ class _GridViewState extends State<GridView> with NakiStatefulMixin {
         (isHoriz ? 'grid-auto-columns' : 'grid-auto-rows'):
             mainAxisExtent.cssText,
       if (component.shrinkWrap)
-        (isHoriz ? 'width' : 'height'): 'fit-content'
+        (isHoriz ? 'min-width' : 'min-height'): 'fit-content'
       else
         (isHoriz ? 'width' : 'height'): '100%',
       ...Css.scrollPadding(component.padding, vertical: !isHoriz),

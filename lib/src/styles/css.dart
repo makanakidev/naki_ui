@@ -690,7 +690,7 @@ class Css {
     'actions': {
       'margin-left': 'auto',
       'display': 'flex',
-      'gap': '15px',
+      'gap': '12px',
       'align-items': 'center',
     },
   };
@@ -1017,7 +1017,7 @@ class Css {
   static final nakiRadioBtnStyle = {
     'wrapper': {
       'display': 'flex',
-      'gap': '15px',
+      'gap': '5px',
       'width': 'fit-content',
       'align-items': 'center',
     },
@@ -1403,7 +1403,6 @@ class Css {
     'width': '100%',
     'line-height': 'normal',
     'align-items': 'center',
-    'overflow': 'hidden',
   };
 
   /// Default CSS styles map for Tooltip.
@@ -1420,8 +1419,8 @@ class Css {
       'font-size': _var(Tokens.current.tooltipFontSize),
       'pointer-events': 'none',
       'opacity': '0',
-      'visibility': 'hidden',
-      'transition': 'opacity 0.15s ease, visibility 0.15s ease',
+      'display': 'none',
+      'transition': 'opacity 0.15s ease, display 0.15s ease',
       'width': 'max-content',
       'max-width':
           'min(200px, calc(100dvw - 16px - $safeAreaLeft - $safeAreaRight))',
@@ -1503,8 +1502,9 @@ class Css {
       'background-color': _var(Tokens.current.dialogBgColor),
       'border-radius': _var(Tokens.current.dialogBorderRadius),
       'padding': _var(Tokens.current.dialogPadding),
-      'width': 'fit-content',
+      'width': '100%',
       'height': 'fit-content',
+      'max-height': '70dvh',
       'box-shadow': _var(Tokens.current.largeShadow),
       'box-sizing': 'border-box',
       'line-height': 'normal',
@@ -1609,6 +1609,7 @@ class Css {
       'position': 'relative',
       'z-index': _bottomSheetZindex,
       'width': '100%',
+      'height': 'fit-content',
       'max-width': '600px',
       'max-height': _var(Tokens.current.bottomSheetMaxHeight),
       'padding-bottom': safeAreaBottom,

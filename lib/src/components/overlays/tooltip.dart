@@ -264,7 +264,7 @@ class _TooltipState extends State<Tooltip>
           key: placementKey,
           id: contentId,
           classes: effectiveClasses,
-          attributes: const {'role': 'tooltip'},
+          attributes: {'role': 'tooltip', ...placementAttributes},
           styles: Styles(
             raw: {...?component.sizeConstraints?.props, ...placement},
           ),

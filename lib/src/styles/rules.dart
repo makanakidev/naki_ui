@@ -197,6 +197,22 @@ class Rules {
     // override default margin and padding on body element
     css('body').styles(raw: {'margin': '0', 'padding': '0'}),
 
+    // an overlay lifted into the top layer keeps its own look: these only
+    // replace the browser's popover defaults where its styles set nothing
+    css(':where([data-naki-lifted])').styles(
+      raw: {
+        'inset': 'auto',
+        'margin': '0',
+        'padding': '0',
+        'border': '0',
+        'overflow': 'visible',
+        'color': 'inherit',
+        'background-color': 'transparent',
+        'width': 'auto',
+        'height': 'auto',
+      },
+    ),
+
     // ensure section elements are not hidden by the appbar when
     // scrolling to them via anchor links
     css(
@@ -258,7 +274,7 @@ class Rules {
     // sm: 480px - 576px
     css.media(
       const MediaQuery.screen(
-        minWidth: Unit.pixels(kBreakpointXSmall + 0.02),
+        minWidth: Unit.pixels(kBreakpointXSmall),
         maxWidth: Unit.pixels(kBreakpointSmall),
       ),
       [
@@ -269,7 +285,7 @@ class Rules {
     // md: 576px - 768px
     css.media(
       const MediaQuery.screen(
-        minWidth: Unit.pixels(kBreakpointSmall + 0.02),
+        minWidth: Unit.pixels(kBreakpointSmall),
         maxWidth: Unit.pixels(kBreakpointMedium),
       ),
       [
@@ -280,7 +296,7 @@ class Rules {
     // lg: 768px - 1024px
     css.media(
       const MediaQuery.screen(
-        minWidth: Unit.pixels(kBreakpointMedium + 0.02),
+        minWidth: Unit.pixels(kBreakpointMedium),
         maxWidth: Unit.pixels(kBreakpointLarge),
       ),
       [
@@ -290,7 +306,7 @@ class Rules {
 
     // xl: 1024px and above
     css.media(
-      const MediaQuery.screen(minWidth: Unit.pixels(kBreakpointLarge + 0.02)),
+      const MediaQuery.screen(minWidth: Unit.pixels(kBreakpointLarge)),
       [
         css('.br-xl').styles(raw: {'display': 'contents'}),
       ],
@@ -521,7 +537,9 @@ class Rules {
           css('&').styles(raw: {'width': '100%', 'padding': '6px 4px 0'}),
 
           // header button
-          css('.naki-calendar-header-action').styles(
+          css(
+            '.naki-calendar-header-action',
+          ).styles(
             raw: {
               'border-radius': _var(Tokens.current.radiusFull),
               'padding': '0',
@@ -833,7 +851,9 @@ class Rules {
         ).styles(raw: Css.nakiFocusBorderStyle),
 
         // disabled state
-        css('&:disabled').styles(
+        css(
+          '&:disabled',
+        ).styles(
           raw: {
             'opacity': _var(Tokens.current.disabledOpacity),
             'cursor': 'not-allowed',
@@ -1266,13 +1286,13 @@ class Rules {
   ]);
 
   /// Stack rules
-  static final nakiStackRules = css('.naki-stack', [
+  static final nakiStackRules = css('naki-stack', [
     css('&').styles(raw: Css.nakiStackStyle),
     ..._childRules({'grid-area': 'stack'}),
   ]);
 
   /// Align rules
-  static final nakiAlignRules = css('.naki-align').styles(
+  static final nakiAlignRules = css('naki-align').styles(
     raw: {
       'width': '100%',
       'height': 'auto',
@@ -1283,11 +1303,6 @@ class Rules {
     },
   );
 
-  /// Cliprect rules
-  static final nakiClipRectRules = css(
-    'naki-cliprect',
-  ).styles(raw: {'display': 'inline-block', 'overflow': 'hidden'});
-
   /// SizedBox rules
   static final nakiSizedBoxRules = css(
     'naki-sizedbox',
@@ -1295,7 +1310,7 @@ class Rules {
 
   /// Container rules
   static final nakiContainerRules = css(
-    '.naki-container',
+    'naki-container',
   ).styles(raw: Css.nakiContainerStyle);
 
   /// Footer rules
@@ -1397,18 +1412,13 @@ class Rules {
 
   /// Positioned rules
   static final nakiPositionedRules = css(
-    '.naki-positioned',
+    'naki-positioned',
   ).styles(raw: {'display': 'inline-block', 'position': 'absolute'});
 
   /// Wrap rules
   static final nakiWrapRules = css(
-    '.naki-wrap',
+    'naki-wrap',
   ).styles(raw: {'display': 'flex', 'flex-wrap': 'wrap'});
-
-  /// ClipOval rules
-  static final nakiClipOvalRules = css('naki-clipoval').styles(
-    raw: {'display': 'block', 'border-radius': '999px', 'overflow': 'clip'},
-  );
 
   /// Radio button rules
   static final nakiRadioBtnRules = css('naki-radiobtn', [
@@ -1694,7 +1704,7 @@ class Rules {
     [
       css('&').styles(raw: Css.nakiSingleChildScrollViewStyle),
       _insetConsumedRule,
-      ..._childRules({'flex-shrink': '0'}),
+      ..._childRules({'flex': '1 0 100%'}),
     ],
   );
 
@@ -1808,12 +1818,12 @@ class Rules {
 
   /// Aspect ratio rules
   static final nakiAspectRatioRules = css(
-    '.naki-aspectratio',
+    'naki-aspectratio',
   ).styles(raw: {'display': 'block', 'overflow': 'hidden'});
 
   /// Flexible rules
   static final nakiFlexibleRules = [
-    css('.naki-flexible, .naki-expanded').styles(
+    css('naki-flexible, naki-expanded').styles(
       raw: {
         'min-height': '0',
         'min-width': '0',
@@ -1822,9 +1832,9 @@ class Rules {
       },
     ),
 
-    css('.naki-flexible', _childRules({'flex-shrink': '1'})),
+    css('naki-flexible', _childRules({'flex-shrink': '1'})),
 
-    css('.naki-expanded', _childRules({'width': '100%'})),
+    css('naki-expanded', _childRules({'width': '100%', 'flex-grow': '1'})),
   ];
 
   /// Hide rules
@@ -1938,7 +1948,7 @@ class Rules {
     ),
 
     // actions area
-    css('.banner-actions').styles(raw: {'margin-top': '10px', 'gap': '15px'}),
+    css('.banner-actions').styles(raw: {'margin-top': '10px', 'gap': '10px'}),
 
     // info banner
     css('&.banner-info').styles(
@@ -1982,21 +1992,21 @@ class Rules {
     css('.naki-tooltip-content').styles(raw: Css.nakiTooltipStyle['content']),
 
     // arrow spike base style
-    css('.naki-tooltip-content::after').styles(
+    css(
+      '.naki-tooltip-content::after',
+    ).styles(
       raw: {'content': '""', 'position': 'absolute', 'border-style': 'solid'},
     ),
 
     // show tooltip on target hover or focus
     css(
       '.naki-tooltip-target:is(:hover, :has(:focus-visible)) ~ .naki-tooltip-content',
-    ).styles(raw: {'opacity': '1', 'visibility': 'visible'}),
+    ).styles(raw: {'opacity': '1', 'display': 'block'}),
 
     // Escape-dismissed tooltips remain hidden until pointer leave or refocus.
     css(
       '&[dismissed] .naki-tooltip-content',
-    ).styles(
-      raw: {'opacity': '0 !important', 'visibility': 'hidden !important'},
-    ),
+    ).styles(raw: {'opacity': '0 !important', 'display': 'none !important'}),
 
     // top positioned tooltip
     css('.tooltip-top').styles(

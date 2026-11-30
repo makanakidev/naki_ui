@@ -298,7 +298,11 @@ class _PopoverState extends State<Popover> with NakiPlacementMixin {
         div(
           key: placementKey,
           classes: effectiveClasses,
-          attributes: {'role': 'dialog', 'aria-label': component.semanticLabel},
+          attributes: {
+            'role': 'dialog',
+            'aria-label': component.semanticLabel,
+            ...placementAttributes,
+          },
           styles: Styles(raw: effectiveStyles),
           [component.content],
         ),

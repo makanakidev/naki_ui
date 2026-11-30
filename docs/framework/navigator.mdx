@@ -84,7 +84,8 @@ follow a unified precedence chain:
 
 1. **Active overlay**: If `context` sits inside an active modal overlay
    (`showDialog`, `showModalBottomSheet`, `showDatePicker`,
-   `showDateRangePicker`, `showTimePicker`, or declarative `Dialog`,
+   `showDateRangePicker`, `showTimePicker`, `showDateAndTimePicker`, or
+   declarative `Dialog`,
    `BottomSheet`, and modal `Drawer`), `Navigator.pop(context, result)` closes
    that overlay and completes its `Future<T?>` with `result`.
 2. **Imperative route stack**: Otherwise, if the enclosing `Navigator` has

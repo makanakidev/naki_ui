@@ -58,7 +58,7 @@ class MyComponent extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    return .fragment([
+    return NakiFragment([
       // Use Naki UI components here instead of HTML components
       Container(),
       Card()

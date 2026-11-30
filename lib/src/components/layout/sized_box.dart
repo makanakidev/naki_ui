@@ -37,8 +37,8 @@ class SizedBox extends StatelessComponent {
     this.classes,
   });
 
-  /// Creates a SizedBox of the given size.
-  const SizedBox.fromSize({required Dim size, this.child, this.classes})
+  /// Creates a square-shaped SizedBox of the given size.
+  const SizedBox.square({required Dim size, this.child, this.classes})
     : width = size,
       height = size;
 
@@ -63,13 +63,16 @@ class SizedBox extends StatelessComponent {
       return const NakiFragment._empty();
     }
 
+    final effectiveStyles = {
+      'width': ?width?.cssText,
+      'height': ?height?.cssText,
+    };
+
     return .element(
       tag: 'naki-sizedbox',
       key: key,
       classes: classes,
-      styles: Styles(
-        raw: {'width': ?width?.cssText, 'height': ?height?.cssText},
-      ),
+      styles: Styles(raw: effectiveStyles),
       children: [?child],
     );
   }

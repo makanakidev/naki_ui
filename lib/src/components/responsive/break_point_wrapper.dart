@@ -17,10 +17,10 @@ class BreakPointWrapper extends StatelessComponent {
   /// Component to display when the breakpoint conditions are met.
   final Component child;
 
-  /// Minimum width required to display [child] (in pixels).
+  /// Minimum width (in px) that [child] will be displayed at.
   final double? minWidth;
 
-  /// Maximum width required to display [child] (in pixels).
+  /// Maximum width (in px) that [child] will be displayed at.
   final double? maxWidth;
 
   /// {@macro BreakPointWrapper}
@@ -45,13 +45,10 @@ class BreakPointWrapper extends StatelessComponent {
 
     if (minWidth != null && maxWidth != null) {
       id = 'mn${minWidth!.roundDown}mx${maxWidth!.roundDown}';
-      query = MediaQuery.screen(
-        minWidth: (minWidth! + 0.02).px,
-        maxWidth: maxWidth!.px,
-      );
+      query = MediaQuery.screen(minWidth: minWidth!.px, maxWidth: maxWidth!.px);
     } else if (minWidth != null) {
       id = 'mn${minWidth!.roundDown}';
-      query = MediaQuery.screen(minWidth: (minWidth! + 0.02).px);
+      query = MediaQuery.screen(minWidth: minWidth!.px);
     } else {
       id = 'mx${maxWidth!.roundDown}';
       query = MediaQuery.screen(maxWidth: maxWidth!.px);

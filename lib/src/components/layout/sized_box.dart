@@ -42,6 +42,14 @@ class SizedBox extends StatelessComponent {
     : width = size,
       height = size;
 
+  /// Creates a SizedBox of the given size.
+  @Deprecated('This will be removed in v2.0.0. Use SizedBox.square instead.')
+  const SizedBox.fromSize({
+    required Dim size,
+    Component? child,
+    String? classes,
+  }) : this.square(size: size, child: child, classes: classes);
+
   /// Creates a SizedBox that is an empty spacer of the given height.
   const SizedBox.height(this.height)
     : width = null,

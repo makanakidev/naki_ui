@@ -4,6 +4,10 @@ part of 'index.dart';
 /// A component that rotates its child by integral numbers
 /// of quarter turns.
 ///
+/// It renders no element of its own: the rotation goes
+/// onto [child]'s styles, and a `transform` set by [child]
+/// itself takes precedence.
+///
 /// ### Example
 /// ```dart
 /// RotatedBox(
@@ -33,7 +37,6 @@ class RotatedBox extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     final degrees = (quarterTurns % 4) * 90;
-
     return .wrapElement(
       key: key,
       classes: classes,

@@ -7,6 +7,10 @@ part of 'index.dart';
 /// This component is useful for creating frosted glass
 /// effects and other cool visual effects.
 ///
+/// It renders no element of its own: `backdrop-filter` goes
+/// onto [child]'s styles, and a `backdrop-filter` set by [child]
+/// itself takes precedence.
+///
 /// ### Example
 /// ```dart
 /// BackdropFilter(

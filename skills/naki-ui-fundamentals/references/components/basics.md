@@ -18,7 +18,7 @@ const Column(
 )
 ```
 
-Use `scrollable: true` only when the column itself should own scrolling. Prefer `ListView` for long collections and avoid nesting it inside another vertical scroller without constraints.
+`CrossAxisAlignment.normal` (`align-items: normal`) leaves cross-axis placement to the browser's default, which stretches children without an explicit cross size. Use `scrollable: true` only when the column itself should own scrolling. Prefer `ListView` for long collections and avoid nesting it inside another vertical scroller without constraints.
 
 ## Row
 

@@ -2,6 +2,8 @@
 
 Assume the public imports from `references/imports-and-conventions.md`.
 
+`Opacity`, `Visibility`, `ColoredBox`, `BackdropFilter`, `ClipRect`, `ClipOval`, `RotatedBox`, and `Transform` render no element of their own: they merge their styles and classes onto the child's root element, so they don't change its layout. A value the child sets itself wins (a child's own `transform` or `border-radius`, for example).
+
 ## DecoratedBox
 
 Apply background color, gradient, border, corner radius, and shadow around one child.
@@ -160,7 +162,7 @@ Clip a child to an oval or circular silhouette.
 
 ```dart
 const ClipOval(
-  child: SizedBox.fromSize(
+  child: SizedBox.square(
     size: Dim.px(64),
     child: Image('images/avatar.webp', alt: 'Amina Yusuf'),
   ),

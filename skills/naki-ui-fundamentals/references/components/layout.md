@@ -109,7 +109,7 @@ const Row(
 )
 ```
 
-Use `SizedBox.fromSize(size: ...)` for a square and `.height` or `.width` for one-axis spacing.
+Use `SizedBox.square(size: ...)` for a square (`SizedBox.fromSize` is deprecated) and `.height` or `.width` for one-axis spacing.
 
 ## Stack
 

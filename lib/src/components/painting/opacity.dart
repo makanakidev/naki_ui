@@ -3,6 +3,10 @@ part of 'index.dart';
 /// {@template Opacity}
 /// A component that makes its child partially or fully transparent.
 ///
+/// It renders no element of its own: `opacity` goes onto
+/// [child]'s styles, and an `opacity` set by [child]
+/// itself takes precedence.
+///
 /// ### Example
 /// ```dart
 /// Opacity(

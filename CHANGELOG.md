@@ -3,12 +3,18 @@
 ### Added
 
 - Added `showDateAndTimePicker` and `closeDateAndTimePicker`: a modal date picker followed by a time step, like `Calendar` with `CalendarType.both`, completing with the selected date at the selected time.
+- Added `SizedBox.square(size: ...)` for a square box, and `CrossAxisAlignment.normal` (`align-items: normal`).
 - Added `NavigatorState.currentRoute` to inspect the active top-most route on a `Navigator`.
 - Added `builder` to the default `NakiApp` constructor and updated `NakiApp.router(builder: ...)` to wrap the root `Navigator`, so inherited components returned from `builder` are accessible across routes, pushed `NakiRoute`s, and overlays (e.g. `Dialog`, `BottomSheet`).
+
+### Changed
+
+- `Opacity`, `GestureDetector`, `Transform`, `RotatedBox`, `BackdropFilter`, `ColoredBox`, `ClipRect`, `ClipOval`, and `Visibility` now render no element of their own: they merge their styles, classes, attributes, and events onto the child, so they no longer change the child's layout. A value the child sets itself wins (for example, a child's own `transform` replaces a `Transform`'s).
 
 ### Deprecated
 
 - Deprecated `NakiApp.pageBuilder` (to be removed in `v2.0.0`). Use `NakiApp.builder` instead.
+- Deprecated `SizedBox.fromSize` (to be removed in `v2.0.0`). Use `SizedBox.square` instead.
 
 ### Fixed
 

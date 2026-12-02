@@ -16,18 +16,42 @@ class Label extends StatelessComponent {
   /// Custom styles applied to the label.
   final TextStyle? style;
 
+  /// Tooltip text displayed next to [text].
+  final String? tooltip;
+
   /// {@macro Label}
-  const Label(this.text, {super.key, this.fieldId, this.style});
+  const Label(this.text, {super.key, this.fieldId, this.style, this.tooltip});
 
   @override
   Component build(BuildContext context) {
+    Component child = .text(text);
+
+    if (tooltip.isNotNullAndEmpty) {
+      child = Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 5,
+        children: [
+          child,
+          Tooltip(
+            child: Icon(
+              MaterialIcons.outline_info,
+              size: 15,
+              color: context.subtitleColor,
+            ),
+            position: TooltipPosition.bottom,
+            text: tooltip,
+          ),
+        ],
+      );
+    }
+
     return .element(
       key: key,
       tag: fieldId.isNotNullAndEmpty ? 'label' : 'span',
       classes: 'naki-label',
       styles: Styles(raw: style?.props),
       attributes: {'for': ?fieldId},
-      children: [.text(text)],
+      children: [child],
     );
   }
 

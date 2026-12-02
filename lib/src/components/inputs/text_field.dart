@@ -343,6 +343,7 @@ class TextField extends StatelessComponent with NakiStatelessMixin {
     final labelText = decoration?.labelText ?? '';
     final placeholderText = decoration?.placeholderText;
     final helperText = decoration?.helperText ?? '';
+    final tooltipText = decoration?.tooltip ?? '';
 
     final border = decoration?.border;
     final margin = decoration?.margin;
@@ -506,7 +507,12 @@ class TextField extends StatelessComponent with NakiStatelessMixin {
       children: [
         // Label
         if (labelText.isNotEmpty)
-          Label(labelText, fieldId: id, style: labelStyle),
+          Label(
+            labelText,
+            fieldId: id,
+            style: labelStyle,
+            tooltip: tooltipText,
+          ),
 
         // Helper text
         if (helperText.isNotEmpty)

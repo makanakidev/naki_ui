@@ -4,7 +4,7 @@
 
 `Label` is the low-level label building block used internally by Naki input components. Do not place it beside a `TextField`, `AutoCompleteField`, `SegmentedInput`, or `Calendar`; set `InputDecoration.labelText` instead.
 
-Use `Label` directly only for a custom native control that has no built-in label API.
+Use `Label` directly only for a custom native control that has no built-in label API. Its optional `tooltip` adds an info icon with a bottom `Tooltip` beside the text.
 
 The `fieldId` must exactly match the rendered control ID.
 
@@ -23,6 +23,7 @@ TextField(
     labelText: 'Email address',
     placeholderText: 'name@example.com',
     helperText: 'We send receipts to this address.',
+    tooltip: 'We never share your email address.',
   ),
   validator: (value) {
     if (!value.contains('@')) return 'Enter a valid email address.';
@@ -35,6 +36,8 @@ TextField(
 ```
 
 IDs must be non-empty and unique. `autoValidate: true` requires a validator. Use `isMultiline: true` with `visibleLines` for a textarea. Use `readOnly` when a value remains focusable and `disable` when it must not be interactive. Do not add a sibling `Label`; `labelText` renders it internally.
+
+`InputDecoration.tooltip` puts an info icon beside the label that shows the text in a bottom `Tooltip` on hover; it appears only when `labelText` is set, and `AutoCompleteField`, `SegmentedInput`, and `Calendar` support it the same way. Do not wrap the label in your own `Tooltip`. Keep essential guidance in `helperText`, since tooltip text is hidden until hover.
 
 ## FormBuilder
 

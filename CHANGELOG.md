@@ -6,10 +6,12 @@
 - Added `SizedBox.square(size: ...)` for a square box, and `CrossAxisAlignment.normal` (`align-items: normal`).
 - Added `NavigatorState.currentRoute` to inspect the active top-most route on a `Navigator`.
 - Added `builder` to the default `NakiApp` constructor and updated `NakiApp.router(builder: ...)` to wrap the root `Navigator`, so inherited components returned from `builder` are accessible across routes, pushed `NakiRoute`s, and overlays (e.g. `Dialog`, `BottomSheet`).
+- Added `InputDecoration.tooltip` and `Label.tooltip`: an info icon beside the label that shows the text in a `Tooltip` on hover. `TextField`, `AutoCompleteField`, `SegmentedInput` and `Calendar` show it next to their `labelText`.
 
 ### Changed
 
-- `Opacity`, `GestureDetector`, `Transform`, `RotatedBox`, `BackdropFilter`, `ColoredBox`, `ClipRect`, `ClipOval`, and `Visibility` now render no element of their own: they merge their styles, classes, attributes, and events onto the child, so they no longer change the child's layout. A value the child sets itself wins (for example, a child's own `transform` replaces a `Transform`'s).
+- `Opacity`, `Transform`, `RotatedBox`, `BackdropFilter`, `ColoredBox`, `ClipRect`, `ClipOval`, and `Visibility` now render no element of their own: they merge their styles, classes, attributes, and events onto the child, so they no longer change the child's layout. A value the child sets itself wins (for example, a child's own `transform` replaces a `Transform`'s).
+- `Tooltip` content can now grow to 380px wide (was 200px), and wrapped lines fill the tooltip's width instead of being balanced, which left empty space beside shorter lines.
 
 ### Deprecated
 

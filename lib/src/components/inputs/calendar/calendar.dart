@@ -135,8 +135,8 @@ class Calendar extends StatefulComponent {
   /// Ignored when [child] is provided.
   final Dim? height;
 
-  /// Decoration configuration for placeholder, label, helper text,
-  /// error text, and the default calendar trigger.
+  /// Decoration configuration for placeholder, tooltip, label,
+  /// helper text, error text, and the default calendar trigger.
   final InputDecoration? decoration;
 
   /// Additional CSS classes applied to the calendar component.
@@ -796,6 +796,7 @@ class _CalendarState extends State<Calendar>
     final placeholderText = decoration?.placeholderText ?? '';
     final helperText = decoration?.helperText ?? '';
     final titleText = decoration?.labelText ?? component.title ?? '';
+    final tooltipText = decoration?.tooltip ?? '';
 
     final hoverColor = decoration?.hoverBorderColor;
     final focusColor = decoration?.focusBorderColor;
@@ -899,7 +900,12 @@ class _CalendarState extends State<Calendar>
       children: [
         // Label
         if (labelText.isNotEmpty)
-          Label(labelText, fieldId: _calendarId, style: labelStyle),
+          Label(
+            labelText,
+            fieldId: _calendarId,
+            style: labelStyle,
+            tooltip: tooltipText,
+          ),
 
         // Helper
         if (helperText.isNotEmpty)

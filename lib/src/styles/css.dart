@@ -343,14 +343,14 @@ class Css {
     'position': 'absolute',
   };
 
-  /// Default inline-block alignment and size styling rule for icons.
+  /// Default styling for icons.
   static final nakiIconStyle = {
-    'display': 'inline-block',
+    'display': 'block',
     'vertical-align': 'middle',
     'box-sizing': 'border-box',
   };
 
-  /// Default styling rules for single-line text inputs.
+  /// Default styling for single-line text inputs.
   static final nakiInputStyle = {
     'icon-wrapper': {
       'height': _var(Tokens.current.inputHeight),
@@ -1270,7 +1270,6 @@ class Css {
   static final nakiFormStyle = {
     'display': 'flex',
     'justify-content': 'flex-start',
-    'flex-direction': 'column',
     'min-height': '0',
     'min-width': '0',
   };
@@ -1423,11 +1422,9 @@ class Css {
       'transition': 'opacity 0.15s ease, display 0.15s ease',
       'width': 'max-content',
       'max-width':
-          'min(200px, calc(100dvw - 16px - $safeAreaLeft - $safeAreaRight))',
-      'line-height': 'normal',
+          'min(380px, calc(100dvw - 16px - $safeAreaLeft - $safeAreaRight))',
       'height': 'fit-content',
       'overflow': 'visible',
-      'text-wrap': 'balance',
       'box-shadow': _var(Tokens.current.smallShadow),
     },
   };
@@ -1438,11 +1435,11 @@ class Css {
 
     'show': {
       'opacity': '1',
-      'visibility': 'visible',
+      'display': 'block',
       'pointer-events': 'auto',
       'max-height': '100dvh',
       'padding': _var(Tokens.current.popoverPadding),
-      'transition': 'opacity 0.15s ease-in-out, visibility 0.15s ease-in-out',
+      'transition': 'opacity 0.15s ease-in-out, display 0.15s ease-in-out',
     },
 
     // what closing collapses waits for the fade,
@@ -1451,11 +1448,10 @@ class Css {
       'position': 'absolute',
       'z-index': _popoverZindex,
       'opacity': '0',
-      'visibility': 'hidden',
+      'display': 'none',
       'pointer-events': 'none',
       'max-height': '0',
-      'padding-block': '0',
-      'line-height': 'normal',
+      'padding': '0',
       'width': 'max-content',
       'max-width':
           'min(600px, calc(100dvw - 16px - $safeAreaLeft - $safeAreaRight))',
@@ -1466,7 +1462,7 @@ class Css {
       'border': '1px solid ${_var(Tokens.current.popoverBorderColor)}',
       'box-shadow': _var(Tokens.current.popoverShadow),
       'transition':
-          'opacity 0.15s ease-in-out, visibility 0.15s ease-in-out, '
+          'opacity 0.15s ease-in-out, display 0.15s ease-in-out, '
           'max-height 0s linear 0.15s, padding 0s linear 0.15s, '
           'transform 0s linear 0.15s',
     },
@@ -1502,7 +1498,7 @@ class Css {
       'background-color': _var(Tokens.current.dialogBgColor),
       'border-radius': _var(Tokens.current.dialogBorderRadius),
       'padding': _var(Tokens.current.dialogPadding),
-      'width': '100%',
+      'width': 'auto',
       'height': 'fit-content',
       'max-height': '70dvh',
       'box-shadow': _var(Tokens.current.largeShadow),

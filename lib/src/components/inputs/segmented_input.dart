@@ -91,7 +91,7 @@ class SegmentedInput extends StatefulComponent {
   /// Style applied to each segment.
   final SegmentedInputStyle? style;
 
-  /// Decoration configuration for label, helper text, and error text.
+  /// Decoration configuration for label, tooltip, helper text, and error text.
   final InputDecoration? decoration;
 
   /// Additional CSS classes applied to the segmented input.
@@ -415,6 +415,7 @@ class _SegmentedInputState extends State<SegmentedInput>
 
     final labelText = decoration?.labelText ?? '';
     final helperText = decoration?.helperText ?? '';
+    final tooltipText = decoration?.tooltip ?? '';
 
     final labelStyle = decoration?.labelStyle;
     final helperStyle = decoration?.helperStyle;
@@ -489,7 +490,12 @@ class _SegmentedInputState extends State<SegmentedInput>
       children: [
         // Label
         if (labelText.isNotEmpty)
-          Label(labelText, fieldId: '${_fieldId}_0', style: labelStyle),
+          Label(
+            labelText,
+            fieldId: '${_fieldId}_0',
+            style: labelStyle,
+            tooltip: tooltipText,
+          ),
 
         // Helper
         if (helperText.isNotEmpty)

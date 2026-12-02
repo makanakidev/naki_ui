@@ -9,6 +9,9 @@ class InputDecoration {
   /// Label text displayed above the component.
   final String? labelText;
 
+  /// Tooltip text displayed next to [labelText].
+  final String? tooltip;
+
   /// The typography style to use for [labelText].
   final TextStyle? labelStyle;
 
@@ -48,6 +51,7 @@ class InputDecoration {
   const InputDecoration({
     this.labelText,
     this.labelStyle,
+    this.tooltip,
     this.helperText,
     this.helperStyle,
     this.placeholderText,
@@ -64,6 +68,7 @@ class InputDecoration {
   InputDecoration copyWith({
     String? labelText,
     TextStyle? labelStyle,
+    String? tooltip,
     String? helperText,
     TextStyle? helperStyle,
     String? placeholderText,
@@ -79,6 +84,7 @@ class InputDecoration {
     return InputDecoration(
       labelText: labelText ?? this.labelText,
       labelStyle: labelStyle ?? this.labelStyle,
+      tooltip: tooltip ?? this.tooltip,
       helperText: helperText ?? this.helperText,
       helperStyle: helperStyle ?? this.helperStyle,
       placeholderText: placeholderText ?? this.placeholderText,
@@ -99,6 +105,7 @@ class InputDecoration {
       other is InputDecoration &&
           runtimeType == other.runtimeType &&
           inputStyle == other.inputStyle &&
+          tooltip == other.tooltip &&
           labelText == other.labelText &&
           labelStyle == other.labelStyle &&
           helperText == other.helperText &&
@@ -117,6 +124,7 @@ class InputDecoration {
     inputStyle,
     labelText,
     labelStyle,
+    tooltip,
     helperText,
     helperStyle,
     placeholderText,

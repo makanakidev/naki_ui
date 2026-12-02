@@ -99,9 +99,12 @@ TextField(
     labelText: 'Email address',
     placeholderText: 'name@example.com',
     helperText: 'Used for receipts.',
+    tooltip: 'We never share your email address.',
   ),
 )
 ```
+
+`tooltip` shows an info icon beside the label with the text in a `Tooltip`; it needs `labelText`.
 
 Use standalone `Label` only when composing a custom native control and explicitly connect `forId` to the control ID.
 

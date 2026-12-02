@@ -25,6 +25,7 @@ TextField(
     labelText: 'Email Address',
     placeholderText: 'name@example.com',
     helperText: 'We will send your verification code here',
+    tooltip: 'We never share your email address',
   ),
   autoValidate: true,
   validator: (value) {
@@ -37,6 +38,12 @@ TextField(
   onSubmit: (text) => print('Submitted text: $text'),
 )
 ```
+
+`InputDecoration.tooltip` adds an info icon beside `labelText` that shows the
+text in a `Tooltip` below it on hover. It is shown only when
+`labelText` is set, and works the same on `AutoCompleteField`,
+`SegmentedInput`, and `Calendar`. Keep essential instructions in
+`helperText`, which is always visible.
 
 ---
 

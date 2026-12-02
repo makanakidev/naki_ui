@@ -48,7 +48,8 @@ class FormScope extends InheritedComponent {
     return false;
   }
 
-  /// This will clear all the values and validation errors in the form fields.
+  /// This will clear all the values and validation errors
+  /// in the form fields.
   ///
   /// Note: This is only supported in client-side.
   void reset() {
@@ -66,8 +67,8 @@ class FormScope extends InheritedComponent {
       _formKey != oldComponent._formKey;
 }
 
-/// Callbacks a form field registers so [FormScope] can validate and reset
-/// it synchronously.
+/// Callbacks a form field registers so [FormScope] can
+/// validate and reset it synchronously.
 final class NakiFormField {
   /// Creates a [NakiFormField].
   const NakiFormField({required this.validate, required this.reset});

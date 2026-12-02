@@ -140,7 +140,17 @@ class _FormsPageState extends State<FormsPage> {
                     id: 'showcase-name',
                     type: InputType.text,
                     required: true,
-                    decoration: const InputDecoration(labelText: 'Name'),
+                    validator: (value) {
+                      final split = value.split(' ');
+                      if (split.length != 2) {
+                        return 'Please enter your first and last name';
+                      }
+                      return null;
+                    },
+                    decoration: const InputDecoration(
+                      labelText: 'Name',
+                      helperText: 'Enter your full name',
+                    ),
                   ),
                   Button(
                     type: ButtonType.submit,
@@ -160,7 +170,7 @@ class _FormsPageState extends State<FormsPage> {
                 decoration: const InputDecoration(
                   labelText: 'Framework',
                   placeholderText: 'Type to search',
-                  helperText: 'Try typing "a" to see suggestions',
+                  tooltip: 'Try typing "a" to see suggestions',
                 ),
                 onSelected: (selection) => _showMessage('Selected $selection'),
               ),

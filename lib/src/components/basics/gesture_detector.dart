@@ -60,7 +60,7 @@ class GestureDetector extends StatelessComponent {
       };
     }
 
-    return .wrapElement(
+    return span(
       key: key,
       classes: classes,
       attributes: {
@@ -68,11 +68,9 @@ class GestureDetector extends StatelessComponent {
         'aria-label': ?semanticLabel,
         ...?attributes,
       },
-      styles: Styles(
-        raw: {if (isClickable) 'cursor': 'pointer'},
-      ),
+      styles: Styles(raw: {if (isClickable) 'cursor': 'pointer'}),
       events: handlers,
-      child: child,
+      [child],
     );
   }
 }

@@ -13,17 +13,17 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Build and deploy run as separate jobs: deploy-pages looks the artifact up
+# right away, and a lookup in the same job as the upload can miss it. A
+# separate job also lets "Re-run failed jobs" redeploy without re-uploading.
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Setup Dart
         uses: dart-lang/setup-dart@v1
         # Dart 3.13 until Jaspr supports analyzer 13: jaspr_builder 0.23.5 needs
@@ -37,9 +37,17 @@ jobs:
           dart pub get
           jaspr build -v
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: example/build/jaspr
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

@@ -7,36 +7,64 @@ All notable changes to Naki UI are documented here.
 
 ---
 
-## 1.0.8 — 2026-11-23
+## 1.0.9 — 2026-12-07
 
 ### Added
 
-- Added `PlatformData.isChromium` and `PlatformData.isWebKit` to detect the browser engine. Chrome, Edge and Firefox on iOS count as WebKit.
-- Added the Flutter/Material-style `Navigator` framework (`Navigator`, `NavigatorState`, `NakiRoute`, `NakiPageRoute`, `NakiRouteSettings`, `NakiRoutePredicate`, `NakiRouteFactory`), exported from `package:naki_ui/framework.dart`. `NakiApp` and `NakiApp.router` mount `Navigator` automatically, supporting `push`, `pushNamed`, `pushReplacement`, `pushReplacementNamed`, `pushAndRemoveUntil`, `pushNamedAndRemoveUntil`, `pop`, `maybePop`, `canPop`, `popUntil`, `Navigator.withName`, and `jaspr_router` fallback.
-- Added `showCustomDialog` (`context`, `builder`) for returning a custom root dialog component directly, and updated `showDialog` to accept `Dialog` arguments (`title`, `subtitle`, `actions`, `builder`, `position`, `barrierDismissible`, `glass`, `semanticLabel`, `sizeConstraints`, `backgroundColor`, `barrierColor`, `gradient`, `borderRadius`, `padding`, `classes`, `onClose`) directly like `showModalBottomSheet`.
-- Added `blurBarrier` property to `Dialog` (default `true`) to enable or disable the backdrop barrier blur.
-- Added `ResponsiveLayout` as the replacement for `ResponsiveBuilder`.
-- Added `NakiFragment` (exported from `package:naki_ui/naki_ui.dart`) as the wrapperless replacement for `FragmentScope`, supporting nested fragments, reordering, removal, and replacing, without HTML wrapper tags and Jaspr fragment assertions.
-- Added modal picker overlay functions `showDatePicker`, `closeDatePicker`, `showDateRangePicker`, `closeDateRangePicker`, `showTimePicker`, and `closeTimePicker`.
-- Extended `Navigator.pop(context, [result])`, `Navigator.maybePop`, and `Navigator.canPop` to close active overlays (`showDialog`, `showModalBottomSheet`, `showDatePicker`, `showDateRangePicker`, `showTimePicker`, and declarative `Dialog`, `BottomSheet`, and modal `Drawer`) while keeping all `close*` functions.
-- Added new design tokens (`disabledOpacity`, `placeholderOpacity`, `spinnerGlassBlur`, `paddingXs`, `marginXs`, `radiusXs`, `radiusFull`, `cardShadow`, `appbarShadow`, `bottomNavbarShadow`, `bottomNavbarFloatingShadow`, `glassShadow`, `cardGlassHoverShadow`, `appbarGlassBlur`, `bottomSheetHandleColor`, and `barrierBlur`).
-- Added `const` standalone `Filter` subclasses (`BlurFilter`, `BrightnessFilter`, `ContrastFilter`, `GrayscaleFilter`, `HueRotateFilter`, `InvertFilter`, `OpacityFilter`, `SaturationFilter`, `SepiaFilter`, `RawFilter`), `Filter.applyRaw(filter)`, and `Filter.and(other)` composition while keeping the cascading `Filter()` builder.
-- Added `const` standalone `Gradient` subclasses (`LinearGradient`, `RadialGradient`, `ConicGradient`, `RepeatingLinearGradient`, `RepeatingRadialGradient`, `RepeatingConicGradient`, `RawGradient`) and `Gradient.and(other)` composition while keeping the cascading `Gradient()` builder.
+- Added `showDateAndTimePicker` and `closeDateAndTimePicker`: a modal date picker followed by a time step, like `Calendar` with `CalendarType.both`, completing with the selected date at the selected time.
+- Added `SizedBox.square(size: ...)` for a square box, and `CrossAxisAlignment.normal` (`align-items: normal`).
+- Added `NavigatorState.currentRoute` to inspect the active top-most route on a `Navigator`.
+- Added `builder` to the default `NakiApp` constructor and updated `NakiApp.router(builder: ...)` to wrap the root `Navigator`, so inherited components returned from `builder` are accessible across routes, pushed `NakiRoute`s, and overlays (e.g. `Dialog`, `BottomSheet`).
+- Added `InputDecoration.tooltip` and `Label.tooltip`: an info icon beside the label that shows the text in a `Tooltip` on hover. `TextField`, `AutoCompleteField`, `SegmentedInput` and `Calendar` show it next to their `labelText`.
+- Added scroll shadows to `Table`: a soft fade appears on the side that has more columns to scroll to, and hides at either end.
+
+### Changed
+
+- `Opacity`, `Transform`, `RotatedBox`, `BackdropFilter`, `ColoredBox`, `ClipRect`, `ClipOval`, and `Visibility` now render no element of their own: they add a class and CSS custom properties to the child instead of wrapping it, so they no longer change the child's layout. The custom properties are registered as non-inherited, so a nested wrapper never picks up an ancestor's value. A value the child sets in its own `styles` wins (for example, a child's own `transform` replaces a `Transform`'s).
+- `Table` now scrolls inside an inner wrapper that keeps the table's corner radius.
+- `Tooltip` renders only its child when neither `text` nor `content` is set, and `BreakPointWrapper` renders only its child when it has no `minWidth` or `maxWidth`, or when `maxWidth` is not above `minWidth` (debug builds still assert).
 
 ### Deprecated
 
-- Deprecated `ResponsiveBuilder` (to be removed in `v2.0.0`). Use `ResponsiveLayout` instead.
-- Deprecated `FragmentScope` (to be removed in `v2.0.0`). Use `NakiFragment` instead.
+- Deprecated `NakiApp.pageBuilder` (to be removed in `v2.0.0`). Use `NakiApp.builder` instead.
+- Deprecated `SizedBox.fromSize` (to be removed in `v2.0.0`). Use `SizedBox.square` instead.
 
 ### Fixed
 
-- Removed the grey streaks at both ends of `BottomNavigationBarType.liquidGlass`, where the glass bent the bar's own shadow into view.
+- Fixed `Dropdown`, `AutoCompleteField`, `Popover`, `Tooltip` and `Calendar` overlays being clipped inside containers with `overflow: hidden` or `auto`, such as a scrolling `Dialog` body. An open overlay now moves into the browser's top layer, above every `z-index`, and follows its anchor as the page or container scrolls. Browsers without the Popover API keep the previous behavior.
+- Fixed `showSnackbar` missing the active `ScaffoldState` (and `AppBar` / `BottomNavigationBar` offsets) when called with a scoped `Navigator` / `NakiPageRoute` context or any `BuildContext` positioned above `Scaffold`.
 
 ---
 
 ## Previous Releases
 
 <AccordionGroup>
+  <Accordion title="1.0.8 — 2026-11-23">
+    ### Added
+
+    - Added `PlatformData.isChromium` and `PlatformData.isWebKit` to detect the browser engine. Chrome, Edge and Firefox on iOS count as WebKit.
+    - Added the Flutter/Material-style `Navigator` framework (`Navigator`, `NavigatorState`, `NakiRoute`, `NakiPageRoute`, `NakiRouteSettings`, `NakiRoutePredicate`, `NakiRouteFactory`), exported from `package:naki_ui/framework.dart`. `NakiApp` and `NakiApp.router` mount `Navigator` automatically, supporting `push`, `pushNamed`, `pushReplacement`, `pushReplacementNamed`, `pushAndRemoveUntil`, `pushNamedAndRemoveUntil`, `pop`, `maybePop`, `canPop`, `popUntil`, `Navigator.withName`, and `jaspr_router` fallback.
+    - Added `showCustomDialog` (`context`, `builder`) for returning a custom root dialog component directly, and updated `showDialog` to accept `Dialog` arguments (`title`, `subtitle`, `actions`, `builder`, `position`, `barrierDismissible`, `glass`, `semanticLabel`, `sizeConstraints`, `backgroundColor`, `barrierColor`, `gradient`, `borderRadius`, `padding`, `classes`, `onClose`) directly like `showModalBottomSheet`.
+    - Added `blurBarrier` property to `Dialog` (default `true`) to enable or disable the backdrop barrier blur.
+    - Added `ResponsiveLayout` as the replacement for `ResponsiveBuilder`.
+    - Added `NakiFragment` (exported from `package:naki_ui/naki_ui.dart`) as the wrapperless replacement for `FragmentScope`, supporting nested fragments, reordering, removal, and replacing, without HTML wrapper tags and Jaspr fragment assertions.
+    - Added modal picker overlay functions `showDatePicker`, `closeDatePicker`, `showDateRangePicker`, `closeDateRangePicker`, `showTimePicker`, and `closeTimePicker`.
+    - Extended `Navigator.pop(context, [result])`, `Navigator.maybePop`, and `Navigator.canPop` to close active overlays (`showDialog`, `showModalBottomSheet`, `showDatePicker`, `showDateRangePicker`, `showTimePicker`, and declarative `Dialog`, `BottomSheet`, and modal `Drawer`) while keeping all `close*` functions.
+    - Added new design tokens (`disabledOpacity`, `placeholderOpacity`, `spinnerGlassBlur`, `paddingXs`, `marginXs`, `radiusXs`, `radiusFull`, `cardShadow`, `appbarShadow`, `bottomNavbarShadow`, `bottomNavbarFloatingShadow`, `glassShadow`, `cardGlassHoverShadow`, `appbarGlassBlur`, `bottomSheetHandleColor`, and `barrierBlur`).
+    - Added `const` standalone `Filter` subclasses (`BlurFilter`, `BrightnessFilter`, `ContrastFilter`, `GrayscaleFilter`, `HueRotateFilter`, `InvertFilter`, `OpacityFilter`, `SaturationFilter`, `SepiaFilter`, `RawFilter`), `Filter.applyRaw(filter)`, and `Filter.and(other)` composition while keeping the cascading `Filter()` builder.
+    - Added `const` standalone `Gradient` subclasses (`LinearGradient`, `RadialGradient`, `ConicGradient`, `RepeatingLinearGradient`, `RepeatingRadialGradient`, `RepeatingConicGradient`, `RawGradient`) and `Gradient.and(other)` composition while keeping the cascading `Gradient()` builder.
+
+    ### Deprecated
+
+    - Deprecated `ResponsiveBuilder` (to be removed in `v2.0.0`). Use `ResponsiveLayout` instead.
+    - Deprecated `FragmentScope` (to be removed in `v2.0.0`). Use `NakiFragment` instead.
+
+    ### Fixed
+
+    - Removed the grey streaks at both ends of `BottomNavigationBarType.liquidGlass`, where the glass bent the bar's own shadow into view.
+
+  </Accordion>
+
   <Accordion title="1.0.7 — 2026-11-10">
     ### Breaking changes
 

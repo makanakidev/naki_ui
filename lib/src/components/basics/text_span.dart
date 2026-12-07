@@ -94,21 +94,21 @@ class TextSpan extends StatelessComponent implements InlineSpan {
     final effectiveClasses = joinClasses([?classes, baseClass]);
 
     final effectiveStyles = {
-      'display': 'inline',
-      'cursor': ?(recognizer == null ? null : 'pointer'),
       ...defaultStyle.combineWith(style).props,
+      'cursor': ?(recognizer == null ? null : 'pointer'),
+      'display': 'inline',
     };
 
-    // Override display if the computed display property is block
-    if (effectiveStyles['display'] == 'block') {
-      effectiveStyles['display'] = 'inline';
-    }
-
     final List<Component> mergedChildren = [
-      // Text content
-      if (text.isNotNullAndEmpty) .text(text!),
+      // text content: inherits this span's styles rather than
+      // re-applying the default style inline over them
+      if (text.isNotNullAndEmpty)
+        DefaultTextStyle(
+          style: const TextStyle(display: Display.inline),
+          child: NakiText(text!),
+        ),
 
-      // Inline components
+      // inline components
       if (children != null)
         for (final child in children!) child as Component,
     ];

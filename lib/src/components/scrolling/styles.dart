@@ -16,7 +16,7 @@ abstract final class ScrollingStyles {
 
   @css
   static List<StyleRule> get table =>
-      NakiStyleRegistry.once('Table', [Rules.nakiTableRules]);
+      NakiStyleRegistry.once('Table', Rules.nakiTableRules);
 
   @css
   static List<StyleRule> get pageView =>

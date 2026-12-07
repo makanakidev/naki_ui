@@ -10,29 +10,21 @@ Naki UI provides 80+ modular, accessible UI components. All components, and the
 ---
 
 <Info>
-**New in 1.0.8:**
+**New in 1.0.9:**
 
-- **[`Navigator`](/framework/navigator)**: Imperative route stack (`push`,
-  `pushNamed`, `pushReplacement`, `pop`, `maybePop`, `canPop`, `popUntil`,
-  `withName`), integrated with `NakiApp`, `Scaffold`, `jaspr_router`, and
-  overlay dismissal.
-- **[`ResponsiveLayout`](/components/responsive#responsivelayout)**: CSS-driven
-  breakpoint layout component replacing `ResponsiveBuilder` (deprecated, to be
-  removed in `v2.0.0`).
-- **[`NakiFragment`](/components/layout#nakifragment)**: Wrapperless multi-child
-  grouping supporting nesting, reordering, removal, and replacement, replacing
-  `FragmentScope` (deprecated, to be removed in `v2.0.0`).
-- **[`showDialog`](/components/overlays#dialog)**,
-  **[`showCustomDialog`](/components/overlays#dialog)**,
-  **[`showDatePicker`](/components/overlays#date-time-pickers)**,
-  **[`showDateRangePicker`](/components/overlays#date-time-pickers)**, and
-  **[`showTimePicker`](/components/overlays#date-time-pickers)**:
-  Controller-free modal dialogs (`showDialog` now accepts `Dialog` arguments
-  directly; `showCustomDialog` builds any custom root component) and
-  calendar/time pickers that complete with `Navigator.pop(context, result)` (or
-  the typed `close*` helpers).
-- **[`Dialog`](/components/overlays#dialog)**: New `blurBarrier` property
-  (default `true`) to enable or disable backdrop barrier blur.
+- **[`showDateAndTimePicker`](/components/overlays#date-time-pickers)**: A
+  modal date picker followed by a time step, completing with the selected date
+  at the selected time.
+- **[`InputDecoration.tooltip`](/components/inputs)**: An info icon beside a
+  field's `labelText` that shows extra help in a `Tooltip`.
+- **Top-layer overlays**: Open `Dropdown`, `AutoCompleteField`, `Popover`,
+  `Tooltip` and `Calendar` overlays move into the browser's top layer, so
+  `overflow: hidden` or `auto` parents no longer clip them.
+- **[Painting components](/components/painting)**: `Opacity`, `Transform`,
+  `ClipRect` and the other painting wrappers render no element of their own,
+  so they no longer change the child's layout.
+- **[`SizedBox.square`](/components/layout)**: Square boxes, replacing
+  `SizedBox.fromSize` (deprecated, to be removed in `v2.0.0`).
   </Info>
 
 ## Component Categories
@@ -109,17 +101,17 @@ Naki UI provides 80+ modular, accessible UI components. All components, and the
 
 ## Complete Component Reference
 
-| Category        | Exported Components                                                                                                                                                                                                                                        | Reference Doc                                             |
-| :-------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------- |
-| **Application** | `NakiApp`, `SEO`, `ThemeMode`                                                                                                                                                                                                                              | [Getting Started](/getting-started)                       |
-| **Scaffolding** | `Scaffold`, `AppBar`, `Drawer`, `Sidebar`, `BottomNavigationBar`, `BottomNavigationBarItem`                                                                                                                                                                | [Scaffolding & Navigation](/components/scaffold)          |
-| **Layout**      | `Column`, `Row`, `Stack`, `Positioned`, `Container`, `Card`, `Card.glass`, `Padding`, `Margin`, `Align`, `AspectRatio`, `SizedBox`, `Expanded`, `Flexible`, `Wrap`, `SafeArea`, `ExpansionTile`, `ExpansionPanelList`, `NakiFragment`                      | [Layout & Containers](/components/layout)                 |
-| **Scrolling**   | `SingleChildScrollView`, `ListView`, `GridView`, `GridTile`, `PageView`, `CarouselView`, `Table`, `TableRow`, `StaggeredView`, `StaggeredTile`, `ScrollBarWrapper`                                                                                         | [Scrolling Views](/components/scrolling)                  |
-| **Inputs**      | `TextField`, `FormBuilder`, `AutoCompleteField`, `SegmentedInput`, `Calendar`, `Label`                                                                                                                                                                     | [Form & Inputs](/components/inputs)                       |
-| **Selection**   | `Checkbox`, `RadioButton`, `Switch`, `Slider`, `Dropdown`, `DropdownItem`                                                                                                                                                                                  | [Selection Controls](/components/selection)               |
-| **Content**     | `Button`, `NakiText`, `Bold`, `Italic`, `Underline`, `Strikethrough`, `Heading`, `SubHeading`, `RichText`, `TextSpan`, `ComponentSpan`, `Icon`, `Image`, `Spinner`, `Banner`, `GestureDetector`                                                            | [Basic & Content](/components/basics)                     |
-| **Overlays**    | `Dialog`, `BottomSheet`, `Snackbar`, `Drawer`, `Popover`, `Tooltip`                                                                                                                                                                                        | [Overlays & Feedback](/components/overlays)               |
+| Category        | Exported Components                                                                                                                                                                                                                                                                                           | Reference Doc                                             |
+| :-------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :-------------------------------------------------------- |
+| **Application** | `NakiApp`, `SEO`, `ThemeMode`                                                                                                                                                                                                                                                                                 | [Getting Started](/getting-started)                       |
+| **Scaffolding** | `Scaffold`, `AppBar`, `Drawer`, `Sidebar`, `BottomNavigationBar`, `BottomNavigationBarItem`                                                                                                                                                                                                                   | [Scaffolding & Navigation](/components/scaffold)          |
+| **Layout**      | `Column`, `Row`, `Stack`, `Positioned`, `Container`, `Card`, `Card.glass`, `Padding`, `Margin`, `Align`, `AspectRatio`, `SizedBox`, `Expanded`, `Flexible`, `Wrap`, `SafeArea`, `ExpansionTile`, `ExpansionPanelList`, `NakiFragment`                                                                         | [Layout & Containers](/components/layout)                 |
+| **Scrolling**   | `SingleChildScrollView`, `ListView`, `GridView`, `GridTile`, `PageView`, `CarouselView`, `Table`, `TableRow`, `StaggeredView`, `StaggeredTile`, `ScrollBarWrapper`                                                                                                                                            | [Scrolling Views](/components/scrolling)                  |
+| **Inputs**      | `TextField`, `FormBuilder`, `AutoCompleteField`, `SegmentedInput`, `Calendar`, `Label`                                                                                                                                                                                                                        | [Form & Inputs](/components/inputs)                       |
+| **Selection**   | `Checkbox`, `RadioButton`, `Switch`, `Slider`, `Dropdown`, `DropdownItem`                                                                                                                                                                                                                                     | [Selection Controls](/components/selection)               |
+| **Content**     | `Button`, `NakiText`, `Bold`, `Italic`, `Underline`, `Strikethrough`, `Heading`, `SubHeading`, `RichText`, `TextSpan`, `ComponentSpan`, `Icon`, `Image`, `Spinner`, `Banner`, `GestureDetector`                                                                                                               | [Basic & Content](/components/basics)                     |
+| **Overlays**    | `Dialog`, `BottomSheet`, `Snackbar`, `Drawer`, `Popover`, `Tooltip`                                                                                                                                                                                                                                           | [Overlays & Feedback](/components/overlays)               |
 | **Functions**   | `showDialog`, `showCustomDialog`, `closeDialog`, `showDatePicker`, `closeDatePicker`, `showDateRangePicker`, `closeDateRangePicker`, `showTimePicker`, `closeTimePicker`, `showDateAndTimePicker`, `closeDateAndTimePicker`, `showModalBottomSheet`, `closeModalBottomSheet`, `showSnackbar`, `closeSnackbar` | [Overlays & Feedback](/components/overlays)               |
-| **Painting**    | `DecoratedBox`, `ColoredBox`, `Opacity`, `Visibility`, `ClipRect`, `ClipOval`, `RotatedBox`, `Transform`, `BackdropFilter`                                                                                                                                 | [Painting & Visual Effects](/components/painting)         |
-| **Async**       | `NakiFutureBuilder`, `NakiStreamBuilder`                                                                                                                                                                                                                   | [Asynchronous Builders](/components/async)                |
-| **Responsive**  | `ResponsiveLayout`, `BreakPointWrapper`                                                                                                                                                                                                                    | [Responsive & Custom Breakpoints](/components/responsive) |
+| **Painting**    | `DecoratedBox`, `ColoredBox`, `Opacity`, `Visibility`, `ClipRect`, `ClipOval`, `RotatedBox`, `Transform`, `BackdropFilter`                                                                                                                                                                                    | [Painting & Visual Effects](/components/painting)         |
+| **Async**       | `NakiFutureBuilder`, `NakiStreamBuilder`                                                                                                                                                                                                                                                                      | [Asynchronous Builders](/components/async)                |
+| **Responsive**  | `ResponsiveLayout`, `BreakPointWrapper`                                                                                                                                                                                                                                                                       | [Responsive & Custom Breakpoints](/components/responsive) |

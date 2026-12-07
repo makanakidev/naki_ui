@@ -321,18 +321,12 @@ class ScaffoldState extends State<Scaffold> with NakiStatefulMixin {
   }
 
   /// Returns SEO meta tags for the scaffold
-  List<Component> get seoTags => seoTagBuilder(
-    component.seo,
-    context: context,
-  );
+  List<Component> get seoTags => seoTagBuilder(component.seo, context: context);
 
   @override
   Component build(BuildContext context) {
     const baseClass = 'naki-scaffold';
-    final effectiveClasses = joinClasses([
-      ?component.classes,
-      baseClass,
-    ]);
+    final effectiveClasses = joinClasses([?component.classes, baseClass]);
 
     final drawer = component.drawer;
     final sideBar = component.sideBar;
@@ -392,9 +386,7 @@ class ScaffoldState extends State<Scaffold> with NakiStatefulMixin {
         ]);
 
         final bodyStyles = Styles(
-          raw: {
-            Tokens.current.bottomNavbarInset.name: ?_bottomNavbarInset,
-          },
+          raw: {Tokens.current.bottomNavbarInset.name: ?_bottomNavbarInset},
         );
 
         final Component mainContent = hasSideBar
@@ -402,18 +394,14 @@ class ScaffoldState extends State<Scaffold> with NakiStatefulMixin {
                 div(classes: 'naki-scaffold-sidebar', [effectiveSideBar!]),
 
                 if (component.body != null)
-                  div(
-                    classes: bodyClass,
-                    styles: bodyStyles,
-                    [component.body!],
-                  ),
+                  div(classes: bodyClass, styles: bodyStyles, [
+                    component.body!,
+                  ]),
               ])
             : (component.body != null
-                  ? main_(
-                      classes: bodyClass,
-                      styles: bodyStyles,
-                      [component.body!],
-                    )
+                  ? main_(classes: bodyClass, styles: bodyStyles, [
+                      component.body!,
+                    ])
                   : const SizedBox());
 
         return .element(
@@ -426,9 +414,7 @@ class ScaffoldState extends State<Scaffold> with NakiStatefulMixin {
 
             // App bar
             if (component.appBar != null)
-              span(classes: 'naki-appbar-wrapper', [
-                component.appBar!,
-              ]),
+              span(classes: 'naki-appbar-wrapper', [component.appBar!]),
 
             // Main content
             mainContent,
@@ -441,12 +427,9 @@ class ScaffoldState extends State<Scaffold> with NakiStatefulMixin {
 
             // Bottom navigation bar
             if (component.bottomNavigationBar != null)
-              span(
-                classes: 'naki-navbar-wrapper',
-                [
-                  component.bottomNavigationBar!,
-                ],
-              ),
+              span(classes: 'naki-navbar-wrapper', [
+                component.bottomNavigationBar!,
+              ]),
 
             // Drawer
             if (drawer != null)

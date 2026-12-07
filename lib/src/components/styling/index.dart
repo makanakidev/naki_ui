@@ -2,7 +2,6 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
 import '../../framework/framework/index.dart' show NakiTextScope;
-import '../../models/styling/index.dart';
 import '../../styles/text_style.dart';
 import '../../theme/tokens.dart';
 import '../../utilities/helpers/index.dart';

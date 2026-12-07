@@ -37,7 +37,6 @@ class SubHeading extends StatelessComponent with NakiTextScope {
         .copyWith(
           color: Tokens.current.subtitleColor.color,
           fontWeight: FontWeight.w400,
-          margin: EdgeInsets.zero,
         )
         .combineWith(style)
         .props;

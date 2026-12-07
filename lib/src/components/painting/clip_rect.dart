@@ -35,12 +35,18 @@ class ClipRect extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    final effectiveStyles = {'overflow': 'clip', ...borderRadius.props};
     return .wrapElement(
       key: key,
-      classes: classes,
-      styles: Styles(raw: effectiveStyles),
+      classes: joinClasses([?classes, 'naki-cliprect']),
+      styles: Styles(
+        raw: {
+          '--naki-cr-overflow': 'clip',
+          '--naki-cr-radius': ?borderRadius.value,
+        },
+      ),
       child: child,
     );
   }
+
+  static List<StyleRule> get styles => PaintingStyles.clipRect;
 }

@@ -66,7 +66,7 @@ Tooltip(
 )
 ```
 
-Provide either `text` or `content`. Like `Popover`, a tooltip flips and slides to stay inside the safe areas and the Scaffold's bars, and its arrow keeps pointing at the child. While open, popovers and tooltips sit in the browser's top layer, so a parent with `overflow: hidden` or `auto` never clips them; they follow the child as it scrolls. Tooltips must not contain essential information unavailable through another interaction, and the wrapped control still needs its own accessible name.
+Provide either `text` or `content`; with neither, the `Tooltip` renders only its child. Content grows up to 380px wide and wrapped lines fill that width. Like `Popover`, a tooltip flips and slides to stay inside the safe areas and the Scaffold's bars, and its arrow keeps pointing at the child. While open, popovers and tooltips sit in the browser's top layer, so a parent with `overflow: hidden` or `auto` never clips them; they follow the child as it scrolls. Tooltips must not contain essential information unavailable through another interaction, and the wrapped control still needs its own accessible name.
 
 ## Dialog
 

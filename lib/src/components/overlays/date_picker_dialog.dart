@@ -292,15 +292,6 @@ class _NakiDatePickerDialogState extends State<NakiDatePickerDialog>
                         NakiText(
                           preview,
                           classes: 'naki-calendar-picker-preview',
-                          style: component.isRange
-                              ? null
-                              : TextStyle(
-                                  fontSize: Dim.variable(
-                                    Tokens.current.fontSizeMd.name,
-                                    defaultValue:
-                                        Tokens.current.fontSizeMd.value,
-                                  ),
-                                ),
                         ),
                     ],
                   ),

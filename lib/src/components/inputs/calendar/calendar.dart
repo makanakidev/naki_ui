@@ -1014,15 +1014,6 @@ class _CalendarState extends State<Calendar>
                                 NakiText(
                                   _displayedValue(currentValue),
                                   classes: 'naki-calendar-picker-preview',
-                                  style: _isRange
-                                      ? null
-                                      : TextStyle(
-                                          fontSize: Dim.variable(
-                                            Tokens.current.fontSizeMd.name,
-                                            defaultValue:
-                                                Tokens.current.fontSizeMd.value,
-                                          ),
-                                        ),
                                 ),
                             ],
                           ),

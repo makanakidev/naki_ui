@@ -24,6 +24,7 @@ final saved = await Navigator.push<bool>(
 
 - `Navigator.push`, `Navigator.pushNamed`, `Navigator.pushReplacement`, `Navigator.pushReplacementNamed`, `Navigator.pushAndRemoveUntil`, and `Navigator.pushNamedAndRemoveUntil` manage the imperative stack.
 - `Navigator.pop(context, [result])`, `Navigator.maybePop`, `Navigator.canPop`, and `Navigator.popUntil(context, Navigator.withName('/route'))` unwind routes cleanly.
+- Read `Navigator.of(context).currentRoute` for the active top-most route (`null` when its history is empty), for example to check `currentRoute?.settings.name`.
 - Use `Navigator.of(context, rootNavigator: true)` when a nested `Navigator` exists and you need the outermost stack.
 
 ## Precedence of `Navigator.pop`

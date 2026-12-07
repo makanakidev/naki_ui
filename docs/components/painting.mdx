@@ -7,6 +7,14 @@ Painting components provide visual modifications, background fills, gradients,
 clipping, filters, and matrix transformations. All components are exported
 directly from `package:naki_ui/naki_ui.dart`.
 
+`Opacity`, `Visibility`, `ColoredBox`, `BackdropFilter`, `ClipRect`, `ClipOval`,
+`RotatedBox`, and `Transform` render no element of their own: they add a class
+(such as `naki-opacity`) and CSS custom properties (such as `--naki-opacity`) to
+the child's root element, so they don't change its layout. The properties are
+registered as non-inherited, so a nested wrapper never picks up an ancestor's
+value. A value the child sets in its own `styles` wins (a child's own `transform`
+or `border-radius`, for example).
+
 ---
 
 ## `DecoratedBox`

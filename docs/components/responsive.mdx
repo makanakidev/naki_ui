@@ -104,6 +104,8 @@ BreakPointWrapper(
 > [!NOTE]
 > When providing both `minWidth` and `maxWidth`, `minWidth` must be strictly
 > less than `maxWidth`.
+> Debug builds assert this; release builds render the child unconditionally
+> when neither bound is set or the range is empty.
 
 
 ## CSS-Driven vs. Client-Side Observer

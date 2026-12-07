@@ -49,12 +49,6 @@ class NakiCalendarTimePicker extends StatelessComponent {
             NakiText(
               timePreview,
               classes: 'naki-calendar-picker-preview',
-              style: TextStyle(
-                fontSize: Dim.variable(
-                  Tokens.current.fontSizeMd.name,
-                  defaultValue: Tokens.current.fontSizeMd.value,
-                ),
-              ),
             ),
           ],
         ),

@@ -36,18 +36,12 @@ class Heading extends StatelessComponent with NakiTextScope {
     this.style,
     this.classes,
     this.attributes,
-  }) : assert(
-         level >= 1 && level <= 6,
-         'level must be between 1 and 6',
-       );
+  }) : assert(level >= 1 && level <= 6, 'level must be between 1 and 6');
 
   @override
   Component build(BuildContext context) {
     final baseStyle = DefaultTextStyle.of(context);
-    final effectiveStyles = baseStyle
-        .copyWith(margin: EdgeInsets.zero)
-        .combineWith(style)
-        .props;
+    final effectiveStyles = baseStyle.combineWith(style).props;
 
     const baseClass = 'naki-text';
     final effectiveClasses = joinClasses([?classes, baseClass]);

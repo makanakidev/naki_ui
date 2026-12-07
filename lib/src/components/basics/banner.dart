@@ -109,7 +109,7 @@ class Banner extends StatelessComponent {
       ?icon,
 
       // content area
-      div(classes: 'banner-content', [
+      span(classes: 'banner-content', [
         // primary component (e.g title)
         ?primary,
 
@@ -118,25 +118,17 @@ class Banner extends StatelessComponent {
 
         // action buttons
         if (actions != null && actions!.isNotEmpty)
-          Row(
-            children: actions!,
-            mainAxisSize: MainAxisSize.min,
-            classes: 'banner-actions',
-          ),
+          span(classes: 'banner-actions', actions!),
       ]),
 
       // trailing close button
       if (dismissible)
-        Button.icon(
+        Icon(
           MaterialIcons.icon_round_close,
           size: 20,
-          padding: EdgeInsets.zero,
-          backgroundColor: Colors.transparent,
-          foregroundColor: closeIconColor ?? context.red,
-          height: Dim.auto,
-          width: Dim.auto,
+          color: closeIconColor ?? context.red,
           onTap: onClose,
-          attributes: const {'aria-label': 'Dismiss banner'},
+          semanticLabel: 'Dismiss banner',
         ),
     ];
 

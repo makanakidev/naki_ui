@@ -1,4 +1,4 @@
-## Unreleased
+## 1.0.9
 
 ### Added
 
@@ -7,11 +7,13 @@
 - Added `NavigatorState.currentRoute` to inspect the active top-most route on a `Navigator`.
 - Added `builder` to the default `NakiApp` constructor and updated `NakiApp.router(builder: ...)` to wrap the root `Navigator`, so inherited components returned from `builder` are accessible across routes, pushed `NakiRoute`s, and overlays (e.g. `Dialog`, `BottomSheet`).
 - Added `InputDecoration.tooltip` and `Label.tooltip`: an info icon beside the label that shows the text in a `Tooltip` on hover. `TextField`, `AutoCompleteField`, `SegmentedInput` and `Calendar` show it next to their `labelText`.
+- Added scroll shadows to `Table`: a soft fade appears on the side that has more columns to scroll to, and hides at either end.
 
 ### Changed
 
-- `Opacity`, `Transform`, `RotatedBox`, `BackdropFilter`, `ColoredBox`, `ClipRect`, `ClipOval`, and `Visibility` now render no element of their own: they merge their styles, classes, attributes, and events onto the child, so they no longer change the child's layout. A value the child sets itself wins (for example, a child's own `transform` replaces a `Transform`'s).
-- `Tooltip` content can now grow to 380px wide (was 200px), and wrapped lines fill the tooltip's width instead of being balanced, which left empty space beside shorter lines.
+- `Opacity`, `Transform`, `RotatedBox`, `BackdropFilter`, `ColoredBox`, `ClipRect`, `ClipOval`, and `Visibility` now render no element of their own: they add a class and CSS custom properties to the child instead of wrapping it, so they no longer change the child's layout. The custom properties are registered as non-inherited, so a nested wrapper never picks up an ancestor's value. A value the child sets in its own `styles` wins (for example, a child's own `transform` replaces a `Transform`'s).
+- `Table` now scrolls inside an inner wrapper that keeps the table's corner radius.
+- `Tooltip` renders only its child when neither `text` nor `content` is set, and `BreakPointWrapper` renders only its child when it has no `minWidth` or `maxWidth`, or when `maxWidth` is not above `minWidth` (debug builds still assert).
 
 ### Deprecated
 
@@ -32,6 +34,7 @@
 - Added `showCustomDialog` (`context`, `builder`) for returning a custom root dialog component directly, and updated `showDialog` to accept `Dialog` arguments (`title`, `subtitle`, `actions`, `builder`, `position`, `barrierDismissible`, `glass`, `semanticLabel`, `sizeConstraints`, `backgroundColor`, `barrierColor`, `gradient`, `borderRadius`, `padding`, `classes`, `onClose`) directly like `showModalBottomSheet`.
 - Added `blurBarrier` property to `Dialog` (default `true`) to enable or disable the backdrop barrier blur.
 - Added `ResponsiveLayout` as the replacement for `ResponsiveBuilder`.
+- Added `NakiFragment` (exported from `package:naki_ui/naki_ui.dart`) as the wrapperless replacement for `FragmentScope`, supporting nested fragments, reordering, removal, and replacing, without HTML wrapper tags and Jaspr fragment assertions.
 - Added modal picker overlay functions `showDatePicker`, `closeDatePicker`, `showDateRangePicker`, `closeDateRangePicker`, `showTimePicker`, and `closeTimePicker`.
 - Extended `Navigator.pop(context, [result])`, `Navigator.maybePop`, and `Navigator.canPop` to close active overlays (`showDialog`, `showModalBottomSheet`, `showDatePicker`, `showDateRangePicker`, `showTimePicker`, and declarative `Dialog`, `BottomSheet`, and modal `Drawer`) while keeping all `close*` functions.
 - Added new design tokens (`disabledOpacity`, `placeholderOpacity`, `spinnerGlassBlur`, `paddingXs`, `marginXs`, `radiusXs`, `radiusFull`, `cardShadow`, `appbarShadow`, `bottomNavbarShadow`, `bottomNavbarFloatingShadow`, `glassShadow`, `cardGlassHoverShadow`, `appbarGlassBlur`, `bottomSheetHandleColor`, and `barrierBlur`).
@@ -41,6 +44,7 @@
 ### Deprecated
 
 - Deprecated `ResponsiveBuilder` (to be removed in `v2.0.0`). Use `ResponsiveLayout` instead.
+- Deprecated `FragmentScope` (to be removed in `v2.0.0`). Use `NakiFragment` instead.
 
 ### Fixed
 

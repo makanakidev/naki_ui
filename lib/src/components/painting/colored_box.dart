@@ -53,14 +53,16 @@ class ColoredBox extends StatelessComponent {
   Component build(BuildContext context) {
     return .wrapElement(
       key: key,
-      classes: classes,
+      classes: joinClasses([?classes, 'naki-coloredbox']),
       styles: Styles(
         raw: {
-          'background-color': ?color?.value,
-          ...?gradient?.props,
+          '--naki-cb-color': ?color?.value,
+          '--naki-cb-gradient': ?gradient?.cssText,
         },
       ),
       child: child,
     );
   }
+
+  static List<StyleRule> get styles => PaintingStyles.coloredBox;
 }

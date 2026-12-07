@@ -1,14 +1,16 @@
 part of 'rules.dart';
 
+const _cssBlockInset = kDebugMode || kGenerateMode ? '  ' : '';
+const _cssPropSpace = kDebugMode || kGenerateMode ? '\n' : ' ';
+
 extension StyleRulesExtension on Iterable<StyleRule> {
   /// Converts a list of style rules into raw css.
   String toCss() {
     final imports = StringBuffer();
     final rules = StringBuffer();
-    const indent = kDebugMode || kGenerateMode ? '\n' : ' ';
 
     for (final rule in this) {
-      final css = rule.toCss() + indent;
+      final css = rule.toCss() + _cssPropSpace;
 
       if (css.trim().startsWith('@import')) {
         imports.write(css);
@@ -18,6 +20,65 @@ extension StyleRulesExtension on Iterable<StyleRule> {
     }
 
     return (imports.toString() + rules.toString()).trimRight();
+  }
+}
+
+/// A @container rule registering a CSS container query.
+class ContainerStyleRule implements StyleRule {
+  /// Container type e.g `normal`, `inline-size`, `size`, `scroll-state`, `anchored`
+  final String type;
+
+  /// Query expression e.g `(width >= 100px)` or `(height >= 50rem)`
+  final String query;
+
+  final List<StyleRule> styles;
+
+  const ContainerStyleRule({
+    required this.type,
+    required this.query,
+    required this.styles,
+  });
+
+  @override
+  String toCss([String indent = '']) {
+    return '$indent@container $type($query) {$_cssPropSpace'
+        '${styles.map((r) => r.toCss('$indent$_cssBlockInset') + _cssPropSpace).join()}'
+        '$indent}';
+  }
+}
+
+/// An `@property` rule registering a CSS custom property.
+///
+/// Registering with [inherits] `false` keeps a variable set on one
+/// element from flowing into descendants that read the same variable.
+class PropertyStyleRule implements StyleRule {
+  /// Custom property name, e.g `--naki-opacity`.
+  final String name;
+
+  /// Accepted value syntax, e.g `*`, `<length>` or `<color>`.
+  final String syntax;
+
+  /// Whether descendants inherit the value.
+  final bool inherits;
+
+  /// Value used when the property is not set (required unless [syntax] is `*`).
+  final String? initialValue;
+
+  const PropertyStyleRule({
+    required this.name,
+    this.syntax = '*',
+    this.inherits = false,
+    this.initialValue,
+  });
+
+  @override
+  String toCss([String indent = '']) {
+    final inner = '$indent$_cssBlockInset';
+    return '$indent@property $name {$_cssPropSpace'
+        "${inner}syntax: '$syntax';$_cssPropSpace"
+        '${inner}inherits: $inherits;$_cssPropSpace'
+        '${initialValue.isNotNullAndEmpty ? '${inner}initial-value: $initialValue;$_cssPropSpace' : ''}'
+        '$indent}';
   }
 }
 

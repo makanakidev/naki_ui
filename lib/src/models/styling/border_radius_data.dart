@@ -87,7 +87,7 @@ class BorderRadiusData implements NakiStylable {
   /// ```
   String? get value {
     if (props.isEmpty) return null;
-    if (props['border-radius'] != null) return props['border-radius'];
+    if (props.containsKey('border-radius')) return props['border-radius'];
 
     String value = '';
     final topLeft = props['border-top-left-radius'];

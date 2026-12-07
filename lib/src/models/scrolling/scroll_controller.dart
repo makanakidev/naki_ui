@@ -32,22 +32,36 @@ class ScrollController {
   /// Alias for current scroll position based on [direction].
   double get position => offset;
 
-  /// Returns true if the controller is attached to an HTML DOM element.
+  /// Returns `true` if the controller is attached to an HTML DOM element.
   bool get hasClients => _attachedElement != null;
+
+  /// Pixels within which [isAtStart], [hasScrolled] and [hasReachedEnd]
+  /// treat the position as being at an edge.
+  ///
+  /// Browsers round the scroll extents to whole pixels, while the
+  /// offset can be fractional on high-density screens or when zoomed,
+  /// so a fully scrolled element can stop just short of an edge.
+  static const double _edgeTolerance = 1.0;
+
+  /// Returns `true` if the scroll position has moved more than 1px
+  /// from the start. Always the opposite of [isAtStart].
+  bool get hasScrolled => offset > minScrollExtent + _edgeTolerance;
 
   /// Minimum scroll extent (usually 0.0).
   double get minScrollExtent => 0.0;
 
-  /// Returns true if the controller is at the
+  /// Returns `true` if the scroll position is within 1px of the
   /// start of the scrollable component.
-  bool get isAtStart => offset <= minScrollExtent;
+  bool get isAtStart => !hasScrolled;
 
-  /// Returns true if the controller has reached
-  /// the end of the scrollable component.
-  bool get hasReachedEnd => offset >= maxScrollExtent;
+  /// Returns `true` if the scroll position is within 1px of the
+  /// end of the scrollable component.
+  ///
+  /// Content that fits without scrolling is both at the start
+  /// and at the end.
+  bool get hasReachedEnd => offset >= maxScrollExtent - _edgeTolerance;
 
-  /// Maximum scroll extent based on [direction]
-  /// (scrollHeight/clientHeight or scrollWidth/clientWidth).
+  /// Maximum scroll extent based on [direction].
   double get maxScrollExtent {
     if (_attachedElement == null) return 0.0;
 
@@ -61,7 +75,7 @@ class ScrollController {
   }
 
   /// Helper method to check whether an element is a scrollable container.
-  static bool isElementScrollable(HTMLElement? element) {
+  bool _isElementScrollable(HTMLElement? element) {
     if (element == null || kIsServer) return false;
 
     final style = window.getComputedStyle(element);
@@ -79,8 +93,12 @@ class ScrollController {
         element.scrollWidth > element.clientWidth;
   }
 
-  /// Whether the attached element is a scrollable container.
-  bool get isScrollable => isElementScrollable(_attachedElement);
+  /// Returns `true` if the attached element is a scrollable container.
+  bool get isScrollable => _isElementScrollable(_attachedElement);
+
+  /// Returns `true` if the attached element has scrollable
+  /// content that exceeds its size.
+  bool get canScroll => maxScrollExtent > 1;
 
   /// Attaches the controller to a rendered HTML element.
   void attach(HTMLElement element) {
@@ -103,12 +121,7 @@ class ScrollController {
     // listen to scroll events
     _subscription = EventStreamProviders.scrollEvent
         .forTarget(_attachedElement!)
-        .listen((_) {
-          _offset = (direction == ScrollDirection.vertical
-              ? _attachedElement!.scrollTop
-              : _attachedElement!.scrollLeft);
-          notifyListeners();
-        });
+        .listen((_) => notifyListeners());
   }
 
   /// Detaches the controller from the HTML element.

@@ -66,9 +66,11 @@ class BackdropFilter extends StatelessComponent {
   Component build(BuildContext context) {
     return .wrapElement(
       key: key,
-      classes: classes,
-      styles: Styles(raw: filter.props),
+      classes: joinClasses([?classes, 'naki-backdrop']),
+      styles: Styles(raw: {'--naki-backdrop-filter': filter.cssText}),
       child: child,
     );
   }
+
+  static List<StyleRule> get styles => PaintingStyles.backdropFilter;
 }

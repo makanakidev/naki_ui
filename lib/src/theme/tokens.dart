@@ -1498,9 +1498,9 @@ abstract class Tokens {
       const Token(value: '5px', name: '--naki-calendar-weekday-gap');
 
   /// Calendar month / year title font size
-  /// (default: `16px`, CSS variable: `--naki-calendar-title-font-size`).
+  /// (default: `15px`, CSS variable: `--naki-calendar-title-font-size`).
   Token get calendarTitleFontSize =>
-      const Token(value: '16px', name: '--naki-calendar-title-font-size');
+      const Token(value: '15px', name: '--naki-calendar-title-font-size');
 
   /// Calendar time stepper width
   /// (default: `100px`, CSS variable: `--naki-calendar-stepper-width`).

@@ -252,6 +252,7 @@ class Rules {
         'color': _var(Tokens.current.baseTextColor),
         'font-size': _var(Tokens.current.fontSizeMd),
         'touch-action': 'manipulation',
+        'height': '100%',
       },
     ),
   ];
@@ -422,16 +423,37 @@ class Rules {
       );
 
   /// Hitbox rules
-  static final nakiHitboxRules = css('.naki-control-hitbox').styles(
-    raw: {
-      'display': 'inline-flex',
-      'align-items': 'center',
-      'justify-content': 'center',
-      'min-width': '42px',
-      'min-height': '42px',
-      'cursor': 'pointer',
-    },
-  );
+  static final nakiHitboxRules = css('.naki-control-hitbox', [
+    css('&').styles(
+      raw: {
+        'display': 'inline-flex',
+        'align-items': 'center',
+        'justify-content': 'center',
+        'min-width': '42px',
+        'min-height': 'auto',
+        'padding': '0',
+        'border': 'none',
+        'background-color': 'transparent',
+        'cursor': 'pointer',
+      },
+    ),
+
+    // tappable icons (Icon with onTap): an invisible 48px touch target
+    // (Material 3 minimum) that extends past the icon without taking
+    // layout space, so short content around it keeps its height
+    css('&:is(button)').styles(raw: {'position': 'relative'}),
+    css('&:is(button)::after').styles(
+      raw: {
+        'content': '""',
+        'position': 'absolute',
+        'top': '50%',
+        'left': '50%',
+        'width': 'max(100%, 48px)',
+        'height': 'max(100%, 48px)',
+        'transform': 'translate(-50%, -50%)',
+      },
+    ),
+  ]);
 
   /// Calendar rules
   static final nakiCalendarRules = [
@@ -489,9 +511,8 @@ class Rules {
         // header title
         css('.naki-calendar-title').styles(
           raw: {
-            'font-size': _var(Tokens.current.fontSizeMd),
+            'font-size': _var(Tokens.current.fontSizeSm),
             'font-weight': _var(Tokens.current.fontWeightSemiBold),
-            'letter-spacing': '0.04em',
             'text-transform': 'capitalize',
             'color': _var(Tokens.current.mutedColor),
           },
@@ -621,7 +642,7 @@ class Rules {
 
             // table body cells
             css('td').styles(
-              raw: {'padding': 'min(0.5dvw, 4px) 0px', 'text-align': 'center'},
+              raw: {'padding': 'min(0.5dvw, 2px) 0px', 'text-align': 'center'},
             ),
 
             // date cells
@@ -679,9 +700,6 @@ class Rules {
               css(
                 '&[aria-pressed="true"]',
               ).styles(raw: Css.nakiCalendarStyle['selected']),
-
-              // disabled state
-              css('&[disabled]').styles(raw: Css.nakiCalendarStyle['disabled']),
 
               _compactCalendarRule('&', {
                 'font-size': Tokens.current.calendarDateFontSize,
@@ -889,13 +907,11 @@ class Rules {
 
       css('&[fcs]:is(:focus)').styles(raw: Css.nakiFocusBorderStyle),
 
-      // tick (default)
-      css('&::before').styles(raw: Css.nakiCheckboxStyle['before']),
+      // tick (when unchecked)
+      css('&::before').styles(raw: Css.nakiCheckboxStyle['unchecked']),
 
       // tick (when checked)
-      css(
-        '&:checked::before',
-      ).styles(raw: Css.nakiCheckboxStyle['checked:before']),
+      css('&:checked::before').styles(raw: Css.nakiCheckboxStyle['checked']),
 
       // disabled
       css('&:disabled').styles(raw: Css.nakiCheckboxStyle['disabled']),
@@ -1657,7 +1673,16 @@ class Rules {
 
   /// Text rules
   static final nakiTextRules = css('.naki-text', [
-    css('&').styles(raw: {'display': 'block', 'box-sizing': 'border-box'}),
+    css('&').styles(
+      raw: {
+        'display': 'block',
+        'margin': '0',
+        'padding': '0',
+        'box-sizing': 'border-box',
+        '-webkit-user-select': 'none',
+        'user-select': 'none',
+      },
+    ),
 
     // selection (standard)
     css('&::selection').styles(
@@ -1777,44 +1802,110 @@ class Rules {
   ]);
 
   /// Table rules
-  static final nakiTableRules = css('naki-table', [
-    // wrapper
-    css('&').styles(raw: Css.nakiTableStyle['wrapper']),
+  static final nakiTableRules = [
+    css.keyframes('nakiTableScrollShadow', {
+      'to': const Styles(opacity: 1),
+    }),
 
-    // table base structure
-    css('table').styles(raw: Css.nakiTableStyle['main']),
+    css('naki-table', [
+      // wrapper
+      css('&').styles(raw: Css.nakiTableStyle['wrapper']),
 
-    // empty state content
-    css('.naki-table__empty').styles(raw: Css.nakiTableStyle['empty']),
+      // container
+      css('& > span', [
+        css('&').styles(raw: Css.nakiTableStyle['main']),
 
-    css(
-      'td#no-data',
-    ).styles(
-      raw: {
-        'width': '100%',
-        'text-align': 'center',
-        'vertical-align': 'middle',
-      },
+        // after
+        css('&::after').styles(raw: Css.nakiTableStyle['main-after']),
+
+        // before
+        css('&::before').styles(raw: Css.nakiTableStyle['main-before']),
+      ]),
+
+      // table
+      css('table').styles(raw: Css.nakiTableStyle['table']),
+
+      // empty state
+      css('td#no-data', [
+        css('&').styles(
+          raw: {
+            'width': '100%',
+            'text-align': 'center',
+            'vertical-align': 'middle',
+          },
+        ),
+
+        css('& .naki-table__empty').styles(raw: Css.nakiTableStyle['empty']),
+      ]),
+
+      // header
+      css('th').styles(
+        raw: {
+          'background-color': _var(Tokens.current.tableHeaderBg),
+          'padding': '12px 16px',
+          'font-weight': _var(Tokens.current.fontWeightSemiBold),
+          'border': 'none',
+        },
+      ),
+
+      // row cell
+      css('td').styles(raw: {'padding': '12px 16px'}),
+
+      // row hover state
+      css(
+        'tbody tr[hvr]:hover',
+      ).styles(raw: {'background-color': _var(Tokens.current.tableRowHoverBg)}),
+    ]),
+
+    ContainerStyleRule(
+      type: 'scroll-state',
+      query: 'scrollable: inline-start',
+      styles: [css('naki-table > span::before').styles(opacity: 1)],
     ),
 
-    // header
-    css('th').styles(
-      raw: {
-        'background-color': _var(Tokens.current.tableHeaderBg),
-        'padding': '12px 16px',
-        'font-weight': _var(Tokens.current.fontWeightSemiBold),
-        'border': 'none',
-      },
+    ContainerStyleRule(
+      type: 'scroll-state',
+      query: 'scrollable: inline-end',
+      styles: [css('naki-table > span::after').styles(opacity: 1)],
     ),
 
-    // row cell
-    css('td').styles(raw: {'padding': '12px 16px'}),
+    // scroll-driven animation fallback (no scroll-state queries)
+    css.supports(
+      '(not (container-type: scroll-state)) and '
+      '(animation-timeline: scroll())',
+      [
+        css('naki-table > span::before').styles(
+          raw: {
+            'animation': 'nakiTableScrollShadow linear both',
+            'animation-timeline': 'scroll(inline)',
+            'animation-range': '0 30px',
+          },
+        ),
 
-    // row hover state
-    css(
-      'tbody tr[hvr]:hover',
-    ).styles(raw: {'background-color': _var(Tokens.current.tableRowHoverBg)}),
-  ]);
+        css('naki-table > span::after').styles(
+          raw: {
+            'animation': 'nakiTableScrollShadow linear both',
+            'animation-timeline': 'scroll(inline)',
+            'animation-direction': 'reverse',
+            'animation-range': 'calc(100% - 30px) 100%',
+          },
+        ),
+      ],
+    ),
+
+    // script fallback: Table sets these attributes when neither is supported
+    css.supports(
+      'not ((container-type: scroll-state) or '
+      '(animation-timeline: scroll()))',
+      [
+        css(
+          'naki-table > span[data-scroll-start]::before',
+        ).styles(opacity: 1),
+
+        css('naki-table > span[data-scroll-end]::after').styles(opacity: 1),
+      ],
+    ),
+  ];
 
   /// Aspect ratio rules
   static final nakiAspectRatioRules = css(
@@ -1942,13 +2033,14 @@ class Rules {
         'flex': '1 1 0%',
         'display': 'flex',
         'flex-direction': 'column',
-        'gap': '4px',
         'text-wrap': 'wrap',
       },
     ),
 
     // actions area
-    css('.banner-actions').styles(raw: {'margin-top': '10px', 'gap': '10px'}),
+    css(
+      '.banner-actions',
+    ).styles(raw: {'margin-top': '5px', 'display': 'flex', 'gap': '10px'}),
 
     // info banner
     css('&.banner-info').styles(
@@ -2618,4 +2710,75 @@ class Rules {
       css('&').styles(raw: Css.nakiBackgroundLockStyle),
     ]),
   ];
+
+  /// Registers painting wrapper variables as non-inherited, so a
+  /// wrapper that leaves one unset never picks up an ancestor's value.
+  static List<StyleRule> _localVars(List<String> names) => [
+    for (final name in names) PropertyStyleRule(name: name),
+  ];
+
+  static final nakiBackdropFilterVars = _localVars(['--naki-backdrop-filter']);
+  static final nakiTransformVars = _localVars([
+    '--naki-transform',
+    '--naki-transform-origin',
+  ]);
+  static final nakiOpacityVars = _localVars(['--naki-opacity']);
+  static final nakiColoredBoxVars = _localVars([
+    '--naki-cb-color',
+    '--naki-cb-gradient',
+  ]);
+  static final nakiRotatedBoxVars = _localVars(['--naki-rb-transform']);
+  static final nakiClipOvalVars = _localVars([
+    '--naki-co-overflow',
+    '--naki-co-radius',
+  ]);
+  static final nakiClipRectVars = _localVars([
+    '--naki-cr-overflow',
+    '--naki-cr-radius',
+  ]);
+
+  static final nakiBackdropFilterRule = css('.naki-backdrop').styles(
+    raw: {
+      '-webkit-backdrop-filter': 'var(--naki-backdrop-filter)',
+      'backdrop-filter': 'var(--naki-backdrop-filter)',
+    },
+  );
+
+  static final nakiTransformRule = css('.naki-transform').styles(
+    raw: {
+      'transform': 'var(--naki-transform)',
+      'transform-origin': 'var(--naki-transform-origin)',
+    },
+  );
+
+  static final nakiOpacityRule = css('.naki-opacity').styles(
+    raw: {
+      'opacity': 'var(--naki-opacity)',
+    },
+  );
+
+  static final nakiColoredBoxRule = css('.naki-coloredbox').styles(
+    raw: {
+      'background-image': 'var(--naki-cb-gradient)',
+      'background-color': 'var(--naki-cb-color)',
+    },
+  );
+
+  static final nakiRotatedBoxRule = css('.naki-rotatedbox').styles(
+    raw: {'transform': 'var(--naki-rb-transform)'},
+  );
+
+  static final nakiClipOvalRule = css('.naki-clipoval').styles(
+    raw: {
+      'overflow': 'var(--naki-co-overflow)',
+      'border-radius': 'var(--naki-co-radius)',
+    },
+  );
+
+  static final nakiClipRectRule = css('.naki-cliprect').styles(
+    raw: {
+      'overflow': 'var(--naki-cr-overflow)',
+      'border-radius': 'var(--naki-cr-radius)',
+    },
+  );
 }

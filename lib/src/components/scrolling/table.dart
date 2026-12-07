@@ -25,7 +25,7 @@ part of 'index.dart';
 /// )
 /// ```
 /// {@endtemplate}
-class Table extends StatelessComponent {
+class Table extends StatelessComponent with NakiStatelessMixin {
   /// Header cell components.
   /// This could be any component that can have styles applied to it.
   final List<Component> headers;
@@ -150,6 +150,42 @@ class Table extends StatelessComponent {
   }) : assert(headers.length > 0, 'Table headers cannot be empty');
 
   @override
+  FutureOr<VoidCallback?> afterRender(BuildContext context) {
+    final id = nakiDomId(context, 'table');
+    final wrapper = getVisibleElement('#$id-wrapper');
+
+    // CSS draws the scroll shadows where the browser supports
+    // scroll-state container queries or scroll-driven animations.
+    if (wrapper == null ||
+        CSS.supports('container-type', 'scroll-state') ||
+        CSS.supports('animation-timeline', 'scroll()')) {
+      return null;
+    }
+
+    final controller = ScrollController(direction: ScrollDirection.horizontal);
+    controller.attach(wrapper);
+
+    // Each side shows its shadow while there is more to scroll that way.
+    // Content that fits is both at the start and at the end, so it gets none.
+    void updateShadows() {
+      wrapper.toggleAttribute('data-scroll-start', controller.hasScrolled);
+      wrapper.toggleAttribute('data-scroll-end', !controller.hasReachedEnd);
+    }
+
+    controller.addListener(updateShadows);
+    updateShadows();
+
+    final resizeSub = EventStreamProviders.resizeEvent
+        .forTarget(window)
+        .listen((_) => updateShadows());
+
+    return () {
+      resizeSub.cancel();
+      controller.dispose();
+    };
+  }
+
+  @override
   Component build(BuildContext context) {
     final _id = nakiDomId(context, 'table');
 
@@ -157,7 +193,7 @@ class Table extends StatelessComponent {
     final List<tr> bodyRows = [];
     final List<col> colGroup = [];
 
-    Component emptyState =
+    Component empty =
         emptyStateContent ??
         Column(
           spacing: 6,
@@ -168,10 +204,10 @@ class Table extends StatelessComponent {
           ],
         );
 
-    emptyState = .wrapElement(classes: 'naki-table__empty', child: emptyState);
+    empty = .wrapElement(classes: 'naki-table__empty', child: empty);
 
-    emptyState = tr([
-      td(colspan: min(headers.length, 7), id: 'no-data', [emptyState]),
+    final emptyStateRow = tr([
+      td(colspan: min(headers.length, 7), id: 'no-data', [empty]),
     ]);
 
     // Column widths
@@ -265,9 +301,6 @@ class Table extends StatelessComponent {
       }
     }
 
-    const baseClass = 'naki-table';
-    final effectiveClasses = joinClasses([?classes, baseClass]);
-
     final effectiveStyles = {
       Tokens.current.tableHeaderBg.name: ?headerBackgroundColor?.value,
       Tokens.current.tableRowHoverBg.name: ?rowHoverColor?.value,
@@ -279,18 +312,23 @@ class Table extends StatelessComponent {
       key: key,
       id: _id,
       tag: 'naki-table',
-      styles: Styles(raw: effectiveStyles),
       children: [
-        table(classes: effectiveClasses, [
-          if (colGroup.isNotEmpty) colgroup(colGroup),
-          if (headers.isNotEmpty) thead([tr(headCells)]),
-          tbody(rows.isEmpty ? [emptyState] : bodyRows),
+        span(id: '$_id-wrapper', [
+          table(
+            classes: classes,
+            styles: Styles(raw: effectiveStyles),
+            [
+              if (colGroup.isNotEmpty) colgroup(colGroup),
+              if (headers.isNotEmpty) thead([tr(headCells)]),
+              tbody(rows.isEmpty ? [emptyStateRow] : bodyRows),
+            ],
+          ),
         ]),
       ],
     );
 
     return ScrollBarWrapper(
-      selector: '#$_id',
+      selector: '#$_id-wrapper',
       configuration: scrollBarConfiguration,
       child: child,
     );

@@ -40,6 +40,11 @@ class BreakPointWrapper extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
+    if ((minWidth == null && maxWidth == null) ||
+        (minWidth != null && maxWidth != null && maxWidth! <= minWidth!)) {
+      return child;
+    }
+
     final String id;
     final MediaQuery query;
 

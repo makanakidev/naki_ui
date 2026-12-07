@@ -234,13 +234,13 @@ StaggeredView.count(
 Naki UI provides declarative scroll physics to customize kinetic deceleration,
 bounce, and touch interactions:
 
-| Physics Class | Behavior |
-| :--- | :--- |
-| `BouncingScrollPhysics` | iOS-style overscroll bounce with elastic spring deceleration. |
-| `ClampingScrollPhysics` | Android-style boundary clamping without elastic overshoot. |
-| `NeverScrollableScrollPhysics` | Disables user scrolling gestures completely. |
+| Physics Class                   | Behavior                                                                 |
+| :------------------------------ | :----------------------------------------------------------------------- |
+| `BouncingScrollPhysics`         | iOS-style overscroll bounce with elastic spring deceleration.            |
+| `ClampingScrollPhysics`         | Android-style boundary clamping without elastic overshoot.               |
+| `NeverScrollableScrollPhysics`  | Disables user scrolling gestures completely.                             |
 | `AlwaysScrollableScrollPhysics` | Ensures overscroll physics apply even when content fits within viewport. |
-| `SnappingScrollPhysics` | Snaps into alignment at discrete item positions upon release. |
+| `SnappingScrollPhysics`         | Snaps into alignment at discrete item positions upon release.            |
 
 ```dart
 // Disables user scroll gestures on a nested list
@@ -262,6 +262,7 @@ Naki UI provides flexible scrollbar styling supporting both modern standard CSS
 ### Configuration Options
 
 `ScrollBarConfiguration` accepts:
+
 - `thumbColor`: `Color` of the scrollbar thumb.
 - `trackColor`: `Color` of the scrollbar track.
 - `hoverColor`: Optional `Color` of the thumb on hover.

@@ -195,7 +195,9 @@ Table(
 )
 ```
 
-Use `FixedColumnWidth`, `FlexColumnWidth`, `IntrinsicColumnWidth`, or `FractionColumnWidth` per column. Provide `emptyStateContent` for a custom empty state, or set the empty title and subtitle. Keep headers meaningful and row cell counts consistent.
+Use `FixedColumnWidth`, `FlexColumnWidth`, `IntrinsicColumnWidth`, or `FractionColumnWidth` per column. Provide `emptyStateContent` for a custom empty state, or set the empty title and subtitle; the default empty state carries the `naki-table__empty` class. Keep headers meaningful and row cell counts consistent.
+
+Cells don't wrap their text, so a wide table scrolls horizontally inside the `naki-table` element (which keeps the corner radius) and shows a fade on the side with more columns to scroll to. The `<table>` element gets `classes` but no `naki-table` class; target the `naki-table` element to style the whole table.
 
 ## StaggeredView
 

@@ -27,7 +27,7 @@ class CalendarScheme {
   /// Spacing around weekday headers (default: `5px`).
   final Dim? weekdayGap;
 
-  /// Month / year title font size (default: `16px`).
+  /// Month / year title font size (default: `15px`).
   final Dim? titleFontSize;
 
   /// Time stepper width (default: `100px`).

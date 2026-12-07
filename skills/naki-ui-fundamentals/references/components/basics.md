@@ -73,7 +73,7 @@ NakiText(
 )
 ```
 
-Use `RichText` when different spans need distinct styling or recognizers. Use `Heading` for actual document headings instead of visually enlarging ordinary body text.
+`NakiText`, `Heading`, and `SubHeading` share the `naki-text` class, which resets margin and padding and turns off text selection in the stylesheet, so a `classes` rule can still set their margin. Set `TextStyle(selectable: true)` for selectable text. Use `RichText` when different spans need distinct styling or recognizers. Use `Heading` for actual document headings instead of visually enlarging ordinary body text.
 
 ## Button
 
@@ -114,7 +114,7 @@ Icon(
 )
 ```
 
-Always provide `semanticLabel` when `onTap` is set or when the glyph conveys information not repeated in visible text. Prefer `Button.icon` when full button behavior and styling are required.
+With `onTap`, the icon renders as a `<button>` with an invisible 48 × 48px touch target (the Material 3 minimum) centred on the glyph. The target takes no layout space, so a small icon doesn't make its row taller, but keep neighbouring tappable icons far enough apart that their targets don't overlap. Always provide `semanticLabel` when `onTap` is set or when the glyph conveys information not repeated in visible text. Prefer `Button.icon` when full button behavior and styling are required.
 
 ## Spinner
 
@@ -165,4 +165,4 @@ Banner(
 )
 ```
 
-Use `primary` for the concise message and `secondary` for supporting detail. Match `severity` to meaning, not decoration. Provide `onClose` when dismissible state must be synchronized with application state.
+Use `primary` for the concise message and `secondary` for supporting detail. Match `severity` to meaning, not decoration. Provide `onClose` when dismissible state must be synchronized with application state; the close control is a tappable `Icon` labelled "Dismiss banner".

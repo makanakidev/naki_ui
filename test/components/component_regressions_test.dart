@@ -6,20 +6,25 @@ import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_test/jaspr_test.dart';
 import 'package:naki_ui/framework.dart';
 import 'package:naki_ui/naki_ui.dart';
+import 'package:naki_ui/src/styles/rules.dart';
 import 'package:naki_ui/theme.dart';
 
 void main() {
   group('text selection', () {
-    test('TextStyle sets user-select for Safari too', () {
-      expect(
-        const TextStyle().props,
-        containsPair('-webkit-user-select', 'none'),
-      );
-      expect(const TextStyle().props, containsPair('user-select', 'none'));
-      expect(
-        const TextStyle(selectable: true).props,
-        containsPair('-webkit-user-select', 'text'),
-      );
+    test('text is unselectable by default from the stylesheet', () {
+      // Left to the `.naki-text` rule, so classes can override it.
+      expect(const TextStyle().props, isNot(contains('user-select')));
+      expect(const TextStyle().props, isNot(contains('-webkit-user-select')));
+
+      final rule = Rules.nakiTextRules.toCss();
+      expect(rule, contains('-webkit-user-select: none'));
+      expect(rule, contains('user-select: none'));
+    });
+
+    test('selectable TextStyle sets user-select for Safari too', () {
+      final props = const TextStyle(selectable: true).props;
+      expect(props, containsPair('-webkit-user-select', 'text'));
+      expect(props, containsPair('user-select', 'text'));
     });
   });
 

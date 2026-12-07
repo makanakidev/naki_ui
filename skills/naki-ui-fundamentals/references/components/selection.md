@@ -113,4 +113,4 @@ Dropdown<String>(
 )
 ```
 
-Options must not be empty and at most one item can start with `selected: true`. Use `section: true` for a non-selectable grouping row. When supplying a custom `child` trigger, do not attach its own click handler because the dropdown manages trigger state. Use `statesColor`, `decoration`, and text-style properties for supported customization.
+`placeholder` is optional: when set it becomes the menu's first, non-selectable row and the trigger label until a selection; without it there is no placeholder row and the trigger reads "Select". Options must not be empty and at most one item can start with `selected: true`. Use `section: true` for a non-selectable grouping row. When supplying a custom `child` trigger, do not attach its own click handler because the dropdown manages trigger state. Use `statesColor`, `decoration`, and text-style properties for supported customization.

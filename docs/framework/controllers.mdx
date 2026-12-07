@@ -48,6 +48,11 @@ final scrollController = ScrollController();
 // Listen to scroll events
 scrollController.addListener(() {
   print('Current scroll offset: ${scrollController.offset}');
+
+  // Position flags (each edge allows 1px for sub-pixel offsets)
+  final atStart = scrollController.isAtStart; // always !hasScrolled
+  final scrolled = scrollController.hasScrolled; // moved past the start
+  final atEnd = scrollController.hasReachedEnd; // true too when content fits
 });
 
 // Smooth scroll to offset

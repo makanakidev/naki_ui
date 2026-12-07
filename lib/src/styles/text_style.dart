@@ -262,8 +262,8 @@ class TextStyle implements NakiStylable {
     'text-decoration-style': ?decorationStyle?.name,
     'text-decoration-thickness': ?decorationThickness?.cssText,
     'text-align': ?textAlign?.value,
-    '-webkit-user-select': selectable ? 'text' : 'none',
-    'user-select': selectable ? 'text' : 'none',
+    '-webkit-user-select': ?(selectable ? 'text' : null),
+    'user-select': ?(selectable ? 'text' : null),
     'text-wrap': ?switch ((softWrap, _shouldClamp)) {
       (false, _) => 'nowrap',
       (true, true) => 'wrap',

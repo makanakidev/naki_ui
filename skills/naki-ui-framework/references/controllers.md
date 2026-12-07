@@ -116,7 +116,7 @@ class _ResultsState extends State<Results> {
 }
 ```
 
-The scroll component attaches its DOM element after rendering. Use offset and extent getters only after attachment. Available operations include jumps and animations to offsets, top, end, indices, and components.
+The scroll component attaches its DOM element after rendering. Use offset and extent getters only after attachment; `offset` reads the element's live position. `isAtStart`, `hasScrolled` and `hasReachedEnd` report where the position sits, for example to show edge shadows. Each edge allows 1px, because browsers round the extents to whole pixels while the offset can be fractional: `isAtStart` is always `!hasScrolled`, and content that fits without scrolling is both at the start and at the end. Available operations include jumps and animations to offsets, top, end, indices, and components.
 
 ## PageController
 

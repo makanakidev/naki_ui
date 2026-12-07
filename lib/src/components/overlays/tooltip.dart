@@ -226,7 +226,9 @@ class _TooltipState extends State<Tooltip>
 
   @override
   Component build(BuildContext context) {
-    final contentId = '${tooltipId}_content';
+    if (component.content == null && component.text.isNullOrEmpty) {
+      return component.child;
+    }
 
     final effectiveStyles = {
       Tokens.current.tooltipBgColor.name: ?component.backgroundColor?.value,
@@ -262,7 +264,7 @@ class _TooltipState extends State<Tooltip>
         // Content
         div(
           key: placementKey,
-          id: contentId,
+          id: '${tooltipId}_content',
           classes: effectiveClasses,
           attributes: {'role': 'tooltip', ...placementAttributes},
           styles: Styles(

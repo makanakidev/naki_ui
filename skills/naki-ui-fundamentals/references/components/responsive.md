@@ -41,7 +41,7 @@ Usage notes:
 
 ## BreakPointWrapper
 
-Conditionally display a component within custom pixel thresholds (`minWidth`, `maxWidth`, or both).
+Conditionally display a component within custom pixel thresholds (`minWidth`, `maxWidth`, or both). `minWidth` must be below `maxWidth`; debug builds assert both rules, and release builds render the child unconditionally when neither bound is set or the range is empty.
 
 ```dart
 BreakPointWrapper(

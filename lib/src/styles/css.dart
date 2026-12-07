@@ -477,13 +477,12 @@ class Css {
       'border-radius': _var(Tokens.current.radiusXs),
       'padding': '4px',
       'vertical-align': 'middle',
-      'transition': 'background 0.2s, box-shadow 0.2s',
       'width': '24px',
       'height': '24px',
       'margin': '0',
     },
 
-    'before': {
+    'unchecked': {
       'content': '""',
       'display': 'block',
       'width': '100%',
@@ -499,7 +498,7 @@ class Css {
       'line-height': '0.75',
     },
 
-    'checked:before': {
+    'checked': {
       'clip-path':
           'polygon(20% 100%, 20% 80%, 50% 80%, 50% 0%, 70% 0%, 70% 100%)',
       'opacity': '100%',
@@ -934,11 +933,11 @@ class Css {
     'wrapper': {
       'display': 'flex',
       'flex-direction': 'column',
+      'width': '100%',
       'height': '100dvh',
       'max-height': '100dvh',
       'overflow': 'hidden',
       'position': 'relative',
-      'width': '100%',
       'padding-top': safeAreaTop,
       'padding-left': safeAreaLeft,
       'padding-right': safeAreaRight,
@@ -1337,17 +1336,60 @@ class Css {
   /// Default CSS styles map for TableView / Table.
   static final nakiTableStyle = {
     'wrapper': {
-      'display': 'block',
-      'overflow-x': 'auto',
-      'width': '100%',
-      'scrollbar-width': 'none',
+      'border-radius': 'inherit',
+      'overflow': 'hidden',
+      'display': 'inherit',
     },
 
     'main': {
+      'display': 'flex',
+      'overflow-x': 'auto',
+      'width': '100%',
+      'container-type': 'scroll-state',
+      'scrollbar-width': 'none',
+    },
+
+    'main-before': {
+      'content': '""',
+      'display': 'block',
+      'position': 'sticky',
+      'flex-shrink': '0',
+      'min-width': '30px',
+      'z-index': '1',
+      'pointer-events': 'none',
+      'opacity': '0',
+      'transition': 'opacity 0.2s',
+      'inset-inline-start': '0',
+      'margin-inline-end': '-30px',
+      'background':
+          'radial-gradient(farthest-side at 0 10%, '
+          '${_var(Tokens.current.backgroundColor)}, transparent)',
+    },
+
+    'main-after': {
+      'content': '""',
+      'display': 'block',
+      'position': 'sticky',
+      'flex-shrink': '0',
+      'min-width': '30px',
+      'z-index': '1',
+      'pointer-events': 'none',
+      'opacity': '0',
+      'transition': 'opacity 0.2s',
+      'inset-inline-end': '0',
+      'margin-inline-start': '-30px',
+      'background':
+          'radial-gradient(farthest-side at 100% 10%, '
+          '${_var(Tokens.current.backgroundColor)}, transparent)',
+    },
+
+    'table': {
       'width': '100%',
       'border-collapse': 'collapse',
       'box-sizing': 'border-box',
       'text-align': 'left',
+      'flex-shrink': '0',
+      'white-space': 'nowrap',
     },
 
     'empty': {
@@ -1355,7 +1397,7 @@ class Css {
       'text-align': 'center',
       'margin': '0 auto',
       'padding': '60px 0',
-      'text-wrap': 'balance',
+      'text-wrap': 'wrap',
     },
   };
 
@@ -1708,12 +1750,6 @@ class Css {
       Tokens.current.baseTextColor.name: 'white',
       'border-color': 'transparent',
       'background-color': _var(Tokens.current.primaryColor),
-    },
-
-    'disabled': {
-      'opacity': _var(Tokens.current.disabledOpacity),
-      'pointer-events': 'none',
-      'background-color': 'transparent',
     },
   };
 

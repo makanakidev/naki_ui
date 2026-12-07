@@ -2,7 +2,7 @@
 
 Assume the public imports from `references/imports-and-conventions.md`.
 
-`Opacity`, `Visibility`, `ColoredBox`, `BackdropFilter`, `ClipRect`, `ClipOval`, `RotatedBox`, and `Transform` render no element of their own: they merge their styles and classes onto the child's root element, so they don't change its layout. A value the child sets itself wins (a child's own `transform` or `border-radius`, for example).
+`Opacity`, `Visibility`, `ColoredBox`, `BackdropFilter`, `ClipRect`, `ClipOval`, `RotatedBox`, and `Transform` render no element of their own: they add a class (such as `naki-opacity`) and CSS custom properties (such as `--naki-opacity`) to the child's root element, so they don't change its layout. The custom properties are registered as non-inherited, so a nested wrapper never picks up an ancestor's value. A value the child sets in its own `styles` wins (a child's own `transform` or `border-radius`, for example).
 
 ## DecoratedBox
 

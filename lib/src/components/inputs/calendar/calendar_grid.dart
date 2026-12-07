@@ -110,6 +110,7 @@ class NakiCalendarGrid extends StatelessComponent {
                     classes: 'naki-calendar-date',
                     backgroundColor: Colors.transparent,
                     foregroundColor: context.textColor,
+                    disabledBackgroundColor: Colors.transparent,
                     disabled: day.isDisabled,
                     attributes: {
                       'aria-label': _dayLabel(day),

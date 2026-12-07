@@ -92,16 +92,7 @@ class Icon extends StatelessComponent {
       type: ButtonType.button,
       classes: 'naki-control-hitbox',
       attributes: {'aria-label': ?semanticLabel},
-      styles: Styles(
-        raw: {
-          'margin': '0 $hitBoxMargin',
-          'padding': '0',
-          'border': 'none',
-          'background-color': 'transparent',
-          'color': 'inherit',
-          'font': 'inherit',
-        },
-      ),
+      styles: Styles(raw: {'margin': '0 $hitBoxMargin'}),
       onClick: onTap,
       [child],
     );

@@ -104,8 +104,8 @@ class EdgeInsets {
     final map = pProps.isEmpty ? mProps : pProps;
     if (map.isEmpty) return null;
 
-    if (map['padding'] != null) return map['padding'];
-    if (map['margin'] != null) return map['margin'];
+    if (map.containsKey('padding')) return map['padding'];
+    if (map.containsKey('margin')) return map['margin'];
 
     String value = '';
 

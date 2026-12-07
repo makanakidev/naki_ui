@@ -46,7 +46,7 @@ class TodoApp extends StatelessComponent {
         description:
             'A sleek, minimalist to-do application built with Naki UI.',
         url: PlatformData.current.baseUrl,
-        logo: 'https://makanakidev.github.io/naki_ui/assets/icon-dark.jpg',
+        logo: 'https://demo.nakiui.dev/assets/icon-dark.jpg',
       ),
       home: const AppShell(),
     );

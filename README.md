@@ -15,7 +15,7 @@ friends work the way you expect, rendered as plain HTML and CSS.
 
 <p align="center">
   <a href="https://docs.page/makanakidev/naki_ui"><strong>Documentation</strong></a> &nbsp;&bull;&nbsp;
-  <a href="https://makanakidev.github.io/naki_ui"><strong>Live Demo</strong></a>
+  <a href="https://demo.nakiui.dev"><strong>Live Demo</strong></a>
 </p>
 
 ## Features
@@ -390,7 +390,7 @@ plus the companion Jaspr skills (skip them with `--no-jaspr`).
 
 - [Documentation](https://docs.page/makanakidev/naki_ui): every component, with
   examples.
-- [Live demo](https://makanakidev.github.io/naki_ui): the showcase app from
+- [Live demo](https://demo.nakiui.dev): the showcase app from
   `example/`.
 - [Changelog](CHANGELOG.md)
 

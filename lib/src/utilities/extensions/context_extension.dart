@@ -84,9 +84,6 @@ extension ContextExtension on BuildContext {
   /// Root background color.
   Color get backgroundColor => themeTokens.backgroundColor.color!;
 
-  /// Alias for surface variant color.
-  Color get surfaceColor => themeTokens.surfaceVariantColor.color!;
-
   /// Secondary surface background color variation.
   Color get surfaceVariantColor => themeTokens.surfaceVariantColor.color!;
 

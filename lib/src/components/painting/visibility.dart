@@ -43,8 +43,11 @@ class Visibility extends StatelessComponent {
     if (!visible && !maintainState) return replacement;
 
     final Component effectiveChild = !visible && maintainState
-        ? .wrapElement(classes: joinClasses(['hide', ?classes]), child: child)
-        : .wrapElement(classes: classes, child: child);
+        ? NakiWrapElement(
+            classes: joinClasses(['hide', ?classes]),
+            child: child,
+          )
+        : NakiWrapElement(classes: classes, child: child);
 
     return effectiveChild;
   }

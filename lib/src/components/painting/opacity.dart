@@ -36,7 +36,7 @@ class Opacity extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    return .wrapElement(
+    return NakiWrapElement(
       key: key,
       classes: joinClasses([?classes, 'naki-opacity']),
       styles: Styles(

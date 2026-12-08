@@ -948,7 +948,7 @@ class _CalendarState extends State<Calendar>
               ),
 
             // Trigger (opens/closes modal)
-            .wrapElement(
+            NakiWrapElement(
               classes: 'naki-calendar-trigger',
               attributes: {
                 'novalue': ?(currentValue == null ? '' : null),

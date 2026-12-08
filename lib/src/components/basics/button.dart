@@ -444,7 +444,7 @@ class _ButtonState extends State<Button> {
       Tokens.current.buttonForegroundColor.name:
           ?component.foregroundColor?.value,
       Tokens.current.disabledBgColor.name:
-          ?component.disabledBackgroundColor?.value,
+          component.disabledBackgroundColor?.value ?? 'revert-rule',
       Tokens.current.buttonHoverBgColor.name: ?component.hoverColor?.value,
       Tokens.current.buttonHeight.name: ?component.height?.cssText,
       Tokens.current.buttonWidth.name: ?component.width?.cssText,

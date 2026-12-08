@@ -160,6 +160,9 @@ class _OverlaysPageState extends State<OverlaysPage> {
                       width: const Dim.percent(100),
                       height: const Dim.px(36),
                       padding: EdgeInsets.zero,
+                      border: BorderData.only(
+                        radius: BorderRadiusData.all(const Dim.px(6)),
+                      ),
                       foregroundColor: Colors.white,
                       attributes: const {
                         'role': 'tab',
@@ -174,6 +177,9 @@ class _OverlaysPageState extends State<OverlaysPage> {
                       width: const Dim.percent(100),
                       height: const Dim.px(36),
                       padding: EdgeInsets.zero,
+                      border: BorderData.only(
+                        radius: BorderRadiusData.all(const Dim.px(6)),
+                      ),
                       backgroundColor: Colors.transparent,
                       foregroundColor: context.subtitleColor,
                       attributes: const {

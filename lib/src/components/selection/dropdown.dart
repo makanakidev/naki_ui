@@ -185,21 +185,24 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
   void initState() {
     super.initState();
     _options = _buildOptions();
-    _selectedOption = _options.firstWhere((opt) => opt.selected, orElse: () => DropdownItem<T>());
+    _selectedOption = _options.firstWhere(
+      (opt) => opt.selected,
+      orElse: () => DropdownItem<T>(),
+    );
   }
 
   @override
   FutureOr<VoidCallback?> afterRender(BuildContext context) {
-    final tapSubscription = listenTapOutside(() => document.getElementById('${_id}__dropdown'), (
-      _,
-    ) {
-      if (!_isOpen) return;
-
-      setState(() {
-        _isOpen = false;
-        _activeOption = null;
-      });
-    });
+    final tapSubscription = listenTapOutside(
+      () => document.getElementById('${_id}__dropdown'),
+      (_) {
+        if (!_isOpen) return;
+        setState(() {
+          _isOpen = false;
+          _activeOption = null;
+        });
+      },
+    );
 
     return tapSubscription.cancel;
   }
@@ -208,7 +211,8 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
   void didUpdateComponent(Dropdown<T> oldComponent) {
     super.didUpdateComponent(oldComponent);
 
-    if (_compareOptions(oldComponent.options) || oldComponent.id != component.id) {
+    if (_compareOptions(oldComponent.options) ||
+        oldComponent.id != component.id) {
       _isOpen = false;
       _isSearching = false;
       _hasSearchFocus = false;
@@ -219,7 +223,10 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
       _filteredOptions.value = [];
       _options = _buildOptions();
 
-      _selectedOption = _options.firstWhere((opt) => opt.selected, orElse: () => DropdownItem<T>());
+      _selectedOption = _options.firstWhere(
+        (opt) => opt.selected,
+        orElse: () => DropdownItem<T>(),
+      );
     }
   }
 
@@ -261,7 +268,8 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
     final safeArea = safeAreaInsets();
 
     // calculate space available below and above the dropdown
-    final spaceAvailableBelow = viewportHeight - safeArea.bottom - optionsRect.bottom;
+    final spaceAvailableBelow =
+        viewportHeight - safeArea.bottom - optionsRect.bottom;
     final spaceAvailableAbove = optionsRect.top - safeArea.top;
 
     // determine if dropdown should be displayed in upward direction
@@ -318,7 +326,9 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
     // toggle dropdown menu
     _isOpen = willOpen;
     _activeOption = willOpen
-        ? (_selectedOption.value != null ? _selectedOption : _firstSelectable(_options))
+        ? (_selectedOption.value != null
+              ? _selectedOption
+              : _firstSelectable(_options))
         : null;
 
     // update the component state
@@ -328,7 +338,10 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
     if (willOpen) {
       final selectedId = _selectedItemId;
       if (selectedId != null) {
-        scrollToView(id: selectedId, offset: component.enableSearch ? _searchFieldHeight : 0);
+        scrollToView(
+          id: selectedId,
+          offset: component.enableSearch ? _searchFieldHeight : 0,
+        );
       }
     }
   }
@@ -339,7 +352,8 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
     return null;
   }
 
-  List<DropdownItem<T>> get _visibleOptions => _isSearching ? _filteredOptions.value : _options;
+  List<DropdownItem<T>> get _visibleOptions =>
+      _isSearching ? _filteredOptions.value : _options;
 
   /// Move active option up or down using arrow keys
   void _moveActiveOption(int delta) {
@@ -454,11 +468,13 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
   }
 
   /// Returns the ID of the selected item
-  String? get _selectedItemId =>
-      _selectedOption.value != null ? '${_id}_item_${_options.indexOf(_selectedOption)}' : null;
+  String? get _selectedItemId => _selectedOption.value != null
+      ? '${_id}_item_${_options.indexOf(_selectedOption)}'
+      : null;
 
   /// Returns the current label of the dropdown
-  String get _currentLabel => _selectedOption.label ?? component.placeholder ?? 'Select';
+  String get _currentLabel =>
+      _selectedOption.label ?? component.placeholder ?? 'Select';
 
   @override
   Component build(BuildContext context) {
@@ -489,7 +505,9 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
     final sectionFontSize = sectionStyle?.fontSize?.cssText;
     final sectionFontWeight = sectionStyle?.fontWeight?.value;
 
-    final extraMenuClasses = component.classes.isNotNullAndEmpty ? ' ${component.classes}' : '';
+    final extraMenuClasses = component.classes.isNotNullAndEmpty
+        ? ' ${component.classes}'
+        : '';
 
     // Default trigger container
     final Component defaultTrigger = div(
@@ -498,11 +516,13 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
         'hvr': ?(component.statesColor?.hoverColor != null ? '' : null),
         'fcs': ?(component.statesColor?.focusBorderColor != null ? '' : null),
       },
-      styles: Styles(raw: {...?triggerBorder, ...?triggerPadding, ...?triggerMargin}),
+      styles: Styles(
+        raw: {...?triggerBorder, ...?triggerPadding, ...?triggerMargin},
+      ),
       [.text(_currentLabel)],
     );
 
-    final effectiveTrigger = Component.wrapElement(
+    final effectiveTrigger = NakiWrapElement(
       child: component.child ?? defaultTrigger,
       classes: 'naki-dropdown-trigger',
       attributes: {
@@ -514,9 +534,13 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
         'aria-controls': '${_id}_options',
         'aria-disabled': '${component.disabled}',
         if (_activeOption != null)
-          'aria-activedescendant': '${_id}_item_${_options.indexOf(_activeOption!)}',
+          'aria-activedescendant':
+              '${_id}_item_${_options.indexOf(_activeOption!)}',
       },
-      events: Events(onClick: (_) => _toggleDropdown(), onKeyDown: _handleDropdownKeyDown).toMap,
+      events: Events(
+        onClick: (_) => _toggleDropdown(),
+        onKeyDown: _handleDropdownKeyDown,
+      ).toMap,
     );
 
     // Search box
@@ -565,7 +589,9 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
           // set searching flag and filter options based on search query
           final filtered = _options
               .where(
-                (item) => !item.disabled && item.label!.toLowerCase().contains(query.toLowerCase()),
+                (item) =>
+                    !item.disabled &&
+                    item.label!.toLowerCase().contains(query.toLowerCase()),
               )
               .toList();
 
@@ -583,7 +609,8 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
     // Options menu
     final Component dropdownMenu = section(
       key: _optionsKey,
-      classes: 'naki-dropdown-menu${_showUpward ? ' upward' : ''}$extraMenuClasses',
+      classes:
+          'naki-dropdown-menu${_showUpward ? ' upward' : ''}$extraMenuClasses',
       id: '${_id}_options',
       attributes: {
         'role': 'listbox',
@@ -615,7 +642,9 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
 
           // no search results
           if (_isSearching && results.isEmpty) {
-            return const span(classes: 'naki-dropdown-no-result', [.text('No results found')]);
+            return const span(classes: 'naki-dropdown-no-result', [
+              .text('No results found'),
+            ]);
           }
 
           // options list
@@ -634,11 +663,14 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
                       'data-value': ?item.value?.toString(),
                       'aria-disabled': ?(item.disabled ? 'true' : null),
                       'data-active': ?(item == _activeOption ? '' : null),
-                      'aria-selected': ?(!item.disabled && _currentLabel == item.label
+                      'aria-selected':
+                          ?(!item.disabled && _currentLabel == item.label
                           ? 'true'
                           : null),
                     },
-                    events: Events(onClick: (_) => _updateSelection(item)).toMap,
+                    events: Events(
+                      onClick: (_) => _updateSelection(item),
+                    ).toMap,
                     [.text(item.label!)],
                   ),
                 )
@@ -662,7 +694,10 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
           ...?component.statesColor?.props,
         },
       ),
-      attributes: {'open': ?(_isOpen ? '' : null), 'disabled': ?(component.disabled ? '' : null)},
+      attributes: {
+        'open': ?(_isOpen ? '' : null),
+        'disabled': ?(component.disabled ? '' : null),
+      },
       children: [effectiveTrigger, dropdownMenu],
     );
   }

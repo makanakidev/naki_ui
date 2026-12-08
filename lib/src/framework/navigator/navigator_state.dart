@@ -267,13 +267,13 @@ class NavigatorState extends State<Navigator> {
     final List<Component> _routes = [
       for (var i = 0; i < _history.length; i++)
         if (i == _history.length - 1)
-          .wrapElement(
+          NakiWrapElement(
             key: ValueKey(_history[i]),
             attributes: {'data-index': '$i'},
             child: _history[i].buildPage(context),
           )
         else if (_history[i].maintainState)
-          .wrapElement(
+          NakiWrapElement(
             key: ValueKey(_history[i]),
             attributes: {'data-index': '$i'},
             classes: 'hide',
@@ -289,10 +289,10 @@ class NavigatorState extends State<Navigator> {
     final stack = NakiFragment(
       [
         if (component.home != null)
-          .wrapElement(
+          NakiWrapElement(
             key: ValueKey(this),
             classes: _history.isEmpty ? null : 'hide',
-            attributes: {'navigator-home': ''},
+            attributes: const {'navigator-home': ''},
             child: component.home!,
           ),
 

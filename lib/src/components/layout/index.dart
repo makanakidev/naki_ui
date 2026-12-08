@@ -30,6 +30,7 @@ part 'flexible.dart';
 part 'fragment_scope.dart';
 part 'margin.dart';
 part 'naki_fragment.dart';
+part 'naki_wrap_element.dart';
 part 'padding.dart';
 part 'positioned.dart';
 part 'safe_area.dart';

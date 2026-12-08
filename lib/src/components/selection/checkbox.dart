@@ -95,37 +95,34 @@ class Checkbox extends StatelessComponent {
 
     // Input
     children.add(
-      span(classes: 'naki-control-hitbox', [
-        input<bool>(
-          key: key,
-          id: _id,
-          name: name,
-          value: value,
-          type: InputType.checkbox,
-          attributes: {
-            'fcs': ?(!disabled ? '' : null),
-            'shape': rounded ? 'round' : 'square',
+      input<bool>(
+        key: key,
+        id: _id,
+        name: name,
+        value: value,
+        type: InputType.checkbox,
+        attributes: {
+          'fcs': ?(!disabled ? '' : null),
+          'shape': rounded ? 'round' : 'square',
+        },
+        classes: effectiveClasses,
+        styles: Styles(
+          raw: {
+            'color': ?color?.value,
+            'height': ?size?.toPx,
+            'width': ?size?.toPx,
           },
-          classes: effectiveClasses,
-          styles: Styles(
-            raw: {
-              'color': ?color?.value,
-              'height': ?size?.toPx,
-              'width': ?size?.toPx,
-            },
-          ),
-          checked: isChecked,
-          disabled: disabled,
-          onChange: disabled ? null : onChange,
         ),
-      ]),
+        checked: isChecked,
+        disabled: disabled,
+        onChange: disabled ? null : onChange,
+      ),
     );
 
     // Label
     if (label.isNotNullAndEmpty) {
-      final cleanedStyle = (labelStyle ?? const TextStyle()).copyWith(
-        margin: .zero,
-      );
+      final style = labelStyle ?? const TextStyle();
+      final cleanedStyle = style.copyWith(margin: EdgeInsets.zero);
       final labelUi = Label(label!, fieldId: _id, style: cleanedStyle);
 
       if (labelPosition == Position.right) {
@@ -137,7 +134,9 @@ class Checkbox extends StatelessComponent {
 
     return .element(
       tag: 'naki-checkbox',
-      styles: shouldExpand ? const Styles(justifyContent: .spaceBetween) : null,
+      styles: shouldExpand
+          ? const Styles(justifyContent: JustifyContent.spaceBetween)
+          : null,
       children: children,
     );
   }

@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
-import '../components/layout/index.dart' show NakiFragment;
+import '../components/layout/index.dart' show NakiFragment, NakiWrapElement;
 import '../framework/framework/index.dart' show NakiStatefulMixin;
 import '../framework/inherited/index.dart'
     show AppScope, NakiDomIdRegistry, NakiDomIdScope;

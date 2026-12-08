@@ -51,7 +51,7 @@ class ColoredBox extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    return .wrapElement(
+    return NakiWrapElement(
       key: key,
       classes: joinClasses([?classes, 'naki-coloredbox']),
       styles: Styles(

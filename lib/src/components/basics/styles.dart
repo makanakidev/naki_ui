@@ -31,6 +31,12 @@ abstract final class BasicsStyles {
       NakiStyleRegistry.once('Spinner', Rules.nakiSpinnerRules);
 
   @css
+  static List<StyleRule> get gestureDetector => NakiStyleRegistry.once(
+    'GestureDetector',
+    [Rules.nakiGestureDetectorRule],
+  );
+
+  @css
   static List<StyleRule> get column =>
       NakiStyleRegistry.once('Column', [Rules.nakiColumnRules]);
 }

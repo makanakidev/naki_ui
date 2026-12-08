@@ -1,3 +1,14 @@
+## Unreleased
+
+### Added
+
+- Added `NakiWrapElement`: like Jaspr's `Component.wrapElement`, it adds classes, styles, attributes and events to its child's element without rendering an element of its own, and it also keeps those of an enclosing wrapper. Use it in your own wrapper components so they nest with Naki UI's painting wrappers.
+
+### Fixed
+
+- Fixed a wrapper inside another wrapper dropping the outer one's classes and styles: `Opacity(child: Transform.rotate(child: Card(...)))` lost its opacity. `Opacity`, `Transform`, `RotatedBox`, `BackdropFilter`, `ColoredBox`, `ClipRect`, `ClipOval`, `Visibility`, `Padding` and `Margin` now keep the props of an enclosing wrapper.
+- Fixed a stack overflow on every key press in a `GestureDetector` with `onClick`. `onKeyDown` now runs once, then Enter or Space calls `onClick`.
+
 ## 1.0.9
 
 ### Added

@@ -90,28 +90,25 @@ class RadioButton extends StatelessComponent {
 
     // Add radio
     children.add(
-      span(classes: 'naki-control-hitbox', [
-        input<bool>(
-          id: _id,
-          key: key,
-          name: name,
-          value: value,
-          type: InputType.radio,
-          classes: effectiveClasses,
-          styles: Styles(raw: styles),
-          checked: isSelected,
-          disabled: disabled,
-          attributes: {'role': 'radio', 'fcs': ?(!disabled ? '' : null)},
-          onChange: disabled ? null : onChange,
-        ),
-      ]),
+      input<bool>(
+        id: _id,
+        key: key,
+        name: name,
+        value: value,
+        type: InputType.radio,
+        classes: effectiveClasses,
+        styles: Styles(raw: styles),
+        checked: isSelected,
+        disabled: disabled,
+        attributes: {'role': 'radio', 'fcs': ?(!disabled ? '' : null)},
+        onChange: disabled ? null : onChange,
+      ),
     );
 
     // Add label
     if (label.isNotNullAndEmpty) {
-      final cleanedStyle = (labelStyle ?? const TextStyle()).copyWith(
-        margin: .zero,
-      );
+      final style = labelStyle ?? const TextStyle();
+      final cleanedStyle = style.copyWith(margin: EdgeInsets.zero);
       final labelUi = Label(label!, fieldId: _id, style: cleanedStyle);
 
       if (labelPosition == Position.right) {
@@ -123,7 +120,9 @@ class RadioButton extends StatelessComponent {
 
     return .element(
       tag: 'naki-radiobtn',
-      styles: shouldExpand ? const Styles(justifyContent: .spaceBetween) : null,
+      styles: shouldExpand
+          ? const Styles(justifyContent: JustifyContent.spaceBetween)
+          : null,
       children: children,
     );
   }

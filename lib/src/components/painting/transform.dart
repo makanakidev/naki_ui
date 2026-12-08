@@ -119,7 +119,7 @@ class Transform extends StatelessComponent {
         ? NakiAlignProps.mapTransformOrigin(alignment!)
         : null;
 
-    return .wrapElement(
+    return NakiWrapElement(
       key: key,
       classes: joinClasses([?classes, 'naki-transform']),
       styles: Styles(

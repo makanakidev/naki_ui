@@ -3,6 +3,7 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:universal_web/web.dart';
 
+import '../../styles/text_style.dart' show TextStyle;
 import '../../utilities/constants.dart';
 import '../../utilities/enums/index.dart';
 import '../../utilities/helpers/index.dart' show onComponentRendered;

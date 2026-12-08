@@ -100,7 +100,7 @@ class Column extends StatelessComponent {
       'align-items': align,
       'height': ?(mainAxisSize == MainAxisSize.max ? '100%' : null),
       'row-gap': ?spacing?.toPx,
-      'overflow-y': ?(scrollable ? 'auto' : null),
+      'overflow': ?(scrollable ? 'hidden auto' : null),
       if (scrollable) ...Css.scrollPadding(null, vertical: true),
     };
 

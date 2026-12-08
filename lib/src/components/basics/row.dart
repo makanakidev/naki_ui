@@ -91,7 +91,7 @@ class Row extends StatelessComponent {
       'align-items': align,
       'width': ?(mainAxisSize == MainAxisSize.max ? '100%' : null),
       'column-gap': ?spacing?.toPx,
-      'overflow-x': ?(scrollable ? 'auto' : null),
+      'overflow': ?(scrollable ? 'auto hidden' : null),
     };
 
     Component child = .element(

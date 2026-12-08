@@ -7,6 +7,7 @@ import '../framework/lifecycle.dart';
 import '../models/styling/index.dart' show Dim;
 import '../utilities/enums/index.dart' show Orientation;
 import '../utilities/extensions/index.dart';
+import 'layout/index.dart' show NakiWrapElement;
 
 /// {@template MediaQueryProvider}
 /// A Naki component that propagates browser and component
@@ -231,7 +232,7 @@ class _MediaQueryState extends State<MediaQueryProvider>
   @override
   Component build(BuildContext context) {
     final Component child = _isObservingComponent
-        ? .wrapElement(
+        ? NakiWrapElement(
             id: component.id!,
             child: Builder(builder: component.builder),
           )

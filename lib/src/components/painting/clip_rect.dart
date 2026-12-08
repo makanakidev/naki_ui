@@ -35,7 +35,7 @@ class ClipRect extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    return .wrapElement(
+    return NakiWrapElement(
       key: key,
       classes: joinClasses([?classes, 'naki-cliprect']),
       styles: Styles(

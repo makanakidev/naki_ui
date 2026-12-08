@@ -1,4 +1,5 @@
-import 'package:jaspr/dom.dart' hide AspectRatio, Padding;
+import 'package:jaspr/dom.dart'
+    hide AspectRatio, Padding, Transform, Visibility;
 import 'package:jaspr/jaspr.dart';
 import 'package:naki_ui/framework.dart';
 import 'package:naki_ui/naki_ui.dart';
@@ -115,6 +116,9 @@ class LayoutPage extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
+    double _opacity = 0.4;
+    bool _visible = true;
+
     return ShowcasePage(
       groups: [
         ShowcaseGroup(
@@ -304,11 +308,43 @@ class LayoutPage extends StatelessComponent {
                   borderRadius: BorderRadiusData.all(const Dim.px(8)),
                 ),
                 headerBorderColor: context.borderColor,
-                headers: const [Bold('User'), Bold('Role')],
-                rows: const [
-                  TableRow(children: [NakiText('John'), NakiText('Admin')]),
-                  TableRow(children: [NakiText('Sam'), NakiText('Editor')]),
-                  TableRow(children: [NakiText('Kai'), NakiText('Viewer')]),
+                headers: const [
+                  Bold('User'),
+                  Bold('Role'),
+                  Bold('Team'),
+                  Bold('Location'),
+                  Bold('Last active'),
+                ],
+                rows: [
+                  TableRow(
+                    textStyle: TextStyle(color: context.secondaryColor),
+                    children: [
+                      const NakiText('John'),
+                      const NakiText('Admin'),
+                      const NakiText('Platform'),
+                      const NakiText('Lagos'),
+                      const NakiText('2 min ago'),
+                    ],
+                  ),
+                  const TableRow(
+                    children: [
+                      NakiText('Sam'),
+                      NakiText('Editor'),
+                      NakiText('Design'),
+                      NakiText('Berlin'),
+                      NakiText('1hr ago'),
+                    ],
+                  ),
+                  TableRow(
+                    textStyle: TextStyle(color: context.secondaryColor),
+                    children: [
+                      const NakiText('Kai'),
+                      const NakiText('Viewer'),
+                      const NakiText('Growth'),
+                      const NakiText('Tokyo'),
+                      const NakiText('Yesterday'),
+                    ],
+                  ),
                 ],
               ),
             ),
@@ -324,6 +360,113 @@ class LayoutPage extends StatelessComponent {
                     for (var i = 0; i < _pins.length; i++) _pin(context, i),
                   ],
                 ),
+              ),
+            ),
+          ],
+        ),
+        ShowcaseGroup(
+          title: 'Painting',
+          subtitle:
+              'Opacity, Transform and friends, as they style their child instead of wrapping it.',
+          demos: [
+            Demo(
+              name: 'Opacity',
+              child: StatefulBuilder(
+                builder: (context, rebuild) {
+                  return Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 8,
+                    children: [
+                      const SubHeading(
+                        'Tap the text below to cycle through opacity',
+                      ),
+
+                      Opacity(
+                        opacity: _opacity,
+                        child: RichText(
+                          text: TextSpan(
+                            text: 'Opacity is ',
+                            recognizer: GestureRecognizer(
+                              onClick: (_) => rebuild(() {
+                                _opacity = (_opacity < 1 ? _opacity + 0.2 : 0.2)
+                                    .roundTo(1);
+                              }),
+                            ),
+                            children: [
+                              TextSpan(
+                                text: '$_opacity',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.blue,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              ),
+            ),
+            Demo(
+              name: 'Opacity (0.4) and Transform.rotate (-8 degrees)',
+              child: Opacity(
+                opacity: 0.4,
+                child: Transform.rotate(
+                  -8,
+                  child: const Card(
+                    elevation: 0,
+                    width: Dim.fitContent,
+                    padding: EdgeInsets.all(Dim.px(10)),
+                    decoration: BoxDecoration(
+                      backgroundColor: Colors.darkGreen,
+                      foregroundColor: Colors.white,
+                    ),
+                    child: NakiText('No extra box here'),
+                  ),
+                ),
+              ),
+            ),
+            Demo(
+              name: 'Visibility',
+              child: StatefulBuilder(
+                builder: (context, rebuild) {
+                  return Row(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: 10,
+                    children: [
+                      Button.text(
+                        _visible ? 'Hide' : 'Show',
+                        height: const Dim.px(30),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: Dim.px(12),
+                        ),
+                        onTap: () => rebuild(() => _visible = !_visible),
+                      ),
+
+                      Visibility(
+                        visible: _visible,
+                        child: Container(
+                          decoration: BoxDecoration(
+                            backgroundColor: context.primaryColor,
+                            borderRadius: BorderRadiusData.all(const Dim.px(8)),
+                            padding: const EdgeInsets.all(Dim.px(10)),
+                            alignment: Alignment.center,
+                          ),
+                          child: const NakiText(
+                            'Visible!!!',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                },
               ),
             ),
           ],

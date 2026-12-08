@@ -64,7 +64,7 @@ class BackdropFilter extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    return .wrapElement(
+    return NakiWrapElement(
       key: key,
       classes: joinClasses([?classes, 'naki-backdrop']),
       styles: Styles(raw: {'--naki-backdrop-filter': filter.cssText}),

@@ -26,7 +26,7 @@ class ClipOval extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    return .wrapElement(
+    return NakiWrapElement(
       key: key,
       classes: joinClasses([?classes, 'naki-clipoval']),
       styles: const Styles(

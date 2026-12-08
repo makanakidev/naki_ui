@@ -122,6 +122,18 @@ class Css {
     'background-color': color,
   };
 
+  /// Hitbox for inputs and buttons, which makes the
+  /// tap area larger for better UX.
+  static const hitbox = {
+    'content': '""',
+    'position': 'absolute',
+    'top': '50%',
+    'left': '50%',
+    'width': 'max(100%, 48px)',
+    'height': 'max(100%, 48px)',
+    'transform': 'translate(-50%, -50%)',
+  };
+
   /// Opaque glass with a visible edge for `prefers-contrast`.
   static Map<String, String> _glassHighContrast(String color) => {
     ..._glassSolid(color),
@@ -464,6 +476,7 @@ class Css {
       'display': 'flex',
       'width': 'fit-content',
       'align-items': 'center',
+      'gap': '10px',
     },
 
     'input': {
@@ -1016,7 +1029,7 @@ class Css {
   static final nakiRadioBtnStyle = {
     'wrapper': {
       'display': 'flex',
-      'gap': '5px',
+      'gap': '15px',
       'width': 'fit-content',
       'align-items': 'center',
     },
@@ -1065,6 +1078,7 @@ class Css {
   static final nakiDropdownStyle = {
     'wrapper': {
       'position': 'relative',
+      'display': 'block',
       'width': _var(Tokens.current.dropdownWidth),
     },
 
@@ -1385,11 +1399,11 @@ class Css {
 
     'table': {
       'width': '100%',
-      'border-collapse': 'collapse',
+      'border-collapse': 'separate',
       'box-sizing': 'border-box',
       'text-align': 'left',
       'flex-shrink': '0',
-      'white-space': 'nowrap',
+      'border-spacing': '0',
     },
 
     'empty': {
@@ -1590,7 +1604,7 @@ class Css {
   /// Default CSS styles map for Drawer.
   static final nakiDrawerStyle = {
     'wrapper': {
-      'overflow': 'auto',
+      'overflow': 'hidden',
       'overscroll-behavior': 'none',
       'z-index': _drawerZindex,
       'display': 'inline-flex',

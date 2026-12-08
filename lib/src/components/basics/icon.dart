@@ -71,8 +71,6 @@ class Icon extends StatelessComponent {
   Component build(BuildContext context) {
     const String baseClass = 'naki-icon';
     final effectiveClasses = joinClasses([?classes, baseClass]);
-    final hitBoxMargin = ((42 - size) / -2).toPx;
-
     final hasLabel = semanticLabel.isNotNullAndEmpty;
 
     final child = SvgIcon(
@@ -92,7 +90,6 @@ class Icon extends StatelessComponent {
       type: ButtonType.button,
       classes: 'naki-control-hitbox',
       attributes: {'aria-label': ?semanticLabel},
-      styles: Styles(raw: {'margin': '0 $hitBoxMargin'}),
       onClick: onTap,
       [child],
     );

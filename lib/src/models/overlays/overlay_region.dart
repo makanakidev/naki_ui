@@ -17,7 +17,7 @@ class OverlayRegion extends StatelessComponent {
     return _OverlayScopeRegistry.notifier.rebuild((map) {
       return NakiFragment([
         for (final entry in map.entries)
-          .wrapElement(key: ValueKey(entry.key), child: entry.value),
+          NakiWrapElement(key: ValueKey(entry.key), child: entry.value),
       ]);
     });
   }

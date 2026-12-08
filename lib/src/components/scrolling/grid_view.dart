@@ -471,7 +471,7 @@ class _GridViewState extends State<GridView> with NakiStatefulMixin {
           : child;
 
       children.add(
-        .wrapElement(
+        NakiWrapElement(
           styles: Styles(raw: tileStyles),
           child: effectiveChild,
         ),
@@ -801,7 +801,7 @@ class _GridViewBuilderState extends State<_GridViewBuilder>
           : child;
 
       items.add(
-        .wrapElement(
+        NakiWrapElement(
           styles: Styles(raw: tileStyles),
           child: effectiveChild,
         ),

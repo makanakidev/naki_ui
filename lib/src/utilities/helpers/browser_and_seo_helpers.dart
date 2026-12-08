@@ -277,7 +277,7 @@ String normaliseLink(String link, [String? siteUrl]) {
 
 /// Joins CSS classes in reverse order.
 String joinClasses(List<String> classes) {
-  final c = classes.reversed.toList();
+  final c = classes.reversed.toSet();
   c.removeWhere((e) => e.trim().isEmpty);
   return c.join(' ');
 }

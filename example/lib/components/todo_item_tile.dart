@@ -23,14 +23,11 @@ class TodoItemTile extends StatelessComponent {
     return Card.outlined(
       key: ValueKey(todo.id),
       borderRadius: BorderRadiusData.all(const Dim.px(12)),
-      padding: const EdgeInsets.symmetric(
-        horizontal: Dim.px(8),
-        vertical: Dim.px(6),
-      ),
+      padding: const EdgeInsets.all(Dim.px(10)),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        spacing: 10,
+        spacing: 12,
         children: [
           Checkbox(
             id: 'checkbox-${todo.id}',

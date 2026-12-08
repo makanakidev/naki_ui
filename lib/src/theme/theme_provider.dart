@@ -463,7 +463,7 @@ class _LocalThemeBuilder extends StatelessComponent {
   const _LocalThemeBuilder({required this.builder, required this.mode});
 
   @override
-  Component build(BuildContext context) => .wrapElement(
+  Component build(BuildContext context) => NakiWrapElement(
     child: builder(context),
     classes: switch (mode) {
       ThemeMode.light => 'naki-light-mode',

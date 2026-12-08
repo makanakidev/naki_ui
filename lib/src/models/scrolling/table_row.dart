@@ -14,6 +14,9 @@ class TableRow {
   /// Additional CSS classes applied to the row.
   final String? classes;
 
+  /// Styling properties applied to texts in the row.
+  final TextStyle? textStyle;
+
   /// Callback function that is invoked when the row is clicked.
   final VoidCallback? onClick;
 
@@ -23,6 +26,7 @@ class TableRow {
     required this.children,
     this.alignment,
     this.classes,
+    this.textStyle,
     this.onClick,
   });
 }

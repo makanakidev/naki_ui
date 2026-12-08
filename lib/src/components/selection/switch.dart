@@ -88,30 +88,27 @@ class Switch extends StatelessComponent {
 
     // Add switch
     children.add(
-      span(classes: 'naki-control-hitbox', [
-        input<bool>(
-          id: _id,
-          key: key,
-          name: name,
-          value: value,
-          type: InputType.checkbox,
-          classes: effectiveClasses,
-          styles: Styles(
-            raw: {Tokens.current.switchThumbColor.name: ?thumbColor?.value},
-          ),
-          attributes: {'role': 'switch', 'fcs': ?(!disabled ? '' : null)},
-          checked: isActive,
-          disabled: disabled,
-          onChange: disabled ? null : onChange,
+      input<bool>(
+        id: _id,
+        key: key,
+        name: name,
+        value: value,
+        type: InputType.checkbox,
+        classes: effectiveClasses,
+        styles: Styles(
+          raw: {Tokens.current.switchThumbColor.name: ?thumbColor?.value},
         ),
-      ]),
+        attributes: {'role': 'switch', 'fcs': ?(!disabled ? '' : null)},
+        checked: isActive,
+        disabled: disabled,
+        onChange: disabled ? null : onChange,
+      ),
     );
 
     // Add label
     if (label.isNotNullAndEmpty) {
-      final cleanedStyle = (labelStyle ?? const TextStyle()).copyWith(
-        margin: .zero,
-      );
+      final style = labelStyle ?? const TextStyle();
+      final cleanedStyle = style.copyWith(margin: EdgeInsets.zero);
       final labelUi = Label(label!, fieldId: _id, style: cleanedStyle);
 
       if (labelPosition == Position.right) {

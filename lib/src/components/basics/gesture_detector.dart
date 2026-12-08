@@ -46,12 +46,13 @@ class GestureDetector extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     final isClickable = gestures.onClick != null;
-    final handlers = {...gestures.toMap};
+    final events = {...gestures.toMap};
 
     // enable keyboard clicks for web accessibility
     if (isClickable) {
-      handlers['keydown'] = (event) {
-        handlers['keydown']?.call(event);
+      final onKeyDown = events.remove('keydown');
+      events['keydown'] = (event) {
+        onKeyDown?.call(event);
         final key = (event as KeyboardEvent).key;
         if (key == 'Enter' || key == ' ') {
           event.preventDefault();
@@ -62,15 +63,17 @@ class GestureDetector extends StatelessComponent {
 
     return span(
       key: key,
-      classes: classes,
+      classes: joinClasses([?classes, 'naki-gesture-detector']),
       attributes: {
         if (isClickable) ...{'role': semanticRole ?? 'button', 'tabindex': '0'},
         'aria-label': ?semanticLabel,
         ...?attributes,
       },
       styles: Styles(raw: {if (isClickable) 'cursor': 'pointer'}),
-      events: handlers,
+      events: events,
       [child],
     );
   }
+
+  static List<StyleRule> get styles => BasicsStyles.gestureDetector;
 }

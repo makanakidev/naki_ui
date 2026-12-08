@@ -31,7 +31,7 @@ class Padding extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    return .wrapElement(
+    return NakiWrapElement(
       key: key,
       classes: classes,
       styles: Styles(raw: padding.pProps),

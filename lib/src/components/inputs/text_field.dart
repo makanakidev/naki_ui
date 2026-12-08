@@ -454,7 +454,7 @@ class TextField extends StatelessComponent with NakiStatelessMixin {
           );
 
     if (hasIcon) {
-      inputArea = .wrapElement(
+      inputArea = NakiWrapElement(
         id: iconsWrapperId,
         attributes: {
           'hvr': ?(allowHover ? '' : null),

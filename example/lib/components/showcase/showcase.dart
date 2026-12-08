@@ -24,7 +24,7 @@ class ShowcasePage extends StatelessComponent {
           width: const Dim.percent(100),
           constraints: const SizeConstraints(maxWidth: Dim.px(540)),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: CrossAxisAlignment.normal,
             mainAxisSize: MainAxisSize.min,
             spacing: 24,
             children: [
@@ -53,7 +53,7 @@ class ShowcaseGroup extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      crossAxisAlignment: CrossAxisAlignment.normal,
       mainAxisSize: MainAxisSize.min,
       spacing: 12,
       children: [
@@ -83,7 +83,7 @@ class Demo extends StatelessComponent {
     return Card.outlined(
       padding: const EdgeInsets.all(Dim.px(16)),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: CrossAxisAlignment.normal,
         mainAxisSize: MainAxisSize.min,
         spacing: 12,
         children: [

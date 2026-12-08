@@ -204,7 +204,7 @@ class Table extends StatelessComponent with NakiStatelessMixin {
           ],
         );
 
-    empty = .wrapElement(classes: 'naki-table__empty', child: empty);
+    empty = NakiWrapElement(classes: 'naki-table__empty', child: empty);
 
     final emptyStateRow = tr([
       td(colspan: min(headers.length, 7), id: 'no-data', [empty]),
@@ -263,6 +263,7 @@ class Table extends StatelessComponent with NakiStatelessMixin {
             td(
               styles: Styles(
                 raw: {
+                  ...?row.textStyle?.props,
                   'text-align': ?alignment,
                   if (border != null && i < row.children.length - 1)
                     'border-right': border!.verticalInside.value,

@@ -19,6 +19,14 @@ abstract final class BasicsStyles {
   ]);
 
   @css
+  static List<StyleRule> get badge =>
+      NakiStyleRegistry.once('NakiBadge', [...Rules.nakiBadgeRules]);
+
+  @css
+  static List<StyleRule> get image =>
+      NakiStyleRegistry.once('Image', [...Rules.nakiImageRules]);
+
+  @css
   static List<StyleRule> get row =>
       NakiStyleRegistry.once('Row', [Rules.nakiRowRules]);
 

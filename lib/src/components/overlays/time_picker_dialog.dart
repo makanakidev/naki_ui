@@ -58,6 +58,7 @@ class _NakiTimePickerDialogState extends State<NakiTimePickerDialog>
   @override
   Component build(BuildContext context) {
     final barrierStyle = {
+      ...stackStyles,
       Tokens.current.barrierBlur.name: '0',
       Tokens.current.dialogBarrierBg.name: ?component.barrierColor?.value,
     };

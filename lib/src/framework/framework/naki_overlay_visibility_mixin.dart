@@ -1,5 +1,15 @@
 part of 'index.dart';
 
+// Visible overlays share one stack, so the one opened last sits on top
+// whatever its kind (a sheet opened from a dialog shows above it). The
+// order restarts once none is visible, which keeps it small.
+int _visibleOverlays = 0;
+int _lastStackOrder = 0;
+
+/// Above every fixed layer but snackbars (5000), which stay on top.
+const _stackBase = 2000;
+const _stackMax = 2999;
+
 /// Shared open / exit-animation state machine for overlays.
 ///
 /// Exit state is owned by Dart and rendered through attributes,
@@ -10,6 +20,29 @@ mixin NakiOverlayVisibilityMixin<T extends StatefulComponent> on State<T> {
   bool _exiting = false;
 
   Timer? _exitTimer;
+
+  int _stackOrder = 0;
+
+  /// Styles that place this overlay above those opened before it. Apply
+  /// them to the overlay's outermost fixed element.
+  Map<String, String> get stackStyles => _stackOrder == 0
+      ? const {}
+      : {'z-index': '${_stackBase + _stackOrder}'};
+
+  void _takeStackPlace() {
+    if (_lastStackOrder < _stackMax) _lastStackOrder++;
+    _stackOrder = _lastStackOrder;
+  }
+
+  void _leaveStack() {
+    if (_stackOrder == 0) return;
+    _stackOrder = 0;
+    _visibleOverlays--;
+    if (_visibleOverlays <= 0) {
+      _visibleOverlays = 0;
+      _lastStackOrder = 0;
+    }
+  }
 
   /// Duration of the exit animation (matches the CSS keyframes).
   Duration get exitDuration;
@@ -36,6 +69,10 @@ mixin NakiOverlayVisibilityMixin<T extends StatefulComponent> on State<T> {
       if (_visible && !_exiting) return;
 
       update(() {
+        // a new opening joins the stack; one reopened while exiting
+        // moves back to the top
+        if (_stackOrder == 0) _visibleOverlays++;
+        _takeStackPlace();
         _visible = true;
         _exiting = false;
       });
@@ -48,6 +85,7 @@ mixin NakiOverlayVisibilityMixin<T extends StatefulComponent> on State<T> {
     // nothing to animate on the server
     if (!kIsWeb) {
       _visible = false;
+      _leaveStack();
       return;
     }
 
@@ -59,6 +97,7 @@ mixin NakiOverlayVisibilityMixin<T extends StatefulComponent> on State<T> {
       setState(() {
         _visible = false;
         _exiting = false;
+        _leaveStack();
       });
     });
   }
@@ -66,6 +105,7 @@ mixin NakiOverlayVisibilityMixin<T extends StatefulComponent> on State<T> {
   @override
   void dispose() {
     _exitTimer?.cancel();
+    _leaveStack();
     super.dispose();
   }
 }

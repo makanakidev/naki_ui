@@ -209,6 +209,7 @@ class _DialogState extends State<Dialog>
     if (!isVisible) return const SizedBox();
 
     final effectiveStyles = {
+      ...stackStyles,
       Tokens.current.dialogBarrierBg.name: ?component.barrierColor?.value,
       Tokens.current.dialogBgColor.name: ?component.backgroundColor?.value,
       Tokens.current.dialogBorderRadius.name: ?component.borderRadius?.value,
@@ -226,8 +227,10 @@ class _DialogState extends State<Dialog>
     final showContentOnly = component.content != null;
 
     final List<Component> dialogChildren = [
-      // custom content (takes precedence over title and subtitle)
-      if (showContentOnly) component.content!,
+      // custom content (takes precedence over title and subtitle),
+      // in a body that scrolls when the dialog reaches its max height
+      if (showContentOnly)
+        div(classes: 'naki-dialog-body', [component.content!]),
 
       // fallback if no custom content provided
       if (!showContentOnly) ...[
@@ -250,19 +253,21 @@ class _DialogState extends State<Dialog>
             ),
           ),
 
-        // dialog subtitle
+        // dialog subtitle, in the scrollable body below the fixed title
         if (component.subtitle.isNotNullAndEmpty)
-          SubHeading(
-            component.subtitle!,
-            style: TextStyle(
-              padding: EdgeInsets.only(
-                bottom: Dim.variable(
-                  Tokens.current.paddingSm.name,
-                  defaultValue: Tokens.current.paddingSm.value,
+          div(classes: 'naki-dialog-body', [
+            SubHeading(
+              component.subtitle!,
+              style: TextStyle(
+                padding: EdgeInsets.only(
+                  bottom: Dim.variable(
+                    Tokens.current.paddingSm.name,
+                    defaultValue: Tokens.current.paddingSm.value,
+                  ),
                 ),
               ),
             ),
-          ),
+          ]),
       ],
 
       // action buttons

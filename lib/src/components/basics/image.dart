@@ -17,11 +17,29 @@ part of 'index.dart';
 ///   fit: ObjectFit.cover,
 /// )
 /// ```
+///
+/// ### Theme-aware source
+/// ```dart
+/// Image(
+///   'assets/screenshot-light.png',
+///   darkSrc: 'assets/screenshot-dark.png',
+///   alt: 'The app home screen',
+/// )
+/// ```
 /// {@endtemplate}
 class Image extends StatelessComponent with NakiStatelessMixin {
   /// Image source can be a remote url, base64 encoded string
   /// or an asset path.
   final String src;
+
+  /// Image source shown instead of [src] while the dark theme is active.
+  ///
+  /// Both sources render, each as an `<img>`, and CSS hides the one that
+  /// does not match the theme. The choice is made before hydration, so the
+  /// server-rendered page shows the right image with no swap, and it follows
+  /// theme changes without a rebuild. Both images load lazily, so the hidden
+  /// one is not downloaded.
+  final String? darkSrc;
 
   /// Semantic description of the image for accessibility.
   ///
@@ -83,6 +101,7 @@ class Image extends StatelessComponent with NakiStatelessMixin {
   const Image(
     this.src, {
     super.key,
+    this.darkSrc,
     this.lazyLoad = false,
     this.cache = false,
     this.position = ImagePosition.center,
@@ -98,41 +117,58 @@ class Image extends StatelessComponent with NakiStatelessMixin {
 
   @override
   FutureOr<VoidCallback?> afterRender(BuildContext context) {
-    if (cache) cacheImage(src, PlatformData.current.baseUrl);
+    if (cache) {
+      cacheImage(src, PlatformData.current.baseUrl);
+      if (darkSrc case final dark?) {
+        cacheImage(dark, PlatformData.current.baseUrl);
+      }
+    }
     return null;
   }
 
   @override
   Component build(BuildContext context) {
-    final _id = nakiStableKey('image', src);
-    final cachedSource = NakiStorage.get<String>(_id);
-
     final shouldWrap =
         backgroundColor != null || gradient != null || padding != null;
 
     const baseClass = 'naki-image';
-    final effectiveClasses = joinClasses([?classes, baseClass]);
 
-    final image = img(
-      key: shouldWrap ? null : key,
-      src: cachedSource ?? src,
-      alt: alt,
-      classes: effectiveClasses,
-      loading: lazyLoad ? MediaLoading.lazy : MediaLoading.eager,
-      styles: Styles(
-        raw: {
-          'object-fit': ?fit?.css,
-          'object-position': position.css,
-          ...?size?.props,
-          if (!shouldWrap) ...?radius?.props,
-        },
-      ),
-    );
+    Component image(String source, {String? shadeClass, Key? imageKey}) {
+      final cachedSource = NakiStorage.get<String>(
+        nakiStableKey('image', source),
+      );
+
+      return img(
+        key: imageKey,
+        src: cachedSource ?? source,
+        alt: alt,
+        classes: joinClasses([?classes, baseClass, ?shadeClass]),
+        loading: lazyLoad || shadeClass != null
+            ? MediaLoading.lazy
+            : MediaLoading.eager,
+        styles: Styles(
+          raw: {
+            'object-fit': ?fit?.css,
+            'object-position': position.css,
+            ...?size?.props,
+            if (!shouldWrap) ...?radius?.props,
+          },
+        ),
+      );
+    }
+
+    final Component content = switch (darkSrc) {
+      final dark? => NakiFragment(key: shouldWrap ? null : key, [
+        image(src, shadeClass: 'naki-image-light'),
+        image(dark, shadeClass: 'naki-image-dark'),
+      ]),
+      null => image(src, imageKey: shouldWrap ? null : key),
+    };
 
     return shouldWrap
         ? Container(
             key: key,
-            child: image,
+            child: content,
             decoration: BoxDecoration(
               borderRadius: radius,
               backgroundColor: backgroundColor,
@@ -141,6 +177,6 @@ class Image extends StatelessComponent with NakiStatelessMixin {
               alignment: Alignment.center,
             ),
           )
-        : image;
+        : content;
   }
 }

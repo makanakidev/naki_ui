@@ -1565,6 +1565,19 @@ class Css {
           'nakiDialogFadeIn 50ms linear backwards',
     },
 
+    // scrolls the body between the fixed title and actions (M3), with room
+    // on every edge so focus rings and shadows of the content stay visible
+    'body': {
+      'display': 'flex',
+      'flex-direction': 'column',
+      'flex': '0 1 auto',
+      'min-height': '0',
+      'overflow-y': 'auto',
+      'overscroll-behavior': 'contain',
+      'padding': '4px',
+      'margin': '-4px',
+    },
+
     'glass-backdrop': {
       ..._noGlass,
       'animation': 'nakiDialogBarrierIn 500ms linear both',
@@ -1662,8 +1675,10 @@ class Css {
       'z-index': _bottomSheetZindex,
       'width': '100%',
       'height': 'fit-content',
-      'max-width': '600px',
-      'max-height': _var(Tokens.current.bottomSheetMaxHeight),
+      'max-width': '640px',
+      // opens at no more than half the screen (M3); expands to the
+      // max height on scroll, handle drag or handle tap
+      'max-height': 'min(50%, ${_var(Tokens.current.bottomSheetMaxHeight)})',
       'padding-bottom': safeAreaBottom,
       'background-color': _var(Tokens.current.bottomSheetBgColor),
       'border-radius': _var(Tokens.current.bottomSheetBorderRadius),
@@ -1672,10 +1687,16 @@ class Css {
       'display': 'flex',
       'flex-direction': 'column',
       'overflow': 'auto',
+      'overscroll-behavior': 'contain',
       'line-height': 'normal',
+      'transition':
+          'max-height 250ms cubic-bezier(0.2, 0, 0, 1), '
+          'translate 200ms cubic-bezier(0.2, 0, 0, 1)',
       'animation':
           'nakiBottomSheetSlideUp 210ms cubic-bezier(0.2, 0.05, 0.25, 1) both',
     },
+
+    'expanded': {'max-height': _var(Tokens.current.bottomSheetMaxHeight)},
 
     'handle-wrapper': {
       'display': 'flex',
@@ -1685,7 +1706,9 @@ class Css {
       'top': '-1px',
       'z-index': '1',
       'width': '100%',
-      'min-height': '18px',
+      'min-height': '24px',
+      'cursor': 'grab',
+      'touch-action': 'none',
       'background-color': _var(Tokens.current.bottomSheetBgColor),
       'box-shadow': '0 0 14px 10px ${_var(Tokens.current.bottomSheetBgColor)}',
     },

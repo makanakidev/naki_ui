@@ -1435,10 +1435,14 @@ abstract class Tokens {
     color: const Color('var(--naki-bottom-sheet-bg)'),
   );
 
-  /// BottomSheet maximum height
-  /// (default: `80vh`, CSS variable: `--naki-bottom-sheet-max-height`).
-  Token get bottomSheetMaxHeight =>
-      const Token(value: '80vh', name: '--naki-bottom-sheet-max-height');
+  /// BottomSheet maximum height once expanded; the sheet first opens at
+  /// no more than half the screen (default: `calc(100% - 72px)`, the
+  /// full height less Material 3's top margin, CSS variable:
+  /// `--naki-bottom-sheet-max-height`).
+  Token get bottomSheetMaxHeight => const Token(
+    value: 'calc(100% - 72px)',
+    name: '--naki-bottom-sheet-max-height',
+  );
 
   /// BottomSheet border radius
   /// (default: `12px 12px 0 0`,

@@ -3,11 +3,23 @@
 ### Added
 
 - Added `NakiWrapElement`: like Jaspr's `Component.wrapElement`, it adds classes, styles, attributes and events to its child's element without rendering an element of its own, and it also keeps those of an enclosing wrapper. Use it in your own wrapper components so they nest with Naki UI's painting wrappers.
+- Added `NakiBadge`: a "Built with Naki UI" badge for an app's footer.
+- Added `Image.darkSrc`: an image source shown instead of `src` while the dark theme is active. Both images render and CSS hides the one that doesn't match the theme, so the server-rendered page shows the right one before hydration, with no swap, and theme changes need no rebuild. Both load lazily, so the hidden one isn't downloaded.
 
 ### Fixed
 
 - Fixed a wrapper inside another wrapper dropping the outer one's classes and styles: `Opacity(child: Transform.rotate(child: Card(...)))` lost its opacity. `Opacity`, `Transform`, `RotatedBox`, `BackdropFilter`, `ColoredBox`, `ClipRect`, `ClipOval`, `Visibility`, `Padding` and `Margin` now keep the props of an enclosing wrapper.
-- Fixed a stack overflow on every key press in a `GestureDetector` with `onClick`. `onKeyDown` now runs once, then Enter or Space calls `onClick`.
+- Fixed tall `Dialog` content spilling past the dialog: the body now scrolls between a fixed title and fixed actions, as in Material 3.
+- Fixed overlays stacking by kind instead of by opening order: a `BottomSheet` or `Drawer` opened from a `Dialog` showed behind it. `Dialog`, `BottomSheet`, `Drawer` and the date and time picker dialogs now stack in the order they open, with the last one on top, as in Flutter. Snackbars stay above them all.
+- Fixed a child with a fixed height (a `SizedBox`, a `Container` with `height`) shrinking inside a `BottomSheet` or a `Dialog` body instead of scrolling.
+- Fixed a `scrollable` `Column` or `Row` inside a flex parent growing to its content instead of scrolling: it can now shrink to the space it is given.
+- Fixed a stack overflow on every key press in a `GestureDetector` with `onClick`.
+
+### Changed
+
+- `BottomSheet` and `showModalBottomSheet` now follow Material 3's heights and gestures:
+  - The sheet opens at no more than half the screen, so its top content stays in reach.
+  - Taller content expands the sheet to `maxHeight` when it is scrolled, when the handle is dragged up, or when the handle is selected.
 
 ## 1.0.9
 

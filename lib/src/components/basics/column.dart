@@ -101,6 +101,7 @@ class Column extends StatelessComponent {
       'height': ?(mainAxisSize == MainAxisSize.max ? '100%' : null),
       'row-gap': ?spacing?.toPx,
       'overflow': ?(scrollable ? 'hidden auto' : null),
+      'min-height': ?(scrollable ? '0' : null),
       if (scrollable) ...Css.scrollPadding(null, vertical: true),
     };
 

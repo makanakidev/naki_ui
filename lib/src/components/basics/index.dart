@@ -20,7 +20,7 @@ import '../../utilities/helpers/index.dart';
 import '../../utilities/storage.dart';
 
 import '../inputs/index.dart' show FormBuilder;
-import '../layout/index.dart' show Container;
+import '../layout/index.dart' show Container, NakiFragment;
 import '../scrolling/index.dart' show ScrollBarWrapper;
 
 import 'styles.dart';
@@ -32,6 +32,7 @@ part 'component_span.dart';
 part 'gesture_detector.dart';
 part 'icon.dart';
 part 'image.dart';
+part 'naki_badge.dart';
 part 'rich_text.dart';
 part 'row.dart';
 part 'spinner.dart';

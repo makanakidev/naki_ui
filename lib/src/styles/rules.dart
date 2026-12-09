@@ -2022,6 +2022,176 @@ class Rules {
     ),
   ]);
 
+  /// Image rules: with `Image.darkSrc`, both sources render and these rules
+  /// hide the one that does not match the active theme, before hydration
+  static final List<StyleRule> nakiImageRules = () {
+    const light = '.naki-image-light';
+    const dark = '.naki-image-dark';
+    const local = ':is(.naki-light-mode, .naki-dark-mode, .naki-system-mode)';
+    const app = ':not($local *):not($local)';
+    const rootSystem =
+        'html:not([data-naki-theme="light"]):not([data-naki-theme="dark"])';
+    const hidden = {'display': 'none'};
+
+    String inMode(String mode, String image) => '.$mode $image, $image.$mode';
+
+    return <StyleRule>[
+      css(
+        'html[data-naki-theme="dark"] $light$app, '
+        'html[data-naki-theme="light"] $dark$app, '
+        '${inMode('naki-dark-mode', light)}, '
+        '${inMode('naki-light-mode', dark)}',
+      ).styles(raw: hidden),
+
+      css.media(const MediaQuery.all(prefersColorScheme: ColorScheme.dark), [
+        css(
+          '$rootSystem $light$app, ${inMode('naki-system-mode', light)}',
+        ).styles(raw: hidden),
+      ]),
+
+      css.media(const MediaQuery.all(prefersColorScheme: ColorScheme.light), [
+        css(
+          '$rootSystem $dark$app, ${inMode('naki-system-mode', dark)}',
+        ).styles(raw: hidden),
+      ]),
+    ];
+  }();
+
+  /// NakiBadge rules: a "Built with Naki UI" badge with fixed brand
+  /// colours, plus a variant that follows the active theme
+  static final List<StyleRule> nakiBadgeRules = () {
+    const badge = '.naki-badge';
+    const auto = '.naki-badge--auto';
+    const light = {
+      '--naki-badge-bg': '#f5f5f5',
+      '--naki-badge-fg': '#0e1117',
+      '--naki-badge-accent': '#0b8f7a',
+      '--naki-badge-logo-filter': 'grayscale(1) brightness(0.3) contrast(1.6)',
+    };
+    const dark = {
+      '--naki-badge-bg': '#0e1117',
+      '--naki-badge-fg': '#f5f5f5',
+      '--naki-badge-accent': '#3ee6c1',
+      '--naki-badge-logo-filter': 'grayscale(1) brightness(1.9) contrast(1.1)',
+    };
+
+    // same theme sources as Image.darkSrc: the pre-paint html attribute,
+    // a nested NakiThemeProvider's mode class, then the OS preference
+    const local = ':is(.naki-light-mode, .naki-dark-mode, .naki-system-mode)';
+    const app = ':not($local *):not($local)';
+    const rootSystem =
+        'html:not([data-naki-theme="light"]):not([data-naki-theme="dark"])';
+    String inMode(String mode) => '.$mode $auto, $auto.$mode';
+
+    return <StyleRule>[
+      css(badge, [
+        css('&').styles(
+          raw: {
+            ...light,
+            'display': 'inline-flex',
+            'align-items': 'center',
+            'gap': '10px',
+            'box-sizing': 'border-box',
+            'height': '40px',
+            'padding': '0 14px 0 10px',
+            'border':
+                '1px solid color-mix(in srgb, var(--naki-badge-fg) 10%, transparent)',
+            'border-radius': '10px',
+            'background-color': 'var(--naki-badge-bg)',
+            'color': 'var(--naki-badge-fg)',
+            'font-family': 'inherit',
+            'line-height': '1',
+            'text-decoration': 'none',
+            'white-space': 'nowrap',
+            'vertical-align': 'middle',
+            '-webkit-tap-highlight-color': 'transparent',
+          },
+        ),
+        css('&.naki-badge--dark').styles(raw: dark),
+        css(
+          '&.naki-badge--two-tone',
+        ).styles(raw: {'--naki-badge-two-tone': 'none'}),
+
+        // logo: in the text tone, or full colour when two-tone
+        css('.naki-badge__logo').styles(
+          raw: {
+            'flex': 'none',
+            'display': 'block',
+            'width': '22px',
+            'height': '22px',
+            'object-fit': 'contain',
+            'filter':
+                'var(--naki-badge-two-tone, var(--naki-badge-logo-filter))',
+          },
+        ),
+
+        // "Built with" over "Naki UI"
+        css('.naki-badge__text').styles(
+          raw: {
+            'display': 'flex',
+            'flex-direction': 'column',
+            'gap': '3px',
+          },
+        ),
+        css('.naki-badge__label').styles(
+          raw: {
+            'font-size': '10px',
+            'font-weight': '500',
+            'letter-spacing': '0.02em',
+            'opacity': '0.75',
+          },
+        ),
+        css('.naki-badge__name').styles(
+          raw: {
+            'font-size': '15px',
+            'font-weight': '700',
+            'letter-spacing': '-0.01em',
+          },
+        ),
+
+        // link states
+        css('&:is(a):focus-visible').styles(
+          raw: {
+            'outline': '2px solid var(--naki-badge-accent)',
+            'outline-offset': '2px',
+          },
+        ),
+
+        css.media(const MediaQuery.raw('(hover: hover) and (pointer: fine)'), [
+          css('&:is(a):hover').styles(
+            raw: {
+              'border-color':
+                  'color-mix(in srgb, var(--naki-badge-fg) 28%, transparent)',
+            },
+          ),
+        ]),
+
+        css.media(
+          const MediaQuery.raw('(prefers-reduced-motion: no-preference)'),
+          [
+            css('&:is(a)').styles(
+              raw: {
+                'transition':
+                    'transform 120ms cubic-bezier(0.22, 1, 0.36, 1), '
+                    'border-color 150ms linear',
+              },
+            ),
+            css('&:is(a):active').styles(raw: {'transform': 'scale(0.97)'}),
+          ],
+        ),
+      ]),
+
+      css(
+        'html[data-naki-theme="dark"] $auto$app, ${inMode('naki-dark-mode')}',
+      ).styles(raw: dark),
+      css.media(const MediaQuery.all(prefersColorScheme: ColorScheme.dark), [
+        css(
+          '$rootSystem $auto$app, ${inMode('naki-system-mode')}',
+        ).styles(raw: dark),
+      ]),
+    ];
+  }();
+
   /// Banner rules
   static final nakiBannerRules = css('.naki-banner', [
     // wrapper
@@ -2489,6 +2659,15 @@ class Rules {
       // content container
       css('.naki-dialog-content').styles(raw: Css.nakiDialogStyle['container']),
 
+      // body scrolls when the dialog reaches its max height; title and
+      // actions keep their size
+      css('.naki-dialog-body').styles(raw: Css.nakiDialogStyle['body']),
+      // children keep their height and the body scrolls instead
+      css('.naki-dialog-body > *').styles(raw: {'flex-shrink': '0'}),
+      css(
+        '.naki-dialog-content > :not(.naki-dialog-body)',
+      ).styles(raw: {'flex-shrink': '0'}),
+
       // content and actions fade in after the container starts growing
       css(
         '.naki-dialog-content > *',
@@ -2690,6 +2869,29 @@ class Rules {
         '.naki-bottomsheet-content',
       ).styles(raw: Css.nakiBottomSheetStyle['container']),
 
+      // children keep their height and the sheet scrolls instead
+      css(
+        '.naki-bottomsheet-content > *',
+      ).styles(raw: {'flex-shrink': '0'}),
+
+      // expanded height
+      css(
+        '.naki-bottomsheet-content[data-expanded="true"]',
+      ).styles(raw: Css.nakiBottomSheetStyle['expanded']),
+
+      // follows the pointer while dragged
+      css(
+        '.naki-bottomsheet-content[data-dragging="true"]',
+      ).styles(raw: {'transition': 'none'}),
+
+      // focus ring on the handle, which toggles the height
+      css('.naki-bottomsheet-handle:focus-visible').styles(
+        raw: {'outline': 'none'},
+      ),
+      css('.naki-bottomsheet-handle:focus-visible > *').styles(
+        raw: Css.nakiFocusBorderStyle,
+      ),
+
       // content exit
       css('.naki-bottomsheet-content[data-exiting="true"]').styles(
         raw: {
@@ -2703,6 +2905,10 @@ class Rules {
         css('&').styles(raw: Css.nakiBottomSheetStyle['handle-wrapper']),
         css('& > *').styles(raw: Css.nakiBottomSheetStyle['handle-track']),
       ]),
+    ]),
+
+    css.media(const MediaQuery.raw('(prefers-reduced-motion: reduce)'), [
+      css('.naki-bottomsheet-content').styles(raw: {'transition': 'none'}),
     ]),
 
     // prevent background body scrolling when bottom sheet is open

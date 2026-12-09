@@ -218,6 +218,7 @@ class _NakiDatePickerDialogState extends State<NakiDatePickerDialog>
     final preview = _previewText();
 
     final barrierStyle = {
+      ...stackStyles,
       Tokens.current.barrierBlur.name: '0',
       Tokens.current.dialogBarrierBg.name: ?component.barrierColor?.value,
     };

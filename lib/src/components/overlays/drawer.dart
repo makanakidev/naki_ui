@@ -213,6 +213,8 @@ class _DrawerState extends State<Drawer>
     if (!isVisible) return const SizedBox();
 
     final effectiveStyles = {
+      // a modal drawer stacks with dialogs and sheets in open order
+      if (component.modal) ...stackStyles,
       Tokens.current.drawerBgColor.name: ?component.backgroundColor?.value,
       Tokens.current.drawerWidth.name: ?component.width?.cssText,
       Tokens.current.drawerBarrierBg.name: ?component.barrierColor?.value,

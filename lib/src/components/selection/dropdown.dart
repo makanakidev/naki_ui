@@ -255,6 +255,19 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
     }
   }
 
+  /// Height the open menu will take: its content, capped by the
+  /// dropdown menu height token when that resolves to pixels.
+  double _menuHeight(HTMLElement menu) {
+    final content = menu.scrollHeight.toDouble();
+    final token = Tokens.current.dropdownMenuHeight;
+    final raw = window.getComputedStyle(menu).getPropertyValue(token.name);
+    final cap = RegExp(
+      r'^\s*([\d.]+)px\s*$',
+    ).firstMatch(raw.isEmpty ? token.value : raw)?.group(1);
+    final max = cap == null ? null : double.tryParse(cap);
+    return max != null && max < content ? max : content;
+  }
+
   /// Checks if dropdown options container should be
   /// displayed in upward direction
   void _setPosition() {
@@ -264,13 +277,32 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
 
     // get dropdown options bounding box
     final optionsRect = optionsBoxElem.getBoundingClientRect();
-    final viewportHeight = window.innerHeight;
     final safeArea = safeAreaInsets();
+    var bottomEdge = window.innerHeight - safeArea.bottom;
+    var topEdge = safeArea.top.toDouble();
+
+    // inside a dialog the scrolling body clips the menu, so measure the
+    // space within it rather than the whole viewport
+    final clip = optionsBoxElem.closest('.naki-dialog-body');
+    if (clip != null) {
+      final clipRect = clip.getBoundingClientRect();
+      if (clipRect.bottom < bottomEdge) bottomEdge = clipRect.bottom;
+      if (clipRect.top > topEdge) topEdge = clipRect.top;
+    }
 
     // calculate space available below and above the dropdown
-    final spaceAvailableBelow =
-        viewportHeight - safeArea.bottom - optionsRect.bottom;
-    final spaceAvailableAbove = optionsRect.top - safeArea.top;
+    final spaceAvailableBelow = bottomEdge - optionsRect.bottom;
+    final spaceAvailableAbove = optionsRect.top - topEdge;
+
+    // a menu that opens downward grows the body's scroll area and stays
+    // reachable; one that overflows the top does not, so in a dialog open
+    // upward only when the whole menu fits above
+    if (clip != null) {
+      final menuHeight = _menuHeight(optionsBoxElem);
+      _showUpward =
+          spaceAvailableBelow < menuHeight && spaceAvailableAbove >= menuHeight;
+      return;
+    }
 
     // determine if dropdown should be displayed in upward direction
     _showUpward = spaceAvailableAbove > spaceAvailableBelow;

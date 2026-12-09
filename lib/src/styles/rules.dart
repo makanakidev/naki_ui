@@ -1033,6 +1033,10 @@ class Rules {
 
       css('&::after').styles(raw: Css.nakiBottomNavBarStyle['fixed-safe-area']),
 
+      css(
+        '&:not(.naki-navbar-wrapper *)',
+      ).styles(raw: {'position': 'relative'}),
+
       css('& > .naki-navbar-tile', [
         css('&').styles(raw: {'width': '100%'}),
 
@@ -1193,6 +1197,16 @@ class Rules {
         'transition': 'background-color $_fastTransition',
       }),
     ),
+
+    // a labelled button follows Material 3's small button
+    css(
+      '&:where(:has(> .naki-text, > .naki-row > .naki-text))',
+    ).styles(raw: {'padding-inline': '16px'}),
+
+    css(
+      '&:where(:has(> .naki-text, > .naki-row > .naki-text))'
+      ':not([style*="${Tokens.current.buttonHeight.name}"])',
+    ).styles(raw: {'min-height': '40px'}),
 
     // disabled state
     css('&:disabled').styles(
@@ -1413,11 +1427,13 @@ class Rules {
       css('&.is-expanded').styles(raw: {'transform': 'rotate(180deg)'}),
     ]),
 
-    css('.naki-expansion-panel__body-wrapper', [
-      css('&').styles(raw: Css.nakiExpansionPanelStyle['body-wrapper']),
+    css(
+      '.naki-expansion-panel__body-wrapper',
+    ).styles(raw: Css.nakiExpansionPanelStyle['body-wrapper']),
 
-      css('&[aria-expanded="true"]').styles(raw: {'grid-template-rows': '1fr'}),
-    ]),
+    css(
+      '.is-expanded > .naki-expansion-panel__body-wrapper',
+    ).styles(raw: {'grid-template-rows': '1fr'}),
 
     css(
       '.naki-expansion-panel__body-content',
@@ -2036,6 +2052,8 @@ class Rules {
     String inMode(String mode, String image) => '.$mode $image, $image.$mode';
 
     return <StyleRule>[
+      css(':where(.naki-image)').styles(raw: {'display': 'block'}),
+
       css(
         'html[data-naki-theme="dark"] $light$app, '
         'html[data-naki-theme="light"] $dark$app, '
@@ -2246,130 +2264,139 @@ class Rules {
   ]);
 
   /// Tooltip rules
-  static final nakiTooltipRules = css('.naki-tooltip', [
-    // wrapper
-    css('&').styles(raw: Css.nakiTooltipStyle['wrapper']),
+  static final nakiTooltipRules = [
+    css('.naki-tooltip', [
+      // wrapper
+      css('&').styles(raw: Css.nakiTooltipStyle['wrapper']),
 
-    // tooltip content
-    css('.naki-tooltip-content').styles(raw: Css.nakiTooltipStyle['content']),
+      // tooltip content
+      css('.naki-tooltip-content').styles(raw: Css.nakiTooltipStyle['content']),
 
-    // arrow spike base style
-    css(
-      '.naki-tooltip-content::after',
-    ).styles(
-      raw: {'content': '""', 'position': 'absolute', 'border-style': 'solid'},
+      // arrow spike base style
+      css(
+        '.naki-tooltip-content::after',
+      ).styles(
+        raw: {'content': '""', 'position': 'absolute', 'border-style': 'solid'},
+      ),
+
+      // show tooltip on target hover or focus
+      css(
+        '.naki-tooltip-target:is(:hover, :has(:focus-visible)) ~ .naki-tooltip-content',
+      ).styles(raw: {'opacity': '1', 'display': 'block'}),
+
+      // Escape-dismissed tooltips remain hidden until pointer leave or refocus.
+      css(
+        '&[dismissed] .naki-tooltip-content',
+      ).styles(raw: {'opacity': '0 !important', 'display': 'none !important'}),
+
+      // top positioned tooltip
+      css('.tooltip-top').styles(
+        raw: {
+          'bottom': '100%',
+          'left': '50%',
+          'transform': 'translateX(-50%) translateY(-8px)',
+        },
+      ),
+
+      // top tooltip arrow
+      css('.tooltip-top::after').styles(
+        raw: {
+          'top': 'calc(100% - 1px)',
+          'left': '50%',
+          'translate':
+              'calc(-50% + var($kTooltipArrowXVar, 0px)) var($kTooltipArrowYVar, 0px)',
+          'rotate': 'var($kTooltipArrowRotateVar, 0deg)',
+          'border-width': '8px 6px 0 6px',
+          'border-color':
+              '${_var(Tokens.current.tooltipBgColor)} '
+              'transparent transparent transparent',
+        },
+      ),
+
+      // bottom positioned tooltip
+      css(
+        '.tooltip-bottom',
+      ).styles(
+        raw: {
+          'top': '100%',
+          'left': '50%',
+          'transform': 'translateX(-50%) translateY(8px)',
+        },
+      ),
+
+      // bottom tooltip arrow
+      css('.tooltip-bottom::after').styles(
+        raw: {
+          'bottom': 'calc(100% - 1px)',
+          'left': '50%',
+          'translate':
+              'calc(-50% + var($kTooltipArrowXVar, 0px)) var($kTooltipArrowYVar, 0px)',
+          'rotate': 'var($kTooltipArrowRotateVar, 0deg)',
+          'border-width': '0 6px 8px 6px',
+          'border-color':
+              'transparent transparent '
+              '${_var(Tokens.current.tooltipBgColor)} transparent',
+        },
+      ),
+
+      // left positioned tooltip
+      css('.tooltip-left').styles(
+        raw: {
+          'right': '100%',
+          'top': '50%',
+          'transform': 'translateY(-50%) translateX(-8px)',
+        },
+      ),
+
+      // left tooltip arrow
+      css('.tooltip-left::after').styles(
+        raw: {
+          'left': 'calc(100% - 1px)',
+          'top': '50%',
+          'translate':
+              'var($kTooltipArrowXVar, 0px) calc(-50% + var($kTooltipArrowYVar, 0px))',
+          'rotate': 'var($kTooltipArrowRotateVar, 0deg)',
+          'border-width': '6px 0 6px 8px',
+          'border-color':
+              'transparent transparent transparent '
+              '${_var(Tokens.current.tooltipBgColor)}',
+        },
+      ),
+
+      // right positioned tooltip
+      css(
+        '.tooltip-right',
+      ).styles(
+        raw: {
+          'left': '100%',
+          'top': '50%',
+          'transform': 'translateY(-50%) translateX(8px)',
+        },
+      ),
+
+      // right tooltip arrow
+      css('.tooltip-right::after').styles(
+        raw: {
+          'right': 'calc(100% - 1px)',
+          'top': '50%',
+          'translate':
+              'var($kTooltipArrowXVar, 0px) calc(-50% + var($kTooltipArrowYVar, 0px))',
+          'rotate': 'var($kTooltipArrowRotateVar, 0deg)',
+          'border-width': '6px 8px 6px 0',
+          'border-color':
+              'transparent ${_var(Tokens.current.tooltipBgColor)} '
+              'transparent transparent',
+        },
+      ),
+    ]),
+
+    // fades a tooltip in as it shows
+    const StartingStyleRule(
+      '.naki-tooltip .naki-tooltip-target:is(:hover, :has(:focus-visible)) ~ '
+      '.naki-tooltip-content',
+      {'opacity': '0'},
     ),
-
-    // show tooltip on target hover or focus
-    css(
-      '.naki-tooltip-target:is(:hover, :has(:focus-visible)) ~ .naki-tooltip-content',
-    ).styles(raw: {'opacity': '1', 'display': 'block'}),
-
-    // Escape-dismissed tooltips remain hidden until pointer leave or refocus.
-    css(
-      '&[dismissed] .naki-tooltip-content',
-    ).styles(raw: {'opacity': '0 !important', 'display': 'none !important'}),
-
-    // top positioned tooltip
-    css('.tooltip-top').styles(
-      raw: {
-        'bottom': '100%',
-        'left': '50%',
-        'transform': 'translateX(-50%) translateY(-8px)',
-      },
-    ),
-
-    // top tooltip arrow
-    css('.tooltip-top::after').styles(
-      raw: {
-        'top': 'calc(100% - 1px)',
-        'left': '50%',
-        'translate':
-            'calc(-50% + var($kTooltipArrowXVar, 0px)) var($kTooltipArrowYVar, 0px)',
-        'rotate': 'var($kTooltipArrowRotateVar, 0deg)',
-        'border-width': '8px 6px 0 6px',
-        'border-color':
-            '${_var(Tokens.current.tooltipBgColor)} '
-            'transparent transparent transparent',
-      },
-    ),
-
-    // bottom positioned tooltip
-    css(
-      '.tooltip-bottom',
-    ).styles(
-      raw: {
-        'top': '100%',
-        'left': '50%',
-        'transform': 'translateX(-50%) translateY(8px)',
-      },
-    ),
-
-    // bottom tooltip arrow
-    css('.tooltip-bottom::after').styles(
-      raw: {
-        'bottom': 'calc(100% - 1px)',
-        'left': '50%',
-        'translate':
-            'calc(-50% + var($kTooltipArrowXVar, 0px)) var($kTooltipArrowYVar, 0px)',
-        'rotate': 'var($kTooltipArrowRotateVar, 0deg)',
-        'border-width': '0 6px 8px 6px',
-        'border-color':
-            'transparent transparent '
-            '${_var(Tokens.current.tooltipBgColor)} transparent',
-      },
-    ),
-
-    // left positioned tooltip
-    css('.tooltip-left').styles(
-      raw: {
-        'right': '100%',
-        'top': '50%',
-        'transform': 'translateY(-50%) translateX(-8px)',
-      },
-    ),
-
-    // left tooltip arrow
-    css('.tooltip-left::after').styles(
-      raw: {
-        'left': 'calc(100% - 1px)',
-        'top': '50%',
-        'translate':
-            'var($kTooltipArrowXVar, 0px) calc(-50% + var($kTooltipArrowYVar, 0px))',
-        'rotate': 'var($kTooltipArrowRotateVar, 0deg)',
-        'border-width': '6px 0 6px 8px',
-        'border-color':
-            'transparent transparent transparent '
-            '${_var(Tokens.current.tooltipBgColor)}',
-      },
-    ),
-
-    // right positioned tooltip
-    css(
-      '.tooltip-right',
-    ).styles(
-      raw: {
-        'left': '100%',
-        'top': '50%',
-        'transform': 'translateY(-50%) translateX(8px)',
-      },
-    ),
-
-    // right tooltip arrow
-    css('.tooltip-right::after').styles(
-      raw: {
-        'right': 'calc(100% - 1px)',
-        'top': '50%',
-        'translate':
-            'var($kTooltipArrowXVar, 0px) calc(-50% + var($kTooltipArrowYVar, 0px))',
-        'rotate': 'var($kTooltipArrowRotateVar, 0deg)',
-        'border-width': '6px 8px 6px 0',
-        'border-color':
-            'transparent ${_var(Tokens.current.tooltipBgColor)} '
-            'transparent transparent',
-      },
-    ),
-  ]);
+  ];
 
   /// Popover rules
   static final nakiPopoverRules = [
@@ -2558,6 +2585,14 @@ class Rules {
         '.popover-bottom-right:focus-within',
       ).styles(raw: {'transform': 'translateY(8px) scale(1)'}),
     ]),
+
+    // fades in as it opens
+    const StartingStyleRule(
+      '.naki-popover .naki-popover-trigger[canfocus]:is(:hover, '
+      ':has(:focus-visible)) ~ .naki-popover-content, '
+      '.naki-popover[aria-expanded="true"] .naki-popover-content',
+      {'opacity': '0'},
+    ),
   ];
 
   /// A modal scrim fades its own color and blur, as Material 3's scrim is a

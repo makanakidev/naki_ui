@@ -20,7 +20,7 @@ abstract final class OverlaysStyles {
 
   @css
   static List<StyleRule> get tooltip =>
-      NakiStyleRegistry.once('Tooltip', [Rules.nakiTooltipRules]);
+      NakiStyleRegistry.once('Tooltip', Rules.nakiTooltipRules);
 
   @css
   static List<StyleRule> get bottomSheet =>

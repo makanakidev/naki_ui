@@ -1,11 +1,24 @@
 part of 'index.dart';
 
 /// Default Naki 404 page.
+///
+/// Pass [action] to give visitors a way out, such as a link back home:
+///
+/// ```dart
+/// PageNotFound(
+///   errorTitle: '404',
+///   action: Link(to: '/', child: const NakiText('Back to home')),
+/// )
+/// ```
 class PageNotFound extends StatelessComponent {
   final String? errorTitle;
   final String? errorText;
 
-  const PageNotFound({super.key, this.errorText, this.errorTitle});
+  /// Shown below [errorText], centred: usually a button or link that
+  /// leads back into the app. Nothing is shown when `null`.
+  final Component? action;
+
+  const PageNotFound({super.key, this.errorText, this.errorTitle, this.action});
 
   @override
   Component build(BuildContext context) {
@@ -30,18 +43,15 @@ class PageNotFound extends StatelessComponent {
             style: TextStyle(
               fontSize: Dim.variable(
                 Tokens.current.fontSize2xl.name,
-                defaultValue: Tokens.current.fontSize2xl.value,
+                defaultValue: '20px',
               ),
               textAlign: TextAlign.center,
             ),
           ),
 
-          SizedBox.height(
-            Dim.variable(
-              Tokens.current.paddingLg.name,
-              defaultValue: Tokens.current.paddingLg.value,
-            ),
-          ),
+          const SizedBox.height(Dim.px(40)),
+
+          ?action,
         ],
       ),
     );

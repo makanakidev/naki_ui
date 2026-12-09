@@ -1462,7 +1462,12 @@ class Css {
 
   /// Default CSS styles map for Tooltip.
   static final nakiTooltipStyle = {
-    'wrapper': {'position': 'relative', 'display': 'block'},
+    'wrapper': {
+      'position': 'relative',
+      'display': 'block',
+      'width': 'fit-content',
+      'max-width': '100%',
+    },
 
     'content': {
       'position': 'absolute',
@@ -1476,6 +1481,7 @@ class Css {
       'opacity': '0',
       'display': 'none',
       'transition': 'opacity 0.15s ease, display 0.15s ease',
+      'transition-behavior': 'allow-discrete',
       'width': 'max-content',
       'max-width':
           'min(380px, calc(100dvw - 16px - $safeAreaLeft - $safeAreaRight))',
@@ -1487,7 +1493,12 @@ class Css {
 
   /// Default CSS styles map for Popover.
   static final nakiPopoverStyle = {
-    'wrapper': {'position': 'relative', 'display': 'block'},
+    'wrapper': {
+      'position': 'relative',
+      'display': 'block',
+      'width': 'fit-content',
+      'max-width': '100%',
+    },
 
     'show': {
       'opacity': '1',
@@ -1496,6 +1507,7 @@ class Css {
       'max-height': '100dvh',
       'padding': _var(Tokens.current.popoverPadding),
       'transition': 'opacity 0.15s ease-in-out, display 0.15s ease-in-out',
+      'transition-behavior': 'allow-discrete',
     },
 
     // what closing collapses waits for the fade,
@@ -1521,6 +1533,7 @@ class Css {
           'opacity 0.15s ease-in-out, display 0.15s ease-in-out, '
           'max-height 0s linear 0.15s, padding 0s linear 0.15s, '
           'transform 0s linear 0.15s',
+      'transition-behavior': 'allow-discrete',
     },
   };
 

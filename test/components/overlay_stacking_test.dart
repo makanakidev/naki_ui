@@ -35,6 +35,7 @@ void _injectRules() {
     ..textContent = [
       ...Rules.nakiDialogRules,
       ...Rules.nakiBottomSheetRules,
+      ...Rules.nakiCalendarRules,
     ].map((StyleRule r) => r.toCss()).join('\n');
   web.document.head!.append(style);
 }
@@ -106,6 +107,31 @@ void main() {
 
       expect(_z('naki-dialog'), greaterThan(_z('naki-bottomsheet')));
       expect(_onTop('.naki-dialog-content'), isTrue);
+    });
+
+    testClient('a time picker opened from a dialog shows above it', (
+      tester,
+    ) async {
+      late BuildContext shell;
+      late BuildContext dialog;
+      tester.pumpComponent(_shell((context) => shell = context));
+      await _settle(80);
+
+      unawaited(
+        showDialog<void>(
+          context: shell,
+          builder: (context) {
+            dialog = context;
+            return const NakiText('Dialog body');
+          },
+        ),
+      );
+      await _settle();
+      unawaited(showTimePicker(context: dialog));
+      await _settle();
+
+      expect(_z('.naki-calendar'), greaterThan(_z('naki-dialog')));
+      expect(_onTop('.naki-time-picker'), isTrue);
     });
 
     testClient('the order restarts once every overlay closes', (tester) async {

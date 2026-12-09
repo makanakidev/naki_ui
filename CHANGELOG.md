@@ -5,9 +5,17 @@
 - Added `NakiWrapElement`: like Jaspr's `Component.wrapElement`, it adds classes, styles, attributes and events to its child's element without rendering an element of its own, and it also keeps those of an enclosing wrapper. Use it in your own wrapper components so they nest with Naki UI's painting wrappers.
 - Added `NakiBadge`: a "Built with Naki UI" badge for an app's footer.
 - Added `Image.darkSrc`: an image source shown instead of `src` while the dark theme is active. Both images render and CSS hides the one that doesn't match the theme, so the server-rendered page shows the right one before hydration, with no swap, and theme changes need no rebuild. Both load lazily, so the hidden one isn't downloaded.
+- Added `PageNotFound.action`: a button or link shown below the text, so a 404 page can lead visitors back into the app.
 
 ### Fixed
 
+- Fixed `ExpansionPanelList` and `ExpansionTile` never showing a panel's body.
+- Fixed a `BottomNavigationBar` outside a `Scaffold` covering its surroundings.
+- Fixed `showTimePicker` opening behind the `Dialog` it was called from: it now joins the overlay stack like the date pickers, and animates out when closed.
+- Fixed `Popover` and `Tooltip` opening away from their child inside a stretching `Column`: their wrapper took the full width, so the content was centred on that instead of the child.
+- Fixed `Popover` and `Tooltip` appearing and vanishing at once instead of fading in and out. They now fade in as they open, and stay drawn, in place and at their size, until the fade out ends.
+- Fixed a `Table` with `TableBorder.borderRadius` losing its rounded corners inside a rounder parent such as a `Card`: the table now clips to its own radius.
+- Fixed a gap below `Image` inside its container: the image rendered as an inline `<img>`, which sits on the text baseline and leaves room for descenders, so a framed or clipped image stopped a few pixels short of the frame's edge. `Image` is now a block, as in Flutter. The rule has zero specificity, so a class on the image can still change its display.
 - Fixed a wrapper inside another wrapper dropping the outer one's classes and styles: `Opacity(child: Transform.rotate(child: Card(...)))` lost its opacity. `Opacity`, `Transform`, `RotatedBox`, `BackdropFilter`, `ColoredBox`, `ClipRect`, `ClipOval`, `Visibility`, `Padding` and `Margin` now keep the props of an enclosing wrapper.
 - Fixed tall `Dialog` content spilling past the dialog: the body now scrolls between a fixed title and fixed actions, as in Material 3.
 - Fixed overlays stacking by kind instead of by opening order: a `BottomSheet` or `Drawer` opened from a `Dialog` showed behind it. `Dialog`, `BottomSheet`, `Drawer` and the date and time picker dialogs now stack in the order they open, with the last one on top, as in Flutter. Snackbars stay above them all.
@@ -17,6 +25,7 @@
 
 ### Changed
 
+- A button with a text label is now 40px tall with 16px of padding beside the label, as Material 3's small button; it was as tall as its text with 8px of padding. A `padding` or `height` you pass still wins, and icon-only buttons keep their size.
 - `BottomSheet` and `showModalBottomSheet` now follow Material 3's heights and gestures:
   - The sheet opens at no more than half the screen, so its top content stays in reach.
   - Taller content expands the sheet to `maxHeight` when it is scrolled, when the handle is dragged up, or when the handle is selected.

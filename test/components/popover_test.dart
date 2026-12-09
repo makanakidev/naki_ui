@@ -1,6 +1,8 @@
 @TestOn('browser')
 library;
 
+import 'dart:js_interop';
+
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart' hide Element;
 import 'package:jaspr_test/client_test.dart';
@@ -59,8 +61,8 @@ void _tap(web.Element element) {
 }
 
 bool _hidden() =>
-    web.window.getComputedStyle(_node('.naki-popover-content')).visibility ==
-    'hidden';
+    web.window.getComputedStyle(_node('.naki-popover-content')).display ==
+    'none';
 
 bool _canFocus() => _node('.naki-popover-trigger').hasAttribute('canfocus');
 
@@ -84,6 +86,19 @@ class _OpenerState extends State<_Opener> {
       onClick: () => setState(() => _open = true),
       const [],
     ),
+  );
+}
+
+/// Whether [element] has an opacity transition running: one that starts from
+/// `@starting-style`, since an element shown from `display: none` has no
+/// earlier style to transition from. Unlike sampling the opacity, this doesn't
+/// depend on how fast the frames come.
+bool _fadingIn(web.Element element) {
+  web.window.getComputedStyle(element).opacity; // flush the style change
+  return element.getAnimations().toDart.any(
+    (animation) =>
+        animation.isA<web.CSSTransition>() &&
+        (animation as web.CSSTransition).transitionProperty == 'opacity',
   );
 }
 
@@ -405,5 +420,22 @@ void main() {
 
       expect(_canFocus(), isFalse);
     });
+  });
+
+  testClient('opening fades it in', (tester) async {
+    tester.pumpComponent(
+      const div(
+        styles: Styles(raw: {'position': 'fixed', 'top': '40px'}),
+        [_Opener()],
+      ),
+    );
+    await _settle();
+
+    final content = _node('.naki-popover-content');
+    _click(_node('#opener'));
+    await Future<void>.delayed(Duration.zero); // let the click rebuild it
+
+    expect(_hidden(), isFalse);
+    expect(_fadingIn(content), isTrue);
   });
 }

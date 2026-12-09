@@ -1,6 +1,8 @@
 @TestOn('browser')
 library;
 
+import 'dart:js_interop';
+
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart' hide Element;
 import 'package:jaspr_test/client_test.dart';
@@ -13,8 +15,9 @@ import 'package:universal_web/web.dart' as web;
 Future<void> _settle() =>
     Future<void>.delayed(const Duration(milliseconds: 80));
 
-const _targetBox = div(
-  styles: Styles(raw: {'width': '60px', 'height': '30px'}),
+// focusable, since a dispatched mouseenter never makes :hover match
+const _targetBox = button(
+  styles: Styles(raw: {'width': '60px', 'height': '30px', 'padding': '0'}),
   [],
 );
 
@@ -40,11 +43,11 @@ web.HTMLElement get _tip =>
 web.DOMRect get _target =>
     web.document.querySelector('.naki-tooltip')!.getBoundingClientRect();
 
-/// Hovers the target, as the browser would.
-Future<void> _hover() async {
-  web.document
-      .querySelector('.naki-tooltip-target')!
-      .dispatchEvent(web.MouseEvent('mouseenter'));
+/// Focuses the target, which shows the tooltip as a hover would.
+Future<void> _show() async {
+  (web.document.querySelector('.naki-tooltip-target button')!
+          as web.HTMLElement)
+      .focus();
   await _settle();
 }
 
@@ -52,12 +55,29 @@ String _var(String name) => _tip.style.getPropertyValue(name);
 
 double _px(String name) => double.parse(_var(name).replaceAll('px', ''));
 
+/// Whether [element] has an opacity transition running: one that starts from
+/// `@starting-style`, since an element shown from `display: none` has no
+/// earlier style to transition from. Unlike sampling the opacity, this doesn't
+/// depend on how fast the frames come.
+bool _fadingIn(web.Element element) {
+  web.window.getComputedStyle(element).opacity; // flush the style change
+  return element.getAnimations().toDart.any(
+    (animation) =>
+        animation.isA<web.CSSTransition>() &&
+        (animation as web.CSSTransition).transitionProperty == 'opacity',
+  );
+}
+
 void main() {
   final styles = web.document.createElement('style');
 
   setUpAll(() {
-    // tests don't get the rules a server render would inline
-    styles.textContent = Rules.nakiTooltipRules.toCss();
+    // tests don't get the rules a server render would inline; the foundation
+    // rules reset the browser's popover border on the lifted tip
+    styles.textContent = [
+      ...Rules.nakiFoundationRules,
+      ...Rules.nakiTooltipRules,
+    ].map((StyleRule rule) => rule.toCss()).join('\n');
     web.document.head!.append(styles);
   });
 
@@ -68,10 +88,16 @@ void main() {
       _pinned(offset: const {'top': '200px', 'left': '200px'}),
     );
     await _settle();
-    await _hover();
+    await _show();
 
     expect(_tip.getBoundingClientRect().bottom, closeTo(_target.top - 8, 1));
-    expect(_tip.style.getPropertyValue('translate'), isEmpty);
+    // centred on the target, with the arrow left where it is drawn
+    final tip = _tip.getBoundingClientRect();
+    expect(
+      (tip.left + tip.right) / 2,
+      closeTo((_target.left + _target.right) / 2, 1),
+    );
+    expect(_var(kTooltipArrowXVar), isEmpty);
   });
 
   testClient('flips below a target at the top edge and turns its arrow', (
@@ -81,7 +107,7 @@ void main() {
       _pinned(offset: const {'top': '10px', 'left': '200px'}),
     );
     await _settle();
-    await _hover();
+    await _show();
 
     expect(_tip.getBoundingClientRect().top, closeTo(_target.bottom + 8, 1));
     expect(_var(kTooltipArrowRotateVar), '180deg');
@@ -99,7 +125,7 @@ void main() {
       ),
     );
     await _settle();
-    await _hover();
+    await _show();
 
     expect(_tip.getBoundingClientRect().left, closeTo(_target.right + 8, 1));
 
@@ -114,7 +140,7 @@ void main() {
       _pinned(offset: const {'top': '200px', 'left': '10px'}),
     );
     await _settle();
-    await _hover();
+    await _show();
 
     final tip = _tip.getBoundingClientRect();
 
@@ -125,5 +151,18 @@ void main() {
     final targetCenter = (_target.left + _target.right) / 2;
 
     expect(tipCenter + _px(kTooltipArrowXVar), closeTo(targetCenter, 1));
+  });
+
+  testClient('fades in as it shows', (tester) async {
+    tester.pumpComponent(
+      _pinned(offset: const {'top': '200px', 'left': '200px'}),
+    );
+    await _settle();
+
+    (web.document.querySelector('.naki-tooltip-target button')!
+            as web.HTMLElement)
+        .focus();
+
+    expect(_fadingIn(_tip), isTrue);
   });
 }

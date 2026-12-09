@@ -41,6 +41,7 @@ class _NakiTimePickerDialogState extends State<NakiTimePickerDialog>
   @override
   void initState() {
     super.initState();
+    syncVisibility(true, rebuild: false);
     _selectedTime = _initialDuration;
   }
 
@@ -57,6 +58,8 @@ class _NakiTimePickerDialogState extends State<NakiTimePickerDialog>
 
   @override
   Component build(BuildContext context) {
+    if (!isVisible) return const SizedBox();
+
     final barrierStyle = {
       ...stackStyles,
       Tokens.current.barrierBlur.name: '0',

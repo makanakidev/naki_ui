@@ -82,6 +82,30 @@ class PropertyStyleRule implements StyleRule {
   }
 }
 
+/// A `@starting-style` block: the styles a [selector] match starts from when
+/// it is first drawn, such as from `display: none`, so its transitions run as
+/// it appears. Jaspr has no such rule, and this one can't be nested in a
+/// `css()` rule: give it the full selector.
+///
+/// Inside the block, rules cascade as usual, so the selector must be at least
+/// as specific as the one it starts.
+class StartingStyleRule implements StyleRule {
+  /// Creates a `@starting-style` block giving [selector] its [styles].
+  const StartingStyleRule(this.selector, this.styles);
+
+  /// The elements that start from [styles].
+  final String selector;
+
+  /// The styles they start from.
+  final Map<String, String> styles;
+
+  @override
+  String toCss([String indent = '']) =>
+      '$indent@starting-style {\n'
+      '${css(selector).styles(raw: styles).toCss('$indent  ')}\n'
+      '$indent}';
+}
+
 /// A component utility for rendering a list of [StyleRule] objects
 /// into a `<style>` element.
 class StyleRules extends StatelessComponent {

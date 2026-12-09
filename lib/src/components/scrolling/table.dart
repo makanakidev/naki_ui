@@ -313,6 +313,7 @@ class Table extends StatelessComponent with NakiStatelessMixin {
       key: key,
       id: _id,
       tag: 'naki-table',
+      styles: Styles(raw: border?.borderRadius?.props),
       children: [
         span(id: '$_id-wrapper', [
           table(

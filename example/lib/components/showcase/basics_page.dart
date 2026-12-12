@@ -6,7 +6,7 @@ import 'package:naki_ui/theme.dart';
 
 import 'showcase.dart';
 
-/// Button, RichText, Icon, Spinner and Banner.
+/// Button, RichText, Icon, Spinner, Banner and CodeBlock.
 class BasicsPage extends StatefulComponent {
   const BasicsPage({super.key});
 
@@ -40,9 +40,7 @@ class _BasicsPageState extends State<BasicsPage> {
                   Button.filled(
                     context.primaryColor,
                     foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: Dim.px(10),
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: Dim.px(12)),
                     child: const NakiText('Filled'),
                   ),
                   Button.outlined(
@@ -50,9 +48,7 @@ class _BasicsPageState extends State<BasicsPage> {
                       color: context.primaryColor,
                       width: const Dim.px(2),
                     ),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: Dim.px(12),
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: Dim.px(12)),
                     backgroundColor: Colors.transparent,
                     foregroundColor: context.primaryColor,
                     child: const NakiText('Outlined'),
@@ -60,16 +56,12 @@ class _BasicsPageState extends State<BasicsPage> {
                   Button.text(
                     'Text',
                     foregroundColor: context.primaryColor,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: Dim.px(12),
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: Dim.px(12)),
                     backgroundColor: Colors.transparent,
                   ),
                   Button.iconText(
                     icon: MaterialIcons.icon_round_add,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: Dim.px(12),
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: Dim.px(12)),
                     text: 'With icon',
                     iconSize: 18,
                     iconPosition: Position.left,
@@ -144,6 +136,84 @@ class _BasicsPageState extends State<BasicsPage> {
               ),
             ),
             Demo(
+              name: 'CodeBlock — tabs and copying',
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.normal,
+                mainAxisSize: MainAxisSize.min,
+                spacing: 12,
+                children: [
+                  const NakiText(
+                    'Switch files, then copy the active snippet. Use the arrow keys, '
+                    'Home, and End while a tab is focused. This block follows the app '
+                    'theme.',
+                  ),
+                  _codeBlockDemo(),
+                ],
+              ),
+            ),
+            Demo(
+              name: 'CodeBlock — highlighted lines',
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.normal,
+                mainAxisSize: MainAxisSize.min,
+                spacing: 12,
+                children: [
+                  const NakiText(
+                    'Lines 2–3 and 6 are highlighted. Copying includes only the source, '
+                    'without line numbers.',
+                  ),
+                  CodeBlock.single(
+                    label: 'greeting.dart',
+                    content: _codeBlockDart,
+                    highlightLines: const ['2-3', '6'],
+                    showLineNumbers: true,
+                    allowCopy: true,
+                  ),
+                ],
+              ),
+            ),
+            Demo(
+              name: 'CodeBlock — light and dark themes',
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.normal,
+                mainAxisSize: MainAxisSize.min,
+                spacing: 12,
+                children: [
+                  const NakiText(
+                    'These local themes stay light and dark regardless of the app theme. '
+                    'Long lines scroll inside each block.',
+                  ),
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: [
+                      for (final mode in [ThemeMode.light, ThemeMode.dark])
+                        Container(
+                          width: const Dim.px(220),
+                          constraints: const SizeConstraints(
+                            maxWidth: Dim.percent(100),
+                          ),
+                          child: NakiThemeProvider(
+                            mode: mode,
+                            builder: (_) => Column(
+                              crossAxisAlignment: CrossAxisAlignment.normal,
+                              mainAxisSize: MainAxisSize.min,
+                              spacing: 8,
+                              children: [
+                                NakiText(
+                                  mode == ThemeMode.light ? 'Light' : 'Dark',
+                                ),
+                                _codeBlockDemo(),
+                              ],
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            Demo(
               name: 'Banner',
               child: _showBanner
                   ? Banner(
@@ -166,3 +236,42 @@ class _BasicsPageState extends State<BasicsPage> {
     );
   }
 }
+
+/// Shared source for comparing palettes, line alignment, and clipboard output.
+const _codeBlockDart = r'''String greet(String name) {
+  final message = 'Hello, $name!';
+  return message;
+}
+
+void main() {
+  print(greet('Naki UI'));
+}
+''';
+
+/// Builds the same tabbed example for the app theme and local theme previews.
+CodeBlock _codeBlockDemo() => CodeBlock(
+  showLineNumbers: true,
+  allowCopy: true,
+  tabs: const [
+    CodeTab(
+      label: 'main.dart',
+      content: _codeBlockDart,
+      highlightLines: ['2-3'],
+    ),
+    CodeTab(
+      label: 'settings.json',
+      content: '''{
+  "name": "Naki UI",
+  "features": ["tabs", "line highlighting", "clipboard copying", "local light and dark themes"]
+}
+''',
+      highlightLines: ['3'],
+    ),
+    CodeTab(
+      label: 'Read me',
+      content:
+          'Plain text stays readable without a language.\n'
+          'Copy a different tab to check the clipboard content.',
+    ),
+  ],
+);

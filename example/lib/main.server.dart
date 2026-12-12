@@ -13,11 +13,11 @@ void main() {
   Jaspr.initializeApp(options: defaultServerOptions);
 
   runApp(
-    // Wrap your application root component with Document and pass the base path for
-    // SEO and sub-path support.
+    // Wrap your application root component with Document and
+    // pass the base path for SEO and sub-path support
     const Document(
       base: basePath,
-      lang: null,
+      lang: null, // set to null in favor of NakiApp props
       charset: null,
       viewport: null,
       body: TodoApp(base: basePath),

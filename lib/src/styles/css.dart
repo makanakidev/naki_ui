@@ -1953,4 +1953,134 @@ class Css {
 
     'body-inner': {'padding': '5px 16px 16px 16px', 'box-sizing': 'border-box'},
   };
+
+  /// Default CSS styles map for CodeBlock component.
+  static final nakiCodeBlockStyle = {
+    'wrapper': {
+      'background-color': _var(Tokens.current.codeBlockBgColor),
+      'color': _var(Tokens.current.baseTextColor),
+      'border-radius': _var(Tokens.current.codeBlockBorderRadius),
+      'display': 'block',
+      'min-width': '0',
+      'max-width': '100%',
+      'box-sizing': 'border-box',
+      'overflow': 'auto',
+    },
+
+    'tabs': {
+      'display': 'flex',
+      'gap': '4px',
+      'overflow-x': 'auto',
+      'min-width': '0',
+      'flex': '1',
+    },
+
+    'label': {
+      'overflow': 'hidden',
+      'text-overflow': 'ellipsis',
+      'white-space': 'nowrap',
+    },
+
+    'tab-group': {
+      'display': 'flex',
+      'align-items': 'center',
+      'justify-content': 'space-between',
+      'gap': '8px',
+      'background-color': _var(Tokens.current.codeBlockTabGroupBackgroundColor),
+      'border-top-left-radius': _var(Tokens.current.codeBlockTabGroupTopRadius),
+      'border-top-right-radius': _var(
+        Tokens.current.codeBlockTabGroupTopRadius,
+      ),
+      'padding': '6px 12px',
+    },
+
+    'tab': {
+      'border': '0',
+      'font': 'inherit',
+      'color': 'inherit',
+      'flex-shrink': '0',
+      'padding': '6px 12px',
+      'border-radius': '6px',
+      'background-color': 'transparent',
+      'cursor': 'pointer',
+      '-webkit-user-select': 'none',
+      'user-select': 'none',
+      'white-space': 'nowrap',
+    },
+
+    'selected-tab': {
+      'background-color': _var(
+        Tokens.current.codeBlockSelectedTabBackgroundColor,
+      ),
+      'color': _var(Tokens.current.codeBlockSelectedTabForegroundColor),
+      'font-weight': '600',
+    },
+
+    'scroll-wrapper': {
+      'overflow': 'auto',
+      'font-size': '14px',
+      'line-height': '1.5',
+    },
+
+    'content-wrapper': {
+      'position': 'relative',
+      'display': 'flex',
+      'min-width': '100%',
+      'width': 'max-content',
+      'padding': '16px 0',
+    },
+
+    'highlight-wrapper': {
+      'position': 'absolute',
+      'top': '16px',
+      'left': '0',
+      'right': '0',
+      'pointer-events': 'none',
+    },
+
+    'line': {
+      'display': 'block',
+      'box-sizing': 'border-box',
+      'height': '1.5em',
+      'width': '100%',
+    },
+
+    'highlighted-line': {
+      'background-color': _var(
+        Tokens.current.codeBlockHighlightedLineBackgroundColor,
+      ),
+      'border-left':
+          '3px solid ${_var(Tokens.current.codeBlockHighlightedLineBorderColor)}',
+    },
+
+    'line-num': {
+      'position': 'relative',
+      'padding': '0 16px',
+      'z-index': '1',
+      'display': 'flex',
+      'flex-direction': 'column',
+      'text-align': 'right',
+      'color': 'inherit',
+      'opacity': '0.7',
+      '-webkit-user-select': 'none',
+      'user-select': 'none',
+    },
+
+    'pre': {
+      'font': 'inherit',
+      'position': 'relative',
+      'flex-grow': '1',
+      'z-index': '1',
+      'margin': '0',
+      'padding': '0 16px',
+    },
+
+    'code': {
+      'font': 'inherit',
+      'white-space': 'pre',
+      'display': 'block',
+      'padding': '0',
+      'background-color': 'transparent',
+    },
+  };
 }

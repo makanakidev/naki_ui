@@ -30,6 +30,13 @@ final componentStyleCases = <ComponentStyleCase>[
     () => const OverlayHost(child: div([])),
   ),
   ComponentStyleCase(
+    'CodeBlock',
+    '.naki-codeblock',
+    () => CodeBlock(
+      tabs: const [CodeTab(content: 'void main() {}', label: 'main.dart')],
+    ),
+  ),
+  ComponentStyleCase(
     'Date picker dialog',
     '.naki-calendar',
     () => NakiDatePickerDialog(

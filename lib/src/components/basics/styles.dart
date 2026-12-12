@@ -36,4 +36,7 @@ abstract final class BasicsStyles {
 
   /// Runtime rules registered by mounted Column components.
   static List<StyleRule> get column => [Rules.nakiColumnRules];
+
+  /// Runtime rules for mounted code block components.
+  static List<StyleRule> get codeBlock => [Rules.nakiCodeBlockRules];
 }

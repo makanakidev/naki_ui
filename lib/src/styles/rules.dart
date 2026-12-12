@@ -2997,6 +2997,69 @@ class Rules {
     ]),
   ];
 
+  /// CodeBlock rules
+  static final nakiCodeBlockRules = css('naki-codeblock', [
+    css('.naki-codeblock__tabs').styles(raw: Css.nakiCodeBlockStyle['tabs']),
+
+    css('.naki-codeblock__label').styles(raw: Css.nakiCodeBlockStyle['label']),
+
+    css(
+      '.naki-codeblock__tab:focus-visible, .naki-codeblock__scroll:focus-visible',
+    ).styles(raw: Css.nakiFocusBorderStyle),
+
+    // wrapper
+    css('&').styles(raw: Css.nakiCodeBlockStyle['wrapper']),
+
+    // tab group
+    css(
+      '.naki-codeblock__tab-group',
+    ).styles(raw: Css.nakiCodeBlockStyle['tab-group']),
+
+    // tab
+    css('.naki-codeblock__tab', [
+      css('&').styles(raw: Css.nakiCodeBlockStyle['tab']),
+
+      css(
+        '&[data-selected]',
+      ).styles(raw: Css.nakiCodeBlockStyle['selected-tab']),
+    ]),
+
+    // scroll wrapper
+    css(
+      '.naki-codeblock__scroll',
+    ).styles(raw: Css.nakiCodeBlockStyle['scroll-wrapper']),
+
+    // full content width wrapper
+    css(
+      '.naki-codeblock__container',
+    ).styles(raw: Css.nakiCodeBlockStyle['content-wrapper']),
+
+    // line highlight wrapper
+    css(
+      '.naki-codeblock__highlight',
+    ).styles(raw: Css.nakiCodeBlockStyle['highlight-wrapper']),
+
+    // line
+    css('.naki-codeblock__line', [
+      css('&').styles(raw: Css.nakiCodeBlockStyle['line']),
+
+      css(
+        '&[data-highlighted]',
+      ).styles(raw: Css.nakiCodeBlockStyle['highlighted-line']),
+    ]),
+
+    // line number gutter
+    css(
+      '.naki-codeblock__line-num',
+    ).styles(raw: Css.nakiCodeBlockStyle['line-num']),
+
+    // pre
+    css('pre').styles(raw: Css.nakiCodeBlockStyle['pre']),
+
+    // code
+    css('code').styles(raw: Css.nakiCodeBlockStyle['code']),
+  ]);
+
   /// Registers painting wrapper variables as non-inherited, so a
   /// wrapper that leaves one unset never picks up an ancestor's value.
   static List<StyleRule> _localVars(List<String> names) => [

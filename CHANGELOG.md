@@ -6,8 +6,11 @@
 - Added `NakiBadge`: a "Built with Naki UI" badge for an app's footer.
 - Added `Image.darkSrc`: an image source shown instead of `src` while the dark theme is active. Both images render and CSS hides the one that doesn't match the theme, so the server-rendered page shows the right one before hydration, with no swap, and theme changes need no rebuild. Both load lazily, so the hidden one isn't downloaded.
 - Added `PageNotFound.action`: a button or link shown below the text, so a 404 page can lead visitors back into the app.
+- Added `CodeBlock` for showing code: one or more tabs, syntax highlighting, optional line numbers, highlighted lines (`highlightLines: ['4-8', '12']`), a copy button and a `maxHeight` after which the code scrolls. `CodeBlock.single` shows one snippet. The language comes from the tab label's file extension (`main.dart`) or from `CodeTab.language`, a `CodeLanguage`. Highlighting uses a copy of highlight.js bundled with the package, with GitHub light and dark colors that follow the theme, so no CDN is needed and the files load from your app's base path. Tabs follow the ARIA tabs pattern, with arrow, Home and End keys.
+- Added `CodeBlockScheme` (`ComponentScheme.codeBlock`) and theme values for the code block's background, radius, tab colors and highlighted lines.
 - Added `StyleScope`: wrap a custom component in it to add that component's CSS rules to the page while it is shown, without rendering an element of its own. Scopes with the same `id` share one copy of their rules.
 - Added `Button.events` for extra event handlers on a button. Its `onClick` runs when `onTap` is null, after the same form validation; `onTap` still wins when both are set. Use `onTap` for async actions with `showLoadingIndicator`.
+- Added `context.brightness`, the brightness of the active theme.
 
 ### Fixed
 

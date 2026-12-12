@@ -8,3 +8,4 @@ part 'layout_enums.dart';
 part 'overlay_enums.dart';
 part 'scrolling_enums.dart';
 part 'theme_enums.dart';
+part 'code_language_enums.dart';

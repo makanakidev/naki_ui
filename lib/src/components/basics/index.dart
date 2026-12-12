@@ -1,9 +1,19 @@
 import 'dart:async';
 
-import 'package:jaspr/dom.dart' hide Orientation, Position;
-import 'package:jaspr/jaspr.dart';
+import 'package:jaspr/dom.dart' hide Orientation, Padding, Position;
+import 'package:jaspr/jaspr.dart' hide Element;
 import 'package:jaspr_icons_pack/jaspr_icons_pack.dart';
-import 'package:universal_web/web.dart' show Event, KeyboardEvent;
+import 'package:universal_web/js_interop.dart';
+import 'package:universal_web/web.dart'
+    show
+        Element,
+        Event,
+        EventStreamProviders,
+        HTMLElement,
+        HTMLScriptElement,
+        KeyboardEvent,
+        document,
+        window;
 
 import '../../framework/framework/index.dart';
 import '../../framework/inherited/index.dart';
@@ -21,6 +31,7 @@ import '../../utilities/storage.dart';
 
 import '../inputs/index.dart' show FormBuilder;
 import '../layout/index.dart' show Container, NakiFragment;
+import '../overlays/index.dart' show Snackbar, closeSnackbar, showSnackbar;
 import '../scrolling/index.dart' show ScrollBarWrapper;
 
 import '../style_scope.dart';
@@ -39,3 +50,5 @@ part 'row.dart';
 part 'spinner.dart';
 part 'text.dart';
 part 'text_span.dart';
+part 'code_block/code_block.dart';
+part 'code_block/code_tab.dart';

@@ -342,4 +342,30 @@ class _DarkModeTokens extends Tokens {
   /// BottomSheet drag handle color (dark: `rgba(148, 163, 184, 0.4)`).
   @override
   String get bottomSheetHandleColorValue => 'rgba(148, 163, 184, 0.4)';
+
+  // CodeBlock Component Overrides
+
+  /// CodeBlock background color (dark `#282c34`).
+  @override
+  String get codeBlockBgColorValue => '#282c34';
+
+  /// CodeBlock tab group background color (dark `#21252b`).
+  @override
+  String get codeBlockTabGroupBgColorValue => '#21252b';
+
+  /// CodeBlock selected tab background color (dark `#fafafa`).
+  @override
+  String get codeBlockSelectedTabBgColorValue => '#fafafa';
+
+  /// CodeBlock selected tab text color (dark: `#24292e`).
+  @override
+  String get codeBlockSelectedTabFgColorValue => '#24292e';
+
+  /// CodeBlock translucent highlighted line background color.
+  @override
+  String get codeBlockHighlightedLineBgColorValue => 'rgba(88,166,255,0.15)';
+
+  /// CodeBlock highlighted line border color (dark `#64748b`).
+  @override
+  String get codeBlockHighlightedLineBorderColorValue => '#64748b';
 }

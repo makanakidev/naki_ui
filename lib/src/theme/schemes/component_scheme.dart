@@ -245,6 +245,9 @@ class ComponentScheme {
   /// Calendar picker sizes.
   final CalendarScheme? calendar;
 
+  /// Code block colors and styles.
+  final CodeBlockScheme? codeBlock;
+
   const ComponentScheme({
     this.textMaxLines,
     this.inputHeight,
@@ -325,6 +328,7 @@ class ComponentScheme {
     this.disabledOpacity,
     this.buttonHoverBgColor,
     this.calendar,
+    this.codeBlock,
   });
 
   ComponentScheme copyWith({
@@ -407,6 +411,7 @@ class ComponentScheme {
     Dim? spinnerGlassBlur,
     double? disabledOpacity,
     CalendarScheme? calendar,
+    CodeBlockScheme? codeBlock,
   }) => ComponentScheme(
     textMaxLines: textMaxLines ?? this.textMaxLines,
     inputHeight: inputHeight ?? this.inputHeight,
@@ -504,6 +509,7 @@ class ComponentScheme {
     spinnerGlassBlur: spinnerGlassBlur ?? this.spinnerGlassBlur,
     disabledOpacity: disabledOpacity ?? this.disabledOpacity,
     calendar: calendar ?? this.calendar,
+    codeBlock: codeBlock ?? this.codeBlock,
   );
 
   @override
@@ -589,7 +595,8 @@ class ComponentScheme {
         other.appbarGlassBlur == appbarGlassBlur &&
         other.spinnerGlassBlur == spinnerGlassBlur &&
         other.disabledOpacity == disabledOpacity &&
-        other.calendar == calendar;
+        other.calendar == calendar &&
+        other.codeBlock == codeBlock;
   }
 
   @override
@@ -673,5 +680,6 @@ class ComponentScheme {
     spinnerGlassBlur,
     disabledOpacity,
     calendar,
+    codeBlock,
   ]);
 }

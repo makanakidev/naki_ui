@@ -1153,6 +1153,88 @@ abstract class Tokens {
       const Token(value: '0px', name: '--naki-bottom-navbar-inset');
 
   // ===========================================================================
+  // CodeBlock Tokens
+  // ===========================================================================
+
+  /// Default value for [codeBlockBgColor].
+  String get codeBlockBgColorValue => '#fafafa';
+
+  /// CodeBlock background color (default: `#fafafa`,
+  /// CSS variable: `--naki-codeblock-bg-color`).
+  Token get codeBlockBgColor =>
+      Token(value: codeBlockBgColorValue, name: '--naki-codeblock-bg-color');
+
+  /// Default value for [codeBlockBorderRadius].
+  String get codeBlockBorderRadiusValue => '8px';
+
+  /// CodeBlock border radius (default: `8px`,
+  /// CSS variable: `--naki-codeblock-border-radius`).
+  Token get codeBlockBorderRadius => Token(
+    value: codeBlockBorderRadiusValue,
+    name: '--naki-codeblock-border-radius',
+  );
+
+  /// Default value for [codeBlockTabGroupBackgroundColor].
+  String get codeBlockTabGroupBgColorValue => '#eaecef';
+
+  /// CodeBlock tab group background color (default: `#eaecef`,
+  /// CSS variable: `--naki-codeblock-tab-group-bg-color`).
+  Token get codeBlockTabGroupBackgroundColor => Token(
+    value: codeBlockTabGroupBgColorValue,
+    name: '--naki-codeblock-tab-group-bg-color',
+  );
+
+  /// Default value for [codeBlockTabGroupTopRadius].
+  String get codeBlockTabGroupTopRadiusValue => '8px';
+
+  /// CodeBlock tab group top-left and top-right border radius (default: `8px`,
+  /// CSS variable: `--naki-codeblock-tab-group-top-radius`).
+  Token get codeBlockTabGroupTopRadius => Token(
+    value: codeBlockTabGroupTopRadiusValue,
+    name: '--naki-codeblock-tab-group-top-radius',
+  );
+
+  /// Default value for [codeBlockSelectedTabBackgroundColor].
+  String get codeBlockSelectedTabBgColorValue => '#282c34';
+
+  /// CodeBlock selected tab background color (default: `#282c34`,
+  /// CSS variable: `--naki-codeblock-selected-tab-bg-color`).
+  Token get codeBlockSelectedTabBackgroundColor => Token(
+    value: codeBlockSelectedTabBgColorValue,
+    name: '--naki-codeblock-selected-tab-bg-color',
+  );
+
+  /// Default value for [codeBlockSelectedTabForegroundColor].
+  String get codeBlockSelectedTabFgColorValue => '#ffffff';
+
+  /// CodeBlock selected tab text color (default: `#ffffff`,
+  /// CSS variable: `--naki-codeblock-selected-tab-fg-color`).
+  Token get codeBlockSelectedTabForegroundColor => Token(
+    value: codeBlockSelectedTabFgColorValue,
+    name: '--naki-codeblock-selected-tab-fg-color',
+  );
+
+  /// Default value for [codeBlockHighlightedLineBackgroundColor].
+  String get codeBlockHighlightedLineBgColorValue => 'rgba(9,105,218,0.10)';
+
+  /// CodeBlock highlighted line background color (default: `rgba(9,105,218,0.10)`,
+  /// CSS variable: `--naki-codeblock-highlighted-line-bg-color`).
+  Token get codeBlockHighlightedLineBackgroundColor => Token(
+    value: codeBlockHighlightedLineBgColorValue,
+    name: '--naki-codeblock-highlighted-line-bg-color',
+  );
+
+  /// Default value for [codeBlockHighlightedLineBorderColor].
+  String get codeBlockHighlightedLineBorderColorValue => '#61afef';
+
+  /// CodeBlock highlighted line left border color (default: `#61afef`,
+  /// CSS variable: `--naki-codeblock-highlighted-line-border-color`).
+  Token get codeBlockHighlightedLineBorderColor => Token(
+    value: codeBlockHighlightedLineBorderColorValue,
+    name: '--naki-codeblock-highlighted-line-border-color',
+  );
+
+  // ===========================================================================
   // Scrolling Component Tokens
   // ===========================================================================
 
@@ -1898,6 +1980,21 @@ abstract class Tokens {
     calendarGap.name: calendarGap.value,
     calendarShiftX.name: calendarShiftX.value,
     calendarMaxHeight.name: calendarMaxHeight.value,
+
+    // CodeBlock tokens
+    codeBlockBgColor.name: codeBlockBgColor.value,
+    codeBlockBorderRadius.name: codeBlockBorderRadius.value,
+    codeBlockTabGroupBackgroundColor.name:
+        codeBlockTabGroupBackgroundColor.value,
+    codeBlockTabGroupTopRadius.name: codeBlockTabGroupTopRadius.value,
+    codeBlockSelectedTabBackgroundColor.name:
+        codeBlockSelectedTabBackgroundColor.value,
+    codeBlockSelectedTabForegroundColor.name:
+        codeBlockSelectedTabForegroundColor.value,
+    codeBlockHighlightedLineBackgroundColor.name:
+        codeBlockHighlightedLineBackgroundColor.value,
+    codeBlockHighlightedLineBorderColor.name:
+        codeBlockHighlightedLineBorderColor.value,
 
     // Custom styles
     ...?customVariables,

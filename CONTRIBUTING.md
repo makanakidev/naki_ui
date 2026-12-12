@@ -70,6 +70,28 @@ dart analyze
 jaspr build
 ```
 
+### CodeBlock deployment regression
+
+This integration suite serves the built example under `/codeblock-check/` and
+opens Chrome at the app root and nested URLs, including a trailing-slash route.
+It checks actual CSS and highlighter requests, content types, light/dark
+colors, hydration,
+stylesheet deduplication, and strict 404 handling for missing assets.
+
+Run from the repository root:
+
+```shell
+(cd example && jaspr build --dart-define=BASE_PATH=/codeblock-check/)
+dart test integration_test/code_block_deployment_test.dart
+```
+
+The suite uses installed Google Chrome. Set `CHROME_EXECUTABLE` if Chrome is not
+at the default macOS path or available as `google-chrome` on Linux. It runs in
+the example-build CI job; it is separate from the default `test/` suites because
+it requires a fresh deployment build. The CSS, bundled highlight.js library,
+and application JavaScript are served directly from the build output, with no
+external highlighting CDN or mock highlighter.
+
 ## Coding Conventions
 
 Rules are enforced via `analysis_options.yaml` (`lints` + `jaspr_lints`):

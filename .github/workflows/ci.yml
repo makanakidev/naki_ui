@@ -70,4 +70,10 @@ jobs:
         working-directory: example
         run: |
           dart pub global activate jaspr_cli
-          jaspr build
+          jaspr build --dart-define=BASE_PATH=/codeblock-check/
+
+      - name: Install regression test dependencies
+        run: dart pub get
+
+      - name: Verify CodeBlock asset deployment paths
+        run: dart test integration_test/code_block_deployment_test.dart

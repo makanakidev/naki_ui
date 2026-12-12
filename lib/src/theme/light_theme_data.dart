@@ -1040,6 +1040,76 @@ class LightThemeData extends _LightModeTokens {
       : super.calendarCompactStepperFontSize;
 
   @override
+  Token get codeBlockBgColor => component?.codeBlock?.backgroundColor != null
+      ? Token(
+          value: component!.codeBlock!.backgroundColor!.value,
+          name: super.codeBlockBgColor.name,
+        )
+      : super.codeBlockBgColor;
+
+  @override
+  Token get codeBlockBorderRadius => component?.codeBlock?.borderRadius != null
+      ? Token(
+          value: component!.codeBlock!.borderRadius!.value,
+          name: super.codeBlockBorderRadius.name,
+        )
+      : super.codeBlockBorderRadius;
+
+  @override
+  Token get codeBlockTabGroupBackgroundColor =>
+      component?.codeBlock?.tabGroupBackgroundColor != null
+      ? Token(
+          value: component!.codeBlock!.tabGroupBackgroundColor!.value,
+          name: super.codeBlockTabGroupBackgroundColor.name,
+        )
+      : super.codeBlockTabGroupBackgroundColor;
+
+  @override
+  Token get codeBlockTabGroupTopRadius =>
+      component?.codeBlock?.tabGroupTopRadius != null
+      ? Token(
+          value: component!.codeBlock!.tabGroupTopRadius!.cssText,
+          name: super.codeBlockTabGroupTopRadius.name,
+        )
+      : super.codeBlockTabGroupTopRadius;
+
+  @override
+  Token get codeBlockSelectedTabForegroundColor =>
+      component?.codeBlock?.selectedTabForegroundColor != null
+      ? Token(
+          value: component!.codeBlock!.selectedTabForegroundColor!.value,
+          name: super.codeBlockSelectedTabForegroundColor.name,
+        )
+      : super.codeBlockSelectedTabForegroundColor;
+
+  @override
+  Token get codeBlockSelectedTabBackgroundColor =>
+      component?.codeBlock?.selectedTabBackgroundColor != null
+      ? Token(
+          value: component!.codeBlock!.selectedTabBackgroundColor!.value,
+          name: super.codeBlockSelectedTabBackgroundColor.name,
+        )
+      : super.codeBlockSelectedTabBackgroundColor;
+
+  @override
+  Token get codeBlockHighlightedLineBackgroundColor =>
+      component?.codeBlock?.highlightedLineBackgroundColor != null
+      ? Token(
+          value: component!.codeBlock!.highlightedLineBackgroundColor!.value,
+          name: super.codeBlockHighlightedLineBackgroundColor.name,
+        )
+      : super.codeBlockHighlightedLineBackgroundColor;
+
+  @override
+  Token get codeBlockHighlightedLineBorderColor =>
+      component?.codeBlock?.highlightedLineBorderColor != null
+      ? Token(
+          value: component!.codeBlock!.highlightedLineBorderColor!.value,
+          name: super.codeBlockHighlightedLineBorderColor.name,
+        )
+      : super.codeBlockHighlightedLineBorderColor;
+
+  @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is LightThemeData &&

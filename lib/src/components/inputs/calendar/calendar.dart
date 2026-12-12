@@ -665,12 +665,40 @@ class _CalendarState extends State<Calendar>
     };
   }
 
-  /// Updates displayed value and optionally closes the calendar
+  /// Commits an empty date selection without dismissing the picker.
+  ///
+  /// Rebuilding clears both native range inputs. Refresh the trigger as well,
+  /// since its text is cached separately from the selected dates.
+  void _clearDates() {
+    if (component.disable || component.readOnly) return;
+
+    setState(() {
+      _committedDates = [];
+      _selectedDates = [];
+      _visibleDate = DateTime.now();
+      _updateTriggerText();
+    });
+
+    _updateValue();
+    _showError();
+  }
+
+  /// Synchronizes form values before callbacks, optionally closing the picker.
+  ///
+  /// Consumers can read both range inputs from FormData inside their callback.
   void _updateValue({bool close = false}) {
     if (component.disable || component.readOnly) return;
 
     final inputElem = document.getElementById(_calendarId) as HTMLInputElement?;
     inputElem?.value = _inputValue(currentValue);
+
+    if (_isRange) {
+      final rangeInputElem =
+          document.getElementById('${_calendarId}_end') as HTMLInputElement?;
+      rangeInputElem?.value = _inputValue(
+        currentValue != null ? _selectedDates.last : null,
+      );
+    }
 
     if (close) {
       _committedDates = [..._selectedDates];
@@ -921,9 +949,10 @@ class _CalendarState extends State<Calendar>
             [
               // Input for form validation (hidden)
               input(
+                id: _calendarId,
                 name: component.id,
                 type: inputType,
-                value: currentValue != null ? _inputValue(currentValue!) : null,
+                value: _inputValue(currentValue),
                 attributes: {
                   'required': ?(component.required ? '' : null),
                   'tabindex': '-1',
@@ -935,11 +964,12 @@ class _CalendarState extends State<Calendar>
               // Range end date for form submission (hidden)
               if (_isRange)
                 input(
+                  id: '${_calendarId}_end',
                   name: '${component.id}_end',
                   type: inputType,
-                  value: currentValue != null
-                      ? _inputValue(_selectedDates.last)
-                      : null,
+                  value: _inputValue(
+                    currentValue != null ? _selectedDates.last : null,
+                  ),
                   attributes: {
                     'tabindex': '-1',
                     'aria-hidden': 'true',
@@ -1101,18 +1131,7 @@ class _CalendarState extends State<Calendar>
                                         classes: 'naki-calendar-action',
                                         backgroundColor: Colors.transparent,
                                         foregroundColor: context.subtitleColor,
-                                        onTap: () {
-                                          if (component.disable ||
-                                              component.readOnly) {
-                                            return;
-                                          }
-                                          setState(() {
-                                            _committedDates = [];
-                                            _selectedDates = [];
-                                            _visibleDate = DateTime.now();
-                                          });
-                                          _updateValue();
-                                        },
+                                        onTap: _clearDates,
                                       ),
 
                                 Row(

@@ -133,7 +133,7 @@ void main() {
       await _open();
 
       await _pick(2026, 10, 12);
-      await _click(_action('Ok'));
+      await _click(_action('Submit'));
 
       _MovingMinimum.rebuild();
       await _settle();
@@ -196,7 +196,7 @@ void main() {
       expect(picked, isNull);
 
       await _pick(2026, 5, 15);
-      await _click(_action('Ok'));
+      await _click(_action('Submit'));
       expect(picked, DateTime(2026, 5, 15));
     });
   });
@@ -234,7 +234,7 @@ void main() {
 
       await _pick(2026, 10, 24);
       await _pick(2026, 10, 27);
-      await _click(_action('Ok'));
+      await _click(_action('Submit'));
 
       expect(emitted, [
         DateTime(2026, 10, 24),
@@ -343,18 +343,30 @@ void main() {
       expect(rect.bottom, lessThanOrEqualTo(height - 47));
     });
 
-    testClient('Ok stays disabled until the range has an end date', (
+    testClient('Submit requires an end date later than the start date', (
       tester,
     ) async {
-      pumpCalendar(tester, initialRange: [DateTime(2026, 10, 1)]);
+      List<DateTime>? emitted;
+      pumpCalendar(
+        tester,
+        initialRange: [DateTime(2026, 10, 1)],
+        onSelectedRange: (dates) => emitted = dates,
+      );
       await _settle();
       await _open();
 
       await _pick(2026, 10, 5);
-      expect(_action('Ok').disabled, isTrue);
+      expect(_action('Submit').disabled, isTrue);
 
       await _pick(2026, 10, 5);
-      expect(_action('Ok').disabled, isFalse);
+      expect(_action('Submit').disabled, isTrue);
+      expect(emitted, isNull);
+
+      await _pick(2026, 10, 6);
+      expect(_action('Submit').disabled, isFalse);
+
+      await _click(_action('Submit'));
+      expect(emitted, [DateTime(2026, 10, 5), DateTime(2026, 10, 6)]);
     });
 
     testClient('Escape discards a pending start date', (tester) async {
@@ -391,17 +403,44 @@ void main() {
       expect(_day(2026, 10, 2).hasAttribute('data-in-range'), isTrue);
     });
 
-    testClient('Reset keeps initialRange sorted', (tester) async {
+    testClient('Clear removes the committed range and its form value', (
+      tester,
+    ) async {
+      List<DateTime>? emitted;
+      List<String>? valuesWhenCleared;
       pumpCalendar(
         tester,
         initialRange: [DateTime(2026, 10, 30), DateTime(2026, 10, 25)],
+        onSelectedRange: (dates) {
+          emitted = dates;
+          valuesWhenCleared = [
+            (_element('input[name="trip"]') as web.HTMLInputElement).value,
+            (_element('input[name="trip_end"]') as web.HTMLInputElement).value,
+          ];
+        },
       );
       await _settle();
+      expect(_trigger, contains('25/10/2026 - 30/10/2026'));
       await _open();
 
-      await _click(_action('Reset'));
+      await _click(_action('Clear'));
 
-      expect(_trigger, contains('25/10/2026 - 30/10/2026'));
+      expect(emitted, isEmpty);
+      expect(valuesWhenCleared, ['', '']);
+      expect(_trigger, 'Select date range');
+      expect(_selectedDays, isEmpty);
+      final inputs = web.document.querySelectorAll(
+        'input[name="trip"], input[name="trip_end"]',
+      );
+      expect(inputs.length, 2);
+      for (var index = 0; index < inputs.length; index++) {
+        expect((inputs.item(index)! as web.HTMLInputElement).value, isEmpty);
+      }
+
+      await _click(_action('Cancel'));
+      await _open();
+      expect(_selectedDays, isEmpty);
+      expect(_trigger, 'Select date range');
     });
 
     testClient('a one-day range has no range edge styling', (tester) async {
@@ -450,7 +489,7 @@ void main() {
 
       await _pick(2026, 10, 5);
       await _pick(2026, 10, 8);
-      await _click(_action('Ok'));
+      await _click(_action('Submit'));
 
       final input = _element('input[name="trip"]') as web.HTMLInputElement;
 
@@ -460,7 +499,7 @@ void main() {
       await _open();
       await _pick(2026, 10, 5);
       await _pick(2026, 10, 7);
-      await _click(_action('Ok'));
+      await _click(_action('Submit'));
 
       expect(web.document.querySelector('naki-error'), isNull);
       expect(input.validationMessage, isEmpty);

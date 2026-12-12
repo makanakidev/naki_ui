@@ -34,9 +34,8 @@ part of 'index.dart';
 /// stops at that `td`.
 ///
 /// See the
-/// [**full guide**](https://docs.nakiui.dev/components/layout#nakiwrapelement),
+/// [**full guide**](https://docs.page/makanakidev/naki_ui/components/layout#nakiwrapelement),
 /// with a comparison against `Component.wrapElement`.
-/// 
 ///
 /// ### Example
 /// ```dart

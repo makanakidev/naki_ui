@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:jaspr/dom.dart' hide Orientation, Position;
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_icons_pack/jaspr_icons_pack.dart';
-import 'package:universal_web/web.dart' show KeyboardEvent;
+import 'package:universal_web/web.dart' show Event, KeyboardEvent;
 
 import '../../framework/framework/index.dart';
 import '../../framework/inherited/index.dart';

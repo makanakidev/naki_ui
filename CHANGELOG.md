@@ -7,6 +7,7 @@
 - Added `Image.darkSrc`: an image source shown instead of `src` while the dark theme is active. Both images render and CSS hides the one that doesn't match the theme, so the server-rendered page shows the right one before hydration, with no swap, and theme changes need no rebuild. Both load lazily, so the hidden one isn't downloaded.
 - Added `PageNotFound.action`: a button or link shown below the text, so a 404 page can lead visitors back into the app.
 - Added `StyleScope`: wrap a custom component in it to add that component's CSS rules to the page while it is shown, without rendering an element of its own. Scopes with the same `id` share one copy of their rules.
+- Added `Button.events` for extra event handlers on a button. Its `onClick` runs when `onTap` is null, after the same form validation; `onTap` still wins when both are set. Use `onTap` for async actions with `showLoadingIndicator`.
 
 ### Fixed
 

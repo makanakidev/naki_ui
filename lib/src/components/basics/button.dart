@@ -34,6 +34,14 @@ class Button extends StatefulComponent {
   /// Function called when the button is clicked/tapped.
   final FutureOr<void> Function()? onTap;
 
+  /// Additional events to be attached to the button.
+  ///
+  /// [Events.onClick] is used when [onTap] is null. When both are supplied,
+  /// [onTap] takes precedence. Other event handlers remain attached.
+  ///
+  /// Prefer [onTap] for async actions that use [showLoadingIndicator].
+  final Events? events;
+
   /// When `true`, the button will not be clickable.
   final bool disabled;
 
@@ -109,6 +117,7 @@ class Button extends StatefulComponent {
     this.type = ButtonType.button,
     this.ios = false,
     this.animateOnTap = false,
+    this.events,
     this.backgroundColor,
     this.gradient,
     this.foregroundColor,
@@ -150,6 +159,7 @@ class Button extends StatefulComponent {
     this.ios = false,
     this.animateOnTap = false,
     this.onTap,
+    this.events,
     this.gradient,
     this.foregroundColor,
     this.hoverColor,
@@ -195,6 +205,7 @@ class Button extends StatefulComponent {
     this.ios = false,
     this.animateOnTap = false,
     this.onTap,
+    this.events,
     this.gradient,
     this.foregroundColor,
     this.backgroundColor,
@@ -236,6 +247,7 @@ class Button extends StatefulComponent {
     this.ios = false,
     this.animateOnTap = false,
     this.onTap,
+    this.events,
     this.backgroundColor,
     this.gradient,
     this.foregroundColor,
@@ -250,7 +262,11 @@ class Button extends StatefulComponent {
     Map<String, String>? attributes,
     String? semanticLabel,
     this.id,
-  }) : child = Icon(icon, color: Color.inherit, size: size),
+  }) : child = Icon(
+         icon,
+         color: Color.inherit,
+         size: size,
+       ),
        // icon-only buttons need an accessible name
        attributes = semanticLabel == null
            ? attributes
@@ -293,6 +309,7 @@ class Button extends StatefulComponent {
     this.ios = false,
     this.animateOnTap = false,
     this.onTap,
+    this.events,
     this.backgroundColor,
     this.gradient,
     this.foregroundColor,
@@ -313,7 +330,11 @@ class Button extends StatefulComponent {
          spacing: spacing,
          children: iconPosition == Position.left
              ? [
-                 Icon(icon, color: Color.inherit, size: iconSize),
+                 Icon(
+                   icon,
+                   color: Color.inherit,
+                   size: iconSize,
+                 ),
                  NakiText(
                    text,
                    style: const TextStyle(
@@ -328,7 +349,11 @@ class Button extends StatefulComponent {
                      color: Color.inherit,
                    ).combineWith(textStyle),
                  ),
-                 Icon(icon, color: Color.inherit, size: iconSize),
+                 Icon(
+                   icon,
+                   color: Color.inherit,
+                   size: iconSize,
+                 ),
                ],
        ),
        assert(
@@ -357,6 +382,7 @@ class Button extends StatefulComponent {
     this.type = ButtonType.button,
     this.ios = false,
     this.animateOnTap = false,
+    this.events,
     this.backgroundColor,
     this.gradient,
     this.foregroundColor,
@@ -391,24 +417,29 @@ class _ButtonState extends State<Button> {
     if (mounted && kIsWeb) super.setState(fn);
   }
 
-  /// Handles button click.
-  Future<void> _onClick() async {
+  /// Dispatches one click action after validation and manages loading/reset.
+  Future<void> _onClick(Event event, void Function(Event)? eventAction) async {
     if (component.disabled || _isLoading) return;
 
     final action = component.onTap;
+    final hasAction = action != null || eventAction != null;
     final form = FormScope.of(context);
 
     if (form != null) {
       if (component.validateForm && !form.validate()) return;
-      if (component.resetForm && action == null) form.reset();
+      if (component.resetForm && !hasAction) form.reset();
     }
 
-    if (action != null) {
+    if (hasAction) {
       if (component.showLoadingIndicator) setState(() => _isLoading = true);
 
       try {
-        final result = action();
-        if (result is Future) await result;
+        if (action != null) {
+          final result = action();
+          if (result is Future) await result;
+        } else {
+          eventAction?.call(event);
+        }
       } finally {
         if (component.resetForm) form?.reset();
         if (_isLoading) setState(() => _isLoading = false);
@@ -440,17 +471,24 @@ class _ButtonState extends State<Button> {
       ...?component.gradient?.props,
     };
 
-    final isNativeReset = component.resetForm && component.onTap == null;
-    final isNativeSubmit = component.type == .submit && component.onTap == null;
+    final events = <String, void Function(Event)>{
+      if (!component.disabled) ...?component.events?.toMap,
+    };
 
-    final shouldHandleClick =
+    final eventAction = events.remove('click');
+    final hasAction = component.onTap != null || eventAction != null;
+
+    final isNativeReset = component.resetForm && !hasAction;
+    final isNativeSubmit = component.type == ButtonType.submit && !hasAction;
+
+    final handleClick =
         !isNativeReset &&
         !isNativeSubmit &&
-        (component.onTap != null || component.validateForm);
+        (hasAction || component.validateForm);
 
     final ButtonType effectiveType = isNativeReset
         ? ButtonType.reset
-        : shouldHandleClick
+        : handleClick
         ? ButtonType.button
         : component.type;
 
@@ -472,7 +510,10 @@ class _ButtonState extends State<Button> {
           'scl': ?(canScale ? '' : null),
           ...?component.attributes,
         },
-        onClick: shouldHandleClick ? _onClick : null,
+        events: {
+          ...events,
+          if (handleClick) 'click': (event) => _onClick(event, eventAction),
+        },
         [
           _isLoading
               ? Spinner(

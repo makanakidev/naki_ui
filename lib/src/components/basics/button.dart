@@ -250,11 +250,7 @@ class Button extends StatefulComponent {
     Map<String, String>? attributes,
     String? semanticLabel,
     this.id,
-  }) : child = Icon(
-         icon,
-         color: Color.inherit,
-         size: size,
-       ),
+  }) : child = Icon(icon, color: Color.inherit, size: size),
        // icon-only buttons need an accessible name
        attributes = semanticLabel == null
            ? attributes
@@ -317,11 +313,7 @@ class Button extends StatefulComponent {
          spacing: spacing,
          children: iconPosition == Position.left
              ? [
-                 Icon(
-                   icon,
-                   color: Color.inherit,
-                   size: iconSize,
-                 ),
+                 Icon(icon, color: Color.inherit, size: iconSize),
                  NakiText(
                    text,
                    style: const TextStyle(
@@ -336,11 +328,7 @@ class Button extends StatefulComponent {
                      color: Color.inherit,
                    ).combineWith(textStyle),
                  ),
-                 Icon(
-                   icon,
-                   color: Color.inherit,
-                   size: iconSize,
-                 ),
+                 Icon(icon, color: Color.inherit, size: iconSize),
                ],
        ),
        assert(
@@ -393,8 +381,6 @@ class Button extends StatefulComponent {
 
   @override
   State<Button> createState() => _ButtonState();
-
-  static List<StyleRule> get styles => BasicsStyles.button;
 }
 
 class _ButtonState extends State<Button> {
@@ -471,28 +457,32 @@ class _ButtonState extends State<Button> {
     final canHover = component.hoverColor != null && !component.disabled;
     final canScale = component.animateOnTap && !component.disabled;
 
-    return button(
-      key: component.key,
-      id: component.id,
-      classes: effectiveClasses,
-      type: effectiveType,
-      styles: Styles(raw: effectiveStyles),
-      disabled: component.disabled,
-      attributes: {
-        'hvr': ?(canHover ? '' : null),
-        'scl': ?(canScale ? '' : null),
-        ...?component.attributes,
-      },
-      onClick: shouldHandleClick ? _onClick : null,
-      [
-        _isLoading
-            ? Spinner(
-                ios: component.ios,
-                color: component.foregroundColor,
-                thickness: 2,
-              )
-            : component.child,
-      ],
+    return StyleScope(
+      id: 'naki.button',
+      rules: BasicsStyles.button,
+      child: button(
+        key: component.key,
+        id: component.id,
+        classes: effectiveClasses,
+        type: effectiveType,
+        styles: Styles(raw: effectiveStyles),
+        disabled: component.disabled,
+        attributes: {
+          'hvr': ?(canHover ? '' : null),
+          'scl': ?(canScale ? '' : null),
+          ...?component.attributes,
+        },
+        onClick: shouldHandleClick ? _onClick : null,
+        [
+          _isLoading
+              ? Spinner(
+                  ios: component.ios,
+                  color: component.foregroundColor,
+                  thickness: 2,
+                )
+              : component.child,
+        ],
+      ),
     );
   }
 }

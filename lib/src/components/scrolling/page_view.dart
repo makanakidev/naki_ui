@@ -144,8 +144,6 @@ class PageView extends StatefulComponent {
 
   @override
   State<PageView> createState() => _PageViewState();
-
-  static List<StyleRule> get styles => ScrollingStyles.pageView;
 }
 
 class _PageViewState extends State<PageView> with NakiStatefulMixin {
@@ -248,10 +246,14 @@ class _PageViewState extends State<PageView> with NakiStatefulMixin {
       children: component.children,
     );
 
-    return ScrollBarWrapper(
-      selector: '#$_id',
-      configuration: component.scrollBarConfiguration,
-      child: child,
+    return StyleScope(
+      id: 'naki.pageView',
+      rules: ScrollingStyles.pageView,
+      child: ScrollBarWrapper(
+        selector: '#$_id',
+        configuration: component.scrollBarConfiguration,
+        child: child,
+      ),
     );
   }
 }
@@ -388,10 +390,14 @@ class _PageViewBuilderState extends State<_PageViewBuilder>
       children: pages,
     );
 
-    return ScrollBarWrapper(
-      selector: '#$_id',
-      configuration: component.scrollBarConfiguration,
-      child: child,
+    return StyleScope(
+      id: 'naki.pageView',
+      rules: ScrollingStyles.pageView,
+      child: ScrollBarWrapper(
+        selector: '#$_id',
+        configuration: component.scrollBarConfiguration,
+        child: child,
+      ),
     );
   }
 }

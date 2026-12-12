@@ -72,15 +72,17 @@ class ComponentSpan extends StatelessComponent implements InlineSpan {
       effectiveStyles['display'] = 'inline-block';
     }
 
-    return .element(
-      key: key,
-      tag: 'naki-componentspan',
-      classes: classes,
-      styles: Styles(raw: effectiveStyles),
-      attributes: {'aria-label': ?semanticsLabel},
-      children: [child],
+    return StyleScope(
+      id: 'naki.text',
+      rules: BasicsStyles.text,
+      child: .element(
+        key: key,
+        tag: 'naki-componentspan',
+        classes: classes,
+        styles: Styles(raw: effectiveStyles),
+        attributes: {'aria-label': ?semanticsLabel},
+        children: [child],
+      ),
     );
   }
-
-  static List<StyleRule> get styles => BasicsStyles.text;
 }

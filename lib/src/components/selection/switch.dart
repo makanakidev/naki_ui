@@ -118,12 +118,16 @@ class Switch extends StatelessComponent {
       }
     }
 
-    return .element(
-      tag: 'naki-switch',
-      styles: shouldExpand ? const Styles(justifyContent: .spaceBetween) : null,
-      children: children,
+    return StyleScope(
+      id: 'naki.switch',
+      rules: SelectionStyles.nakiSwitch,
+      child: .element(
+        tag: 'naki-switch',
+        styles: shouldExpand
+            ? const Styles(justifyContent: .spaceBetween)
+            : null,
+        children: children,
+      ),
     );
   }
-
-  static List<StyleRule> get styles => SelectionStyles.nakiSwitch;
 }

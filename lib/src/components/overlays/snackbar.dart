@@ -104,8 +104,6 @@ class Snackbar extends StatefulComponent {
 
   @override
   State<Snackbar> createState() => _SnackbarState();
-
-  static List<StyleRule> get styles => OverlaysStyles.snackbar;
 }
 
 class _SnackbarState extends State<Snackbar>
@@ -300,8 +298,12 @@ class _SnackbarState extends State<Snackbar>
       children: effectiveChildren,
     );
 
-    return OverlayEntryScope.maybeOf(context) != null
-        ? _snackbar
-        : OverlayScope(id: _id, child: _snackbar);
+    return StyleScope(
+      id: 'naki.snackbar',
+      rules: OverlaysStyles.snackbar,
+      child: OverlayEntryScope.maybeOf(context) != null
+          ? _snackbar
+          : OverlayScope(id: _id, child: _snackbar),
+    );
   }
 }

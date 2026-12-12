@@ -49,8 +49,10 @@ class Visibility extends StatelessComponent {
           )
         : NakiWrapElement(classes: classes, child: child);
 
-    return effectiveChild;
+    return StyleScope(
+      id: 'naki.visibility',
+      rules: PaintingStyles.visibility,
+      child: effectiveChild,
+    );
   }
-
-  static List<StyleRule> get styles => PaintingStyles.visibility;
 }

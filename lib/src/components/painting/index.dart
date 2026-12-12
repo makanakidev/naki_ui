@@ -8,6 +8,7 @@ import '../../utilities/extensions/index.dart';
 
 import '../../utilities/helpers/index.dart';
 import '../layout/index.dart' show NakiWrapElement, SizedBox;
+import '../style_scope.dart';
 
 import 'styles.dart';
 

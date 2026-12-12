@@ -226,29 +226,31 @@ class Card extends StatelessComponent {
         'box-shadow': 'none',
     };
 
-    return .element(
-      key: key,
-      tag: 'naki-card',
-      classes: effectiveClasses,
-      styles: Styles(raw: effectiveStyles),
-      events: isInteractive
-          ? Events(
-              onClick: (_) async {
-                final value = onTap!();
-                if (value is Future) await value;
-              },
-              onKeyDown: (event) {
-                if (event.key == 'Enter' || event.key == ' ') {
-                  event.preventDefault();
-                  onTap!();
-                }
-              },
-            ).toMap
-          : null,
-      attributes: isInteractive ? {'tabindex': '0', 'role': 'button'} : null,
-      children: [child],
+    return StyleScope(
+      id: 'naki.card',
+      rules: LayoutStyles.card,
+      child: .element(
+        key: key,
+        tag: 'naki-card',
+        classes: effectiveClasses,
+        styles: Styles(raw: effectiveStyles),
+        events: isInteractive
+            ? Events(
+                onClick: (_) async {
+                  final value = onTap!();
+                  if (value is Future) await value;
+                },
+                onKeyDown: (event) {
+                  if (event.key == 'Enter' || event.key == ' ') {
+                    event.preventDefault();
+                    onTap!();
+                  }
+                },
+              ).toMap
+            : null,
+        attributes: isInteractive ? {'tabindex': '0', 'role': 'button'} : null,
+        children: [child],
+      ),
     );
   }
-
-  static List<StyleRule> get styles => LayoutStyles.card;
 }

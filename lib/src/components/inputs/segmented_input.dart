@@ -127,8 +127,6 @@ class SegmentedInput extends StatefulComponent {
 
   @override
   State<SegmentedInput> createState() => _SegmentedInputState();
-
-  static List<StyleRule> get styles => InputsStyles.segmentedInput;
 }
 
 class _SegmentedInputState extends State<SegmentedInput>
@@ -482,83 +480,89 @@ class _SegmentedInputState extends State<SegmentedInput>
         ? InputType.password
         : InputType.text;
 
-    return .element(
-      tag: 'naki-segmentedfield',
-      id: '${_fieldId}__segmentedfield',
-      classes: 'naki-form-field',
-      styles: Styles(raw: effectiveContainerStyles),
-      children: [
-        // Label
-        if (labelText.isNotEmpty)
-          Label(
-            labelText,
-            fieldId: '${_fieldId}_0',
-            style: labelStyle,
-            tooltip: tooltipText,
+    return StyleScope(
+      id: 'naki.segmentedInput',
+      rules: InputsStyles.segmentedInput,
+      child: .element(
+        tag: 'naki-segmentedfield',
+        id: '${_fieldId}__segmentedfield',
+        classes: 'naki-form-field',
+        styles: Styles(raw: effectiveContainerStyles),
+        children: [
+          // Label
+          if (labelText.isNotEmpty)
+            Label(
+              labelText,
+              fieldId: '${_fieldId}_0',
+              style: labelStyle,
+              tooltip: tooltipText,
+            ),
+
+          // Helper
+          if (helperText.isNotEmpty)
+            p(classes: 'naki-helper', styles: Styles(raw: helperStyle?.props), [
+              .text(helperText),
+            ]),
+
+          // Segments
+          div(
+            key: component.key,
+            classes: effectiveContainerClasses,
+            styles: Styles(raw: {'gap': ?gap}),
+            List.generate(component.length, (i) {
+              final value = _segmentValues[i];
+              final isFilled = value.isNotEmpty;
+
+              final bgColor = isFilled
+                  ? component.style?.filledBackgroundColor?.value
+                  : component.style?.backgroundColor?.value;
+
+              final obscure = effectiveType == InputType.password && isFilled;
+              final displayedValue = obscure
+                  ? component.obscureCharacter
+                  : value;
+
+              return input(
+                key: _segmentKeys[i],
+                id: '${_fieldId}_$i',
+                name: '${_fieldId}_$i',
+                classes:
+                    '$effectiveSegmentClasses${isFilled ? ' is-filled' : ''}',
+                styles: Styles(
+                  raw: {...effectiveInputStyles, 'background-color': ?bgColor},
+                ),
+                type: effectiveType,
+                disabled: component.disable,
+                value: displayedValue,
+                attributes: {
+                  'maxlength': '1',
+                  'autocomplete': i == 0
+                      ? Autofill.oneTimeCode.value
+                      : Autofill.off.value,
+                  'inputmode': component.type == SegmentedInputType.number
+                      ? 'numeric'
+                      : 'text',
+                  'pattern': ?(component.type == SegmentedInputType.number
+                      ? ValidationPattern.digitsOnly.value
+                      : null),
+                  'aria-label': 'Segment ${i + 1} of ${component.length}',
+                  'readonly': ?(component.readOnly ? '' : null),
+                  'required': ?(component.required && i == 0 ? '' : null),
+                  'hvr': ?(allowHover ? '' : null),
+                  'fcs': ?(allowFocus ? '' : null),
+                },
+                onInput: (val) => _handleInput(i, val),
+                events: InputEvents(
+                  onKeyDown: (e) => _handleKeyDown(i, e),
+                  onPaste: (e) => _handlePaste(i, e),
+                  onFocusOut: (_) => _validate(),
+                  onInvalid: _handleInvalid,
+                ).toMap,
+              );
+            }),
           ),
-
-        // Helper
-        if (helperText.isNotEmpty)
-          p(classes: 'naki-helper', styles: Styles(raw: helperStyle?.props), [
-            .text(helperText),
-          ]),
-
-        // Segments
-        div(
-          key: component.key,
-          classes: effectiveContainerClasses,
-          styles: Styles(raw: {'gap': ?gap}),
-          List.generate(component.length, (i) {
-            final value = _segmentValues[i];
-            final isFilled = value.isNotEmpty;
-
-            final bgColor = isFilled
-                ? component.style?.filledBackgroundColor?.value
-                : component.style?.backgroundColor?.value;
-
-            final obscure = effectiveType == InputType.password && isFilled;
-            final displayedValue = obscure ? component.obscureCharacter : value;
-
-            return input(
-              key: _segmentKeys[i],
-              id: '${_fieldId}_$i',
-              name: '${_fieldId}_$i',
-              classes:
-                  '$effectiveSegmentClasses${isFilled ? ' is-filled' : ''}',
-              styles: Styles(
-                raw: {...effectiveInputStyles, 'background-color': ?bgColor},
-              ),
-              type: effectiveType,
-              disabled: component.disable,
-              value: displayedValue,
-              attributes: {
-                'maxlength': '1',
-                'autocomplete': i == 0
-                    ? Autofill.oneTimeCode.value
-                    : Autofill.off.value,
-                'inputmode': component.type == SegmentedInputType.number
-                    ? 'numeric'
-                    : 'text',
-                'pattern': ?(component.type == SegmentedInputType.number
-                    ? ValidationPattern.digitsOnly.value
-                    : null),
-                'aria-label': 'Segment ${i + 1} of ${component.length}',
-                'readonly': ?(component.readOnly ? '' : null),
-                'required': ?(component.required && i == 0 ? '' : null),
-                'hvr': ?(allowHover ? '' : null),
-                'fcs': ?(allowFocus ? '' : null),
-              },
-              onInput: (val) => _handleInput(i, val),
-              events: InputEvents(
-                onKeyDown: (e) => _handleKeyDown(i, e),
-                onPaste: (e) => _handlePaste(i, e),
-                onFocusOut: (_) => _validate(),
-                onInvalid: _handleInvalid,
-              ).toMap,
-            );
-          }),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

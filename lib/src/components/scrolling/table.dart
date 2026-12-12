@@ -329,12 +329,14 @@ class Table extends StatelessComponent with NakiStatelessMixin {
       ],
     );
 
-    return ScrollBarWrapper(
-      selector: '#$_id-wrapper',
-      configuration: scrollBarConfiguration,
-      child: child,
+    return StyleScope(
+      id: 'naki.table',
+      rules: ScrollingStyles.table,
+      child: ScrollBarWrapper(
+        selector: '#$_id-wrapper',
+        configuration: scrollBarConfiguration,
+        child: child,
+      ),
     );
   }
-
-  static List<StyleRule> get styles => ScrollingStyles.table;
 }

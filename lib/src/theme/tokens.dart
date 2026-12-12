@@ -1112,7 +1112,7 @@ abstract class Tokens {
     name: '--naki-bottom-navbar-glass-droplet',
   );
 
-  /// Default value for [bottomNavbarGlassRefraction], in percent.
+  /// Default value for bottomNavbarGlassRefraction, in percent.
   ///
   /// This has no CSS variable because an SVG filter cannot read one: `100` is
   /// the default displacement, and `0` leaves the bar frosted.
@@ -1853,7 +1853,7 @@ abstract class Tokens {
     drawerWidth.name: drawerWidth.value,
     drawerBarrierBg.name: drawerBarrierBg.value,
 
-    // Bottom sheet tokens
+    // BottomSheet tokens
     bottomSheetBgColor.name: bottomSheetBgColor.value,
     bottomSheetMaxHeight.name: bottomSheetMaxHeight.value,
     bottomSheetBorderRadius.name: bottomSheetBorderRadius.value,

@@ -15,6 +15,7 @@ import '../../theme/tokens.dart' show Tokens;
 import '../../utilities/enums/index.dart';
 import '../../utilities/helpers/index.dart';
 import '../basics/index.dart' show Button, Column, Icon, Row;
+import '../style_scope.dart';
 
 import 'styles.dart';
 

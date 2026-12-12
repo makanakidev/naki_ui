@@ -58,22 +58,24 @@ class Wrap extends StatelessComponent {
     final align = NakiAlignProps.mapCrossAxisAlignment(crossAxisAlignment);
     final isHoriz = direction == Direction.horizontal;
 
-    return .element(
-      tag: 'naki-wrap',
-      key: key,
-      classes: classes,
-      styles: Styles(
-        raw: {
-          'flex-direction': isHoriz ? 'row' : 'column',
-          'justify-content': justify,
-          'align-items': align,
-          'column-gap': ?(isHoriz ? spacing?.toPx : runSpacing?.toPx),
-          'row-gap': ?(!isHoriz ? spacing?.toPx : runSpacing?.toPx),
-        },
+    return StyleScope(
+      id: 'naki.wrap',
+      rules: LayoutStyles.wrap,
+      child: .element(
+        tag: 'naki-wrap',
+        key: key,
+        classes: classes,
+        styles: Styles(
+          raw: {
+            'flex-direction': isHoriz ? 'row' : 'column',
+            'justify-content': justify,
+            'align-items': align,
+            'column-gap': ?(isHoriz ? spacing?.toPx : runSpacing?.toPx),
+            'row-gap': ?(!isHoriz ? spacing?.toPx : runSpacing?.toPx),
+          },
+        ),
+        children: children,
       ),
-      children: children,
     );
   }
-
-  static List<StyleRule> get styles => LayoutStyles.wrap;
 }

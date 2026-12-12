@@ -17,6 +17,7 @@ import '../../utilities/helpers/index.dart';
 
 import '../inputs/index.dart';
 import '../layout/index.dart' show NakiWrapElement;
+import '../style_scope.dart';
 
 import 'styles.dart';
 

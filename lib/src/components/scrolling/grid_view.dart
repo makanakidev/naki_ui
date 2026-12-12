@@ -342,8 +342,6 @@ class GridView extends StatefulComponent {
 
   @override
   State<GridView> createState() => _GridViewState();
-
-  static List<StyleRule> get styles => ScrollingStyles.gridView;
 }
 
 class _GridViewState extends State<GridView> with NakiStatefulMixin {
@@ -499,10 +497,14 @@ class _GridViewState extends State<GridView> with NakiStatefulMixin {
       children: children,
     );
 
-    return ScrollBarWrapper(
-      selector: '#$_id',
-      configuration: component.scrollBarConfiguration,
-      child: child,
+    return StyleScope(
+      id: 'naki.gridView',
+      rules: ScrollingStyles.gridView,
+      child: ScrollBarWrapper(
+        selector: '#$_id',
+        configuration: component.scrollBarConfiguration,
+        child: child,
+      ),
     );
   }
 }
@@ -829,10 +831,14 @@ class _GridViewBuilderState extends State<_GridViewBuilder>
       children: items,
     );
 
-    return ScrollBarWrapper(
-      selector: '#$_id',
-      configuration: component.scrollBarConfiguration,
-      child: child,
+    return StyleScope(
+      id: 'naki.gridView',
+      rules: ScrollingStyles.gridView,
+      child: ScrollBarWrapper(
+        selector: '#$_id',
+        configuration: component.scrollBarConfiguration,
+        child: child,
+      ),
     );
   }
 }

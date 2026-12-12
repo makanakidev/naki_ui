@@ -137,8 +137,6 @@ class Dropdown<T> extends StatefulComponent {
 
   @override
   State<Dropdown<T>> createState() => _DropdownState<T>();
-
-  static List<StyleRule> get styles => SelectionStyles.dropdown;
 }
 
 class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
@@ -712,25 +710,29 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
       ],
     );
 
-    return .element(
-      tag: 'naki-dropdown',
-      key: component.key,
-      id: '${_id}__dropdown',
-      styles: Styles(
-        raw: {
-          Tokens.current.dropdownHeight.name: ?triggerHeight,
-          Tokens.current.dropdownWidth.name: ?triggerWidth,
-          Tokens.current.fieldBackgroundColor.name: ?triggerBgColor,
-          Tokens.current.inputTextColor.name: ?triggerColor,
-          Tokens.current.fontSizeInput.name: ?triggerFontSize,
-          ...?component.statesColor?.props,
+    return StyleScope(
+      id: 'naki.dropdown',
+      rules: SelectionStyles.dropdown,
+      child: .element(
+        tag: 'naki-dropdown',
+        key: component.key,
+        id: '${_id}__dropdown',
+        styles: Styles(
+          raw: {
+            Tokens.current.dropdownHeight.name: ?triggerHeight,
+            Tokens.current.dropdownWidth.name: ?triggerWidth,
+            Tokens.current.fieldBackgroundColor.name: ?triggerBgColor,
+            Tokens.current.inputTextColor.name: ?triggerColor,
+            Tokens.current.fontSizeInput.name: ?triggerFontSize,
+            ...?component.statesColor?.props,
+          },
+        ),
+        attributes: {
+          'open': ?(_isOpen ? '' : null),
+          'disabled': ?(component.disabled ? '' : null),
         },
+        children: [effectiveTrigger, dropdownMenu],
       ),
-      attributes: {
-        'open': ?(_isOpen ? '' : null),
-        'disabled': ?(component.disabled ? '' : null),
-      },
-      children: [effectiveTrigger, dropdownMenu],
     );
   }
 }

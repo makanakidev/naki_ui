@@ -209,24 +209,26 @@ class Positioned extends StatelessComponent {
     final stack = StackScope.of(context);
     assert(stack != null, 'Positioned must be a direct child of Stack.');
 
-    return .element(
-      tag: 'naki-positioned',
-      key: key,
-      classes: classes,
-      styles: Styles(
-        raw: {
-          'top': ?top?.cssText,
-          'left': ?left?.cssText,
-          'right': ?right?.cssText,
-          'bottom': ?bottom?.cssText,
-          'width': ?width?.cssText,
-          'height': ?height?.cssText,
-          'transform': ?transform,
-        },
+    return StyleScope(
+      id: 'naki.positioned',
+      rules: LayoutStyles.positioned,
+      child: .element(
+        tag: 'naki-positioned',
+        key: key,
+        classes: classes,
+        styles: Styles(
+          raw: {
+            'top': ?top?.cssText,
+            'left': ?left?.cssText,
+            'right': ?right?.cssText,
+            'bottom': ?bottom?.cssText,
+            'width': ?width?.cssText,
+            'height': ?height?.cssText,
+            'transform': ?transform,
+          },
+        ),
+        children: [child],
       ),
-      children: [child],
     );
   }
-
-  static List<StyleRule> get styles => LayoutStyles.positioned;
 }

@@ -4,47 +4,36 @@ import '../../styles/rules.dart';
 
 /// Pure CSS rules for basic UI components.
 abstract final class BasicsStyles {
-  @css
-  static List<StyleRule> get text =>
-      NakiStyleRegistry.once('Text', [Rules.nakiTextRules]);
+  /// Runtime rules for mounted text components.
+  static List<StyleRule> get text => [Rules.nakiTextRules];
 
-  @css
-  static List<StyleRule> get button =>
-      NakiStyleRegistry.once('Button', [Rules.nakiButtonRules]);
+  /// Runtime rules registered by mounted Button components.
+  static List<StyleRule> get button => [Rules.nakiButtonRules];
 
-  @css
-  static List<StyleRule> get icon => NakiStyleRegistry.once('Icon', [
+  /// Runtime icon rules, including the interactive hitbox.
+  static List<StyleRule> get icon => [
     Rules.nakiIconRules,
     Rules.nakiHitboxRules,
-  ]);
+  ];
 
-  @css
-  static List<StyleRule> get badge =>
-      NakiStyleRegistry.once('NakiBadge', [...Rules.nakiBadgeRules]);
+  /// Runtime rules for mounted badge components.
+  static List<StyleRule> get badge => [...Rules.nakiBadgeRules];
 
-  @css
-  static List<StyleRule> get image =>
-      NakiStyleRegistry.once('Image', [...Rules.nakiImageRules]);
+  /// Runtime rules for mounted image components.
+  static List<StyleRule> get image => [...Rules.nakiImageRules];
 
-  @css
-  static List<StyleRule> get row =>
-      NakiStyleRegistry.once('Row', [Rules.nakiRowRules]);
+  /// Runtime rules registered by mounted Row components.
+  static List<StyleRule> get row => [Rules.nakiRowRules];
 
-  @css
-  static List<StyleRule> get banner =>
-      NakiStyleRegistry.once('Banner', [Rules.nakiBannerRules]);
+  /// Runtime rules for mounted banner components.
+  static List<StyleRule> get banner => [Rules.nakiBannerRules];
 
-  @css
-  static List<StyleRule> get spinner =>
-      NakiStyleRegistry.once('Spinner', Rules.nakiSpinnerRules);
+  /// Runtime rules registered by mounted Spinner components.
+  static List<StyleRule> get spinner => Rules.nakiSpinnerRules;
 
-  @css
-  static List<StyleRule> get gestureDetector => NakiStyleRegistry.once(
-    'GestureDetector',
-    [Rules.nakiGestureDetectorRule],
-  );
+  /// Runtime rules for mounted gesture detector components.
+  static List<StyleRule> get gestureDetector => [Rules.nakiGestureDetectorRule];
 
-  @css
-  static List<StyleRule> get column =>
-      NakiStyleRegistry.once('Column', [Rules.nakiColumnRules]);
+  /// Runtime rules registered by mounted Column components.
+  static List<StyleRule> get column => [Rules.nakiColumnRules];
 }

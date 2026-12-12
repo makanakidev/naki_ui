@@ -76,14 +76,16 @@ class SizedBox extends StatelessComponent {
       'height': ?height?.cssText,
     };
 
-    return .element(
-      tag: 'naki-sizedbox',
-      key: key,
-      classes: classes,
-      styles: Styles(raw: effectiveStyles),
-      children: [?child],
+    return StyleScope(
+      id: 'naki.sizedBox',
+      rules: LayoutStyles.sizedBox,
+      child: .element(
+        tag: 'naki-sizedbox',
+        key: key,
+        classes: classes,
+        styles: Styles(raw: effectiveStyles),
+        children: [?child],
+      ),
     );
   }
-
-  static List<StyleRule> get styles => LayoutStyles.sizedBox;
 }

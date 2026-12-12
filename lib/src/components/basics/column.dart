@@ -122,8 +122,10 @@ class Column extends StatelessComponent {
       );
     }
 
-    return FlexScope(scrollable: scrollable, child: child);
+    return StyleScope(
+      id: 'naki.column',
+      rules: BasicsStyles.column,
+      child: FlexScope(scrollable: scrollable, child: child),
+    );
   }
-
-  static List<StyleRule> get styles => BasicsStyles.column;
 }

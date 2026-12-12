@@ -141,8 +141,6 @@ class Dialog extends StatefulComponent {
 
   @override
   State<Dialog> createState() => _DialogState();
-
-  static List<StyleRule> get styles => OverlaysStyles.dialog;
 }
 
 class _DialogState extends State<Dialog>
@@ -313,11 +311,15 @@ class _DialogState extends State<Dialog>
       ],
     );
 
-    return OverlayEntryScope.maybeOf(context) != null
-        ? _dialog
-        : OverlayEntryScope(
-            controller: OverlayCallbackController(_onClose),
-            child: OverlayScope(id: _id, child: _dialog),
-          );
+    return StyleScope(
+      id: 'naki.dialog',
+      rules: OverlaysStyles.dialog,
+      child: OverlayEntryScope.maybeOf(context) != null
+          ? _dialog
+          : OverlayEntryScope(
+              controller: OverlayCallbackController(_onClose),
+              child: OverlayScope(id: _id, child: _dialog),
+            ),
+    );
   }
 }

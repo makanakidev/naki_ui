@@ -113,16 +113,18 @@ class TextSpan extends StatelessComponent implements InlineSpan {
         for (final child in children!) child as Component,
     ];
 
-    return .element(
-      key: key,
-      tag: 'naki-textspan',
-      classes: effectiveClasses,
-      styles: Styles(raw: effectiveStyles),
-      attributes: {'aria-label': ?semanticsLabel},
-      events: recognizer?.toMap,
-      children: mergedChildren,
+    return StyleScope(
+      id: 'naki.text',
+      rules: BasicsStyles.text,
+      child: .element(
+        key: key,
+        tag: 'naki-textspan',
+        classes: effectiveClasses,
+        styles: Styles(raw: effectiveStyles),
+        attributes: {'aria-label': ?semanticsLabel},
+        events: recognizer?.toMap,
+        children: mergedChildren,
+      ),
     );
   }
-
-  static List<StyleRule> get styles => BasicsStyles.text;
 }

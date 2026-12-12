@@ -18,24 +18,24 @@ class BorderRadiusData implements NakiStylable {
   const BorderRadiusData({
     this.topLeft,
     this.topRight,
-    this.bottomLeft,
     this.bottomRight,
+    this.bottomLeft,
   });
 
   /// Create a symmetric border radius.
   factory BorderRadiusData.all(Dim value) => BorderRadiusData(
     topLeft: value,
     topRight: value,
-    bottomLeft: value,
     bottomRight: value,
+    bottomLeft: value,
   );
 
   /// Circular border radius.
   static const circular = BorderRadiusData(
     topLeft: Dim.px(999),
     topRight: Dim.px(999),
-    bottomLeft: Dim.px(999),
     bottomRight: Dim.px(999),
+    bottomLeft: Dim.px(999),
   );
 
   /// iOS-style squircle border radius.
@@ -46,8 +46,8 @@ class BorderRadiusData implements NakiStylable {
   static const zero = BorderRadiusData(
     topLeft: Dim.zero,
     topRight: Dim.zero,
-    bottomLeft: Dim.zero,
     bottomRight: Dim.zero,
+    bottomLeft: Dim.zero,
   );
 
   /// Alias for [zero].
@@ -57,14 +57,14 @@ class BorderRadiusData implements NakiStylable {
   BorderRadiusData copyWith({
     Dim? topLeft,
     Dim? topRight,
-    Dim? bottomLeft,
     Dim? bottomRight,
+    Dim? bottomLeft,
   }) {
     return BorderRadiusData(
       topLeft: topLeft ?? this.topLeft,
       topRight: topRight ?? this.topRight,
-      bottomLeft: bottomLeft ?? this.bottomLeft,
       bottomRight: bottomRight ?? this.bottomRight,
+      bottomLeft: bottomLeft ?? this.bottomLeft,
     );
   }
 
@@ -85,9 +85,9 @@ class BorderRadiusData implements NakiStylable {
   /// print(borderRadius.value);
   /// // Output: '10px 20px 40px 30px'
   /// ```
-  String? get value {
-    if (props.isEmpty) return null;
-    if (props.containsKey('border-radius')) return props['border-radius'];
+  String get value {
+    if (props.isEmpty) return '0';
+    if (props.containsKey('border-radius')) return props['border-radius']!;
 
     String value = '';
     final topLeft = props['border-top-left-radius'];

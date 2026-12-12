@@ -6,6 +6,7 @@
 - Added `NakiBadge`: a "Built with Naki UI" badge for an app's footer.
 - Added `Image.darkSrc`: an image source shown instead of `src` while the dark theme is active. Both images render and CSS hides the one that doesn't match the theme, so the server-rendered page shows the right one before hydration, with no swap, and theme changes need no rebuild. Both load lazily, so the hidden one isn't downloaded.
 - Added `PageNotFound.action`: a button or link shown below the text, so a 404 page can lead visitors back into the app.
+- Added `StyleScope`: wrap a custom component in it to add that component's CSS rules to the page while it is shown, without rendering an element of its own. Scopes with the same `id` share one copy of their rules.
 
 ### Fixed
 
@@ -26,6 +27,8 @@
 ### Changed
 
 - A button with a text label is now 40px tall with 16px of padding beside the label, as Material 3's small button; it was as tall as its text with 8px of padding. A `padding` or `height` you pass still wins, and icon-only buttons keep their size.
+- Component styles are now added to the page by the components shown on it, gathered in one `<style>` element in the head under `NakiApp` or a standalone `Scaffold`, instead of the styles of every component being shipped.
+- Breakpoint classes are now prefixed: `.br-xs` … `.br-xl` became `.naki-br-xs` … `.naki-br-xl`, and `BreakPoint.className` returns the new names.
 - `BottomSheet` and `showModalBottomSheet` now follow Material 3's heights and gestures:
   - The sheet opens at no more than half the screen, so its top content stays in reach.
   - Taller content expands the sheet to `maxHeight` when it is scrolled, when the handle is dragged up, or when the handle is selected.

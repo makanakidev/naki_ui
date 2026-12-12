@@ -67,14 +67,16 @@ class Flexible extends StatelessComponent {
     final flexValue = isExpanded ? '$flex 1 0%' : '$flex 1 auto';
     final effectiveTag = isExpanded ? 'naki-expanded' : 'naki-flexible';
 
-    return .element(
-      tag: effectiveTag,
-      key: key,
-      classes: classes,
-      styles: Styles(raw: {'flex': flexValue}),
-      children: [child],
+    return StyleScope(
+      id: 'naki.flexible',
+      rules: LayoutStyles.flexible,
+      child: .element(
+        tag: effectiveTag,
+        key: key,
+        classes: classes,
+        styles: Styles(raw: {'flex': flexValue}),
+        children: [child],
+      ),
     );
   }
-
-  static List<StyleRule> get styles => LayoutStyles.flexible;
 }

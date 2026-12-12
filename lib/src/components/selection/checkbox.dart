@@ -132,14 +132,16 @@ class Checkbox extends StatelessComponent {
       }
     }
 
-    return .element(
-      tag: 'naki-checkbox',
-      styles: shouldExpand
-          ? const Styles(justifyContent: JustifyContent.spaceBetween)
-          : null,
-      children: children,
+    return StyleScope(
+      id: 'naki.checkbox',
+      rules: SelectionStyles.checkbox,
+      child: .element(
+        tag: 'naki-checkbox',
+        styles: shouldExpand
+            ? const Styles(justifyContent: JustifyContent.spaceBetween)
+            : null,
+        children: children,
+      ),
     );
   }
-
-  static List<StyleRule> get styles => SelectionStyles.checkbox;
 }

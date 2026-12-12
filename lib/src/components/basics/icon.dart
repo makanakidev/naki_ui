@@ -84,16 +84,18 @@ class Icon extends StatelessComponent {
           : const {'aria-hidden': 'true'},
     );
 
-    if (onTap == null) return child;
-
-    return button(
-      type: ButtonType.button,
-      classes: 'naki-control-hitbox',
-      attributes: {'aria-label': ?semanticLabel},
-      onClick: onTap,
-      [child],
+    return StyleScope(
+      id: 'naki.icon',
+      rules: BasicsStyles.icon,
+      child: onTap == null
+          ? child
+          : button(
+              type: ButtonType.button,
+              classes: 'naki-control-hitbox',
+              attributes: {'aria-label': ?semanticLabel},
+              onClick: onTap,
+              [child],
+            ),
     );
   }
-
-  static List<StyleRule> get styles => BasicsStyles.icon;
 }

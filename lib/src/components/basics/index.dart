@@ -23,6 +23,7 @@ import '../inputs/index.dart' show FormBuilder;
 import '../layout/index.dart' show Container, NakiFragment;
 import '../scrolling/index.dart' show ScrollBarWrapper;
 
+import '../style_scope.dart';
 import 'styles.dart';
 
 part 'banner.dart';

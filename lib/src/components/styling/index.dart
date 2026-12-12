@@ -7,6 +7,7 @@ import '../../theme/tokens.dart';
 import '../../utilities/helpers/index.dart';
 
 import '../basics/styles.dart';
+import '../style_scope.dart';
 
 part 'bold.dart';
 part 'heading.dart';

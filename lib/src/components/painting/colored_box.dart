@@ -51,18 +51,20 @@ class ColoredBox extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    return NakiWrapElement(
-      key: key,
-      classes: joinClasses([?classes, 'naki-coloredbox']),
-      styles: Styles(
-        raw: {
-          '--naki-cb-color': ?color?.value,
-          '--naki-cb-gradient': ?gradient?.cssText,
-        },
+    return StyleScope(
+      id: 'naki.coloredBox',
+      rules: PaintingStyles.coloredBox,
+      child: NakiWrapElement(
+        key: key,
+        classes: joinClasses([?classes, 'naki-coloredbox']),
+        styles: Styles(
+          raw: {
+            '--naki-cb-color': ?color?.value,
+            '--naki-cb-gradient': ?gradient?.cssText,
+          },
+        ),
+        child: child,
       ),
-      child: child,
     );
   }
-
-  static List<StyleRule> get styles => PaintingStyles.coloredBox;
 }

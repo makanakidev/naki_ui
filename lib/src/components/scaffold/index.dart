@@ -12,6 +12,7 @@ import '../../framework/navigator/index.dart';
 import '../../models/gesture.dart';
 import '../../models/naki/index.dart';
 import '../../models/overlays/index.dart';
+import '../../models/styles/index.dart';
 import '../../models/styling/index.dart';
 import '../../stub/index.dart';
 import '../../styles/css.dart';

@@ -180,8 +180,6 @@ class CarouselView extends StatefulComponent {
 
   @override
   State<CarouselView> createState() => _CarouselViewState();
-
-  static List<StyleRule> get styles => ScrollingStyles.carouselView;
 }
 
 class _CarouselViewState extends State<CarouselView> with NakiStatefulMixin {
@@ -292,10 +290,14 @@ class _CarouselViewState extends State<CarouselView> with NakiStatefulMixin {
       children: items,
     );
 
-    return ScrollBarWrapper(
-      selector: '#$_id',
-      configuration: component.scrollBarConfiguration,
-      child: child,
+    return StyleScope(
+      id: 'naki.carouselView',
+      rules: ScrollingStyles.carouselView,
+      child: ScrollBarWrapper(
+        selector: '#$_id',
+        configuration: component.scrollBarConfiguration,
+        child: child,
+      ),
     );
   }
 }

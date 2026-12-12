@@ -106,8 +106,6 @@ class Popover extends StatefulComponent {
 
   @override
   State<Popover> createState() => _PopoverState();
-
-  static List<StyleRule> get styles => OverlaysStyles.popover;
 }
 
 class _PopoverState extends State<Popover> with NakiPlacementMixin {
@@ -266,47 +264,53 @@ class _PopoverState extends State<Popover> with NakiPlacementMixin {
         'naki-popover-content popover-${component.position.value}';
     final effectiveClasses = joinClasses([?component.classes, baseClass]);
 
-    return .element(
-      tag: 'naki-popover',
-      classes: 'naki-popover',
-      attributes: {
-        'tabindex': '0',
-        'aria-expanded': '$_open',
-        'aria-haspopup': 'dialog',
-      },
-      children: [
-        // trigger, which shows it from CSS unless the parent controls it
-        span(
-          key: _triggerKey,
-          classes: 'naki-popover-trigger',
-          attributes: {
-            'canfocus': ?(component.visible == null && !_dismissed ? '' : null),
-          },
-          events: component.visible == null
-              ? {
-                  'mouseenter': (_) => _onHoverStarted(),
-                  'focusin': (_) => _onHoverStarted(),
-                  'pointerdown': (_) => _onHoverStarted(),
-                  'mouseleave': (_) => _onHoverEnded(),
-                  'focusout': (_) => _onHoverEnded(),
-                }
-              : null,
-          [component.child],
-        ),
+    return StyleScope(
+      id: 'naki.popover',
+      rules: OverlaysStyles.popover,
+      child: .element(
+        tag: 'naki-popover',
+        classes: 'naki-popover',
+        attributes: {
+          'tabindex': '0',
+          'aria-expanded': '$_open',
+          'aria-haspopup': 'dialog',
+        },
+        children: [
+          // trigger, which shows it from CSS unless the parent controls it
+          span(
+            key: _triggerKey,
+            classes: 'naki-popover-trigger',
+            attributes: {
+              'canfocus': ?(component.visible == null && !_dismissed
+                  ? ''
+                  : null),
+            },
+            events: component.visible == null
+                ? {
+                    'mouseenter': (_) => _onHoverStarted(),
+                    'focusin': (_) => _onHoverStarted(),
+                    'pointerdown': (_) => _onHoverStarted(),
+                    'mouseleave': (_) => _onHoverEnded(),
+                    'focusout': (_) => _onHoverEnded(),
+                  }
+                : null,
+            [component.child],
+          ),
 
-        // content
-        div(
-          key: placementKey,
-          classes: effectiveClasses,
-          attributes: {
-            'role': 'dialog',
-            'aria-label': component.semanticLabel,
-            ...placementAttributes,
-          },
-          styles: Styles(raw: effectiveStyles),
-          [component.content],
-        ),
-      ],
+          // content
+          div(
+            key: placementKey,
+            classes: effectiveClasses,
+            attributes: {
+              'role': 'dialog',
+              'aria-label': component.semanticLabel,
+              ...placementAttributes,
+            },
+            styles: Styles(raw: effectiveStyles),
+            [component.content],
+          ),
+        ],
+      ),
     );
   }
 }

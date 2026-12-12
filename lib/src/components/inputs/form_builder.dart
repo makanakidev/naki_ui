@@ -129,21 +129,23 @@ class FormBuilder extends StatelessComponent {
       'gap': ?spacing?.toPx,
     };
 
-    return FormScope(
-      child: form(
-        key: formKey,
-        name: name,
-        action: action,
-        method: method,
-        classes: effectiveClasses,
-        noValidate: _skipValidation,
-        attributes: attributes,
-        events: {'submit': _handleSubmit},
-        styles: Styles(raw: effectiveSyles),
-        children,
+    return StyleScope(
+      id: 'naki.formBuilder',
+      rules: InputsStyles.formBuilder,
+      child: FormScope(
+        child: form(
+          key: formKey,
+          name: name,
+          action: action,
+          method: method,
+          classes: effectiveClasses,
+          noValidate: _skipValidation,
+          attributes: attributes,
+          events: {'submit': _handleSubmit},
+          styles: Styles(raw: effectiveSyles),
+          children,
+        ),
       ),
     );
   }
-
-  static List<StyleRule> get styles => InputsStyles.formBuilder;
 }

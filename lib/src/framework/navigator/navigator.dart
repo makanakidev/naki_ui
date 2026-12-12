@@ -214,8 +214,6 @@ class Navigator extends StatefulComponent {
 
   @override
   State<Navigator> createState() => NavigatorState();
-
-  static List<StyleRule> get styles => NavigatorStyles.rules;
 }
 
 class _NavigatorScope extends InheritedComponent {

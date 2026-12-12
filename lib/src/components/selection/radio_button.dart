@@ -118,14 +118,16 @@ class RadioButton extends StatelessComponent {
       }
     }
 
-    return .element(
-      tag: 'naki-radiobtn',
-      styles: shouldExpand
-          ? const Styles(justifyContent: JustifyContent.spaceBetween)
-          : null,
-      children: children,
+    return StyleScope(
+      id: 'naki.radioButton',
+      rules: SelectionStyles.radioButton,
+      child: .element(
+        tag: 'naki-radiobtn',
+        styles: shouldExpand
+            ? const Styles(justifyContent: JustifyContent.spaceBetween)
+            : null,
+        children: children,
+      ),
     );
   }
-
-  static List<StyleRule> get styles => SelectionStyles.radioButton;
 }

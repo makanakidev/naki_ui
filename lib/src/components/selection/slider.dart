@@ -121,60 +121,62 @@ class Slider extends StatelessComponent {
       Tokens.current.sliderTrackColor.name: ?color?.value,
     };
 
-    return .element(
-      tag: 'naki-slider',
-      styles: Styles(
-        raw: {
-          Tokens.current.sliderThumbSize.name: height.cssText,
-          'width': ?width?.cssText,
-        },
-      ),
-      children: [
-        // Input
-        input<double>(
-          id: _id,
-          key: key,
-          name: name,
-          type: InputType.range,
-          classes: effectiveClasses,
-          styles: Styles(raw: _style),
-          disabled: !enable,
-          value: value.toCleanString,
-          attributes: {
-            'min': minValue.toCleanString,
-            'max': maxValue.toCleanString,
-            'step': divisions == null
-                ? 'any'
-                : ((maxValue - minValue) / divisions!).toCleanString,
-            'aria-label': ?semanticLabel,
+    return StyleScope(
+      id: 'naki.slider',
+      rules: SelectionStyles.slider,
+      child: .element(
+        tag: 'naki-slider',
+        styles: Styles(
+          raw: {
+            Tokens.current.sliderThumbSize.name: height.cssText,
+            'width': ?width?.cssText,
           },
-          onInput: enable
-              ? (value) {
-                  onChange?.call(value);
-                }
-              : null,
         ),
-
-        // active track
-        .element(
-          tag: 'span',
-          classes: 'naki-slider-active-track',
-          styles: Styles(raw: {'width': position}),
-        ),
-
-        // Tooltip
-        if (showTooltip)
-          .element(
-            tag: 'output',
-            classes: 'slider-tooltip',
-            id: '$_id-tooltip',
-            attributes: {'for': _id},
-            styles: Styles(raw: {'left': position}),
-            children: [.text('${value.roundDown}')],
+        children: [
+          // Input
+          input<double>(
+            id: _id,
+            key: key,
+            name: name,
+            type: InputType.range,
+            classes: effectiveClasses,
+            styles: Styles(raw: _style),
+            disabled: !enable,
+            value: value.toCleanString,
+            attributes: {
+              'min': minValue.toCleanString,
+              'max': maxValue.toCleanString,
+              'step': divisions == null
+                  ? 'any'
+                  : ((maxValue - minValue) / divisions!).toCleanString,
+              'aria-label': ?semanticLabel,
+            },
+            onInput: enable
+                ? (value) {
+                    onChange?.call(value);
+                  }
+                : null,
           ),
-      ],
+
+          // active track
+          .element(
+            tag: 'span',
+            classes: 'naki-slider-active-track',
+            styles: Styles(raw: {'width': position}),
+          ),
+
+          // Tooltip
+          if (showTooltip)
+            .element(
+              tag: 'output',
+              classes: 'slider-tooltip',
+              id: '$_id-tooltip',
+              attributes: {'for': _id},
+              styles: Styles(raw: {'left': position}),
+              children: [.text('${value.roundDown}')],
+            ),
+        ],
+      ),
     );
   }
-
-  static List<StyleRule> get styles => SelectionStyles.slider;
 }

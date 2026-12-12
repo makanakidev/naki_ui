@@ -36,15 +36,17 @@ class Opacity extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    return NakiWrapElement(
-      key: key,
-      classes: joinClasses([?classes, 'naki-opacity']),
-      styles: Styles(
-        raw: {'--naki-opacity': opacity.clamp(0.0, 1.0).toCleanString},
+    return StyleScope(
+      id: 'naki.opacity',
+      rules: PaintingStyles.opacity,
+      child: NakiWrapElement(
+        key: key,
+        classes: joinClasses([?classes, 'naki-opacity']),
+        styles: Styles(
+          raw: {'--naki-opacity': opacity.clamp(0.0, 1.0).toCleanString},
+        ),
+        child: child,
       ),
-      child: child,
     );
   }
-
-  static List<StyleRule> get styles => PaintingStyles.opacity;
 }

@@ -165,18 +165,22 @@ class Image extends StatelessComponent with NakiStatelessMixin {
       null => image(src, imageKey: shouldWrap ? null : key),
     };
 
-    return shouldWrap
-        ? Container(
-            key: key,
-            child: content,
-            decoration: BoxDecoration(
-              borderRadius: radius,
-              backgroundColor: backgroundColor,
-              gradient: gradient,
-              padding: padding,
-              alignment: Alignment.center,
-            ),
-          )
-        : content;
+    return StyleScope(
+      id: 'naki.image',
+      rules: BasicsStyles.image,
+      child: shouldWrap
+          ? Container(
+              key: key,
+              child: content,
+              decoration: BoxDecoration(
+                borderRadius: radius,
+                backgroundColor: backgroundColor,
+                gradient: gradient,
+                padding: padding,
+                alignment: Alignment.center,
+              ),
+            )
+          : content,
+    );
   }
 }

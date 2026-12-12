@@ -80,47 +80,37 @@ class ResponsiveLayout extends StatelessComponent {
 
     if (breakpoint != null && child != null) {
       responsiveComponents.add(
-        span(classes: 'naki-breakpoint ${breakpoint!.className}', [child!]),
+        span(classes: breakpoint!.className, [child!]),
       );
     }
 
     if (mobile != null) {
       responsiveComponents.add(
-        span(classes: 'naki-breakpoint ${BreakPoint.mobile.className}', [
-          mobile!,
-        ]),
+        span(classes: BreakPoint.mobile.className, [mobile!]),
       );
     }
 
     if (largerMobile != null) {
       responsiveComponents.add(
-        span(classes: 'naki-breakpoint ${BreakPoint.largerPhone.className}', [
-          largerMobile!,
-        ]),
+        span(classes: BreakPoint.largerPhone.className, [largerMobile!]),
       );
     }
 
     if (tablet != null) {
       responsiveComponents.add(
-        span(classes: 'naki-breakpoint ${BreakPoint.tablet.className}', [
-          tablet!,
-        ]),
+        span(classes: BreakPoint.tablet.className, [tablet!]),
       );
     }
 
     if (laptop != null) {
       responsiveComponents.add(
-        span(classes: 'naki-breakpoint ${BreakPoint.laptop.className}', [
-          laptop!,
-        ]),
+        span(classes: BreakPoint.laptop.className, [laptop!]),
       );
     }
 
     if (desktop != null) {
       responsiveComponents.add(
-        span(classes: 'naki-breakpoint ${BreakPoint.desktop.className}', [
-          desktop!,
-        ]),
+        span(classes: BreakPoint.desktop.className, [desktop!]),
       );
     }
 

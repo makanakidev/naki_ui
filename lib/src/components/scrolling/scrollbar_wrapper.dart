@@ -53,16 +53,10 @@ class ScrollBarWrapper extends StatelessComponent {
   Component build(BuildContext context) {
     return configuration == null
         ? child
-        : NakiFragment([
-            child,
-            Document.head(
-              children: [
-                StyleRules(
-                  Rules.buildScrollbarRules(selector, configuration!),
-                  id: '${selector.hashCode}',
-                ),
-              ],
-            ),
-          ]);
+        : StyleScope(
+            id: 'naki.scrollbar-$selector',
+            rules: Rules.buildScrollbarRules(selector, configuration!),
+            child: child,
+          );
   }
 }

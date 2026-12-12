@@ -110,8 +110,6 @@ class ExpansionTile extends StatefulComponent {
 
   @override
   State<ExpansionTile> createState() => _ExpansionTileState();
-
-  static List<StyleRule> get styles => LayoutStyles.expansionTile;
 }
 
 class _ExpansionTileState extends State<ExpansionTile> {
@@ -176,76 +174,80 @@ class _ExpansionTileState extends State<ExpansionTile> {
         component.trailing ??
         _ExpansionPanelListState._defaultChevron(_isExpanded);
 
-    return .element(
-      key: component.key,
-      tag: 'naki-expansion-tile',
-      classes: effectiveClasses,
-      styles: Styles(raw: effectiveStyles),
-      children: [
-        // Header
-        Button(
-          classes: 'naki-expansion-panel__header',
-          attributes: {'aria-expanded': _isExpanded ? 'true' : 'false'},
-          hoverColor: component.hoverColor,
-          padding: component.tilePadding,
-          child: Row(
-            classes: 'naki-expansion-panel__header-content',
-            spacing: 12,
-            crossAxisAlignment: component.subtitle != null
-                ? CrossAxisAlignment.start
-                : CrossAxisAlignment.center,
-            children: [
-              Expanded(
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: 10,
-                  children: [
-                    ?component.leading,
+    return StyleScope(
+      id: 'naki.expansionTile',
+      rules: LayoutStyles.expansionTile,
+      child: .element(
+        key: component.key,
+        tag: 'naki-expansion-tile',
+        classes: effectiveClasses,
+        styles: Styles(raw: effectiveStyles),
+        children: [
+          // Header
+          Button(
+            classes: 'naki-expansion-panel__header',
+            attributes: {'aria-expanded': _isExpanded ? 'true' : 'false'},
+            hoverColor: component.hoverColor,
+            padding: component.tilePadding,
+            child: Row(
+              classes: 'naki-expansion-panel__header-content',
+              spacing: 12,
+              crossAxisAlignment: component.subtitle != null
+                  ? CrossAxisAlignment.start
+                  : CrossAxisAlignment.center,
+              children: [
+                Expanded(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: 10,
+                    children: [
+                      ?component.leading,
 
-                    DefaultTextStyle(
-                      style: const TextStyle(truncate: true),
-                      child: Column(
-                        spacing: 2,
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [component.title, ?component.subtitle],
+                      DefaultTextStyle(
+                        style: const TextStyle(truncate: true),
+                        child: Column(
+                          spacing: 2,
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [component.title, ?component.subtitle],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
 
-              trailing,
+                trailing,
+              ],
+            ),
+            onTap: _toggle,
+          ),
+
+          // Collapsible body
+          div(
+            classes: 'naki-expansion-panel__body-wrapper',
+            attributes: {
+              'role': 'region',
+              if (_isExpanded) 'aria-expanded': 'true',
+            },
+            [
+              div(classes: 'naki-expansion-panel__body-content', [
+                div(
+                  classes: 'naki-expansion-panel__body-inner',
+                  styles: Styles(
+                    raw: {
+                      ...?component.contentPadding?.pProps,
+                      'background-color':
+                          ?component.contentBackgroundColor?.value,
+                    },
+                  ),
+                  component.children,
+                ),
+              ]),
             ],
           ),
-          onTap: _toggle,
-        ),
-
-        // Collapsible body
-        div(
-          classes: 'naki-expansion-panel__body-wrapper',
-          attributes: {
-            'role': 'region',
-            if (_isExpanded) 'aria-expanded': 'true',
-          },
-          [
-            div(classes: 'naki-expansion-panel__body-content', [
-              div(
-                classes: 'naki-expansion-panel__body-inner',
-                styles: Styles(
-                  raw: {
-                    ...?component.contentPadding?.pProps,
-                    'background-color':
-                        ?component.contentBackgroundColor?.value,
-                  },
-                ),
-                component.children,
-              ),
-            ]),
-          ],
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

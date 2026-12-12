@@ -58,17 +58,19 @@ class RichText extends StatelessComponent with NakiTextScope {
     const baseClass = 'naki-richtext';
     final effectiveClasses = joinClasses([?classes, baseClass]);
 
-    return .element(
-      key: key,
-      tag: 'naki-richtext',
-      classes: effectiveClasses,
-      attributes: attributes,
-      styles: Styles(
-        raw: {...effectiveStyles, 'text-align': ?textAlign?.value},
+    return StyleScope(
+      id: 'naki.text',
+      rules: BasicsStyles.text,
+      child: .element(
+        key: key,
+        tag: 'naki-richtext',
+        classes: effectiveClasses,
+        attributes: attributes,
+        styles: Styles(
+          raw: {...effectiveStyles, 'text-align': ?textAlign?.value},
+        ),
+        children: [text as Component],
       ),
-      children: [text as Component],
     );
   }
-
-  static List<StyleRule> get styles => BasicsStyles.text;
 }

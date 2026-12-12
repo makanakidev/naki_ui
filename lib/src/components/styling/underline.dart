@@ -38,14 +38,16 @@ class Underline extends StatelessComponent with NakiTextScope {
     const baseClass = 'naki-text';
     final effectiveClasses = joinClasses([?classes, baseClass]);
 
-    return u(
-      key: key,
-      classes: effectiveClasses,
-      styles: Styles(raw: effectiveStyles),
-      attributes: attributes,
-      [.text(text)],
+    return StyleScope(
+      id: 'naki.text',
+      rules: BasicsStyles.text,
+      child: u(
+        key: key,
+        classes: effectiveClasses,
+        styles: Styles(raw: effectiveStyles),
+        attributes: attributes,
+        [.text(text)],
+      ),
     );
   }
-
-  static List<StyleRule> get styles => BasicsStyles.text;
 }

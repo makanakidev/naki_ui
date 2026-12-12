@@ -25,6 +25,7 @@ import '../layout/index.dart';
 import '../overlays/index.dart';
 import '../scrolling/index.dart';
 import '../selection/index.dart';
+import '../style_scope.dart';
 
 import 'styles.dart';
 

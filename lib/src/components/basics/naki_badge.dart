@@ -91,8 +91,10 @@ class NakiBadge extends StatelessComponent {
       ]),
     ];
 
-    return a(href: link, classes: effectiveClasses, children);
+    return StyleScope(
+      id: 'naki.badge',
+      rules: BasicsStyles.badge,
+      child: a(href: link, classes: effectiveClasses, children),
+    );
   }
-
-  static List<StyleRule> get styles => BasicsStyles.badge;
 }

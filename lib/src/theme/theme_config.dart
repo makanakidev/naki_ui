@@ -50,7 +50,7 @@ final class ThemeConfig {
   /// Scroll bar configuration.
   final ScrollBarConfiguration? scrollBarConfiguration;
 
-  /// Custom styles to add to the theme
+  /// Custom styles to add to the theme.
   final List<StyleRule> styles;
 
   /// {@macro ThemeConfig}

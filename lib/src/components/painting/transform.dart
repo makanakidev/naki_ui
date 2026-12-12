@@ -119,18 +119,20 @@ class Transform extends StatelessComponent {
         ? NakiAlignProps.mapTransformOrigin(alignment!)
         : null;
 
-    return NakiWrapElement(
-      key: key,
-      classes: joinClasses([?classes, 'naki-transform']),
-      styles: Styles(
-        raw: {
-          '--naki-transform': transform,
-          '--naki-transform-origin': ?transformOriginValue,
-        },
+    return StyleScope(
+      id: 'naki.transform',
+      rules: PaintingStyles.transform,
+      child: NakiWrapElement(
+        key: key,
+        classes: joinClasses([?classes, 'naki-transform']),
+        styles: Styles(
+          raw: {
+            '--naki-transform': transform,
+            '--naki-transform-origin': ?transformOriginValue,
+          },
+        ),
+        child: child,
       ),
-      child: child,
     );
   }
-
-  static List<StyleRule> get styles => PaintingStyles.transform;
 }

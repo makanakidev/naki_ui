@@ -329,19 +329,19 @@ enum FileType {
 /// Defines BreakPoint sizes for responsive design.
 enum BreakPoint {
   /// Extra small screens (less than 480px) e.g. mobile phones.
-  xs(kBreakpointXSmall, 'br-xs'),
+  xs(kBreakpointXSmall, 'naki-br-xs'),
 
   /// Small screens (480px to 576px) e.g. larger phones.
-  sm(kBreakpointSmall, 'br-sm'),
+  sm(kBreakpointSmall, 'naki-br-sm'),
 
   /// Medium screens (576px to 768px) e.g. tablets.
-  md(kBreakpointMedium, 'br-md'),
+  md(kBreakpointMedium, 'naki-br-md'),
 
   /// Large screens (768px to 1024px) e.g. laptops.
-  lg(kBreakpointLarge, 'br-lg'),
+  lg(kBreakpointLarge, 'naki-br-lg'),
 
   /// Extra large screens (1024px and above) e.g. desktops.
-  xl(kBreakpointXLarge, 'br-xl')
+  xl(kBreakpointXLarge, 'naki-br-xl')
   ;
 
   /// Breakpoint for mobile phones (less than 480px).

@@ -300,12 +300,16 @@ class NavigatorState extends State<Navigator> {
       ],
     );
 
-    return _NavigatorScope(
-      state: this,
-      generation: _generation,
-      child: OverlayHost.maybeOf(context) != null
-          ? stack
-          : OverlayHost(child: stack),
+    return StyleScope(
+      id: 'naki.navigator',
+      rules: NavigatorStyles.rules,
+      child: _NavigatorScope(
+        state: this,
+        generation: _generation,
+        child: OverlayHost.maybeOf(context) != null
+            ? stack
+            : OverlayHost(child: stack),
+      ),
     );
   }
 }

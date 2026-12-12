@@ -245,8 +245,6 @@ class ListView extends StatefulComponent {
 
   @override
   State<ListView> createState() => _ListViewState();
-
-  static List<StyleRule> get styles => ScrollingStyles.listView;
 }
 
 class _ListViewState extends State<ListView> with NakiStatefulMixin {
@@ -328,10 +326,14 @@ class _ListViewState extends State<ListView> with NakiStatefulMixin {
       children: component.children,
     );
 
-    return ScrollBarWrapper(
-      selector: '#$_id',
-      configuration: component.scrollBarConfiguration,
-      child: child,
+    return StyleScope(
+      id: 'naki.listView',
+      rules: ScrollingStyles.listView,
+      child: ScrollBarWrapper(
+        selector: '#$_id',
+        configuration: component.scrollBarConfiguration,
+        child: child,
+      ),
     );
   }
 }
@@ -583,10 +585,14 @@ class _ListViewBuilderState extends State<_ListViewBuilder>
       children: items,
     );
 
-    return ScrollBarWrapper(
-      selector: '#$_id',
-      configuration: component.scrollBarConfiguration,
-      child: child,
+    return StyleScope(
+      id: 'naki.listView',
+      rules: ScrollingStyles.listView,
+      child: ScrollBarWrapper(
+        selector: '#$_id',
+        configuration: component.scrollBarConfiguration,
+        child: child,
+      ),
     );
   }
 }
@@ -849,10 +855,14 @@ class _ListViewSeparatedState extends State<_ListViewSeparated>
       children: items,
     );
 
-    return ScrollBarWrapper(
-      selector: '#$_id',
-      configuration: component.scrollBarConfiguration,
-      child: child,
+    return StyleScope(
+      id: 'naki.listView',
+      rules: ScrollingStyles.listView,
+      child: ScrollBarWrapper(
+        selector: '#$_id',
+        configuration: component.scrollBarConfiguration,
+        child: child,
+      ),
     );
   }
 }

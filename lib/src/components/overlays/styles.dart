@@ -4,37 +4,30 @@ import '../../styles/rules.dart';
 
 /// Pure CSS rules for overlay components.
 abstract final class OverlaysStyles {
-  @css
-  static List<StyleRule> get dialog =>
-      NakiStyleRegistry.once('Dialog', Rules.nakiDialogRules);
+  /// Runtime rules for mounted dialog components.
+  static List<StyleRule> get dialog => Rules.nakiDialogRules;
 
-  @css
-  static List<StyleRule> get calendarModal => NakiStyleRegistry.once(
-    'CalendarModal',
-    [...Rules.nakiDialogRules, ...Rules.nakiCalendarRules],
-  );
+  /// Runtime rules for mounted calendar modal components.
+  static List<StyleRule> get calendarModal => [
+    ...Rules.nakiDialogRules,
+    ...Rules.nakiCalendarRules,
+  ];
 
-  @css
-  static List<StyleRule> get popover =>
-      NakiStyleRegistry.once('Popover', Rules.nakiPopoverRules);
+  /// Runtime rules for mounted popover components.
+  static List<StyleRule> get popover => Rules.nakiPopoverRules;
 
-  @css
-  static List<StyleRule> get tooltip =>
-      NakiStyleRegistry.once('Tooltip', Rules.nakiTooltipRules);
+  /// Runtime rules for mounted tooltip components.
+  static List<StyleRule> get tooltip => Rules.nakiTooltipRules;
 
-  @css
-  static List<StyleRule> get bottomSheet =>
-      NakiStyleRegistry.once('BottomSheet', Rules.nakiBottomSheetRules);
+  /// Runtime rules for mounted bottom sheet components.
+  static List<StyleRule> get bottomSheet => Rules.nakiBottomSheetRules;
 
-  @css
-  static List<StyleRule> get drawer =>
-      NakiStyleRegistry.once('Drawer', Rules.nakiDrawerRules);
+  /// Runtime rules for mounted drawer components.
+  static List<StyleRule> get drawer => Rules.nakiDrawerRules;
 
-  @css
-  static List<StyleRule> get snackbar =>
-      NakiStyleRegistry.once('Snackbar', [Rules.nakiSnackbarRules]);
+  /// Runtime rules for mounted snackbar components.
+  static List<StyleRule> get snackbar => [Rules.nakiSnackbarRules];
 
-  @css
-  static List<StyleRule> get sidebar =>
-      NakiStyleRegistry.once('Sidebar', Rules.nakiSidebarRules);
+  /// Runtime rules for mounted sidebar components.
+  static List<StyleRule> get sidebar => Rules.nakiSidebarRules;
 }

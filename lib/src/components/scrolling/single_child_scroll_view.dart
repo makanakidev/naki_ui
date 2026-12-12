@@ -75,8 +75,6 @@ class SingleChildScrollView extends StatefulComponent {
 
   @override
   State<SingleChildScrollView> createState() => _SingleChildScrollViewState();
-
-  static List<StyleRule> get styles => ScrollingStyles.singleChildScrollView;
 }
 
 class _SingleChildScrollViewState extends State<SingleChildScrollView>
@@ -157,10 +155,14 @@ class _SingleChildScrollViewState extends State<SingleChildScrollView>
       children: [component.child],
     );
 
-    return ScrollBarWrapper(
-      selector: '#$_id',
-      configuration: component.scrollBarConfiguration,
-      child: child,
+    return StyleScope(
+      id: 'naki.singleChildScrollView',
+      rules: ScrollingStyles.singleChildScrollView,
+      child: ScrollBarWrapper(
+        selector: '#$_id',
+        configuration: component.scrollBarConfiguration,
+        child: child,
+      ),
     );
   }
 }

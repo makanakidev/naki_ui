@@ -18,8 +18,6 @@ class OverlayHost extends StatefulComponent {
 
   @override
   State<OverlayHost> createState() => OverlayHostState();
-
-  static List<StyleRule> get styles => OverlayModelStyles.overlayHost;
 }
 
 class OverlayHostState extends State<OverlayHost> {
@@ -60,21 +58,25 @@ class OverlayHostState extends State<OverlayHost> {
 
   @override
   Component build(BuildContext context) {
-    return _OverlayHostScope(
-      state: this,
-      child: NakiFragment([
-        component.child,
+    return StyleScope(
+      id: 'naki.overlayHost',
+      rules: OverlayModelStyles.overlayHost,
+      child: _OverlayHostScope(
+        state: this,
+        child: NakiFragment([
+          component.child,
 
-        // portal for overlays injected via OverlayScope
-        const OverlayRegion(),
+          // portal for overlays injected via OverlayScope
+          const OverlayRegion(),
 
-        // portal for overlays injected via show* functions
-        if (_entries.isNotEmpty)
-          .element(
-            tag: 'naki-overlayhost',
-            children: _entries.values.toList(),
-          ),
-      ]),
+          // portal for overlays injected via show* functions
+          if (_entries.isNotEmpty)
+            .element(
+              tag: 'naki-overlayhost',
+              children: _entries.values.toList(),
+            ),
+        ]),
+      ),
     );
   }
 }

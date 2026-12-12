@@ -112,8 +112,10 @@ class Row extends StatelessComponent {
       );
     }
 
-    return FlexScope(scrollable: scrollable, child: child);
+    return StyleScope(
+      id: 'naki.row',
+      rules: BasicsStyles.row,
+      child: FlexScope(scrollable: scrollable, child: child),
+    );
   }
-
-  static List<StyleRule> get styles => BasicsStyles.row;
 }

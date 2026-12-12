@@ -64,8 +64,6 @@ class Align extends StatefulComponent {
 
   @override
   State<Align> createState() => _AlignState();
-
-  static List<StyleRule> get styles => LayoutStyles.align;
 }
 
 class _AlignState extends State<Align> with NakiStatefulMixin {
@@ -144,13 +142,17 @@ class _AlignState extends State<Align> with NakiStatefulMixin {
       ...alignment,
     };
 
-    return .element(
-      tag: 'naki-align',
-      key: component.key,
-      id: _id,
-      classes: component.classes,
-      styles: Styles(raw: effectiveStyles),
-      children: [component.child],
+    return StyleScope(
+      id: 'naki.align',
+      rules: LayoutStyles.align,
+      child: .element(
+        tag: 'naki-align',
+        key: component.key,
+        id: _id,
+        classes: component.classes,
+        styles: Styles(raw: effectiveStyles),
+        children: [component.child],
+      ),
     );
   }
 }

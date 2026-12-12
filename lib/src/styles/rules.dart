@@ -1,7 +1,10 @@
+// ignore_for_file: implementation_imports
+
 import 'dart:async';
 
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
+import 'package:jaspr/src/dom/styles/rules.dart' show StyleRulesRender;
 
 import '../models/naki/scroll_bar_configuration.dart';
 import '../theme/tokens.dart';
@@ -14,12 +17,13 @@ part 'style_registry.dart';
 
 /// Style rules for Naki components.
 ///
-/// Add desired rules after the build method of a component using
-/// `@css` decorator:
+/// Register component rules through a lifecycle-owned style scope:
 /// ```dart
-/// // @css
-/// static List<StyleRule> get styles => NakiStyleRegistry.once('Switch',
-/// [Rules.nakiSwitchRules]);
+/// StyleScope(
+///   id: 'app.switch',
+///   rules: [Rules.nakiSwitchRules],
+///   child: child,
+/// )
 /// ```
 class Rules {
   /// Styles for the direct children of a container.
@@ -263,14 +267,14 @@ class Rules {
   static final nakiBreakpointRules = [
     // Hide all by default
     css(
-      '.br-xs, .br-sm, .br-md, .br-lg, .br-xl',
+      '.naki-br-xs, .naki-br-sm, .naki-br-md, .naki-br-lg, .naki-br-xl',
     ).styles(raw: {'display': 'none'}),
 
     // xs: <= 480px
     css.media(
       const MediaQuery.screen(maxWidth: Unit.pixels(kBreakpointXSmall)),
       [
-        css('.br-xs').styles(raw: {'display': 'contents'}),
+        css('.naki-br-xs').styles(raw: {'display': 'contents'}),
       ],
     ),
 
@@ -281,7 +285,7 @@ class Rules {
         maxWidth: Unit.pixels(kBreakpointSmall),
       ),
       [
-        css('.br-sm').styles(raw: {'display': 'contents'}),
+        css('.naki-br-sm').styles(raw: {'display': 'contents'}),
       ],
     ),
 
@@ -292,7 +296,7 @@ class Rules {
         maxWidth: Unit.pixels(kBreakpointMedium),
       ),
       [
-        css('.br-md').styles(raw: {'display': 'contents'}),
+        css('.naki-br-md').styles(raw: {'display': 'contents'}),
       ],
     ),
 
@@ -303,7 +307,7 @@ class Rules {
         maxWidth: Unit.pixels(kBreakpointLarge),
       ),
       [
-        css('.br-lg').styles(raw: {'display': 'contents'}),
+        css('.naki-br-lg').styles(raw: {'display': 'contents'}),
       ],
     ),
 
@@ -311,7 +315,7 @@ class Rules {
     css.media(
       const MediaQuery.screen(minWidth: Unit.pixels(kBreakpointLarge)),
       [
-        css('.br-xl').styles(raw: {'display': 'contents'}),
+        css('.naki-br-xl').styles(raw: {'display': 'contents'}),
       ],
     ),
   ];

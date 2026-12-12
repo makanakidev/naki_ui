@@ -99,8 +99,6 @@ class AutoCompleteField extends StatefulComponent {
 
   @override
   State<AutoCompleteField> createState() => _AutoCompleteFieldState();
-
-  static List<StyleRule> get styles => InputsStyles.autoCompleteField;
 }
 
 class _AutoCompleteFieldState extends State<AutoCompleteField>
@@ -259,73 +257,77 @@ class _AutoCompleteFieldState extends State<AutoCompleteField>
     final optionFontSize = optionsStyle?.fontSize?.cssText;
     final optionPadding = optionsStyle?.padding?.pProps.cssText;
 
-    return .element(
-      tag: 'naki-autocomplete',
-      id: '${_id}__autocomplete',
-      children: [
-        // Text field
-        TextField(
-          key: component.key,
-          id: _id,
-          initialValue: component.initialValue,
-          decoration: component.decoration,
-          autoValidate: component.autoValidate,
-          required: component.required,
-          validator: component.validator,
-          disable: component.disable,
-          classes: component.classes,
-          type: InputType.text,
-          height: component.height,
-          width: component.width,
-          backgroundColor: component.dropdownBackgroundColor,
-          attributes: {
-            'role': 'combobox',
-            'aria-autocomplete': 'list',
-            'aria-haspopup': 'listbox',
-            'aria-expanded': _filteredOptions.value.isNotEmpty.toString(),
-            'aria-controls': '${_id}_options',
-            if (_activeOptionIndex != null)
-              'aria-activedescendant': '${_id}_option_${_activeOptionIndex!}',
-          },
-          events: InputEvents(onKeyDown: _handleKeyDown),
-          onTyping: _onTyping,
-        ),
+    return StyleScope(
+      id: 'naki.autoCompleteField',
+      rules: InputsStyles.autoCompleteField,
+      child: .element(
+        tag: 'naki-autocomplete',
+        id: '${_id}__autocomplete',
+        children: [
+          // Text field
+          TextField(
+            key: component.key,
+            id: _id,
+            initialValue: component.initialValue,
+            decoration: component.decoration,
+            autoValidate: component.autoValidate,
+            required: component.required,
+            validator: component.validator,
+            disable: component.disable,
+            classes: component.classes,
+            type: InputType.text,
+            height: component.height,
+            width: component.width,
+            backgroundColor: component.dropdownBackgroundColor,
+            attributes: {
+              'role': 'combobox',
+              'aria-autocomplete': 'list',
+              'aria-haspopup': 'listbox',
+              'aria-expanded': _filteredOptions.value.isNotEmpty.toString(),
+              'aria-controls': '${_id}_options',
+              if (_activeOptionIndex != null)
+                'aria-activedescendant': '${_id}_option_${_activeOptionIndex!}',
+            },
+            events: InputEvents(onKeyDown: _handleKeyDown),
+            onTyping: _onTyping,
+          ),
 
-        // Dropdown container
-        _filteredOptions.rebuild((filteredOptions) {
-          if (filteredOptions.isEmpty) return const SizedBox();
+          // Dropdown container
+          _filteredOptions.rebuild((filteredOptions) {
+            if (filteredOptions.isEmpty) return const SizedBox();
 
-          return section(
-            id: '${_id}_options',
-            classes: 'naki-autocomplete-menu',
-            attributes: {'role': 'listbox', ..._lift.attributes},
-            styles: Styles(
-              raw: {
-                Tokens.current.dropdownMenuHeight.name: ?dropdownHeight,
-                Tokens.current.dropdownMenuBgColor.name: ?dropdownBgColor,
-                Tokens.current.dropdownOptionPadding.name: ?optionPadding,
-                Tokens.current.dropdownOptionFontSize.name: ?optionFontSize,
-                ..._lift.styles,
-              },
-            ),
-            filteredOptions.indexed
-                .map(
-                  (entry) => div(
-                    id: '${_id}_option_${entry.$1}',
-                    classes: 'naki-autocomplete-option',
-                    attributes: {
-                      'role': 'option',
-                      'aria-selected': (_activeOptionIndex == entry.$1)
-                          .toString(),
-                    },
-                    events: Events(onClick: (_) => _onSelect(entry.$2)).toMap,
-                    [.text(entry.$2)],
-                  ),
-                )
-                .toList(),
-          );
-        }),
-      ],
+            return section(
+              id: '${_id}_options',
+              classes: 'naki-autocomplete-menu',
+              attributes: {'role': 'listbox', ..._lift.attributes},
+              styles: Styles(
+                raw: {
+                  Tokens.current.dropdownMenuHeight.name: ?dropdownHeight,
+                  Tokens.current.dropdownMenuBgColor.name: ?dropdownBgColor,
+                  Tokens.current.dropdownOptionPadding.name: ?optionPadding,
+                  Tokens.current.dropdownOptionFontSize.name: ?optionFontSize,
+                  ..._lift.styles,
+                },
+              ),
+              filteredOptions.indexed
+                  .map(
+                    (entry) => div(
+                      id: '${_id}_option_${entry.$1}',
+                      classes: 'naki-autocomplete-option',
+                      attributes: {
+                        'role': 'option',
+                        'aria-selected': (_activeOptionIndex == entry.$1)
+                            .toString(),
+                      },
+                      events: Events(onClick: (_) => _onSelect(entry.$2)).toMap,
+                      [.text(entry.$2)],
+                    ),
+                  )
+                  .toList(),
+            );
+          }),
+        ],
+      ),
     );
   }
 }

@@ -4,33 +4,26 @@ import '../../styles/rules.dart';
 
 /// Pure CSS rules for scrolling components.
 abstract final class ScrollingStyles {
-  @css
-  static List<StyleRule> get singleChildScrollView => NakiStyleRegistry.once(
-    'SingleChildScrollView',
-    [Rules.nakiSingleChildScrollViewRules],
-  );
+  /// Runtime rules for mounted single child scroll view components.
+  static List<StyleRule> get singleChildScrollView => [
+    Rules.nakiSingleChildScrollViewRules,
+  ];
 
-  @css
-  static List<StyleRule> get listView =>
-      NakiStyleRegistry.once('ListView', [Rules.nakiListViewRules]);
+  /// Runtime rules for mounted list view components.
+  static List<StyleRule> get listView => [Rules.nakiListViewRules];
 
-  @css
-  static List<StyleRule> get table =>
-      NakiStyleRegistry.once('Table', Rules.nakiTableRules);
+  /// Runtime rules for mounted table components.
+  static List<StyleRule> get table => Rules.nakiTableRules;
 
-  @css
-  static List<StyleRule> get pageView =>
-      NakiStyleRegistry.once('PageView', [Rules.nakiPageViewRules]);
+  /// Runtime rules for mounted page view components.
+  static List<StyleRule> get pageView => [Rules.nakiPageViewRules];
 
-  @css
-  static List<StyleRule> get gridView =>
-      NakiStyleRegistry.once('GridView', [Rules.nakiGridViewRules]);
+  /// Runtime rules for mounted grid view components.
+  static List<StyleRule> get gridView => [Rules.nakiGridViewRules];
 
-  @css
-  static List<StyleRule> get carouselView =>
-      NakiStyleRegistry.once('CarouselView', [Rules.nakiCarouselRules]);
+  /// Runtime rules for mounted carousel view components.
+  static List<StyleRule> get carouselView => [Rules.nakiCarouselRules];
 
-  @css
-  static List<StyleRule> get staggeredView =>
-      NakiStyleRegistry.once('StaggeredView', [Rules.nakiStaggeredRules]);
+  /// Runtime rules for mounted staggered view components.
+  static List<StyleRule> get staggeredView => [Rules.nakiStaggeredRules];
 }

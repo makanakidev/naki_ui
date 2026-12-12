@@ -31,7 +31,7 @@ typedef Gestures = GestureRecognizer;
 ///   onLongPress: (e) => print('Element long-pressed!'),
 /// );
 ///
-/// return NakiGestureDetector(
+/// return GestureDetector(
 ///   gestures: gestures,
 ///   child: NakiText('Interactive Component'),
 /// );

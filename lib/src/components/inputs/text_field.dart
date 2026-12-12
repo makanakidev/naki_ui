@@ -483,48 +483,51 @@ class TextField extends StatelessComponent with NakiStatelessMixin {
       );
     }
 
-    return .element(
-      tag: 'naki-textfield',
-      id: '${id}__textfield',
-      classes: effectiveClasses,
-      styles: Styles(
-        raw: {
-          Tokens.current.inputHeight.name: ?height?.cssText,
-          Tokens.current.inputTextColor.name: ?inputTextStyle?.color?.value,
-          Tokens.current.fieldBackgroundColor.name: ?backgroundColor?.value,
-          Tokens.current.fontSizeInput.name: ?inputTextStyle?.fontSize?.cssText,
-          Tokens.current.errorColor.name: ?errorStyle?.color?.value,
-          Tokens.current.fontSizeError.name: ?errorStyle?.fontSize?.cssText,
-          Tokens.current.fontSizeHint.name: ?helperStyle?.fontSize?.cssText,
-          Tokens.current.mutedColor.name: ?helperStyle?.color?.value,
-          Tokens.current.placeholderColor.name: ?placeholderColor?.value,
-          Tokens.current.fieldHoverColor.name: ?hoverColor?.value,
-          Tokens.current.focusBorderColor.name: ?focusColor?.value,
-          if (expand) 'width': '100%',
-          ...?margin?.mProps,
-        },
+    return StyleScope(
+      id: 'naki.textField',
+      rules: InputsStyles.textField,
+      child: .element(
+        tag: 'naki-textfield',
+        id: '${id}__textfield',
+        classes: effectiveClasses,
+        styles: Styles(
+          raw: {
+            Tokens.current.inputHeight.name: ?height?.cssText,
+            Tokens.current.inputTextColor.name: ?inputTextStyle?.color?.value,
+            Tokens.current.fieldBackgroundColor.name: ?backgroundColor?.value,
+            Tokens.current.fontSizeInput.name:
+                ?inputTextStyle?.fontSize?.cssText,
+            Tokens.current.errorColor.name: ?errorStyle?.color?.value,
+            Tokens.current.fontSizeError.name: ?errorStyle?.fontSize?.cssText,
+            Tokens.current.fontSizeHint.name: ?helperStyle?.fontSize?.cssText,
+            Tokens.current.mutedColor.name: ?helperStyle?.color?.value,
+            Tokens.current.placeholderColor.name: ?placeholderColor?.value,
+            Tokens.current.fieldHoverColor.name: ?hoverColor?.value,
+            Tokens.current.focusBorderColor.name: ?focusColor?.value,
+            if (expand) 'width': '100%',
+            ...?margin?.mProps,
+          },
+        ),
+        children: [
+          // Label
+          if (labelText.isNotEmpty)
+            Label(
+              labelText,
+              fieldId: id,
+              style: labelStyle,
+              tooltip: tooltipText,
+            ),
+
+          // Helper text
+          if (helperText.isNotEmpty)
+            p(classes: 'naki-helper', styles: Styles(raw: helperStyle?.props), [
+              .text(helperText),
+            ]),
+
+          // Input
+          inputArea,
+        ],
       ),
-      children: [
-        // Label
-        if (labelText.isNotEmpty)
-          Label(
-            labelText,
-            fieldId: id,
-            style: labelStyle,
-            tooltip: tooltipText,
-          ),
-
-        // Helper text
-        if (helperText.isNotEmpty)
-          p(classes: 'naki-helper', styles: Styles(raw: helperStyle?.props), [
-            .text(helperText),
-          ]),
-
-        // Input
-        inputArea,
-      ],
     );
   }
-
-  static List<StyleRule> get styles => InputsStyles.textField;
 }

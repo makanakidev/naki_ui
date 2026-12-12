@@ -45,15 +45,17 @@ class Label extends StatelessComponent {
       );
     }
 
-    return .element(
-      key: key,
-      tag: fieldId.isNotNullAndEmpty ? 'label' : 'span',
-      classes: 'naki-label',
-      styles: Styles(raw: style?.props),
-      attributes: {'for': ?fieldId},
-      children: [child],
+    return StyleScope(
+      id: 'naki.label',
+      rules: InputsStyles.label,
+      child: .element(
+        key: key,
+        tag: fieldId.isNotNullAndEmpty ? 'label' : 'span',
+        classes: 'naki-label',
+        styles: Styles(raw: style?.props),
+        attributes: {'for': ?fieldId},
+        children: [child],
+      ),
     );
   }
-
-  static List<StyleRule> get styles => InputsStyles.label;
 }

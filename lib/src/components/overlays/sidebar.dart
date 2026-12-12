@@ -34,6 +34,4 @@ class Sidebar extends Drawer {
     super.gradient,
     super.classes,
   }) : super._sidebar();
-
-  static List<StyleRule> get styles => OverlaysStyles.sidebar;
 }

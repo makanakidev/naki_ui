@@ -31,6 +31,7 @@ import '../inputs/index.dart'
         NakiCalendarYearMonthPicker;
 import '../layout/index.dart' show Expanded, SizedBox;
 import '../scaffold/index.dart';
+import '../style_scope.dart';
 import '../styling/index.dart';
 
 import 'styles.dart';

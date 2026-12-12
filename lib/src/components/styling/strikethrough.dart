@@ -38,14 +38,16 @@ class Strikethrough extends StatelessComponent with NakiTextScope {
     const baseClass = 'naki-text';
     final effectiveClasses = joinClasses([?classes, baseClass]);
 
-    return s(
-      key: key,
-      classes: effectiveClasses,
-      styles: Styles(raw: effectiveStyles),
-      attributes: attributes,
-      [.text(text)],
+    return StyleScope(
+      id: 'naki.text',
+      rules: BasicsStyles.text,
+      child: s(
+        key: key,
+        classes: effectiveClasses,
+        styles: Styles(raw: effectiveStyles),
+        attributes: attributes,
+        [.text(text)],
+      ),
     );
   }
-
-  static List<StyleRule> get styles => BasicsStyles.text;
 }

@@ -60,15 +60,16 @@ class BreakPointWrapper extends StatelessComponent {
     }
 
     final styles = [
-      css('.br-$id').styles(raw: {'display': 'none'}),
+      css('.naki-br-$id').styles(raw: {'display': 'none'}),
       css.media(query, [
-        css('.br-$id').styles(raw: {'display': 'contents'}),
+        css('.naki-br-$id').styles(raw: {'display': 'contents'}),
       ]),
     ];
 
-    return NakiFragment([
-      span(classes: 'naki-breakpoint br-$id', [child]),
-      Document.head(children: [StyleRules(styles, id: id)]),
-    ]);
+    return StyleScope(
+      id: 'naki.breakpoint.$id',
+      rules: styles,
+      child: span(classes: 'naki-br-$id', [child]),
+    );
   }
 }

@@ -4,7 +4,7 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_router/jaspr_router.dart' show RouterState;
 
-import '../../components/layout/index.dart';
+import '../../../naki_ui.dart';
 import '../../models/overlays/index.dart'
     show OverlayEntryScope, OverlayHost, OverlayResultController;
 

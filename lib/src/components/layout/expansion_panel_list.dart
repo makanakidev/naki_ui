@@ -102,8 +102,6 @@ class ExpansionPanelList extends StatefulComponent {
 
   @override
   State<ExpansionPanelList> createState() => _ExpansionPanelListState();
-
-  static List<StyleRule> get styles => LayoutStyles.expansionPanelList;
 }
 
 class _ExpansionPanelListState extends State<ExpansionPanelList> {
@@ -284,12 +282,16 @@ class _ExpansionPanelListState extends State<ExpansionPanelList> {
       );
     }
 
-    return .element(
-      key: component.key,
-      tag: 'naki-expansion-panel',
-      classes: effectiveClasses,
-      styles: Styles(raw: effectiveStyles),
-      children: panels,
+    return StyleScope(
+      id: 'naki.expansionPanel',
+      rules: LayoutStyles.expansionPanelList,
+      child: .element(
+        key: component.key,
+        tag: 'naki-expansion-panel',
+        classes: effectiveClasses,
+        styles: Styles(raw: effectiveStyles),
+        children: panels,
+      ),
     );
   }
 }

@@ -46,58 +46,17 @@ class Heading extends StatelessComponent with NakiTextScope {
     const baseClass = 'naki-text';
     final effectiveClasses = joinClasses([?classes, baseClass]);
 
-    switch (level) {
-      case 1:
-        return h1(
-          key: key,
-          classes: effectiveClasses,
-          styles: Styles(raw: effectiveStyles),
-          attributes: attributes,
-          [.text(text)],
-        );
-      case 2:
-        return h2(
-          key: key,
-          classes: effectiveClasses,
-          styles: Styles(raw: effectiveStyles),
-          attributes: attributes,
-          [.text(text)],
-        );
-      case 3:
-        return h3(
-          key: key,
-          classes: effectiveClasses,
-          styles: Styles(raw: effectiveStyles),
-          attributes: attributes,
-          [.text(text)],
-        );
-      case 4:
-        return h4(
-          key: key,
-          classes: effectiveClasses,
-          styles: Styles(raw: effectiveStyles),
-          attributes: attributes,
-          [.text(text)],
-        );
-      case 5:
-        return h5(
-          key: key,
-          classes: effectiveClasses,
-          styles: Styles(raw: effectiveStyles),
-          attributes: attributes,
-          [.text(text)],
-        );
-      case 6:
-      default:
-        return h6(
-          key: key,
-          classes: effectiveClasses,
-          styles: Styles(raw: effectiveStyles),
-          attributes: attributes,
-          [.text(text)],
-        );
-    }
+    return StyleScope(
+      id: 'naki.text',
+      rules: BasicsStyles.text,
+      child: .element(
+        key: key,
+        tag: 'h${level >= 1 && level <= 5 ? level : 6}',
+        classes: effectiveClasses,
+        styles: Styles(raw: effectiveStyles),
+        attributes: attributes,
+        children: [.text(text)],
+      ),
+    );
   }
-
-  static List<StyleRule> get styles => BasicsStyles.text;
 }

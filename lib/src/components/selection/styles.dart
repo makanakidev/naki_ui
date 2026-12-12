@@ -4,25 +4,18 @@ import '../../styles/rules.dart';
 
 /// Pure CSS rules for selection components.
 abstract final class SelectionStyles {
-  @css
-  static List<StyleRule> get radioButton =>
-      NakiStyleRegistry.once('RadioButton', [Rules.nakiRadioBtnRules]);
+  /// Runtime rules for mounted radio button components.
+  static List<StyleRule> get radioButton => [Rules.nakiRadioBtnRules];
 
-  @css
-  static List<StyleRule> get checkbox => NakiStyleRegistry.once('Checkbox', [
-    Rules.nakiCheckboxRules,
-  ]);
+  /// Runtime rules for mounted checkbox components.
+  static List<StyleRule> get checkbox => [Rules.nakiCheckboxRules];
 
-  @css
-  static List<StyleRule> get dropdown =>
-      NakiStyleRegistry.once('Dropdown', [...Rules.nakiDropdownRules]);
+  /// Runtime rules for mounted dropdown components.
+  static List<StyleRule> get dropdown => [...Rules.nakiDropdownRules];
 
-  @css
-  static List<StyleRule> get slider =>
-      NakiStyleRegistry.once('Slider', [Rules.nakiSliderRules]);
+  /// Runtime rules for mounted slider components.
+  static List<StyleRule> get slider => [Rules.nakiSliderRules];
 
-  @css
-  static List<StyleRule> get nakiSwitch => NakiStyleRegistry.once('Switch', [
-    Rules.nakiSwitchRules,
-  ]);
+  /// Runtime rules for mounted switch components.
+  static List<StyleRule> get nakiSwitch => [Rules.nakiSwitchRules];
 }

@@ -153,10 +153,13 @@ class _CalendarTimeStepper extends StatelessComponent {
     final now = DateTime.now();
     final time = selectedTime ?? Duration(hours: now.hour, minutes: now.minute);
 
-    final hrInputElem =
-        document.getElementById('naki-stepper-$id-hr') as HTMLInputElement?;
-    final minsInputElem =
-        document.getElementById('naki-stepper-$id-mins') as HTMLInputElement?;
+    final hrInputElem = kIsWeb
+        ? document.getElementById('naki-stepper-$id-hr') as HTMLInputElement?
+        : null;
+
+    final minsInputElem = kIsWeb
+        ? document.getElementById('naki-stepper-$id-mins') as HTMLInputElement?
+        : null;
 
     int _hr = time.inHours % 24;
     int _mins = time.inMinutes % 60;

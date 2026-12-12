@@ -566,65 +566,67 @@ class _NakiAppState extends State<NakiApp> {
       component.cacheThemeMode,
     );
 
-    return AppScope(
-      child: NakiFragment([
-        Document.head(
-          children: [
-            .element(
-              tag: 'meta',
-              attributes: {'charset': component.charset ?? _defaultCharset},
-            ),
-          ],
-        ),
+    return StyleHost(
+      child: AppScope(
+        child: NakiFragment([
+          Document.head(
+            children: [
+              .element(
+                tag: 'meta',
+                attributes: {'charset': component.charset ?? _defaultCharset},
+              ),
+            ],
+          ),
 
-        // meta tags
-        Document.head(
-          title: effectiveTitle.isEmpty ? null : effectiveTitle,
-          meta: {
-            'viewport': mergedViewport,
-            'designed-with': 'https://pub.dev/packages/naki_ui',
-            'mobile-web-app-capable': 'yes',
-            'apple-mobile-web-app-capable': 'yes',
-            'apple-touch-fullscreen': 'yes',
-            ...component.metaTags,
-          },
-          children: [
-            // html lang
-            Document.html(
-              attributes: {'lang': component.locale ?? _defaultLocale},
-            ),
-
-            // base path
-            .element(tag: 'base', attributes: {'href': normalisedBasePath}),
-
-            // default theme tokens
-            StyleRules(ThemeConfig.defaultStyles, id: 'tokens'),
-
-            // theme script
-            script(content: themeScript, id: 'nts'),
-
-            // icon
-            if (favicon case (final href, final type))
-              link(href: href, rel: 'icon', type: type),
-
-            // seo tags
-            ...seoTags,
-
-            // set font family
-            if (fontFamily.isNotNullAndEmpty)
-              StyleRules(
-                [fontFamilyCSS],
-                attributes: const {'type': 'text/css'},
+          // meta tags
+          Document.head(
+            title: effectiveTitle.isEmpty ? null : effectiveTitle,
+            meta: {
+              'viewport': mergedViewport,
+              'designed-with': 'https://pub.dev/packages/naki_ui',
+              'mobile-web-app-capable': 'yes',
+              'apple-mobile-web-app-capable': 'yes',
+              'apple-touch-fullscreen': 'yes',
+              ...component.metaTags,
+            },
+            children: [
+              // html lang
+              Document.html(
+                attributes: {'lang': component.locale ?? _defaultLocale},
               ),
 
-            // additional head components
-            ...component.head,
-          ],
-        ),
+              // base path
+              .element(tag: 'base', attributes: {'href': normalisedBasePath}),
 
-        // app body (includes the overlay region)
-        _appBody,
-      ]),
+              // default theme tokens
+              StyleRules(ThemeConfig.defaultStyles, id: 'tokens'),
+
+              // theme script
+              script(content: themeScript, id: 'nts'),
+
+              // icon
+              if (favicon case (final href, final type))
+                link(href: href, rel: 'icon', type: type),
+
+              // seo tags
+              ...seoTags,
+
+              // set font family
+              if (fontFamily.isNotNullAndEmpty)
+                StyleRules(
+                  [fontFamilyCSS],
+                  attributes: const {'type': 'text/css'},
+                ),
+
+              // additional head components
+              ...component.head,
+            ],
+          ),
+
+          // app body (includes the overlay region)
+          _appBody,
+        ]),
+      ),
     );
   }
 }

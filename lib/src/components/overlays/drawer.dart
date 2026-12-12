@@ -154,8 +154,6 @@ class Drawer extends StatefulComponent {
 
   @override
   State<Drawer> createState() => _DrawerState();
-
-  static List<StyleRule> get styles => OverlaysStyles.drawer;
 }
 
 class _DrawerState extends State<Drawer>
@@ -212,6 +210,9 @@ class _DrawerState extends State<Drawer>
 
     if (!isVisible) return const SizedBox();
 
+    final needsOverlayScope =
+        component.modal && OverlayEntryScope.maybeOf(context) == null;
+
     final effectiveStyles = {
       // a modal drawer stacks with dialogs and sheets in open order
       if (component.modal) ...stackStyles,
@@ -257,13 +258,15 @@ class _DrawerState extends State<Drawer>
       ],
     );
 
-    if (component.modal && OverlayEntryScope.maybeOf(context) == null) {
-      return OverlayEntryScope(
-        controller: OverlayCallbackController(_close),
-        child: _drawer,
-      );
-    }
-
-    return _drawer;
+    return StyleScope(
+      id: component.modal ? 'naki.drawer' : 'naki.sidebar',
+      rules: component.modal ? OverlaysStyles.drawer : OverlaysStyles.sidebar,
+      child: needsOverlayScope
+          ? OverlayEntryScope(
+              controller: OverlayCallbackController(_close),
+              child: OverlayScope(id: _id, child: _drawer),
+            )
+          : _drawer,
+    );
   }
 }

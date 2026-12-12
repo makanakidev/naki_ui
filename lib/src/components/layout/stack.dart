@@ -61,16 +61,18 @@ class Stack extends StatelessComponent {
       'height': ?height?.cssText,
     };
 
-    return StackScope(
-      child: .element(
-        tag: 'naki-stack',
-        key: key,
-        classes: classes,
-        styles: Styles(raw: effectiveStyles),
-        children: children,
+    return StyleScope(
+      id: 'naki.stack',
+      rules: LayoutStyles.stack,
+      child: StackScope(
+        child: .element(
+          tag: 'naki-stack',
+          key: key,
+          classes: classes,
+          styles: Styles(raw: effectiveStyles),
+          children: children,
+        ),
       ),
     );
   }
-
-  static List<StyleRule> get styles => LayoutStyles.stack;
 }

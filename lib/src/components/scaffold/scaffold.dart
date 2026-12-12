@@ -444,7 +444,7 @@ class ScaffoldState extends State<Scaffold> with NakiStatefulMixin {
     return ScaffoldScope(
       state: this,
       child: isStandalone
-          ? Navigator(home: scaffoldComponent)
+          ? StyleHost(child: Navigator(home: scaffoldComponent))
           : scaffoldComponent,
     );
   }

@@ -3,26 +3,6 @@ part of 'rules.dart';
 const _cssBlockInset = kDebugMode || kGenerateMode ? '  ' : '';
 const _cssPropSpace = kDebugMode || kGenerateMode ? '\n' : ' ';
 
-extension StyleRulesExtension on Iterable<StyleRule> {
-  /// Converts a list of style rules into raw css.
-  String toCss() {
-    final imports = StringBuffer();
-    final rules = StringBuffer();
-
-    for (final rule in this) {
-      final css = rule.toCss() + _cssPropSpace;
-
-      if (css.trim().startsWith('@import')) {
-        imports.write(css);
-      } else {
-        rules.write(css);
-      }
-    }
-
-    return (imports.toString() + rules.toString()).trimRight();
-  }
-}
-
 /// A @container rule registering a CSS container query.
 class ContainerStyleRule implements StyleRule {
   /// Container type e.g `normal`, `inline-size`, `size`, `scroll-state`, `anchored`
@@ -127,7 +107,7 @@ class StyleRules extends StatelessComponent {
       tag: 'style',
       id: id,
       attributes: attributes,
-      children: [RawText(rules.toCss())],
+      children: [RawText(rules.render())],
     );
   }
 }

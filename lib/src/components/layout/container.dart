@@ -63,14 +63,16 @@ class Container extends StatelessComponent {
       ...?decoration?.props,
     };
 
-    return .element(
-      key: key,
-      tag: 'naki-container',
-      classes: classes,
-      styles: Styles(raw: effectiveStyles),
-      children: [?child],
+    return StyleScope(
+      id: 'naki.container',
+      rules: LayoutStyles.container,
+      child: .element(
+        key: key,
+        tag: 'naki-container',
+        classes: classes,
+        styles: Styles(raw: effectiveStyles),
+        children: [?child],
+      ),
     );
   }
-
-  static List<StyleRule> get styles => LayoutStyles.container;
 }

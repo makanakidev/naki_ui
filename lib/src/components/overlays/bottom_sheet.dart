@@ -106,8 +106,6 @@ class BottomSheet extends StatefulComponent {
 
   @override
   State<BottomSheet> createState() => _BottomSheetState();
-
-  static List<StyleRule> get styles => OverlaysStyles.bottomSheet;
 }
 
 class _BottomSheetState extends State<BottomSheet>
@@ -454,11 +452,15 @@ class _BottomSheetState extends State<BottomSheet>
       ],
     );
 
-    return OverlayEntryScope.maybeOf(context) != null
-        ? _bottomSheet
-        : OverlayEntryScope(
-            controller: OverlayCallbackController(_close),
-            child: OverlayScope(id: _id, child: _bottomSheet),
-          );
+    return StyleScope(
+      id: 'naki.bottomSheet',
+      rules: OverlaysStyles.bottomSheet,
+      child: OverlayEntryScope.maybeOf(context) != null
+          ? _bottomSheet
+          : OverlayEntryScope(
+              controller: OverlayCallbackController(_close),
+              child: OverlayScope(id: _id, child: _bottomSheet),
+            ),
+    );
   }
 }

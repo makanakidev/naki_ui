@@ -18,4 +18,5 @@ export 'src/components/responsive/index.dart';
 export 'src/components/scaffold/index.dart';
 export 'src/components/scrolling/index.dart';
 export 'src/components/selection/index.dart';
+export 'src/components/style_scope.dart';
 export 'src/components/styling/index.dart';

@@ -4,49 +4,37 @@ import '../../styles/rules.dart';
 
 /// Pure CSS rules for layout components.
 abstract final class LayoutStyles {
-  @css
-  static List<StyleRule> get expansionPanelList => NakiStyleRegistry.once(
-    'ExpansionPanelList',
-    Rules.nakiExpansionPanelRules,
-  );
+  /// Runtime rules for mounted expansion panel list components.
+  static List<StyleRule> get expansionPanelList =>
+      Rules.nakiExpansionPanelRules;
 
-  @css
-  static List<StyleRule> get wrap =>
-      NakiStyleRegistry.once('Wrap', [Rules.nakiWrapRules]);
+  /// Runtime rules for mounted wrap components.
+  static List<StyleRule> get wrap => [Rules.nakiWrapRules];
 
-  @css
-  static List<StyleRule> get card =>
-      NakiStyleRegistry.once('Card', [Rules.nakiCardRules]);
+  /// Runtime rules for mounted card components.
+  static List<StyleRule> get card => [Rules.nakiCardRules];
 
-  @css
-  static List<StyleRule> get container =>
-      NakiStyleRegistry.once('Container', [Rules.nakiContainerRules]);
+  /// Runtime rules for mounted container components.
+  static List<StyleRule> get container => [Rules.nakiContainerRules];
 
-  @css
-  static List<StyleRule> get positioned =>
-      NakiStyleRegistry.once('Positioned', [Rules.nakiPositionedRules]);
+  /// Runtime rules for mounted positioned components.
+  static List<StyleRule> get positioned => [Rules.nakiPositionedRules];
 
-  @css
-  static List<StyleRule> get expansionTile =>
-      NakiStyleRegistry.once('ExpansionTile', Rules.nakiExpansionPanelRules);
+  /// Runtime rules for mounted expansion tile components.
+  static List<StyleRule> get expansionTile => Rules.nakiExpansionPanelRules;
 
-  @css
-  static List<StyleRule> get align =>
-      NakiStyleRegistry.once('Align', [Rules.nakiAlignRules]);
+  /// Runtime rules for mounted align components.
+  static List<StyleRule> get align => [Rules.nakiAlignRules];
 
-  @css
-  static List<StyleRule> get flexible =>
-      NakiStyleRegistry.once('Flexible', Rules.nakiFlexibleRules);
+  /// Runtime rules for mounted flexible components.
+  static List<StyleRule> get flexible => Rules.nakiFlexibleRules;
 
-  @css
-  static List<StyleRule> get sizedBox =>
-      NakiStyleRegistry.once('SizedBox', [Rules.nakiSizedBoxRules]);
+  /// Runtime rules for mounted sized box components.
+  static List<StyleRule> get sizedBox => [Rules.nakiSizedBoxRules];
 
-  @css
-  static List<StyleRule> get aspectRatio =>
-      NakiStyleRegistry.once('AspectRatio', [Rules.nakiAspectRatioRules]);
+  /// Runtime rules for mounted aspect ratio components.
+  static List<StyleRule> get aspectRatio => [Rules.nakiAspectRatioRules];
 
-  @css
-  static List<StyleRule> get stack =>
-      NakiStyleRegistry.once('Stack', [Rules.nakiStackRules]);
+  /// Runtime rules for mounted stack components.
+  static List<StyleRule> get stack => [Rules.nakiStackRules];
 }

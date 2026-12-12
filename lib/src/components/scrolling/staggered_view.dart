@@ -158,8 +158,6 @@ class StaggeredView extends StatefulComponent {
 
   @override
   State<StaggeredView> createState() => _StaggeredViewState();
-
-  static List<StyleRule> get styles => ScrollingStyles.staggeredView;
 }
 
 class _StaggeredViewState extends State<StaggeredView> with NakiStatefulMixin {
@@ -281,10 +279,14 @@ class _StaggeredViewState extends State<StaggeredView> with NakiStatefulMixin {
             ],
     );
 
-    return ScrollBarWrapper(
-      selector: '#$_id',
-      configuration: component.scrollBarConfiguration,
-      child: child,
+    return StyleScope(
+      id: 'naki.staggeredView',
+      rules: ScrollingStyles.staggeredView,
+      child: ScrollBarWrapper(
+        selector: '#$_id',
+        configuration: component.scrollBarConfiguration,
+        child: child,
+      ),
     );
   }
 }

@@ -21,8 +21,6 @@ class NakiTimePickerDialog extends StatefulComponent {
 
   @override
   State<NakiTimePickerDialog> createState() => _NakiTimePickerDialogState();
-
-  static List<StyleRule> get styles => OverlaysStyles.calendarModal;
 }
 
 class _NakiTimePickerDialogState extends State<NakiTimePickerDialog>
@@ -73,62 +71,68 @@ class _NakiTimePickerDialogState extends State<NakiTimePickerDialog>
       'background-color': ?component.backgroundColor?.value,
     };
 
-    return span(
-      classes: 'naki-dialog naki-calendar',
-      styles: Styles(raw: barrierStyle),
-      attributes: exitAttributes,
-      events: Events(
-        onClick: component.barrierDismissible
-            ? (e) =>
-                  _onBarrierClick(e, () => _exit(() => Navigator.pop(context)))
-            : null,
-        onKeyDown: (e) {
-          if (e.key == 'Escape') {
-            e.preventDefault();
-            e.stopPropagation();
-            _exit(() => Navigator.pop(context));
-          }
-        },
-      ).toMap,
-      [
-        span(
-          classes: 'naki-calendar-modal',
-          styles: Styles(raw: calendarStyle),
-          attributes: {
-            'aria-label': component.semanticLabel,
-            'role': 'dialog',
-            'aria-modal': 'true',
-            'tabindex': '-1',
+    return StyleScope(
+      id: 'naki.calendarModal',
+      rules: OverlaysStyles.calendarModal,
+      child: span(
+        classes: 'naki-dialog naki-calendar',
+        styles: Styles(raw: barrierStyle),
+        attributes: exitAttributes,
+        events: Events(
+          onClick: component.barrierDismissible
+              ? (e) => _onBarrierClick(
+                  e,
+                  () => _exit(() => Navigator.pop(context)),
+                )
+              : null,
+          onKeyDown: (e) {
+            if (e.key == 'Escape') {
+              e.preventDefault();
+              e.stopPropagation();
+              _exit(() => Navigator.pop(context));
+            }
           },
-          [
-            NakiCalendarTimePicker(
-              calendarId: _id,
-              titleText: component.title,
-              timePreview: _formatPreview(_selectedTime),
-              selectedTime: _selectedTime,
-              disabled: false,
-              onTimeChanged: (d) => setState(() => _selectedTime = d),
-              onClear: () => setState(() => _selectedTime = Duration.zero),
-              onCancel: () => _exit(() => Navigator.pop(context)),
-              onConfirm: () {
-                final base = component.initialTime;
-                _exit(
-                  () => Navigator.pop<DateTime>(
-                    context,
-                    DateTime(
-                      base.year,
-                      base.month,
-                      base.day,
-                      _selectedTime.inHours % 24,
-                      _selectedTime.inMinutes.remainder(60),
+        ).toMap,
+        [
+          span(
+            classes: 'naki-calendar-modal',
+            styles: Styles(raw: calendarStyle),
+            attributes: {
+              'aria-label': component.semanticLabel,
+              'role': 'dialog',
+              'aria-modal': 'true',
+              'tabindex': '-1',
+            },
+            [
+              NakiCalendarTimePicker(
+                calendarId: _id,
+                titleText: component.title,
+                timePreview: _formatPreview(_selectedTime),
+                selectedTime: _selectedTime,
+                disabled: false,
+                onTimeChanged: (d) => setState(() => _selectedTime = d),
+                onClear: () => setState(() => _selectedTime = Duration.zero),
+                onCancel: () => _exit(() => Navigator.pop(context)),
+                onConfirm: () {
+                  final base = component.initialTime;
+                  _exit(
+                    () => Navigator.pop<DateTime>(
+                      context,
+                      DateTime(
+                        base.year,
+                        base.month,
+                        base.day,
+                        _selectedTime.inHours % 24,
+                        _selectedTime.inMinutes.remainder(60),
+                      ),
                     ),
-                  ),
-                );
-              },
-            ),
-          ],
-        ),
-      ],
+                  );
+                },
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

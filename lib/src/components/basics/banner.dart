@@ -132,15 +132,17 @@ class Banner extends StatelessComponent {
         ),
     ];
 
-    return .element(
-      tag: 'naki-banner',
-      key: key,
-      classes: effectiveClasses,
-      attributes: const {'role': 'alert'},
-      styles: Styles(raw: effectiveStyles),
-      children: effectiveChildren,
+    return StyleScope(
+      id: 'naki.banner',
+      rules: BasicsStyles.banner,
+      child: .element(
+        tag: 'naki-banner',
+        key: key,
+        classes: effectiveClasses,
+        attributes: const {'role': 'alert'},
+        styles: Styles(raw: effectiveStyles),
+        children: effectiveChildren,
+      ),
     );
   }
-
-  static List<StyleRule> get styles => BasicsStyles.banner;
 }

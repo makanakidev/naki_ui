@@ -37,13 +37,15 @@ class RotatedBox extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     final degrees = (quarterTurns % 4) * 90;
-    return NakiWrapElement(
-      key: key,
-      classes: joinClasses([?classes, 'naki-rotatedbox']),
-      styles: Styles(raw: {'--naki-rb-transform': 'rotate(${degrees}deg)'}),
-      child: child,
+    return StyleScope(
+      id: 'naki.rotatedBox',
+      rules: PaintingStyles.rotatedBox,
+      child: NakiWrapElement(
+        key: key,
+        classes: joinClasses([?classes, 'naki-rotatedbox']),
+        styles: Styles(raw: {'--naki-rb-transform': 'rotate(${degrees}deg)'}),
+        child: child,
+      ),
     );
   }
-
-  static List<StyleRule> get styles => PaintingStyles.rotatedBox;
 }

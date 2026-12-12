@@ -17,7 +17,8 @@ import '../../utilities/extensions/index.dart';
 import '../../utilities/helpers/index.dart';
 
 import '../basics/index.dart' show Column, Row;
-import '../layout/index.dart' show AspectRatio, NakiFragment, NakiWrapElement;
+import '../layout/index.dart' show AspectRatio, NakiWrapElement;
+import '../style_scope.dart';
 import '../styling/index.dart' show Heading, SubHeading;
 
 import 'styles.dart';

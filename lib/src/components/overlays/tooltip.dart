@@ -87,8 +87,6 @@ class Tooltip extends StatefulComponent {
 
   @override
   State<Tooltip> createState() => _TooltipState();
-
-  static List<StyleRule> get styles => OverlaysStyles.tooltip;
 }
 
 class _TooltipState extends State<Tooltip>
@@ -227,7 +225,11 @@ class _TooltipState extends State<Tooltip>
   @override
   Component build(BuildContext context) {
     if (component.content == null && component.text.isNullOrEmpty) {
-      return component.child;
+      return StyleScope(
+        id: 'naki.tooltip',
+        rules: OverlaysStyles.tooltip,
+        child: component.child,
+      );
     }
 
     final effectiveStyles = {
@@ -241,38 +243,42 @@ class _TooltipState extends State<Tooltip>
     final baseClass = 'naki-tooltip-content tooltip-${component.position.name}';
     final effectiveClasses = joinClasses([?component.classes, baseClass]);
 
-    return .element(
-      tag: 'naki-tooltip',
-      id: tooltipId,
-      key: component.key,
-      classes: 'naki-tooltip',
-      styles: Styles(raw: effectiveStyles),
-      children: [
-        // Target
-        span(
-          classes: 'naki-tooltip-target',
-          events: {
-            'mouseenter': (_) => place(),
-            'focusin': (_) => place(),
-            'pointerdown': (_) => place(),
-            'mouseleave': (_) => stopPlacing(),
-            'focusout': (_) => stopPlacing(),
-          },
-          [component.child],
-        ),
-
-        // Content
-        div(
-          key: placementKey,
-          id: '${tooltipId}_content',
-          classes: effectiveClasses,
-          attributes: {'role': 'tooltip', ...placementAttributes},
-          styles: Styles(
-            raw: {...?component.sizeConstraints?.props, ...placement},
+    return StyleScope(
+      id: 'naki.tooltip',
+      rules: OverlaysStyles.tooltip,
+      child: .element(
+        tag: 'naki-tooltip',
+        id: tooltipId,
+        key: component.key,
+        classes: 'naki-tooltip',
+        styles: Styles(raw: effectiveStyles),
+        children: [
+          // Target
+          span(
+            classes: 'naki-tooltip-target',
+            events: {
+              'mouseenter': (_) => place(),
+              'focusin': (_) => place(),
+              'pointerdown': (_) => place(),
+              'mouseleave': (_) => stopPlacing(),
+              'focusout': (_) => stopPlacing(),
+            },
+            [component.child],
           ),
-          [component.content ?? .text(component.text!)],
-        ),
-      ],
+
+          // Content
+          div(
+            key: placementKey,
+            id: '${tooltipId}_content',
+            classes: effectiveClasses,
+            attributes: {'role': 'tooltip', ...placementAttributes},
+            styles: Styles(
+              raw: {...?component.sizeConstraints?.props, ...placement},
+            ),
+            [component.content ?? .text(component.text!)],
+          ),
+        ],
+      ),
     );
   }
 }

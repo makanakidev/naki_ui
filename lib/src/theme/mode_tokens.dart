@@ -337,6 +337,8 @@ class _DarkModeTokens extends Tokens {
   @override
   String get drawerBarrierBgValue => 'rgba(0, 0, 0, 0.7)';
 
+  // BottomSheet Component Overrides
+
   /// BottomSheet background color (dark: `#1e293b`).
   @override
   String get bottomSheetBgColorValue => '#1e293b';

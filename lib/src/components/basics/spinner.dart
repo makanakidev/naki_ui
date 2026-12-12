@@ -120,20 +120,22 @@ class Spinner extends StatelessComponent {
           })
         : null;
 
-    return .element(
-      key: key,
-      tag: 'naki-spinner',
-      classes: effectiveClasses,
-      attributes: {
-        'role': 'status',
-        'aria-live': 'polite',
-        'aria-label': semanticLabel,
-        'data-type': iosSpinner ?? glassSpinner ?? 'rounded',
-      },
-      styles: Styles(raw: effectiveStyles),
-      children: [...?spinnerBlades],
+    return StyleScope(
+      id: 'naki.spinner',
+      rules: BasicsStyles.spinner,
+      child: .element(
+        key: key,
+        tag: 'naki-spinner',
+        classes: effectiveClasses,
+        attributes: {
+          'role': 'status',
+          'aria-live': 'polite',
+          'aria-label': semanticLabel,
+          'data-type': iosSpinner ?? glassSpinner ?? 'rounded',
+        },
+        styles: Styles(raw: effectiveStyles),
+        children: [...?spinnerBlades],
+      ),
     );
   }
-
-  static List<StyleRule> get styles => BasicsStyles.spinner;
 }

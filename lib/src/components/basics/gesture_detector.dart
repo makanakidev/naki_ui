@@ -61,19 +61,24 @@ class GestureDetector extends StatelessComponent {
       };
     }
 
-    return span(
-      key: key,
-      classes: joinClasses([?classes, 'naki-gesture-detector']),
-      attributes: {
-        if (isClickable) ...{'role': semanticRole ?? 'button', 'tabindex': '0'},
-        'aria-label': ?semanticLabel,
-        ...?attributes,
-      },
-      styles: Styles(raw: {if (isClickable) 'cursor': 'pointer'}),
-      events: events,
-      [child],
+    return StyleScope(
+      id: 'naki.gestureDetector',
+      rules: BasicsStyles.gestureDetector,
+      child: span(
+        key: key,
+        classes: joinClasses([?classes, 'naki-gesture-detector']),
+        attributes: {
+          if (isClickable) ...{
+            'role': semanticRole ?? 'button',
+            'tabindex': '0',
+          },
+          'aria-label': ?semanticLabel,
+          ...?attributes,
+        },
+        styles: Styles(raw: {if (isClickable) 'cursor': 'pointer'}),
+        events: events,
+        [child],
+      ),
     );
   }
-
-  static List<StyleRule> get styles => BasicsStyles.gestureDetector;
 }

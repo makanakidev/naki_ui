@@ -908,7 +908,7 @@ class LightThemeData extends _LightModeTokens {
 
   @override
   String get disabledOpacityValue =>
-      component?.disabledOpacity?.toString() ?? super.disabledOpacityValue;
+      component?.disabledOpacity?.toCleanString ?? super.disabledOpacityValue;
 
   @override
   Token get calendarCellSize => component?.calendar?.cellSize != null

@@ -342,7 +342,7 @@ class Rules {
     ).styles(raw: {'margin': '0', 'appearance': 'none'}),
 
     // disabled state
-    css('&:disabled').styles(raw: {'cursor': 'not-allowed'}),
+    css('&:disabled').styles(raw: Css.nakiDisabledFieldStyle),
 
     // leading / trailing icon
     css('.naki-icon').styles(raw: {'height': _var(Tokens.current.inputHeight)}),
@@ -369,7 +369,12 @@ class Rules {
     ).styles(raw: Css.nakiFocusBorderStyle),
 
     // disabled state
-    css('input:disabled').styles(raw: {'cursor': 'not-allowed'}),
+    css('input:disabled').styles(raw: Css.nakiDisabledFieldStyle),
+
+    // wrapper with icon (when its input is disabled)
+    css(
+      '&[has-icon]:has(input:disabled)',
+    ).styles(raw: Css.nakiDisabledFieldStyle),
   ]);
 
   /// Textarea field rules
@@ -389,7 +394,7 @@ class Rules {
     css('&::-webkit-input-placeholder').styles(raw: Css.nakiPlaceholderStyle),
 
     // disabled state
-    css('&:disabled').styles(raw: {'cursor': 'not-allowed'}),
+    css('&:disabled').styles(raw: Css.nakiDisabledFieldStyle),
 
     // leading / trailing icon
     css('.naki-icon').styles(raw: {'height': _var(Tokens.current.inputHeight)}),
@@ -413,7 +418,12 @@ class Rules {
     ).styles(raw: Css.nakiFocusBorderStyle),
 
     // disabled state
-    css('textarea:disabled').styles(raw: {'cursor': 'not-allowed'}),
+    css('textarea:disabled').styles(raw: Css.nakiDisabledFieldStyle),
+
+    // wrapper with icon (when its textarea is disabled)
+    css(
+      '&[has-icon]:has(textarea:disabled)',
+    ).styles(raw: Css.nakiDisabledFieldStyle),
   ]);
 
   /// Form field rules
@@ -467,7 +477,9 @@ class Rules {
         ).styles(raw: {'color': _var(Tokens.current.placeholderColor)}),
 
         // disabled state
-        css('&[disabled]').styles(raw: Css.nakiDisabledStyle),
+        css('&[disabled]').styles(
+          raw: Css.nakiDisabledFieldStyle.combine({'pointer-events': 'none'}),
+        ),
       ]),
 
       // input (hidden)
@@ -860,14 +872,7 @@ class Rules {
         ).styles(raw: Css.nakiFocusBorderStyle),
 
         // disabled state
-        css(
-          '&:disabled',
-        ).styles(
-          raw: {
-            'opacity': _var(Tokens.current.disabledOpacity),
-            'cursor': 'not-allowed',
-          },
-        ),
+        css('&:disabled').styles(raw: Css.nakiDisabledFieldStyle),
       ]),
     ]),
   ];
@@ -908,6 +913,11 @@ class Rules {
 
       // disabled
       css('&:disabled').styles(raw: Css.nakiCheckboxStyle['disabled']),
+
+      // tick (when disabled)
+      css(
+        '&:disabled::before',
+      ).styles(raw: Css.nakiCheckboxStyle['disabled:before']),
     ]),
   ]);
 
@@ -936,10 +946,15 @@ class Rules {
       // track (when disabled)
       css('&:disabled').styles(raw: Css.nakiSwitchStyle['disabled']),
 
-      // thumb (when disabled)
+      // track (when checked and disabled)
       css(
-        '&:disabled::before',
-      ).styles(raw: Css.nakiSwitchStyle['disabled:before']),
+        '&:checked:disabled',
+      ).styles(raw: Css.nakiSwitchStyle['checked-disabled']),
+
+      // thumb (when checked and disabled)
+      css(
+        '&:checked:disabled::before',
+      ).styles(raw: Css.nakiSwitchStyle['checked-disabled:before']),
     ]),
   ]);
 
@@ -983,6 +998,31 @@ class Rules {
 
       // disabled
       css('&:disabled').styles(raw: Css.nakiSliderStyle['disabled']),
+
+      // track (webkit, when disabled)
+      css(
+        '&:disabled::-webkit-slider-runnable-track',
+      ).styles(raw: Css.nakiSliderStyle['disabled-track']),
+
+      // thumb (webkit, when disabled)
+      css(
+        '&:disabled::-webkit-slider-thumb',
+      ).styles(raw: Css.nakiSliderStyle['disabled-thumb']),
+
+      // track (firefox, when disabled)
+      css(
+        '&:disabled::-moz-range-track',
+      ).styles(raw: Css.nakiSliderStyle['disabled-track']),
+
+      // thumb (firefox, when disabled)
+      css(
+        '&:disabled::-moz-range-thumb',
+      ).styles(raw: Css.nakiSliderStyle['disabled-thumb']),
+
+      // active track (when disabled)
+      css(
+        '&:disabled ~ .naki-slider-active-track',
+      ).styles(raw: Css.nakiSliderStyle['disabled-active-track']),
     ]),
   ]);
 
@@ -1216,6 +1256,7 @@ class Rules {
     css('&:disabled').styles(
       raw: Css.nakiDisabledStyle.combine({
         'background-color': _var(Tokens.current.disabledBgColor),
+        'border-color': _var(Tokens.current.disabledBgColor),
       }),
     ),
 
@@ -1531,7 +1572,7 @@ class Rules {
         ).styles(raw: {'color': _var(Tokens.current.placeholderColor)}),
 
         // disabled state
-        css('&[aria-disabled="true"]').styles(raw: Css.nakiDisabledStyle),
+        css('&[aria-disabled="true"]').styles(raw: Css.nakiDisabledFieldStyle),
       ]),
 
       // options menu (dropdown is closed)

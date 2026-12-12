@@ -428,10 +428,11 @@ abstract class Tokens {
     color: const Color('var(--naki-field-hover-color)'),
   );
 
-  /// Default value for [disabledBgColor].
-  String get disabledBgColorValue => '#e2e8f0';
+  /// Default value for [disabledBgColor]: Material 3's disabled container,
+  /// the on-surface color ([baseTextColor]) at 12%.
+  String get disabledBgColorValue => _onSurfaceAt(12);
 
-  /// Background color for disabled components (default: `#e2e8f0`,
+  /// Container color for disabled components (default: on-surface at 12%,
   /// CSS variable: `--naki-disabled-bg-color`).
   Token get disabledBgColor => Token(
     value: disabledBgColorValue,
@@ -439,11 +440,12 @@ abstract class Tokens {
     color: const Color('var(--naki-disabled-bg-color)'),
   );
 
-  /// Default value for [disabledColor].
-  String get disabledColorValue => '#64748b';
+  /// Default value for [disabledColor]: Material 3's disabled content,
+  /// the on-surface color ([baseTextColor]) at 38%.
+  String get disabledColorValue => _onSurfaceAt(38);
 
-  /// Color for disabled components (default: `#64748b`,
-  /// CSS variable: `--naki-disabled-color`).
+  /// Content color (text, icons, outlines, handles) for disabled components
+  /// (default: on-surface at 38%, CSS variable: `--naki-disabled-color`).
   Token get disabledColor => Token(
     value: disabledColorValue,
     name: '--naki-disabled-color',
@@ -451,12 +453,22 @@ abstract class Tokens {
   );
 
   /// Default value for [disabledOpacity].
-  String get disabledOpacityValue => '0.3';
+  String get disabledOpacityValue => '1';
 
-  /// Opacity for disabled components (default: `0.3`,
+  /// Opacity for disabled components (default: `1`,
   /// CSS variable: `--naki-disabled-opacity`).
+  ///
+  /// Material 3 dims a disabled component through [disabledColor] and
+  /// [disabledBgColor] rather than fading it, so this stays at `1`; lower it
+  /// to also fade content that sets its own color.
   Token get disabledOpacity =>
       Token(value: disabledOpacityValue, name: '--naki-disabled-opacity');
+
+  /// The theme's on-surface color ([baseTextColor]) at [percent] opacity,
+  /// following the variable so a custom text color carries through.
+  String _onSurfaceAt(int percent) =>
+      'color-mix(in srgb, var(--naki-base-text-color, $baseTextColorValue) '
+      '$percent%, transparent)';
 
   /// Default value for [placeholderOpacity].
   String get placeholderOpacityValue => '0.6';

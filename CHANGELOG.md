@@ -30,6 +30,8 @@
 ### Changed
 
 - A button with a text label is now 40px tall with 16px of padding beside the label, as Material 3's small button; it was as tall as its text with 8px of padding. A `padding` or `height` you pass still wins, and icon-only buttons keep their size.
+- Disabled components: instead of fading the whole component to 30%, they draw their content in the text color at 38% and their containers and field outlines in the text color at 12%, in both themes. This covers `Button`, `TextField`, `SegmentedInput`, `Dropdown`, the date picker trigger, `Checkbox`, `Switch`, `RadioButton` and `Slider`. `disabledColor` and `disabledBackgroundColor` now default to these values, and `disabledOpacity` defaults to `1`. Set it lower, as before, to also fade content that sets its own color.
+- A checked `Switch` now outlines its track in the thumb color instead of the grey border color, and keeps that outline, dimmed to 38%, when disabled.
 - Component styles are now added to the page by the components shown on it, gathered in one `<style>` element in the head under `NakiApp` or a standalone `Scaffold`, instead of the styles of every component being shipped.
 - Breakpoint classes are now prefixed: `.br-xs` … `.br-xl` became `.naki-br-xs` … `.naki-br-xl`, and `BreakPoint.className` returns the new names.
 - `BottomSheet` and `showModalBottomSheet` now follow Material 3's heights and gestures:

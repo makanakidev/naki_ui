@@ -320,6 +320,17 @@ class Css {
   static final nakiDisabledStyle = {
     'opacity': _var(Tokens.current.disabledOpacity),
     'pointer-events': 'none',
+    'color': _var(Tokens.current.disabledColor),
+    'border-color': _var(Tokens.current.disabledColor),
+  };
+
+  /// Default styles applied to disabled text fields and field-like triggers.
+  static final nakiDisabledFieldStyle = {
+    'opacity': _var(Tokens.current.disabledOpacity),
+    'cursor': 'not-allowed',
+    'color': _var(Tokens.current.disabledColor),
+    '-webkit-text-fill-color': _var(Tokens.current.disabledColor),
+    'border-color': _var(Tokens.current.disabledBgColor),
   };
 
   /// Default text style for form validation errors.
@@ -518,6 +529,10 @@ class Css {
     },
 
     'disabled': nakiDisabledStyle,
+
+    'disabled:before': {
+      'background-color': _var(Tokens.current.disabledColor),
+    },
   };
 
   /// Default CSS styles map for styling switches
@@ -570,14 +585,19 @@ class Css {
       'grid-template-columns': '1fr 1fr 0fr',
       'color': _var(Tokens.current.switchThumbColor),
       'background-color': 'color-mix(in srgb, currentcolor 15%, transparent)',
+      'border-color': 'currentcolor',
     },
 
-    'disabled': nakiDisabledStyle,
+    'disabled': {
+      ...nakiDisabledStyle,
+      'background-color': _var(Tokens.current.disabledBgColor),
+      'border-color': _var(Tokens.current.disabledBgColor),
+    },
 
-    'disabled:before': {
-      'background-color': 'transparent',
-      'height': 'auto',
-      'border': '1px solid currentcolor',
+    'checked-disabled': {'border-color': 'currentcolor'},
+
+    'checked-disabled:before': {
+      'background-color': _var(Tokens.current.backgroundColor),
     },
   };
 
@@ -670,6 +690,19 @@ class Css {
     },
 
     'disabled': nakiDisabledStyle,
+
+    'disabled-track': {
+      'background-color': _var(Tokens.current.disabledBgColor),
+    },
+
+    'disabled-thumb': {
+      'background-color': _var(Tokens.current.disabledColor),
+      'box-shadow': 'none',
+    },
+
+    'disabled-active-track': {
+      'background-color': _var(Tokens.current.disabledColor),
+    },
   };
 
   /// Default CSS styles map for styling AppBars

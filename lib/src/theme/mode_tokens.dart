@@ -160,14 +160,6 @@ class _DarkModeTokens extends Tokens {
   @override
   String get fieldHoverColorValue => '#64748b';
 
-  /// Background color for disabled components (dark: `#334155`).
-  @override
-  String get disabledBgColorValue => '#334155';
-
-  /// Foreground color for disabled components (dark: `#94a3b8`).
-  @override
-  String get disabledColorValue => '#94a3b8';
-
   // Component Color Overrides
 
   /// Background color for dropdown menu (dark: `#1e293b`).

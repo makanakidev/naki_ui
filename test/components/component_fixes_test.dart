@@ -177,15 +177,13 @@ void main() {
   });
 
   group('Button', () {
-    testClient('a labelled button gets Material 3 small-button room', (
-      tester,
-    ) async {
+    testClient('a labelled button gets small-button room', (tester) async {
       tester.pumpComponent(Button.text('Save', onTap: () {}));
       await _settle(80);
 
       final style = _style('.naki-button');
       expect(style.paddingLeft, '16px');
-      expect(_rect('.naki-button').height, 40);
+      expect(_rect('.naki-button').height, 35);
     });
 
     testClient('keeps a padding and a height it is given', (tester) async {

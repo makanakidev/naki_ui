@@ -192,9 +192,8 @@ class _FormsPageState extends State<FormsPage> {
                 decoration: const InputDecoration(
                   labelText: 'Select trip dates',
                 ),
-                onSelectedRange: (range) => _showMessage(
-                  'Trip: ${range.first.asRange(range.last)}',
-                ),
+                onSelectedRange: (range) =>
+                    _showMessage('Trip: ${range.first.asRange(range.last)}'),
               ),
             ),
             Demo(

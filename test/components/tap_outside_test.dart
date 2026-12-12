@@ -69,7 +69,8 @@ void main() {
     );
     await _settle();
 
-    final input = _query('naki-autocomplete input')! as web.HTMLInputElement..value = 'Ap';
+    final input = _query('naki-autocomplete input')! as web.HTMLInputElement
+      ..value = 'Ap';
     input.dispatchEvent(web.Event('input', web.EventInit(bubbles: true)));
     await Future<void>.delayed(const Duration(milliseconds: 250));
 

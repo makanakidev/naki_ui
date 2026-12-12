@@ -281,11 +281,7 @@ class _StoreNavigatorFlowState extends State<_StoreNavigatorFlow> {
     final result = await future;
     if (!mounted) return;
 
-    _record(
-      ctx,
-      '$action -> returned (${result ?? 'null'})',
-      notify: false,
-    );
+    _record(ctx, '$action -> returned (${result ?? 'null'})', notify: false);
   }
 
   NakiRoute<dynamic>? _onGenerateRoute(NakiRouteSettings settings) {
@@ -326,11 +322,7 @@ class _StoreNavigatorFlowState extends State<_StoreNavigatorFlow> {
     ),
   );
 
-  void _openCheckout(
-    BuildContext ctx,
-    String product, {
-    bool replace = false,
-  }) {
+  void _openCheckout(BuildContext ctx, String product, {bool replace = false}) {
     final label = replace
         ? 'pushReplacementNamed(/checkout)'
         : 'pushNamed(/checkout)';
@@ -347,11 +339,7 @@ class _StoreNavigatorFlowState extends State<_StoreNavigatorFlow> {
     _track(ctx, label, future);
   }
 
-  void _openReceipt(
-    BuildContext ctx,
-    String product, {
-    required bool replace,
-  }) {
+  void _openReceipt(BuildContext ctx, String product, {required bool replace}) {
     if (replace) {
       _track(
         ctx,

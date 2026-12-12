@@ -27,10 +27,7 @@ class ShowcasePage extends StatelessComponent {
             crossAxisAlignment: CrossAxisAlignment.normal,
             mainAxisSize: MainAxisSize.min,
             spacing: 24,
-            children: [
-              ?header,
-              ...groups,
-            ],
+            children: [?header, ...groups],
           ),
         ),
       ),

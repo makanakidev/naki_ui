@@ -187,9 +187,7 @@ class _ContentState extends State<Content> {
                           style: const TextStyle(fontSize: Dim.rem(0.9)),
                           text: TextSpan(
                             text: 'Built with ',
-                            style: TextStyle(
-                              color: context.subtitleColor,
-                            ),
+                            style: TextStyle(color: context.subtitleColor),
                             children: [
                               TextSpan(
                                 text: 'Jaspr',

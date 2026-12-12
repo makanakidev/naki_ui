@@ -122,42 +122,45 @@ void main() {
       expect(await Navigator.maybePop(rootCtx), isFalse);
     });
 
-    testComponents('Navigator.pop inside OverlayEntryScope closes overlay first', (
-      tester,
-    ) async {
-      final controller = OverlayResultController<String>();
-      late BuildContext overlayCtx;
-      late BuildContext homeCtx;
+    testComponents(
+      'Navigator.pop inside OverlayEntryScope closes overlay first',
+      (
+        tester,
+      ) async {
+        final controller = OverlayResultController<String>();
+        late BuildContext overlayCtx;
+        late BuildContext homeCtx;
 
-      tester.pumpComponent(
-        Navigator(
-          home: Builder(
-            builder: (context) {
-              homeCtx = context;
-              return OverlayEntryScope(
-                controller: controller,
-                child: Builder(
-                  builder: (inner) {
-                    overlayCtx = inner;
-                    return const span([.text('Overlay Content')]);
-                  },
-                ),
-              );
-            },
+        tester.pumpComponent(
+          Navigator(
+            home: Builder(
+              builder: (context) {
+                homeCtx = context;
+                return OverlayEntryScope(
+                  controller: controller,
+                  child: Builder(
+                    builder: (inner) {
+                      overlayCtx = inner;
+                      return const span([.text('Overlay Content')]);
+                    },
+                  ),
+                );
+              },
+            ),
           ),
-        ),
-      );
-      await tester.pump();
+        );
+        await tester.pump();
 
-      expect(controller.isOpen, isTrue);
-      expect(Navigator.canPop(overlayCtx), isTrue);
+        expect(controller.isOpen, isTrue);
+        expect(Navigator.canPop(overlayCtx), isTrue);
 
-      Navigator.pop(overlayCtx, 'picked');
+        Navigator.pop(overlayCtx, 'picked');
 
-      expect(controller.isOpen, isFalse);
-      expect(controller.result, 'picked');
-      expect(Navigator.canPop(homeCtx), isFalse);
-    });
+        expect(controller.isOpen, isFalse);
+        expect(controller.result, 'picked');
+        expect(Navigator.canPop(homeCtx), isFalse);
+      },
+    );
 
     testComponents('rootNavigator: true resolves outermost Navigator', (
       tester,

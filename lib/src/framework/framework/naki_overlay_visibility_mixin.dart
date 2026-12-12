@@ -25,9 +25,8 @@ mixin NakiOverlayVisibilityMixin<T extends StatefulComponent> on State<T> {
 
   /// Styles that place this overlay above those opened before it. Apply
   /// them to the overlay's outermost fixed element.
-  Map<String, String> get stackStyles => _stackOrder == 0
-      ? const {}
-      : {'z-index': '${_stackBase + _stackOrder}'};
+  Map<String, String> get stackStyles =>
+      _stackOrder == 0 ? const {} : {'z-index': '${_stackBase + _stackOrder}'};
 
   void _takeStackPlace() {
     if (_lastStackOrder < _stackMax) _lastStackOrder++;

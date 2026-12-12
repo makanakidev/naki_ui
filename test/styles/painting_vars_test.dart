@@ -31,10 +31,9 @@ void main() {
 
     for (final MapEntry(key: name, value: (vars, rule)) in cases.entries) {
       test('$name registers every variable its rule reads', () {
-        final used = RegExp(r'var\((--naki-[\w-]+)\)')
-            .allMatches(rule.toCss())
-            .map((m) => m.group(1)!)
-            .toSet();
+        final used = RegExp(
+          r'var\((--naki-[\w-]+)\)',
+        ).allMatches(rule.toCss()).map((m) => m.group(1)!).toSet();
         final registered = vars
             .whereType<PropertyStyleRule>()
             .where((p) => !p.inherits)

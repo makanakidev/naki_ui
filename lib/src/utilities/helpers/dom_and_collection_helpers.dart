@@ -79,9 +79,9 @@ Future<void> cacheImage(String src, [String? baseUrl]) async {
 
             if (data is String && data.length <= 2 * 1024 * 1024) {
               NakiStorage.set(id, data);
-              debugPrint('Image cached: $src');
+              printLog('Image cached: $src');
             } else {
-              debugPrint('Image "$src" cache skipped: payload exceeds 2MB');
+              printLog('Image "$src" cache skipped: payload exceeds 2MB');
             }
           }
         });
@@ -89,12 +89,12 @@ Future<void> cacheImage(String src, [String? baseUrl]) async {
         reader.readAsDataURL(blob);
       }
     } catch (e) {
-      debugPrint('Failed to cache image:\n$e');
+      printLog('Failed to cache image:\n$e');
     }
   }
 }
 
 /// Print `content` to console in debug mode (or when `force` is set to true)
-void debugPrint(dynamic content, [bool force = false]) {
+void printLog(dynamic content, [bool force = false]) {
   if (kDebugMode || force) print(content);
 }

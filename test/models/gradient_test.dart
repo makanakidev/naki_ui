@@ -4,6 +4,25 @@ import 'package:naki_ui/theme.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('angles normalize identically for integral and fractional values', () {
+    const colors = [Colors.red, Colors.blue];
+
+    for (final (angle, expected) in [
+      (720.0, '0deg'),
+      (405.5, '45.5deg'),
+      (-45.0, '315deg'),
+    ]) {
+      expect(
+        LinearGradient(colors: colors, angle: angle).cssText,
+        'linear-gradient($expected, red, blue)',
+      );
+      expect(
+        ConicGradient(colors: colors, angle: angle).cssText,
+        'conic-gradient(from $expected, red, blue)',
+      );
+    }
+  });
+
   group('Gradient cascading architecture', () {
     test('builds combined CSS from cascaded apply methods', () {
       final gradient = Gradient()
@@ -27,7 +46,7 @@ void main() {
       const expected =
           'linear-gradient(to right, #3b82f6 20px, purple 80%), '
           'radial-gradient(circle at center, red, #feb47b), '
-          'conic-gradient(from 45.0deg at center, #ff0000, #00ff00), '
+          'conic-gradient(from 45deg at center, #ff0000, #00ff00), '
           'linear-gradient(red, blue)';
 
       expect(gradient.cssText, expected);
@@ -56,9 +75,9 @@ void main() {
 
       expect(
         gradient.cssText,
-        'repeating-linear-gradient(45.0deg, #000000 0px, #ffffff 20px), '
+        'repeating-linear-gradient(45deg, #000000 0px, #ffffff 20px), '
         'repeating-radial-gradient(circle at center, #ff0000 0px, #0000ff 15px), '
-        'repeating-conic-gradient(from 0.0deg at center, #ff0000 0deg, #00ff00 20deg)',
+        'repeating-conic-gradient(from 0deg at center, #ff0000 0deg, #00ff00 20deg)',
       );
 
       gradient.clear();
@@ -69,7 +88,7 @@ void main() {
     test('presets remain intact', () {
       expect(
         Gradient.sunset.cssText,
-        'linear-gradient(135.0deg, #ff7e5f, #feb47b)',
+        'linear-gradient(135deg, #ff7e5f, #feb47b)',
       );
       expect(
         Gradient.oceanBreeze.cssText,
@@ -110,7 +129,7 @@ void main() {
             angle: 45,
             position: ConicGradientPosition.center,
           ),
-          'conic-gradient(from 45.0deg at center, #ff0000, #00ff00, #0000ff)',
+          'conic-gradient(from 45deg at center, #ff0000, #00ff00, #0000ff)',
         ),
         (
           RepeatingLinearGradient(
@@ -118,7 +137,7 @@ void main() {
             angle: 45,
             stops: [Dim.px(0), Dim.px(20)],
           ),
-          'repeating-linear-gradient(45.0deg, #000000 0px, #ffffff 20px)',
+          'repeating-linear-gradient(45deg, #000000 0px, #ffffff 20px)',
         ),
         (
           RepeatingRadialGradient(

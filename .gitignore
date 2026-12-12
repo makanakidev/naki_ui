@@ -43,6 +43,7 @@ playground/
 .DS_Store
 **/.DS_Store
 Thumbs.db
+**TS.md
 
 # Keep repository automation and package metadata visible.
 !/.github/

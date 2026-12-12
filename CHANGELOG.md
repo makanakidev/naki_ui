@@ -22,7 +22,7 @@
 - Fixed a `Table` with `TableBorder.borderRadius` losing its rounded corners inside a rounder parent such as a `Card`: the table now clips to its own radius.
 - Fixed a gap below `Image` inside its container: the image rendered as an inline `<img>`, which sits on the text baseline and leaves room for descenders, so a framed or clipped image stopped a few pixels short of the frame's edge. `Image` is now a block, as in Flutter. The rule has zero specificity, so a class on the image can still change its display.
 - Fixed a wrapper inside another wrapper dropping the outer one's classes and styles: `Opacity(child: Transform.rotate(child: Card(...)))` lost its opacity. `Opacity`, `Transform`, `RotatedBox`, `BackdropFilter`, `ColoredBox`, `ClipRect`, `ClipOval`, `Visibility`, `Padding` and `Margin` now keep the props of an enclosing wrapper.
-- Fixed tall `Dialog` content spilling past the dialog: the body now scrolls between a fixed title and fixed actions, as in Material 3.
+- Fixed tall `Dialog` content spilling past the dialog: the body now scrolls between a fixed title and fixed actions.
 - Fixed overlays stacking by kind instead of by opening order: a `BottomSheet` or `Drawer` opened from a `Dialog` showed behind it. `Dialog`, `BottomSheet`, `Drawer` and the date and time picker dialogs now stack in the order they open, with the last one on top, as in Flutter. Snackbars stay above them all.
 - Fixed a child with a fixed height (a `SizedBox`, a `Container` with `height`) shrinking inside a `BottomSheet` or a `Dialog` body instead of scrolling.
 - Fixed a `scrollable` `Column` or `Row` inside a flex parent growing to its content instead of scrolling: it can now shrink to the space it is given.
@@ -32,12 +32,13 @@
 
 ### Changed
 
-- A button with a text label is now 40px tall with 16px of padding beside the label, as Material 3's small button; it was as tall as its text with 8px of padding. A `padding` or `height` you pass still wins, and icon-only buttons keep their size.
+- A button with a text label is now 35px tall with 16px of padding beside the label. A `padding` or `height` you pass still wins, and icon-only buttons keep their size.
 - Disabled components: instead of fading the whole component to 30%, they draw their content in the text color at 38% and their containers and field outlines in the text color at 12%, in both themes. This covers `Button`, `TextField`, `SegmentedInput`, `Dropdown`, the date picker trigger, `Checkbox`, `Switch`, `RadioButton` and `Slider`. `disabledColor` and `disabledBackgroundColor` now default to these values, and `disabledOpacity` defaults to `1`. Set it lower, as before, to also fade content that sets its own color.
 - A checked `Switch` now outlines its track in the thumb color instead of the grey border color, and keeps that outline, dimmed to 38%, when disabled.
 - Component styles are now added to the page by the components shown on it, gathered in one `<style>` element in the head under `NakiApp` or a standalone `Scaffold`, instead of the styles of every component being shipped.
 - Breakpoint classes are now prefixed: `.br-xs` … `.br-xl` became `.naki-br-xs` … `.naki-br-xl`, and `BreakPoint.className` returns the new names.
-- `BottomSheet` and `showModalBottomSheet` now follow Material 3's heights and gestures:
+- `Icon` now renders as `inline-block` instead of `block`, so an icon sits on the line with the text around it.
+- `BottomSheet` and `showModalBottomSheet` heights and gestures:
   - The sheet opens at no more than half the screen, so its top content stays in reach.
   - Taller content expands the sheet to `maxHeight` when it is scrolled, when the handle is dragged up, or when the handle is selected.
 
@@ -73,7 +74,7 @@
 ### Added
 
 - Added `PlatformData.isChromium` and `PlatformData.isWebKit` to detect the browser engine. Chrome, Edge and Firefox on iOS count as WebKit.
-- Added the Flutter/Material-style `Navigator` framework (`Navigator`, `NavigatorState`, `NakiRoute`, `NakiPageRoute`, `NakiRouteSettings`, `NakiRoutePredicate`, `NakiRouteFactory`), exported from `package:naki_ui/framework.dart`. `NakiApp` and `NakiApp.router` mount `Navigator` automatically, supporting `push`, `pushNamed`, `pushReplacement`, `pushReplacementNamed`, `pushAndRemoveUntil`, `pushNamedAndRemoveUntil`, `pop`, `maybePop`, `canPop`, `popUntil`, `Navigator.withName`, and `jaspr_router` fallback.
+- Added the Flutter-style `Navigator` framework (`Navigator`, `NavigatorState`, `NakiRoute`, `NakiPageRoute`, `NakiRouteSettings`, `NakiRoutePredicate`, `NakiRouteFactory`), exported from `package:naki_ui/framework.dart`. `NakiApp` and `NakiApp.router` mount `Navigator` automatically, supporting `push`, `pushNamed`, `pushReplacement`, `pushReplacementNamed`, `pushAndRemoveUntil`, `pushNamedAndRemoveUntil`, `pop`, `maybePop`, `canPop`, `popUntil`, `Navigator.withName`, and `jaspr_router` fallback.
 - Added `showCustomDialog` (`context`, `builder`) for returning a custom root dialog component directly, and updated `showDialog` to accept `Dialog` arguments (`title`, `subtitle`, `actions`, `builder`, `position`, `barrierDismissible`, `glass`, `semanticLabel`, `sizeConstraints`, `backgroundColor`, `barrierColor`, `gradient`, `borderRadius`, `padding`, `classes`, `onClose`) directly like `showModalBottomSheet`.
 - Added `blurBarrier` property to `Dialog` (default `true`) to enable or disable the backdrop barrier blur.
 - Added `ResponsiveLayout` as the replacement for `ResponsiveBuilder`.
@@ -125,7 +126,7 @@
 
 - `Popover` now stays anchored to its trigger inside the safe areas and the Scaffold's bars, flipping or sliding when it would cross an edge. A tap outside its content or scrolling the page closes it.
 - `Tooltip` now flips and slides to stay inside the safe areas and the Scaffold's bars.
-- `Dialog`, `BottomSheet` and `Drawer` now open and close with Material 3 motion.
+- `Dialog`, `BottomSheet` and `Drawer` now open and close with motion.
 - Improved `Spinner.glass`. The glass disc now stays still while only the arc spins, with a clearer surface, a light rim and fallbacks for reduced transparency, higher contrast and forced colors. `surfaceColor` is now optional. Added the `spinnerGlassRim` theme value.
 - Improved `BottomNavigationBarType.frostedGlass`. The frosted glass bottom navigation bar is now a clearer glass pill with equal-width tiles, a sliding glass droplet, stronger unselected tile colors, inner rim highlights, more depth, and fallbacks for reduced transparency, higher contrast and forced colors. Added the `bottomNavbarGlassTint`, `bottomNavbarGlassRim`, `bottomNavbarGlassDroplet` and `bottomNavbarGlassBlur` theme properties.
 

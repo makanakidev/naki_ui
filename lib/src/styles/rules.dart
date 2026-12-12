@@ -1242,7 +1242,7 @@ class Rules {
       }),
     ),
 
-    // a labelled button follows Material 3's small button
+    // text button
     css(
       '&:where(:has(> .naki-text, > .naki-row > .naki-text))',
     ).styles(raw: {'padding-inline': '16px'}),
@@ -1250,7 +1250,7 @@ class Rules {
     css(
       '&:where(:has(> .naki-text, > .naki-row > .naki-text))'
       ':not([style*="${Tokens.current.buttonHeight.name}"])',
-    ).styles(raw: {'min-height': '40px'}),
+    ).styles(raw: {'min-height': '35px'}),
 
     // disabled state
     css('&:disabled').styles(

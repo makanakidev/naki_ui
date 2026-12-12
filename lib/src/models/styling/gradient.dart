@@ -25,7 +25,7 @@ String _linearCssText(
   final List<String> parts = [];
 
   if (angle != null) {
-    parts.add('${angle % 360}deg');
+    parts.add('${(angle % 360).toCleanString}deg');
   } else if (direction != null) {
     parts.add(direction.css);
   }
@@ -65,9 +65,9 @@ String _conicCssText(
   final List<String> parts = [];
 
   if (angle != null && position != null) {
-    parts.add('from ${angle % 360}deg at ${position.css}');
+    parts.add('from ${(angle % 360).toCleanString}deg at ${position.css}');
   } else if (angle != null) {
-    parts.add('from ${angle % 360}deg');
+    parts.add('from ${(angle % 360).toCleanString}deg');
   } else if (position != null) {
     parts.add('at ${position.css}');
   }

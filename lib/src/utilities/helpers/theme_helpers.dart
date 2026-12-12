@@ -2,7 +2,11 @@ part of 'index.dart';
 
 /// Returns the theme switching script for the current theme mode.
 String themeSwitchingScript(String currentMode, bool cache) {
-  return kThemeSwitchingScript
+  const String script = '''
+!(function(t){const e=localStorage.getItem("naki-theme-mode"),i="{{MODE}}",s=(t && e) || i,n=document.documentElement;n.setAttribute("data-naki-theme",s);t && !e && localStorage.setItem("naki-theme-mode",i);setTimeout(()=>{const b=document.querySelectorAll("base");b.length>1 && b.forEach((i, index)=>index>0 && i.remove());},1000);})({{CACHE}});
+''';
+
+  return script
       .replaceAll('{{MODE}}', currentMode)
       .replaceAll('{{CACHE}}', '$cache');
 }
@@ -32,6 +36,7 @@ void updateRootTheme(String mode) {
       'transition',
       [for (final name in colorVars) '$name 120ms ease-out'].join(', '),
     );
+
     // Start from the current values rather than the pre-registration ones.
     window.getComputedStyle(root).getPropertyValue('transition');
 
@@ -70,6 +75,7 @@ List<String> _registerThemeColorVars() {
   final sheets = document.styleSheets;
   for (var i = 0; i < sheets.length; i++) {
     final CSSRuleList rules;
+
     try {
       rules = sheets.item(i)!.cssRules;
     } catch (_) {
@@ -108,6 +114,7 @@ List<String> _registerThemeColorVars() {
   final names = <String>[];
   for (final name in light.keys) {
     if (!isPlainColor(light[name]) || !isPlainColor(dark[name])) continue;
+
     try {
       CSS.registerProperty(
         PropertyDefinition(

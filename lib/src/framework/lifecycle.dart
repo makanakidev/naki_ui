@@ -75,8 +75,10 @@ class BrowserLifecycleListeners {
 
   LifecycleCallback? _whenVisible;
 
+  /// ### Callback fired when the page becomes visible.
+  /// ============================
+  ///
   /// {@macro BrowserLifecycle}
-  /// - Callback fired when the page becomes visible.
   LifecycleCallback? get whenVisible => _whenVisible;
   set whenVisible(LifecycleCallback? callback) {
     _whenVisible = callback;
@@ -85,10 +87,10 @@ class BrowserLifecycleListeners {
 
   LifecycleCallback? _whenInactive;
 
+  /// ### Callback fired when the page loses focus (e.g. user switched to another browser tab, minimized the window, or switched to another app).
+  /// ============================
+  ///
   /// {@macro BrowserLifecycle}
-  /// - Callback fired when the page loses focus (e.g. user switched
-  /// to another browser tab, minimized the window, or switched to
-  /// another app).
   LifecycleCallback? get whenInactive => _whenInactive;
   set whenInactive(LifecycleCallback? callback) {
     _whenInactive = callback;
@@ -97,9 +99,10 @@ class BrowserLifecycleListeners {
 
   LifecycleCallback? _whenClosed;
 
+  /// ### Callback fired when the page is closed, reloaded or navigated away from.
+  /// ============================
+  ///
   /// {@macro BrowserLifecycle}
-  /// - Callback fired when the page is closed, reloaded
-  /// or navigated away from.
   LifecycleCallback? get whenClosed => _whenClosed;
   set whenClosed(LifecycleCallback? callback) {
     _whenClosed = callback;
@@ -108,8 +111,10 @@ class BrowserLifecycleListeners {
 
   LifecycleResizeCallback? _whenResized;
 
+  /// ### Callback fired when the page is resized.
+  /// ============================
+  ///
   /// {@macro BrowserLifecycle}
-  /// - Callback fired when the page is resized.
   LifecycleResizeCallback? get whenResized => _whenResized;
   set whenResized(LifecycleResizeCallback? callback) {
     _whenResized = callback;
@@ -118,8 +123,10 @@ class BrowserLifecycleListeners {
 
   LifecycleValueCallback<ThemeMode>? _whenSystemThemeChanged;
 
+  /// ### Callback fired when the device's system theme changes.
+  /// ============================
+  ///
   /// {@macro BrowserLifecycle}
-  /// - Callback fired when the device's system theme changes.
   LifecycleValueCallback<ThemeMode>? get whenSystemThemeChanged =>
       _whenSystemThemeChanged;
   set whenSystemThemeChanged(
@@ -131,8 +138,10 @@ class BrowserLifecycleListeners {
 
   LifecycleValueCallback<bool>? _whenConnectivityChanged;
 
+  /// ### Callback fired when the browser gains or loses internet connectivity.
+  /// ============================
+  ///
   /// {@macro BrowserLifecycle}
-  /// - Callback fired when the browser gains or loses internet connectivity.
   LifecycleValueCallback<bool>? get whenConnectivityChanged =>
       _whenConnectivityChanged;
   set whenConnectivityChanged(
@@ -144,8 +153,10 @@ class BrowserLifecycleListeners {
 
   LifecycleValueCallback<Orientation>? _whenOrientationChanged;
 
+  /// ### Callback fired when the device screen orientation changes.
+  /// ============================
+  ///
   /// {@macro BrowserLifecycle}
-  /// - Callback fired when the device screen orientation changes.
   LifecycleValueCallback<Orientation>? get whenOrientationChanged =>
       _whenOrientationChanged;
   set whenOrientationChanged(
@@ -157,8 +168,10 @@ class BrowserLifecycleListeners {
 
   LifecycleCallback? _whenFrozen;
 
+  /// ### Callback fired when the browser tab is frozen by the OS/browser.
+  /// ============================
+  ///
   /// {@macro BrowserLifecycle}
-  /// - Callback fired when the browser tab is frozen by the OS/browser.
   LifecycleCallback? get whenFrozen => _whenFrozen;
   set whenFrozen(LifecycleCallback? callback) {
     _whenFrozen = callback;
@@ -167,17 +180,20 @@ class BrowserLifecycleListeners {
 
   LifecycleCallback? _whenResumed;
 
+  /// ### Callback fired when the browser tab is resumed from frozen state.
+  /// ============================
+  ///
   /// {@macro BrowserLifecycle}
-  /// - Callback fired when the browser tab is resumed from frozen state.
   LifecycleCallback? get whenResumed => _whenResumed;
   set whenResumed(LifecycleCallback? callback) {
     _whenResumed = callback;
     _syncResumeListener();
   }
 
+  /// ### Observes user idle state and triggers [onIdle] callback after [timeout] duration of inactivity.
+  /// ============================
+  ///
   /// {@macro BrowserLifecycle}
-  /// - Observes user idle state and triggers [onIdle] callback
-  /// after [timeout] duration of inactivity.
   void observeIdleState(
     LifecycleCallback? onIdle, {
     Duration timeout = const Duration(seconds: 30),
@@ -187,18 +203,19 @@ class BrowserLifecycleListeners {
     _syncIdleListeners();
   }
 
+  /// ### Stops observing user idle state.
+  /// ============================
+  ///
   /// {@macro BrowserLifecycle}
-  /// - Stops observing user idle state.
   void unobserveIdleState() {
     _idleCallback = null;
     _unlistenIdle();
   }
 
-  /// {@macro BrowserLifecycle}
-  /// - Observes size changes of a component.
+  /// ### Observes size changes of a component. The observed node is [element] when given, otherwise the node with [id] or the node of [key].
+  /// ============================
   ///
-  /// The observed node is [element] when given, otherwise the node with [id]
-  /// or the node of [key].
+  /// {@macro BrowserLifecycle}
   void observeComponentSize(
     LifecycleResizeCallback onResize, {
     GlobalNodeKey<HTMLElement>? key,
@@ -206,7 +223,7 @@ class BrowserLifecycleListeners {
     HTMLElement? element,
   }) {
     if (element == null && id.isNullOrEmpty && key == null) {
-      debugPrint('Component key, id or element must be provided');
+      printLog('Component key, id or element must be provided');
       return;
     }
 
@@ -218,7 +235,7 @@ class BrowserLifecycleListeners {
               : key?.currentNode);
 
       if (target == null) {
-        debugPrint('The component to observe for size change is not found.');
+        printLog('The component to observe for size change is not found.');
         return;
       }
 
@@ -231,15 +248,17 @@ class BrowserLifecycleListeners {
     });
   }
 
+  /// ### Stops observing size changes of a component.
+  /// ============================
+  ///
   /// {@macro BrowserLifecycle}
-  /// - Stops observing size changes of a component.
   void unobserveComponentSize({
     GlobalNodeKey<HTMLElement>? key,
     String? id,
     HTMLElement? element,
   }) {
     if (element == null && id.isNullOrEmpty && key == null) {
-      debugPrint('Component key, id or element must be provided');
+      printLog('Component key, id or element must be provided');
       return;
     }
 
@@ -260,8 +279,10 @@ class BrowserLifecycleListeners {
     }
   }
 
+  /// ### Observes viewport visibility state of a component.
+  /// ============================
+  ///
   /// {@macro BrowserLifecycle}
-  /// - Observes viewport visibility state of a component.
   void observeComponentVisibility<T extends HTMLElement>(
     LifecycleValueCallback<bool> onVisible, {
     GlobalNodeKey<T>? key,
@@ -269,7 +290,7 @@ class BrowserLifecycleListeners {
     HTMLElement? element,
   }) {
     if (id.isNullOrEmpty && key == null && element == null) {
-      debugPrint('Component key, id or element must be provided');
+      printLog('Component key, id or element must be provided');
       return;
     }
 
@@ -281,7 +302,7 @@ class BrowserLifecycleListeners {
               : key?.currentNode);
 
       if (target == null) {
-        debugPrint('The component to observe for visibility is not found.');
+        printLog('The component to observe for visibility is not found.');
         return;
       }
 
@@ -294,15 +315,17 @@ class BrowserLifecycleListeners {
     });
   }
 
+  /// ### Stops observing viewport visibility state of a component.
+  /// ============================
+  ///
   /// {@macro BrowserLifecycle}
-  /// - Stops observing viewport visibility state of a component.
   void unobserveComponentVisibility<T extends HTMLElement>({
     GlobalNodeKey<T>? key,
     String? id,
     HTMLElement? element,
   }) {
     if (id.isNullOrEmpty && key == null && element == null) {
-      debugPrint('Component key, id or element must be provided');
+      printLog('Component key, id or element must be provided');
       return;
     }
 
@@ -811,12 +834,12 @@ class BrowserLifecycleListeners {
   /// #### NOTE: Calling this in server-side will do nothing.
   void register() {
     if (kIsServer) {
-      debugPrint('BrowserLifecycle will not be registered in server-side');
+      printLog('BrowserLifecycle will not be registered in server-side');
       return;
     }
 
     if (_isRegistered) {
-      debugPrint('BrowserLifecycle is already registered');
+      printLog('BrowserLifecycle is already registered');
       return;
     }
 

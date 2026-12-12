@@ -368,7 +368,7 @@ class Css {
 
   /// Default styling for icons.
   static final nakiIconStyle = {
-    'display': 'block',
+    'display': 'inline-block',
     'vertical-align': 'middle',
     'box-sizing': 'border-box',
   };

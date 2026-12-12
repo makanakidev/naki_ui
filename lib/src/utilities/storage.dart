@@ -16,7 +16,7 @@ class NakiStorage {
 
       window.localStorage.setItem('naki-$key', _value);
     } catch (e) {
-      debugPrint('NakiStorage.set Error: $e');
+      printLog('NakiStorage.set Error: $e');
     }
   }
 
@@ -33,7 +33,7 @@ class NakiStorage {
 
       return const JsonDecoder().convert(value) as T;
     } catch (e) {
-      debugPrint('NakiStorage.get Error: $e');
+      printLog('NakiStorage.get Error: $e');
       return null;
     }
   }

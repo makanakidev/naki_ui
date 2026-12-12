@@ -27,7 +27,7 @@
 - Fixed a child with a fixed height (a `SizedBox`, a `Container` with `height`) shrinking inside a `BottomSheet` or a `Dialog` body instead of scrolling.
 - Fixed a `scrollable` `Column` or `Row` inside a flex parent growing to its content instead of scrolling: it can now shrink to the space it is given.
 - Fixed a stack overflow on every key press in a `GestureDetector` with `onClick`.
-- Fixed the `Calendar` clear button leaving the cleared dates in the field and not showing a `required` error.
+- Fixed the `Calendar` clear button leaving the cleared dates in the field and not showing a `required` error. A range calendar now also calls `onSelectedRange` with an empty list when cleared.
 - Fixed a range `Calendar`'s end date being missing from the form data read inside `onChange`.
 
 ### Changed

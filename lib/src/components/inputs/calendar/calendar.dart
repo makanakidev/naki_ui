@@ -668,7 +668,9 @@ class _CalendarState extends State<Calendar>
   /// Commits an empty date selection without dismissing the picker.
   ///
   /// Rebuilding clears both native range inputs. Refresh the trigger as well,
-  /// since its text is cached separately from the selected dates.
+  /// since its text is cached separately from the selected dates. A range
+  /// calendar reports the cleared range as an empty list, after the form
+  /// inputs are emptied; [onSelected] has no empty value, so it isn't called.
   void _clearDates() {
     if (component.disable || component.readOnly) return;
 
@@ -681,6 +683,8 @@ class _CalendarState extends State<Calendar>
 
     _updateValue();
     _showError();
+
+    if (_isRange) component.onSelectedRange?.call([]);
   }
 
   /// Synchronizes form values before callbacks, optionally closing the picker.

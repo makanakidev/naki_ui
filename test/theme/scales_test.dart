@@ -67,6 +67,62 @@ void main() {
     });
   });
 
+  group('Type token emission', () {
+    for (final (name, tokens) in [
+      ('light', LightThemeData()),
+      ('dark', DarkThemeData()),
+    ]) {
+      test('$name emits faces, sizes, line heights and roles', () {
+        final variables = tokens.variables;
+
+        expect(variables, contains('--naki-face-text'));
+        expect(variables, contains('--naki-face-code'));
+        for (final px in Tokens.fontSteps) {
+          expect(variables['--naki-font-$px'], '${px}px');
+        }
+        for (final px in Tokens.lineSteps) {
+          expect(variables['--naki-line-$px'], '${px}px');
+        }
+        for (final role in tokens.typeRoles) {
+          for (final part in ['size', 'line', 'weight', 'tracking']) {
+            expect(variables, contains('--naki-type-${role.name}-$part'));
+          }
+        }
+      });
+    }
+
+    test('roles draw on the size and line steps', () {
+      final prose = LightThemeData().typeProse;
+
+      expect(prose.size.value, 'var(--naki-font-14, 14px)');
+      expect(prose.line.value, 'var(--naki-line-20, 20px)');
+      expect(prose.weight.value, '400');
+      expect(prose.styles, {
+        'font-size': 'var(--naki-type-prose-size, var(--naki-font-14, 14px))',
+        'line-height': 'var(--naki-type-prose-line, var(--naki-line-20, 20px))',
+        'font-weight': 'var(--naki-type-prose-weight, 400)',
+        'letter-spacing': 'var(--naki-type-prose-tracking, 0)',
+      });
+    });
+
+    test('only the script role sets its own face', () {
+      final tokens = LightThemeData();
+
+      expect(
+        tokens.typeScript.styles['font-family'],
+        startsWith('var(--naki-type-script-face, var(--naki-face-code,'),
+      );
+      expect(tokens.typeControl.styles, isNot(contains('font-family')));
+    });
+
+    test('font and line only take their steps', () {
+      final tokens = LightThemeData();
+
+      expect(() => tokens.font(15), throwsArgumentError);
+      expect(() => tokens.line(18), throwsArgumentError);
+    });
+  });
+
   group('Existing tokens alias the scales', () {
     test('spacing, radius and shadows point at pace, round and lift', () {
       final light = LightThemeData();
@@ -96,6 +152,34 @@ void main() {
         );
         expect(tokens.smallShadowValue, startsWith('var(--naki-lift-low,'));
       }
+    });
+
+    test('font tokens point at the type steps and roles', () {
+      final light = LightThemeData();
+
+      expect(light.fontFamily.value, startsWith('var(--naki-face-text,'));
+      expect(light.fontSizeMd.value, 'var(--naki-font-14, 14px)');
+      expect(light.fontSize4xl.value, 'var(--naki-font-30, 30px)');
+      expect(
+        light.fontSizeInput.value,
+        startsWith('var(--naki-type-prose-roomy-size,'),
+      );
+      expect(
+        light.fontSizeError.value,
+        startsWith('var(--naki-type-fine-size,'),
+      );
+    });
+
+    test('typography schemes still replace the alias', () {
+      final light = LightThemeData(
+        typography: const TypographyScheme(
+          fontFamily: ['Inter'],
+          fontSizeMd: Dim(15, unit: 'px'),
+        ),
+      );
+
+      expect(light.fontFamily.value, contains('Inter'));
+      expect(light.fontSizeMd.value, '15px');
     });
 
     test('spacing schemes still replace the alias', () {

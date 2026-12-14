@@ -200,6 +200,10 @@ class _DialogState extends State<Dialog>
     _controller.close();
   }
 
+  /// [token] as a [Dim] that reads its CSS variable.
+  Dim _typeDim(Token token) =>
+      Dim.variable(token.name, defaultValue: token.value);
+
   @override
   Component build(BuildContext context) {
     syncOverlayAccessibility(isInteractive, _onClose);
@@ -237,10 +241,9 @@ class _DialogState extends State<Dialog>
           NakiText(
             component.title!,
             style: TextStyle(
-              fontSize: Dim.variable(
-                Tokens.current.fontSizeXl.name,
-                defaultValue: Tokens.current.fontSizeXl.value,
-              ),
+              fontSize: _typeDim(Tokens.current.typeSection.size),
+              lineHeight: _typeDim(Tokens.current.typeSection.line),
+              letterSpacing: _typeDim(Tokens.current.typeSection.tracking),
               fontWeight: FontWeight.w600,
               padding: EdgeInsets.only(
                 bottom: Dim.variable(

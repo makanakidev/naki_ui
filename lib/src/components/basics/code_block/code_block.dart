@@ -320,8 +320,8 @@ class CodeBlockState extends State<CodeBlock>
         raw: {
           'max-height': ?component.maxHeight?.cssText,
           Tokens.current.fontFamily.name:
-              'ui-monospace, SFMono-Regular, Menlo, Consolas, '
-              '"Liberation Mono", monospace',
+              'var(${Tokens.current.faceCode.name}, '
+              '${Tokens.current.faceCode.value})',
         },
       ),
       attributes: {

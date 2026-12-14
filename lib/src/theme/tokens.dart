@@ -1,8 +1,8 @@
 import 'package:jaspr/dom.dart';
 
-import '../utilities/extensions/index.dart';
 import 'palette.dart';
 import 'theme_data.dart' show LightThemeData;
+import 'type_role.dart';
 
 /// Represents an individual design token consisting of a fallback CSS value
 /// and its corresponding CSS variable name (e.g. `--naki-green`).
@@ -450,21 +450,9 @@ abstract class Tokens {
 
   /// The spacing steps, in pixels, on a 4px rhythm.
   static const paceSteps = [
-    0,
-    2,
-    4,
-    6,
-    8,
-    12,
-    16,
-    20,
-    24,
-    32,
-    40,
-    48,
-    64,
-    80,
-    96,
+    0, 2, 4, 6, 8, 12, //
+    16, 20, 24, 32, 40, //
+    48, 64, 80, 96,
   ];
 
   /// Spacing of [px] pixels, one of [paceSteps]
@@ -476,7 +464,7 @@ abstract class Tokens {
       throw ArgumentError.value(px, 'px', 'Not one of Tokens.paceSteps');
     }
 
-    return Token(value: px.toPx, name: '--naki-pace-$px');
+    return Token(value: '${px}px', name: '--naki-pace-$px');
   }
 
   // ===========================================================================
@@ -623,6 +611,160 @@ abstract class Tokens {
     name: '--naki-touch-press',
     color: const Color('var(--naki-touch-press)'),
   );
+
+  // ===========================================================================
+  // Type
+  // ===========================================================================
+
+  /// Font family for text: the system interface font
+  /// (CSS variable: `--naki-face-text`).
+  Token get faceText => const Token(
+    value:
+        'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", '
+        'Arial, sans-serif',
+    name: '--naki-face-text',
+  );
+
+  /// Font family for code: the system monospace font
+  /// (CSS variable: `--naki-face-code`).
+  Token get faceCode => const Token(
+    value:
+        'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", '
+        'monospace',
+    name: '--naki-face-code',
+  );
+
+  /// The font size steps, in pixels.
+  static const fontSteps = [12, 14, 16, 18, 20, 24, 30, 36, 48];
+
+  /// The line height steps, in pixels.
+  static const lineSteps = [16, 20, 21, 24, 28, 32, 36, 44, 56];
+
+  /// Font size of [px] pixels, one of [fontSteps]
+  /// (CSS variable: `--naki-font-<px>`).
+  ///
+  /// Throws an [ArgumentError] when [px] isn't one of [fontSteps].
+  Token font(int px) {
+    if (!fontSteps.contains(px)) {
+      throw ArgumentError.value(px, 'px', 'Not one of Tokens.fontSteps');
+    }
+
+    return Token(value: '${px}px', name: '--naki-font-$px');
+  }
+
+  /// Line height of [px] pixels, one of [lineSteps]
+  /// (CSS variable: `--naki-line-<px>`).
+  ///
+  /// Throws an [ArgumentError] when [px] isn't one of [lineSteps].
+  Token line(int px) {
+    if (!lineSteps.contains(px)) {
+      throw ArgumentError.value(px, 'px', 'Not one of Tokens.lineSteps');
+    }
+
+    return Token(value: '${px}px', name: '--naki-line-$px');
+  }
+
+  /// A type role named [name] at [size] over [height], with [weight],
+  /// [tracking] and, when set, its own [face].
+  NakiTypeRole _typeRole(
+    String name, {
+    required int size,
+    required int height,
+    int weight = 400,
+    String tracking = '0',
+    Token? face,
+  }) => NakiTypeRole(
+    name: name,
+    size: Token(value: _alias(font(size)), name: '--naki-type-$name-size'),
+    line: Token(value: _alias(line(height)), name: '--naki-type-$name-line'),
+    weight: Token(value: '$weight', name: '--naki-type-$name-weight'),
+    tracking: Token(value: tracking, name: '--naki-type-$name-tracking'),
+    face: face == null
+        ? null
+        : Token(value: _alias(face), name: '--naki-type-$name-face'),
+  );
+
+  /// Hero lines (48/56, 600, −0.02em).
+  NakiTypeRole get typeMarquee => _typeRole(
+    'marquee',
+    size: 48,
+    height: 56,
+    weight: 600,
+    tracking: '-0.02em',
+  );
+
+  /// Page titles (30/36, 600, −0.01em).
+  NakiTypeRole get typeChapter => _typeRole(
+    'chapter',
+    size: 30,
+    height: 36,
+    weight: 600,
+    tracking: '-0.01em',
+  );
+
+  /// Section and dialog titles (24/32, 600, −0.01em).
+  NakiTypeRole get typeSection => _typeRole(
+    'section',
+    size: 24,
+    height: 32,
+    weight: 600,
+    tracking: '-0.01em',
+  );
+
+  /// Sub-sections and the app bar title (20/28, 600).
+  NakiTypeRole get typeClause =>
+      _typeRole('clause', size: 20, height: 28, weight: 600);
+
+  /// Card titles and list headers (16/24, 600).
+  NakiTypeRole get typeLead =>
+      _typeRole('lead', size: 16, height: 24, weight: 600);
+
+  /// Default text (14/20, 400).
+  NakiTypeRole get typeProse => _typeRole('prose', size: 14, height: 20);
+
+  /// Text fields and reading text (16/24, 400).
+  NakiTypeRole get typeProseRoomy =>
+      _typeRole('prose-roomy', size: 16, height: 24);
+
+  /// Helper and error text and captions (12/16, 400).
+  NakiTypeRole get typeFine => _typeRole('fine', size: 12, height: 16);
+
+  /// Buttons, tabs and menu items (14/20, 500, +0.01em).
+  NakiTypeRole get typeControl => _typeRole(
+    'control',
+    size: 14,
+    height: 20,
+    weight: 500,
+    tracking: '0.01em',
+  );
+
+  /// Navigation labels and badges (12/16, 500, +0.01em).
+  NakiTypeRole get typeControlFine => _typeRole(
+    'control-fine',
+    size: 12,
+    height: 16,
+    weight: 500,
+    tracking: '0.01em',
+  );
+
+  /// Code (14/21, 400, [faceCode]).
+  NakiTypeRole get typeScript =>
+      _typeRole('script', size: 14, height: 21, face: faceCode);
+
+  /// Every type role, in emission order.
+  List<NakiTypeRole> get typeRoles => [
+    typeMarquee,
+    typeChapter,
+    typeSection,
+    typeClause,
+    typeLead,
+    typeProse,
+    typeProseRoomy,
+    typeFine,
+    typeControl,
+    typeControlFine,
+    typeScript,
+  ];
 
   // ===========================================================================
   // Base Color Tokens
@@ -1087,77 +1229,77 @@ abstract class Tokens {
   // Typography Tokens
   // ===========================================================================
 
-  /// Default font family family stack
-  /// (default: `helvetica`, CSS variable: `--naki-font-family`).
+  /// Default font family stack
+  /// (default: [faceText], CSS variable: `--naki-font-family`).
   Token get fontFamily =>
-      const Token(value: 'helvetica', name: '--naki-font-family');
+      Token(value: _alias(faceText), name: '--naki-font-family');
 
-  /// Small font size (default: `12px`, CSS variable: `--naki-font-size-sm`).
+  /// Small font size (default: `font-12`, CSS variable: `--naki-font-size-sm`).
   Token get fontSizeSm =>
-      const Token(value: '12px', name: '--naki-font-size-sm');
+      Token(value: _alias(font(12)), name: '--naki-font-size-sm');
 
-  /// Medium font size (default: `14px`, CSS variable: `--naki-font-size-md`).
+  /// Medium font size (default: `font-14`, CSS variable: `--naki-font-size-md`).
   Token get fontSizeMd =>
-      const Token(value: '14px', name: '--naki-font-size-md');
+      Token(value: _alias(font(14)), name: '--naki-font-size-md');
 
-  /// Large font size (default: `16px`, CSS variable: `--naki-font-size-lg`).
+  /// Large font size (default: `font-16`, CSS variable: `--naki-font-size-lg`).
   Token get fontSizeLg =>
-      const Token(value: '16px', name: '--naki-font-size-lg');
+      Token(value: _alias(font(16)), name: '--naki-font-size-lg');
 
-  /// Extra large font size (default: `18px`,
+  /// Extra large font size (default: `font-18`,
   /// CSS variable: `--naki-font-size-xl`).
   Token get fontSizeXl =>
-      const Token(value: '18px', name: '--naki-font-size-xl');
+      Token(value: _alias(font(18)), name: '--naki-font-size-xl');
 
-  /// 2X large title font size (default: `20px`,
+  /// 2X large title font size (default: `font-20`,
   /// CSS variable: `--naki-font-size-2xl`).
   Token get fontSize2xl =>
-      const Token(value: '20px', name: '--naki-font-size-2xl');
+      Token(value: _alias(font(20)), name: '--naki-font-size-2xl');
 
-  /// 3X large title font size (default: `24px`,
+  /// 3X large title font size (default: `font-24`,
   /// CSS variable: `--naki-font-size-3xl`).
   Token get fontSize3xl =>
-      const Token(value: '24px', name: '--naki-font-size-3xl');
+      Token(value: _alias(font(24)), name: '--naki-font-size-3xl');
 
-  /// 4X large title font size (default: `28px`,
+  /// 4X large title font size (default: `font-30`,
   /// CSS variable: `--naki-font-size-4xl`).
   Token get fontSize4xl =>
-      const Token(value: '28px', name: '--naki-font-size-4xl');
+      Token(value: _alias(font(30)), name: '--naki-font-size-4xl');
 
-  /// 5X large title font size (default: `32px`,
+  /// 5X large title font size (default: `font-36`,
   /// CSS variable: `--naki-font-size-5xl`).
   Token get fontSize5xl =>
-      const Token(value: '32px', name: '--naki-font-size-5xl');
+      Token(value: _alias(font(36)), name: '--naki-font-size-5xl');
 
-  /// Section header font size (default: `15px`,
+  /// Section header font size (default: `font-16`,
   /// CSS variable: `--naki-font-size-section-header`).
   Token get fontSizeSectionHeader =>
-      const Token(value: '15px', name: '--naki-font-size-section-header');
+      Token(value: _alias(font(16)), name: '--naki-font-size-section-header');
 
   /// Default input text font size
-  /// (default: `14px`, CSS variable: `--naki-font-size-input`).
+  /// (default: the [typeProseRoomy] size, CSS variable: `--naki-font-size-input`).
   Token get fontSizeInput =>
-      const Token(value: '14px', name: '--naki-font-size-input');
+      Token(value: _alias(typeProseRoomy.size), name: '--naki-font-size-input');
 
   /// Default validation error text font size
-  /// (default: `12px`, CSS variable: `--naki-font-size-error`).
+  /// (default: the [typeFine] size, CSS variable: `--naki-font-size-error`).
   Token get fontSizeError =>
-      const Token(value: '12px', name: '--naki-font-size-error');
+      Token(value: _alias(typeFine.size), name: '--naki-font-size-error');
 
   /// Default helper/hint text font size
-  /// (default: `12px`, CSS variable: `--naki-font-size-hint`).
+  /// (default: the [typeFine] size, CSS variable: `--naki-font-size-hint`).
   Token get fontSizeHint =>
-      const Token(value: '12px', name: '--naki-font-size-hint');
+      Token(value: _alias(typeFine.size), name: '--naki-font-size-hint');
 
   /// Default label text font size
-  /// (default: `15px`, CSS variable: `--naki-font-size-label`).
+  /// (default: `font-14`, CSS variable: `--naki-font-size-label`).
   Token get fontSizeLabel =>
-      const Token(value: '15px', name: '--naki-font-size-label');
+      Token(value: _alias(font(14)), name: '--naki-font-size-label');
 
   /// Font size for dropdown option label
-  /// (default: `14px`, CSS variable: `--naki-font-size-dropdown-option`).
+  /// (default: `font-14`, CSS variable: `--naki-font-size-dropdown-option`).
   Token get fontSizeDropdownOption =>
-      const Token(value: '14px', name: '--naki-font-size-dropdown-option');
+      Token(value: _alias(font(14)), name: '--naki-font-size-dropdown-option');
 
   // ===========================================================================
   // Font Weight Tokens
@@ -1986,9 +2128,9 @@ abstract class Tokens {
       const Token(value: '5px 10px', name: '--naki-tooltip-padding');
 
   /// Tooltip font size
-  /// (default: `14px`, CSS variable: `--naki-tooltip-font-size`).
+  /// (default: the [typeFine] size, CSS variable: `--naki-tooltip-font-size`).
   Token get tooltipFontSize =>
-      const Token(value: '14px', name: '--naki-tooltip-font-size');
+      Token(value: _alias(typeFine.size), name: '--naki-tooltip-font-size');
 
   /// Default value for [popoverBgColor]: the [float] role.
   String get popoverBgColorValue => _alias(float);
@@ -2364,6 +2506,13 @@ abstract class Tokens {
     tempoSlow.name: tempoSlow.value,
     touchHover.name: touchHover.value,
     touchPress.name: touchPress.value,
+
+    // Type
+    faceText.name: faceText.value,
+    faceCode.name: faceCode.value,
+    for (final px in fontSteps) font(px).name: font(px).value,
+    for (final px in lineSteps) line(px).name: line(px).value,
+    for (final role in typeRoles) ...role.variables,
 
     // Brand color tokens
     primaryColor.name: primaryColor.value,

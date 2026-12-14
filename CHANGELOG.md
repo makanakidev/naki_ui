@@ -15,6 +15,7 @@
 - Added colour role tokens such as `--naki-ground`, `--naki-glyph` and `--naki-tide`, for light and dark.
 - Added `ColorSeed.tide`, `ember`, `moss` and `honey`, which generate the colour families.
 - Added spacing (`--naki-pace-*`), corner (`--naki-round-*`), shadow (`--naki-lift-*`) and motion tokens.
+- Added type tokens: faces, sizes, line heights and type roles (`--naki-type-*`).
 
 ### Fixed
 
@@ -41,6 +42,7 @@
 - Text buttons are now 35px tall with 16px side padding.
 - Colour tokens now follow the colour families, so default colours change.
 - Spacing, radius and shadow tokens now follow the new scales.
+- Font tokens now follow the type scale; text uses the system font and fields use 16px text.
 - Disabled components use dimmed text and container colours instead of 30% opacity.
 - Component styles are now added only for the components on the page.
 - `BottomSheet` opens at no more than half the screen and expands to `maxHeight` on scroll or a handle drag.

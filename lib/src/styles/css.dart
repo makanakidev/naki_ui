@@ -427,7 +427,7 @@ class Css {
       'border': _var(Tokens.current.border),
       'max-height': '250px',
       'padding': '10px 15px',
-      'line-height': '1.5',
+      'line-height': _var(Tokens.current.typeProseRoomy.line),
       'border-radius': _var(Tokens.current.radiusMd),
       'width': 'auto',
       'margin': '0',
@@ -795,8 +795,7 @@ class Css {
     },
 
     'title': {
-      'font-size': _var(Tokens.current.fontSize3xl),
-      'font-weight': _var(Tokens.current.fontWeightSemiBold),
+      ...Tokens.current.typeClause.styles,
       'flex-grow': '1',
       ...nakiTextTruncateStyle,
     },
@@ -804,7 +803,7 @@ class Css {
     'actions': {
       'margin-left': 'auto',
       'display': 'flex',
-      'gap': '12px',
+      'gap': '6px',
       'align-items': 'center',
     },
   };
@@ -1037,9 +1036,8 @@ class Css {
     'color': _var(Tokens.current.buttonForegroundColor),
     'text-wrap-mode': 'nowrap',
     'text-align': 'center',
-    'font-size': _var(Tokens.current.fontSizeMd),
+    ...Tokens.current.typeControl.styles,
     'transform': 'none',
-    'line-height': 'normal',
   };
 
   /// Default CSS styles map for styling scaffold layout
@@ -1581,6 +1579,7 @@ class Css {
       'color': _var(Tokens.current.tooltipTextColor),
       'border-radius': _var(Tokens.current.tooltipBorderRadius),
       'padding': _var(Tokens.current.tooltipPadding),
+      ...Tokens.current.typeFine.styles,
       'font-size': _var(Tokens.current.tooltipFontSize),
       'pointer-events': 'none',
       'opacity': '0',
@@ -2069,7 +2068,7 @@ class Css {
 
     'tab': {
       'border': '0',
-      'font': 'inherit',
+      ...Tokens.current.typeControl.styles,
       'color': 'inherit',
       'flex-shrink': '0',
       'padding': '6px 12px',
@@ -2111,8 +2110,7 @@ class Css {
 
     'scroll-wrapper': {
       'overflow': 'auto',
-      'font-size': '14px',
-      'line-height': '1.5',
+      ...Tokens.current.typeScript.styles,
       '-webkit-text-size-adjust': '100%',
       'text-size-adjust': '100%',
     },

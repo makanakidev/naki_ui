@@ -10,6 +10,7 @@ import 'palette.dart';
 import 'tokens.dart';
 
 export 'palette.dart' show NakiColorFamily, NakiPalette;
+export 'type_role.dart' show NakiTypeRole;
 
 part 'dark_theme_data.dart';
 part 'light_theme_data.dart';

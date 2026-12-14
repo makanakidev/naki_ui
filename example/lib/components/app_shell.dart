@@ -112,31 +112,30 @@ class _AppShellState extends State<AppShell> {
       appBar: AppBar(
         titleText: 'Naki UI',
         actions: [
-          Builder(
-            builder: (ctx) => Button.text(
-              'Change Navbar',
-              backgroundColor: Colors.transparent,
-              foregroundColor: context.textColor,
-              height: const Dim.px(30),
-              border: BorderData(
-                radius: BorderRadiusData.all(const Dim.px(5)),
-                color: context.textColor,
+          BreakPointWrapper(
+            minWidth: 780.02,
+            child: Builder(
+              builder: (ctx) => Button.text(
+                'Change Navbar',
+                backgroundColor: Colors.transparent,
+                foregroundColor: context.textColor,
+                height: const Dim.px(30),
+                onTap: () => _changeNavbar(ctx),
               ),
-              onTap: () => _changeNavbar(ctx),
             ),
           ),
 
           Button.icon(
             context.themeMode == ThemeMode.dark
-                ? MaterialIcons.icon_round_light_mode
+                ? MaterialIcons.icon_twotone_dark_mode
                 : context.themeMode == ThemeMode.light
-                ? MaterialIcons.icon_round_dark_mode
-                : MaterialIcons.icon_round_brightness_auto,
-            padding: EdgeInsets.zero,
+                ? MaterialIcons.icon_twotone_light_mode
+                : MaterialIcons.icon_twotone_auto_mode,
+            padding: const EdgeInsets.all(Dim.px(3)),
+            animateOnTap: true,
             border: const BorderData.only(radius: BorderRadiusData.circular),
             attributes: const {'aria-label': 'Toggle theme mode'},
             onTap: context.toggleTheme,
-            size: 28,
           ),
         ],
       ),
@@ -159,6 +158,26 @@ class _AppShellState extends State<AppShell> {
         onTap: _onNavTap,
         enableFeedback: !PlatformData.current.isDesktop,
         items: _navItems,
+      ),
+      floatingActionButton: BreakPointWrapper(
+        maxWidth: 780,
+        child: Builder(
+          builder: (ctx) => Tooltip(
+            text: 'Change Navbar',
+            position: TooltipPosition.left,
+            child: Button.icon(
+              MaterialIcons.icon_round_shuffle,
+              backgroundColor: context.primaryColor,
+              foregroundColor: Colors.white,
+              height: const Dim.px(50),
+              width: const Dim.px(50),
+              size: 28,
+              animateOnTap: true,
+              border: const BorderData.only(radius: BorderRadiusData.circular),
+              onTap: () => _changeNavbar(ctx),
+            ),
+          ),
+        ),
       ),
     );
   }

@@ -23,3 +23,4 @@ part 'position_data.dart';
 part 'segmented_input_style.dart';
 part 'shadow.dart';
 part 'size_constraints.dart';
+part 'flex_data.dart';

@@ -91,8 +91,8 @@ class BorderData implements NakiStylable {
     isNone: true,
   );
 
-  /// Convert border attributes to CSS styles.
   @override
+  /// Convert border attributes to CSS properties.
   Map<String, String> get props => {
     if (_isNone) ...{
       'border': 'none',

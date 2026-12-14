@@ -1,6 +1,6 @@
 part of 'index.dart';
 
-/// Box decoration attributes of a component.
+/// Decoration attributes of a card or container.
 class BoxDecoration implements NakiStylable {
   /// Color applied to the box background.
   final Color? backgroundColor;
@@ -25,6 +25,10 @@ class BoxDecoration implements NakiStylable {
 
   /// Border of the box.
   final BorderData? border;
+
+  /// How the box consumes available space
+  /// inside a flexbox parent.
+  final FlexData? flex;
 
   /// Whether to clip content that overflows the box.
   ///
@@ -72,6 +76,7 @@ class BoxDecoration implements NakiStylable {
     this.position,
     this.shadow,
     this.opacity,
+    this.flex,
   });
 
   /// Converts the ObjectFit enum to a CSS background-size value.
@@ -107,6 +112,7 @@ class BoxDecoration implements NakiStylable {
       false => 'visible',
       null => null,
     },
+    ...?flex?.props,
     ...?borderRadius?.props,
     ...?border?.props,
     ...?padding?.pProps,

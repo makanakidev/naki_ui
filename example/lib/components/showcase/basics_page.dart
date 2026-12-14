@@ -189,9 +189,15 @@ class _BasicsPageState extends State<BasicsPage> {
                     children: [
                       for (final mode in [ThemeMode.light, ThemeMode.dark])
                         Container(
-                          width: const Dim.px(220),
                           constraints: const SizeConstraints(
-                            maxWidth: Dim.percent(100),
+                            minWidth: Dim.zero,
+                          ),
+                          decoration: const BoxDecoration(
+                            flex: FlexData(
+                              grow: 1,
+                              shrink: 0,
+                              basis: Dim.px(247),
+                            ),
                           ),
                           child: NakiThemeProvider(
                             mode: mode,

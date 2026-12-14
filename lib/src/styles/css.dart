@@ -58,6 +58,15 @@ const kBodyInsetTopVar = '--naki-body-inset-top';
 /// Bottom inset a [kInsetOwnerClass] component has to apply.
 const kBodyInsetBottomVar = '--naki-body-inset-bottom';
 
+/// Height of the viewport a Scaffold's bottom bar is expected to cover,
+/// worked out in CSS from the bar's type and height. Used until the bar is
+/// measured after render, so the page lays out right before hydration.
+const kScaffoldBottomOffsetVar = '--naki-scaffold-bottom-offset';
+
+/// Height of the Scaffold body a floating bottom bar is expected to cover
+/// with `extendBody`, until the bar is measured after render.
+const kScaffoldBottomInsetVar = '--naki-scaffold-bottom-inset';
+
 /// CSS styling utilities and default styles for Naki components.
 ///
 /// Contains default styles for common components
@@ -194,8 +203,10 @@ class Css {
   static const safeAreaRight = 'env(safe-area-inset-right, 0px)';
 
   /// Bottom inset of the Scaffold body.
-  static String get _scaffoldInsetBottom =>
-      _var(Tokens.current.bottomNavbarInset);
+  static String get _scaffoldInsetBottom => _var(
+    Tokens.current.bottomNavbarInset,
+    'var($kScaffoldBottomInsetVar, 0px)',
+  );
 
   /// Top inset of the Scaffold body.
   static const _scaffoldInsetTop = 'var($kScaffoldInsetTopVar, 0px)';
@@ -1045,6 +1056,8 @@ class Css {
       'padding-left': safeAreaLeft,
       'padding-right': safeAreaRight,
       'padding-bottom': safeAreaBottom,
+      kScaffoldBottomOffsetVar: '0px',
+      kScaffoldBottomInsetVar: '0px',
     },
 
     'appbar': {'z-index': _appBarZindex, 'position': 'absolute'},
@@ -1107,7 +1120,7 @@ class Css {
     'fab': {
       'position': 'fixed',
       'bottom':
-          'calc(20px + ${_var(Tokens.current.bottomNavbarOffset, '0px')} '
+          'calc(20px + ${_var(Tokens.current.bottomNavbarOffset, 'var($kScaffoldBottomOffsetVar, 0px)')} '
           '+ $safeAreaBottom)',
       'right': 'calc(24px + $safeAreaRight)',
       'z-index': _fabZindex,

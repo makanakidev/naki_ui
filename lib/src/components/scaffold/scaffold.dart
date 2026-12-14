@@ -209,8 +209,8 @@ class ScaffoldState extends State<Scaffold> with NakiStatefulMixin {
     };
   }
 
-  HTMLElement? _scaffoldBody(HTMLElement wrapper) =>
-      wrapper.parentElement?.querySelector(
+  HTMLElement? _scaffoldBody(HTMLElement? scaffold) =>
+      scaffold?.querySelector(
             ':scope > .naki-scaffold-body, '
             ':scope > .naki-scaffold-layout > .naki-scaffold-body',
           )
@@ -274,50 +274,58 @@ class ScaffoldState extends State<Scaffold> with NakiStatefulMixin {
       );
     }
 
-    if (bottombar != null) {
-      final rect = bottombar.getBoundingClientRect();
-      final body = _scaffoldBody(wrapper!);
+    final rect = bottombar?.getBoundingClientRect();
+    final visible = rect != null && rect.top > 0;
+    final body = _scaffoldBody(
+      (wrapper?.parentElement as HTMLElement?) ??
+          getVisibleElement('.naki-scaffold'),
+    );
+
+    var offset = 0.0;
+    var inset = 0.0;
+
+    if (visible) {
+      offset = window.innerHeight - rect.top;
       final bodyBottom = body?.getBoundingClientRect().bottom;
-
-      var offset = 0.0;
-      var inset = 0.0;
-
-      if (rect.top > 0) {
-        offset = max(offset, window.innerHeight - rect.top);
-        if (bodyBottom != null) inset = max(inset, bodyBottom - rect.top);
-
-        // bottom offset applied in snackbar
-        document.body?.style.setProperty(
-          Tokens.current.bottomNavbarOffset.name,
-          offset.roundDown.toPx,
-        );
-      }
-
-      // don't apply bottom inset if navbar is
-      // not floating or body is not extending
-      if ((rect.x == 0 && rect.left == 0) || !component.extendBody) {
-        _bottomNavbarInset = null;
-        wrapper.style.removeProperty(Tokens.current.bottomNavbarInset.name);
-        body?.style.removeProperty(Tokens.current.bottomNavbarInset.name);
-        return;
-      }
-
-      // apply bottom inset to body
-      final bottomInset = inset.roundDown.toPx;
-      if (bottomInset != _bottomNavbarInset) {
-        _bottomNavbarInset = bottomInset;
-
-        wrapper.style.setProperty(
-          Tokens.current.bottomNavbarInset.name,
-          bottomInset,
-        );
-
-        body?.style.setProperty(
-          Tokens.current.bottomNavbarInset.name,
-          bottomInset,
-        );
-      }
+      if (bodyBottom != null) inset = max(inset, bodyBottom - rect.top);
     }
+
+    // bottom offset applied in snackbar and floating action button
+    document.body?.style.setProperty(
+      Tokens.current.bottomNavbarOffset.name,
+      offset.roundDown.toPx,
+    );
+
+    // only a floating bar over an extended body insets the body
+    final floating = visible && !(rect.x == 0 && rect.left == 0);
+    if (!floating || !component.extendBody) inset = 0;
+
+    final bottomInset = inset.roundDown.toPx;
+    if (bottomInset == _bottomNavbarInset) return;
+
+    _bottomNavbarInset = bottomInset;
+
+    wrapper?.style.setProperty(
+      Tokens.current.bottomNavbarInset.name,
+      bottomInset,
+    );
+
+    body?.style.setProperty(Tokens.current.bottomNavbarInset.name, bottomInset);
+  }
+
+  /// Lifts a custom [BottomNavigationBar.height] onto the scaffold, so the
+  /// CSS estimates of the bar's offsets, read by the body and the floating
+  /// action button, use it before the bar is measured.
+  Styles? get _barHeightStyles {
+    if (component.bottomNavigationBar case BottomNavigationBar(
+      height: final height?,
+    )) {
+      return Styles(
+        raw: {Tokens.current.bottomNavbarHeight.name: height.cssText},
+      );
+    }
+
+    return null;
   }
 
   /// Returns SEO meta tags for the scaffold
@@ -408,6 +416,7 @@ class ScaffoldState extends State<Scaffold> with NakiStatefulMixin {
           key: component.key,
           tag: 'naki-scaffold',
           classes: effectiveClasses,
+          styles: _barHeightStyles,
           children: [
             // Head component
             ?headComponent,

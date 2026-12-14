@@ -1391,6 +1391,9 @@ class Rules {
       },
     ),
 
+    // bottom navbar offsets
+    ..._scaffoldBottomEstimates(),
+
     // bottom navbar
     css('.naki-navbar-wrapper', [
       css('&').styles(raw: Css.nakiScaffoldStyle['bottom-navbar']),
@@ -1408,6 +1411,36 @@ class Rules {
     // floating action button
     css('.naki-scaffold-fab').styles(raw: Css.nakiScaffoldStyle['fab']),
   ]);
+
+  /// Expected bottom bar offsets for a Scaffold: a fixed bar is laid out
+  /// below the body; a floating one sits 20px above the bottom edge and,
+  /// with `extendBody`, covers the body.
+  static List<StyleRule> _scaffoldBottomEstimates() {
+    const bar = '> .naki-navbar-wrapper';
+    const floating = ':is(.navbar__floating, .navbar__frosted-glass)';
+    final height = _var(Tokens.current.bottomNavbarHeight);
+    final floatingOffset = 'calc(20px + $height + ${Css.safeAreaBottom})';
+
+    return [
+      css('&:has($bar .navbar__fixed)').styles(
+        raw: {
+          kScaffoldBottomOffsetVar: 'calc($height + ${Css.safeAreaBottom})',
+        },
+      ),
+
+      css(
+        '&:has($bar $floating)',
+      ).styles(raw: {kScaffoldBottomOffsetVar: floatingOffset}),
+
+      for (final body in [
+        '> .extended-body',
+        '> .naki-scaffold-layout > .extended-body',
+      ])
+        css(
+          '&:has($bar $floating):has($body)',
+        ).styles(raw: {kScaffoldBottomInsetVar: 'calc(20px + $height)'}),
+    ];
+  }
 
   /// Stack rules
   static final nakiStackRules = css('naki-stack', [

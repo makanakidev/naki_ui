@@ -87,18 +87,18 @@ void main() {
     });
 
     test('ThemeConfig instances are isolated', () {
-      const light = LightThemeData(
-        colorSeed: ColorSeed(primary: Color('#123456')),
+      final light = LightThemeData(
+        colorSeed: const ColorSeed(primary: Color('#123456')),
       );
-      const dark = DarkThemeData(
-        colorSeed: ColorSeed(primary: Color('#abcdef')),
+      final dark = DarkThemeData(
+        colorSeed: const ColorSeed(primary: Color('#abcdef')),
       );
 
-      const first = ThemeConfig(
+      final first = ThemeConfig(
         initialMode: ThemeMode.light,
         lightThemeData: light,
       );
-      const second = ThemeConfig(
+      final second = ThemeConfig(
         initialMode: ThemeMode.dark,
         darkThemeData: dark,
       );

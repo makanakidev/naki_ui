@@ -1,5 +1,6 @@
 import 'package:jaspr/dom.dart';
 
+import 'palette.dart';
 import 'theme_data.dart' show LightThemeData;
 
 /// Represents an individual design token consisting of a fallback CSS value
@@ -40,7 +41,7 @@ abstract class Tokens {
   ///
   /// Active theme values are request-local and available from
   /// `NakiThemeProvider.tokensOf` or `context.themeTokens`.
-  static const Tokens current = LightThemeData();
+  static Tokens current = LightThemeData();
 
   /// User-defined style properties applied on top of [current] theme
   /// tokens when [variables] is called.
@@ -48,130 +49,519 @@ abstract class Tokens {
   /// Set by `NakiThemeProvider` when `additionalStyles` is provided.
   /// Entries override matching token variables. Set to `null`
   /// to clear custom styles.
-  final Map<String, String>? customVariables;
-
-  /// Base const constructor for token collections.
-  const Tokens([this.customVariables]);
+  Map<String, String>? get customVariables;
 
   /// The color scheme of the current theme mode.
   String get colorScheme;
 
   // ===========================================================================
+  // Colour Families
+  // ===========================================================================
+
+  /// The colour families every colour role is drawn from.
+  ///
+  /// Theme data seeds them from `ColorSeed.tide`, `ember`, `moss` and
+  /// `honey`; the defaults are precomputed.
+  NakiPalette get palette => NakiPalette.standard;
+
+  /// An alias of [role]: its variable, falling back to its value.
+  String _alias(Token role) => 'var(${role.name}, ${role.value})';
+
+  // ===========================================================================
+  // Colour Roles
+  // ===========================================================================
+
+  /// Default value for [ground].
+  String get groundValue => palette.mist.reference(98);
+
+  /// Plane for the page (light: `mist-98`, dark: `mist-6`,
+  /// CSS variable: `--naki-ground`).
+  Token get ground => Token(
+    value: groundValue,
+    name: '--naki-ground',
+    color: const Color('var(--naki-ground)'),
+  );
+
+  /// Default value for [pane].
+  String get paneValue => palette.mist.reference(100);
+
+  /// Plane for cards, fields and sheets (light: `mist-100`, dark: `mist-10`,
+  /// CSS variable: `--naki-pane`).
+  Token get pane => Token(
+    value: paneValue,
+    name: '--naki-pane',
+    color: const Color('var(--naki-pane)'),
+  );
+
+  /// Default value for [float].
+  String get floatValue => palette.mist.reference(100);
+
+  /// Plane for menus, popovers and dialogs, which sit on
+  /// a lift (light: `mist-100`, dark: `mist-12`,
+  /// CSS variable: `--naki-float`).
+  Token get float => Token(
+    value: floatValue,
+    name: '--naki-float',
+    color: const Color('var(--naki-float)'),
+  );
+
+  /// Default value for [hollow].
+  String get hollowValue => palette.mist.reference(96);
+
+  /// Plane for recessed areas: code, tab strips, table
+  /// headers and filled cards (light: `mist-96`, dark: `mist-4`,
+  /// CSS variable: `--naki-hollow`).
+  Token get hollow => Token(
+    value: hollowValue,
+    name: '--naki-hollow',
+    color: const Color('var(--naki-hollow)'),
+  );
+
+  /// Default value for [shoal].
+  String get shoalValue => palette.mist.reference(92);
+
+  /// Plane that stands out from [ground] and [pane] more than [hollow]:
+  /// filled cards and strong tinted areas (light: `mist-92`, dark: `mist-17`,
+  /// CSS variable: `--naki-shoal`).
+  Token get shoal => Token(
+    value: shoalValue,
+    name: '--naki-shoal',
+    color: const Color('var(--naki-shoal)'),
+  );
+
+  /// Default value for [flip].
+  String get flipValue => palette.mist.reference(17);
+
+  /// Plane for the opposite-mode plane under tooltips
+  /// and snackbars (light: `mist-17`, dark: `mist-90`,
+  /// CSS variable: `--naki-flip`).
+  Token get flip => Token(
+    value: flipValue,
+    name: '--naki-flip',
+    color: const Color('var(--naki-flip)'),
+  );
+
+  /// Default value for [glyph].
+  String get glyphValue => palette.mist.reference(12);
+
+  /// Glyph colour for body text and headings
+  /// (light: `mist-12`, dark: `mist-90`,
+  /// CSS variable: `--naki-glyph`).
+  Token get glyph => Token(
+    value: glyphValue,
+    name: '--naki-glyph',
+    color: const Color('var(--naki-glyph)'),
+  );
+
+  /// Default value for [glyphQuiet].
+  String get glyphQuietValue => palette.mist.reference(30);
+
+  /// Glyph colour for supporting text, labels and
+  /// icons (light: `mist-30`, dark: `mist-80`,
+  /// CSS variable: `--naki-glyph-quiet`).
+  Token get glyphQuiet => Token(
+    value: glyphQuietValue,
+    name: '--naki-glyph-quiet',
+    color: const Color('var(--naki-glyph-quiet)'),
+  );
+
+  /// Default value for [glyphFaint].
+  String get glyphFaintValue => palette.mist.reference(40);
+
+  /// Glyph colour for placeholders and line numbers
+  /// (light: `mist-40`, dark: `mist-70`,
+  /// CSS variable: `--naki-glyph-faint`).
+  Token get glyphFaint => Token(
+    value: glyphFaintValue,
+    name: '--naki-glyph-faint',
+    color: const Color('var(--naki-glyph-faint)'),
+  );
+
+  /// Default value for [glyphFlip].
+  String get glyphFlipValue => palette.mist.reference(96);
+
+  /// Glyph colour for text and icons on [flip]
+  /// (light: `mist-96`, dark: `mist-17`,
+  /// CSS variable: `--naki-glyph-flip`).
+  Token get glyphFlip => Token(
+    value: glyphFlipValue,
+    name: '--naki-glyph-flip',
+    color: const Color('var(--naki-glyph-flip)'),
+  );
+
+  /// Default value for [edge].
+  String get edgeValue => palette.mist.reference(50);
+
+  /// Edge colour for outlines that must be seen,
+  /// such as fields and checkboxes (light: `mist-50`, dark: `mist-60`,
+  /// CSS variable: `--naki-edge`).
+  Token get edge => Token(
+    value: edgeValue,
+    name: '--naki-edge',
+    color: const Color('var(--naki-edge)'),
+  );
+
+  /// Default value for [seam].
+  String get seamValue => palette.mist.reference(80);
+
+  /// Edge colour for dividers, card borders and
+  /// table lines (light: `mist-80`, dark: `mist-30`,
+  /// CSS variable: `--naki-seam`).
+  Token get seam => Token(
+    value: seamValue,
+    name: '--naki-seam',
+    color: const Color('var(--naki-seam)'),
+  );
+
+  /// Default value for [tide].
+  String get tideValue => palette.tide.reference(40);
+
+  /// Solid colour of the brand: filled buttons,
+  /// links and selection (light: `tide-40`, dark: `tide-80`,
+  /// CSS variable: `--naki-tide`).
+  Token get tide => Token(
+    value: tideValue,
+    name: '--naki-tide',
+    color: const Color('var(--naki-tide)'),
+  );
+
+  /// Default value for [tideGlyph].
+  String get tideGlyphValue => palette.mist.reference(100);
+
+  /// Text and icons on [tide] (light: `mist-100`, dark: `tide-20`,
+  /// CSS variable: `--naki-tide-glyph`).
+  Token get tideGlyph => Token(
+    value: tideGlyphValue,
+    name: '--naki-tide-glyph',
+    color: const Color('var(--naki-tide-glyph)'),
+  );
+
+  /// Default value for [tideWash].
+  String get tideWashValue => palette.tide.reference(90);
+
+  /// Soft tint of [tide] for tonal backgrounds
+  /// (light: `tide-90`, dark: `tide-30`,
+  /// CSS variable: `--naki-tide-wash`).
+  Token get tideWash => Token(
+    value: tideWashValue,
+    name: '--naki-tide-wash',
+    color: const Color('var(--naki-tide-wash)'),
+  );
+
+  /// Default value for [tideWashGlyph].
+  String get tideWashGlyphValue => palette.tide.reference(20);
+
+  /// Text and icons on [tideWash] (light: `tide-20`, dark: `tide-90`,
+  /// CSS variable: `--naki-tide-wash-glyph`).
+  Token get tideWashGlyph => Token(
+    value: tideWashGlyphValue,
+    name: '--naki-tide-wash-glyph',
+    color: const Color('var(--naki-tide-wash-glyph)'),
+  );
+
+  /// Default value for [ember].
+  String get emberValue => palette.ember.reference(40);
+
+  /// Solid colour of danger: errors and
+  /// destructive actions (light: `ember-40`, dark: `ember-80`,
+  /// CSS variable: `--naki-ember`).
+  Token get ember => Token(
+    value: emberValue,
+    name: '--naki-ember',
+    color: const Color('var(--naki-ember)'),
+  );
+
+  /// Default value for [emberGlyph].
+  String get emberGlyphValue => palette.mist.reference(100);
+
+  /// Text and icons on [ember] (light: `mist-100`, dark: `ember-20`,
+  /// CSS variable: `--naki-ember-glyph`).
+  Token get emberGlyph => Token(
+    value: emberGlyphValue,
+    name: '--naki-ember-glyph',
+    color: const Color('var(--naki-ember-glyph)'),
+  );
+
+  /// Default value for [emberWash].
+  String get emberWashValue => palette.ember.reference(90);
+
+  /// Soft tint of [ember] for tonal backgrounds
+  /// (light: `ember-90`, dark: `ember-30`,
+  /// CSS variable: `--naki-ember-wash`).
+  Token get emberWash => Token(
+    value: emberWashValue,
+    name: '--naki-ember-wash',
+    color: const Color('var(--naki-ember-wash)'),
+  );
+
+  /// Default value for [emberWashGlyph].
+  String get emberWashGlyphValue => palette.ember.reference(20);
+
+  /// Text and icons on [emberWash] (light: `ember-20`, dark: `ember-90`,
+  /// CSS variable: `--naki-ember-wash-glyph`).
+  Token get emberWashGlyph => Token(
+    value: emberWashGlyphValue,
+    name: '--naki-ember-wash-glyph',
+    color: const Color('var(--naki-ember-wash-glyph)'),
+  );
+
+  /// Default value for [moss].
+  String get mossValue => palette.moss.reference(40);
+
+  /// Solid colour of success (light: `moss-40`, dark: `moss-80`,
+  /// CSS variable: `--naki-moss`).
+  Token get moss => Token(
+    value: mossValue,
+    name: '--naki-moss',
+    color: const Color('var(--naki-moss)'),
+  );
+
+  /// Default value for [mossGlyph].
+  String get mossGlyphValue => palette.mist.reference(100);
+
+  /// Text and icons on [moss] (light: `mist-100`, dark: `moss-20`,
+  /// CSS variable: `--naki-moss-glyph`).
+  Token get mossGlyph => Token(
+    value: mossGlyphValue,
+    name: '--naki-moss-glyph',
+    color: const Color('var(--naki-moss-glyph)'),
+  );
+
+  /// Default value for [mossWash].
+  String get mossWashValue => palette.moss.reference(90);
+
+  /// Soft tint of [moss] for tonal backgrounds
+  /// (light: `moss-90`, dark: `moss-30`,
+  /// CSS variable: `--naki-moss-wash`).
+  Token get mossWash => Token(
+    value: mossWashValue,
+    name: '--naki-moss-wash',
+    color: const Color('var(--naki-moss-wash)'),
+  );
+
+  /// Default value for [mossWashGlyph].
+  String get mossWashGlyphValue => palette.moss.reference(20);
+
+  /// Text and icons on [mossWash] (light: `moss-20`, dark: `moss-90`,
+  /// CSS variable: `--naki-moss-wash-glyph`).
+  Token get mossWashGlyph => Token(
+    value: mossWashGlyphValue,
+    name: '--naki-moss-wash-glyph',
+    color: const Color('var(--naki-moss-wash-glyph)'),
+  );
+
+  /// Default value for [honey].
+  String get honeyValue => palette.honey.reference(40);
+
+  /// Solid colour of warning (light: `honey-40`, dark: `honey-80`,
+  /// CSS variable: `--naki-honey`).
+  Token get honey => Token(
+    value: honeyValue,
+    name: '--naki-honey',
+    color: const Color('var(--naki-honey)'),
+  );
+
+  /// Default value for [honeyGlyph].
+  String get honeyGlyphValue => palette.mist.reference(100);
+
+  /// Text and icons on [honey] (light: `mist-100`, dark: `honey-20`,
+  /// CSS variable: `--naki-honey-glyph`).
+  Token get honeyGlyph => Token(
+    value: honeyGlyphValue,
+    name: '--naki-honey-glyph',
+    color: const Color('var(--naki-honey-glyph)'),
+  );
+
+  /// Default value for [honeyWash].
+  String get honeyWashValue => palette.honey.reference(90);
+
+  /// Soft tint of [honey] for tonal backgrounds
+  /// (light: `honey-90`, dark: `honey-30`,
+  /// CSS variable: `--naki-honey-wash`).
+  Token get honeyWash => Token(
+    value: honeyWashValue,
+    name: '--naki-honey-wash',
+    color: const Color('var(--naki-honey-wash)'),
+  );
+
+  /// Default value for [honeyWashGlyph].
+  String get honeyWashGlyphValue => palette.honey.reference(20);
+
+  /// Text and icons on [honeyWash] (light: `honey-20`, dark: `honey-90`,
+  /// CSS variable: `--naki-honey-wash-glyph`).
+  Token get honeyWashGlyph => Token(
+    value: honeyWashGlyphValue,
+    name: '--naki-honey-wash-glyph',
+    color: const Color('var(--naki-honey-wash-glyph)'),
+  );
+
+  /// Default value for [beacon].
+  String get beaconValue => _alias(tide);
+
+  /// Focus border colour; focus stays opt-in (default: the [tide] role),
+  /// CSS variable: `--naki-beacon`.
+  Token get beacon => Token(
+    value: beaconValue,
+    name: '--naki-beacon',
+    color: const Color('var(--naki-beacon)'),
+  );
+
+  /// Default value for [veil].
+  String get veilValue => 'rgba(0, 0, 0, 0.5)';
+
+  /// Modal barrier colour (light: black at 50%, dark: black at 70%),
+  /// CSS variable: `--naki-veil`.
+  Token get veil => Token(
+    value: veilValue,
+    name: '--naki-veil',
+    color: const Color('var(--naki-veil)'),
+  );
+
+  /// Default value for [dormant].
+  String get dormantValue => _glyphAt(38);
+
+  /// Glyph colour of disabled components
+  /// (default: [glyph] at 38%), CSS variable: `--naki-dormant`.
+  Token get dormant => Token(
+    value: dormantValue,
+    name: '--naki-dormant',
+    color: const Color('var(--naki-dormant)'),
+  );
+
+  /// Default value for [dormantPlane].
+  String get dormantPlaneValue => _glyphAt(12);
+
+  /// Container colour of disabled components
+  /// (default: [glyph] at 12%), CSS variable: `--naki-dormant-plane`.
+  Token get dormantPlane => Token(
+    value: dormantPlaneValue,
+    name: '--naki-dormant-plane',
+    color: const Color('var(--naki-dormant-plane)'),
+  );
+
+  /// [glyph] mixed with transparent space at [percent].
+  String _glyphAt(int percent) =>
+      'color-mix(in srgb, ${_alias(glyph)} $percent%, transparent)';
+
+  // ===========================================================================
   // Base Color Tokens
   // ===========================================================================
 
-  /// Default value for [green].
-  String get greenValue => '#15803d';
+  /// Default value for [green]: the [moss] role.
+  String get greenValue => _alias(moss);
 
-  /// Green accent color (default: `#15803d`, CSS variable: `--naki-green`).
+  /// Green accent color (default: the [moss] role,
+  /// CSS variable: `--naki-green`).
   Token get green => Token(
     value: greenValue,
     name: '--naki-green',
     color: const Color('var(--naki-green)'),
   );
 
-  /// Default value for [yellow].
-  String get yellowValue => '#a16207';
+  /// Default value for [yellow]: the [honey] role.
+  String get yellowValue => _alias(honey);
 
-  /// Yellow accent color (default: `#a16207`, CSS variable: `--naki-yellow`).
+  /// Yellow accent color (default: the [honey] role,
+  /// CSS variable: `--naki-yellow`).
   Token get yellow => Token(
     value: yellowValue,
     name: '--naki-yellow',
     color: const Color('var(--naki-yellow)'),
   );
 
-  /// Default value for [red].
-  String get redValue => '#F44336';
+  /// Default value for [red]: the [ember] role.
+  String get redValue => _alias(ember);
 
-  /// Red accent/danger color (default: `#F44336`, CSS variable: `--naki-red`).
+  /// Red accent/danger color (default: the [ember] role,
+  /// CSS variable: `--naki-red`).
   Token get red => Token(
     value: redValue,
     name: '--naki-red',
     color: const Color('var(--naki-red)'),
   );
 
-  /// Default value for [primaryColor].
-  String get primaryColorValue => '#3182ce';
+  /// Default value for [primaryColor]: the [tide] role.
+  String get primaryColorValue => _alias(tide);
 
-  /// Primary color
-  /// (default: `#3182ce`, CSS variable: `--naki-primary-color`).
+  /// Primary color (default: the [tide] role,
+  /// CSS variable: `--naki-primary-color`).
   Token get primaryColor => Token(
     value: primaryColorValue,
     name: '--naki-primary-color',
     color: const Color('var(--naki-primary-color)'),
   );
 
-  /// Default value for [secondaryColor]
-  String get secondaryColorValue => '#64748b';
+  /// Default value for [secondaryColor]: the [glyphQuiet] role.
+  String get secondaryColorValue => _alias(glyphQuiet);
 
-  /// Secondary color
-  /// (default: `#64748b`, CSS variable: `--naki-secondary-color`).
+  /// Secondary color (default: the [glyphQuiet] role,
+  /// CSS variable: `--naki-secondary-color`).
   Token get secondaryColor => Token(
     value: secondaryColorValue,
     name: '--naki-secondary-color',
     color: const Color('var(--naki-secondary-color)'),
   );
 
-  /// Default value for [accentColor]
-  String get accentColorValue => '#059669';
+  /// Default value for [accentColor]: the [tide] role.
+  String get accentColorValue => _alias(tide);
 
-  /// Accent color
-  /// (default: `#059669`, CSS variable: `--naki-accent-color`).
+  /// Accent color (default: the [tide] role,
+  /// CSS variable: `--naki-accent-color`).
   Token get accentColor => Token(
     value: accentColorValue,
     name: '--naki-accent-color',
     color: const Color('var(--naki-accent-color)'),
   );
 
-  /// Default value for [placeholderColor].
-  String get placeholderColorValue => '#64748b';
+  /// Default value for [placeholderColor]: the [glyphFaint] role.
+  String get placeholderColorValue => _alias(glyphFaint);
 
-  /// Default text placeholder color
-  /// (default: `#64748b`, CSS variable: `--naki-placeholder-color`).
+  /// Default text placeholder color (default: the [glyphFaint] role,
+  /// CSS variable: `--naki-placeholder-color`).
   Token get placeholderColor => Token(
     value: placeholderColorValue,
     name: '--naki-placeholder-color',
     color: const Color('var(--naki-placeholder-color)'),
   );
 
-  /// Default value for [mutedColor].
-  String get mutedColorValue => '#3d4044';
+  /// Default value for [mutedColor]: the [glyphQuiet] role.
+  String get mutedColorValue => _alias(glyphQuiet);
 
   /// Muted background/foreground color
-  /// (default: `#3d4044`, CSS variable: `--naki-muted-color`).
+  /// (default: the [glyphQuiet] role, CSS variable: `--naki-muted-color`).
   Token get mutedColor => Token(
     value: mutedColorValue,
     name: '--naki-muted-color',
     color: const Color('var(--naki-muted-color)'),
   );
 
-  /// Default value for [subtitleColor].
-  String get subtitleColorValue => '#64748b';
+  /// Default value for [subtitleColor]: the [glyphQuiet] role.
+  String get subtitleColorValue => _alias(glyphQuiet);
 
   /// Subtitle or secondary text color
-  /// (default: `#64748b`, CSS variable: `--naki-subtitle-color`).
+  /// (default: the [glyphQuiet] role, CSS variable: `--naki-subtitle-color`).
   Token get subtitleColor => Token(
     value: subtitleColorValue,
     name: '--naki-subtitle-color',
     color: const Color('var(--naki-subtitle-color)'),
   );
 
-  /// Default value for [selectedItemColor].
-  String get selectedItemColorValue => '#ffffff';
+  /// Default value for [selectedItemColor]: the [tideWashGlyph] role.
+  String get selectedItemColorValue => _alias(tideWashGlyph);
 
   /// Selected item color for dropdowns and list items
-  /// (default: `#ffffff`, CSS variable: `--naki-selected-item-color`).
+  /// (default: the [tideWashGlyph] role,
+  /// CSS variable: `--naki-selected-item-color`).
   Token get selectedItemColor => Token(
     value: selectedItemColorValue,
     name: '--naki-selected-item-color',
     color: const Color('var(--naki-selected-item-color)'),
   );
 
-  /// Default value for [selectedTextBgColor].
-  String get selectedTextBgColorValue => '#2563eb';
+  /// Default value for [selectedTextBgColor]: the [tideWash] role.
+  String get selectedTextBgColorValue => _alias(tideWash);
 
-  /// Selected text background color
-  /// (default: `#2563eb`,
+  /// Selected text background color (default: the [tideWash] role,
   /// CSS variable: `--naki-selected-text-background-color`).
   Token get selectedTextBgColor => Token(
     value: selectedTextBgColorValue,
@@ -179,32 +569,32 @@ abstract class Tokens {
     color: const Color('var(--naki-selected-text-background-color)'),
   );
 
-  /// Default value for [selectedTextColor].
-  String get selectedTextColorValue => '#ffffff';
+  /// Default value for [selectedTextColor]: the [tideWashGlyph] role.
+  String get selectedTextColorValue => _alias(tideWashGlyph);
 
-  /// Selected text color
-  /// (default: `#ffffff`, CSS variable: `--naki-selected-text-color`).
+  /// Selected text color (default: the [tideWashGlyph] role,
+  /// CSS variable: `--naki-selected-text-color`).
   Token get selectedTextColor => Token(
     value: selectedTextColorValue,
     name: '--naki-selected-text-color',
     color: const Color('var(--naki-selected-text-color)'),
   );
 
-  /// Default value for [selectedItemBgColor].
-  String get selectedItemBgColorValue => '#2563eb';
+  /// Default value for [selectedItemBgColor]: the [tideWash] role.
+  String get selectedItemBgColorValue => _alias(tideWash);
 
   /// Selected item background color for dropdowns and list items
-  /// (default: `#2563eb`, CSS variable: `--naki-selected-item-bg-color`).
+  /// (default: the [tideWash] role, CSS variable: `--naki-selected-item-bg-color`).
   Token get selectedItemBgColor => Token(
     value: selectedItemBgColorValue,
     name: '--naki-selected-item-bg-color',
     color: const Color('var(--naki-selected-item-bg-color)'),
   );
 
-  /// Default value for [backgroundColor].
-  String get backgroundColorValue => '#ffffff';
+  /// Default value for [backgroundColor]: the [ground] role.
+  String get backgroundColorValue => _alias(ground);
 
-  /// Root background color (default: `#ffffff`,
+  /// Root background color (default: the [ground] role,
   /// CSS variable: `--naki-bg-color`).
   Token get backgroundColor => Token(
     value: backgroundColorValue,
@@ -212,10 +602,10 @@ abstract class Tokens {
     color: const Color('var(--naki-bg-color)'),
   );
 
-  /// Default value for [borderColor].
-  String get borderColorValue => '#64748b';
+  /// Default value for [borderColor]: the [edge] role.
+  String get borderColorValue => _alias(edge);
 
-  /// Default border color (default: `#64748b`,
+  /// Default border color (default: the [edge] role,
   /// CSS variable: `--naki-border-color`).
   Token get borderColor => Token(
     value: borderColorValue,
@@ -223,10 +613,10 @@ abstract class Tokens {
     color: const Color('var(--naki-border-color)'),
   );
 
-  /// Default value for [errorColor].
-  String get errorColorValue => '#e11d48';
+  /// Default value for [errorColor]: the [ember] role.
+  String get errorColorValue => _alias(ember);
 
-  /// Error state color (default: `#e11d48`,
+  /// Error state color (default: the [ember] role,
   /// CSS variable: `--naki-error-color`).
   Token get errorColor => Token(
     value: errorColorValue,
@@ -234,10 +624,10 @@ abstract class Tokens {
     color: const Color('var(--naki-error-color)'),
   );
 
-  /// Default value for [successColor].
-  String get successColorValue => '#15803d';
+  /// Default value for [successColor]: the [moss] role.
+  String get successColorValue => _alias(moss);
 
-  /// Success state color (default: `#15803d`,
+  /// Success state color (default: the [moss] role,
   /// CSS variable: `--naki-success-color`).
   Token get successColor => Token(
     value: successColorValue,
@@ -245,10 +635,10 @@ abstract class Tokens {
     color: const Color('var(--naki-success-color)'),
   );
 
-  /// Default value for [warningColor].
-  String get warningColorValue => '#b45309';
+  /// Default value for [warningColor]: the [honey] role.
+  String get warningColorValue => _alias(honey);
 
-  /// Warning state color (default: `#b45309`,
+  /// Warning state color (default: the [honey] role,
   /// CSS variable: `--naki-warning-color`).
   Token get warningColor => Token(
     value: warningColorValue,
@@ -256,20 +646,22 @@ abstract class Tokens {
     color: const Color('var(--naki-warning-color)'),
   );
 
-  /// Default value for [infoColor].
-  String get infoColorValue => '#1976d2';
+  /// Default value for [infoColor]: the [tide] role.
+  String get infoColorValue => _alias(tide);
 
-  /// Info state color (default: `#1976d2`, CSS variable: `--naki-info-color`).
+  /// Info state color (default: the [tide] role,
+  /// CSS variable: `--naki-info-color`).
   Token get infoColor => Token(
     value: infoColorValue,
     name: '--naki-info-color',
     color: const Color('var(--naki-info-color)'),
   );
 
-  /// Default value for [errorWeakColor].
-  String get errorWeakColorValue => '#ffe8ee';
+  /// Default value for [errorWeakColor]: the [emberWash] role.
+  String get errorWeakColorValue => _alias(emberWash);
 
-  /// Weak background color for error/alert callouts (default: `#ffe8ee`,
+  /// Weak background color for error/alert callouts
+  /// (default: the [emberWash] role,
   /// CSS variable: `--naki-error-weak-color`).
   Token get errorWeakColor => Token(
     value: errorWeakColorValue,
@@ -277,10 +669,11 @@ abstract class Tokens {
     color: const Color('var(--naki-error-weak-color)'),
   );
 
-  /// Default value for [successWeakColor].
-  String get successWeakColorValue => '#e8f5e9';
+  /// Default value for [successWeakColor]: the [mossWash] role.
+  String get successWeakColorValue => _alias(mossWash);
 
-  /// Weak background color for success callouts (default: `#e8f5e9`,
+  /// Weak background color for success callouts
+  /// (default: the [mossWash] role,
   /// CSS variable: `--naki-success-weak-color`).
   Token get successWeakColor => Token(
     value: successWeakColorValue,
@@ -288,10 +681,11 @@ abstract class Tokens {
     color: const Color('var(--naki-success-weak-color)'),
   );
 
-  /// Default value for [warningWeakColor].
-  String get warningWeakColorValue => '#fff4e5';
+  /// Default value for [warningWeakColor]: the [honeyWash] role.
+  String get warningWeakColorValue => _alias(honeyWash);
 
-  /// Weak background color for warning callouts (default: `#fff4e5`,
+  /// Weak background color for warning callouts
+  /// (default: the [honeyWash] role,
   /// CSS variable: `--naki-warning-weak-color`).
   Token get warningWeakColor => Token(
     value: warningWeakColorValue,
@@ -299,10 +693,11 @@ abstract class Tokens {
     color: const Color('var(--naki-warning-weak-color)'),
   );
 
-  /// Default value for [infoWeakColor].
-  String get infoWeakColorValue => '#e7f4ff';
+  /// Default value for [infoWeakColor]: the [tideWash] role.
+  String get infoWeakColorValue => _alias(tideWash);
 
-  /// Weak background color for info callouts (default: `#e7f4ff`,
+  /// Weak background color for info callouts
+  /// (default: the [tideWash] role,
   /// CSS variable: `--naki-info-weak-color`).
   Token get infoWeakColor => Token(
     value: infoWeakColorValue,
@@ -310,10 +705,11 @@ abstract class Tokens {
     color: const Color('var(--naki-info-weak-color)'),
   );
 
-  /// Default value for [surfaceVariantColor].
-  String get surfaceVariantColorValue => '#e2e8f0';
+  /// Default value for [surfaceVariantColor]: the [shoal] role.
+  String get surfaceVariantColorValue => _alias(shoal);
 
-  /// Secondary surface background color variation (default: `#e2e8f0`,
+  /// Secondary surface background color variation
+  /// (default: the [shoal] role,
   /// CSS variable: `--naki-surface-variant-color`).
   Token get surfaceVariantColor => Token(
     value: surfaceVariantColorValue,
@@ -321,10 +717,11 @@ abstract class Tokens {
     color: const Color('var(--naki-surface-variant-color)'),
   );
 
-  /// Default value for [surfaceMutedColor].
-  String get surfaceMutedColorValue => '#eaeaea';
+  /// Default value for [surfaceMutedColor]: the [hollow] role.
+  String get surfaceMutedColorValue => _alias(hollow);
 
-  /// Muted background color for container surfaces (default: `#f8fafc`,
+  /// Muted background color for container surfaces
+  /// (default: the [hollow] role,
   /// CSS variable: `--naki-surface-muted-color`).
   Token get surfaceMutedColor => Token(
     value: surfaceMutedColorValue,
@@ -337,9 +734,9 @@ abstract class Tokens {
   // ===========================================================================
 
   /// Default value for [shadowColor].
-  String get shadowColorValue => 'rgba(0, 0, 0, 0.1)';
+  String get shadowColorValue => 'rgba(0, 0, 0, 0.2)';
 
-  /// Default shadow color overlay (default: `rgba(0, 0, 0, 0.1)`,
+  /// Default shadow color overlay (default: `rgba(0, 0, 0, 0.2)`,
   /// CSS variable: `--naki-shadow-color`).
   Token get shadowColor => Token(
     value: shadowColorValue,
@@ -384,10 +781,10 @@ abstract class Tokens {
   // State Color Tokens
   // ===========================================================================
 
-  /// Default value for [buttonHoverBgColor].
-  String get buttonHoverBgColorValue => '#e2e8f0';
+  /// Default value for [buttonHoverBgColor]: the [hollow] role.
+  String get buttonHoverBgColorValue => _alias(hollow);
 
-  /// Hover background color for buttons (default: `#e2e8f0`,
+  /// Hover background color for buttons (default: the [hollow] role,
   /// CSS variable: `--naki-button-hover-bg-color`).
   Token get buttonHoverBgColor => Token(
     value: buttonHoverBgColorValue,
@@ -395,10 +792,10 @@ abstract class Tokens {
     color: const Color('var(--naki-button-hover-bg-color)'),
   );
 
-  /// Default value for [hoverColor]
-  String get hoverColorValue => '#64748b';
+  /// Default value for [hoverColor]: the [glyphQuiet] role.
+  String get hoverColorValue => _alias(glyphQuiet);
 
-  /// Color for hovered components (default: `#64748b`,
+  /// Color for hovered components (default: the [glyphQuiet] role,
   /// CSS variable: `--naki-hover-color`).
   Token get hoverColor => Token(
     value: hoverColorValue,
@@ -406,10 +803,10 @@ abstract class Tokens {
     color: const Color('var(--naki-hover-color)'),
   );
 
-  /// Default value for [focusBorderColor].
-  String get focusBorderColorValue => '#2563eb';
+  /// Default value for [focusBorderColor]: the [beacon] role.
+  String get focusBorderColorValue => _alias(beacon);
 
-  /// Border color for focused components (default: `#2563eb`,
+  /// Border color for focused components (default: the [beacon] role,
   /// CSS variable: `--naki-focus-border-color`).
   Token get focusBorderColor => Token(
     value: focusBorderColorValue,
@@ -417,10 +814,10 @@ abstract class Tokens {
     color: const Color('var(--naki-focus-border-color)'),
   );
 
-  /// Default value for [fieldHoverColor].
-  String get fieldHoverColorValue => '#64748b';
+  /// Default value for [fieldHoverColor]: the [glyphQuiet] role.
+  String get fieldHoverColorValue => _alias(glyphQuiet);
 
-  /// Color for hovered form fields (default: `#64748b`,
+  /// Color for hovered form fields (default: the [glyphQuiet] role,
   /// CSS variable: `--naki-field-hover-color`).
   Token get fieldHoverColor => Token(
     value: fieldHoverColorValue,
@@ -428,11 +825,10 @@ abstract class Tokens {
     color: const Color('var(--naki-field-hover-color)'),
   );
 
-  /// Default value for [disabledBgColor]: Material 3's disabled container,
-  /// the on-surface color ([baseTextColor]) at 12%.
-  String get disabledBgColorValue => _onSurfaceAt(12);
+  /// Default value for [disabledBgColor]: the [dormantPlane] role.
+  String get disabledBgColorValue => _alias(dormantPlane);
 
-  /// Container color for disabled components (default: on-surface at 12%,
+  /// Container color for disabled components (default: the [dormantPlane] role,
   /// CSS variable: `--naki-disabled-bg-color`).
   Token get disabledBgColor => Token(
     value: disabledBgColorValue,
@@ -440,12 +836,11 @@ abstract class Tokens {
     color: const Color('var(--naki-disabled-bg-color)'),
   );
 
-  /// Default value for [disabledColor]: Material 3's disabled content,
-  /// the on-surface color ([baseTextColor]) at 38%.
-  String get disabledColorValue => _onSurfaceAt(38);
+  /// Default value for [disabledColor]: the [dormant] role.
+  String get disabledColorValue => _alias(dormant);
 
   /// Content color (text, icons, outlines, handles) for disabled components
-  /// (default: on-surface at 38%, CSS variable: `--naki-disabled-color`).
+  /// (default: the [dormant] role, CSS variable: `--naki-disabled-color`).
   Token get disabledColor => Token(
     value: disabledColorValue,
     name: '--naki-disabled-color',
@@ -458,17 +853,11 @@ abstract class Tokens {
   /// Opacity for disabled components (default: `1`,
   /// CSS variable: `--naki-disabled-opacity`).
   ///
-  /// Material 3 dims a disabled component through [disabledColor] and
-  /// [disabledBgColor] rather than fading it, so this stays at `1`; lower it
-  /// to also fade content that sets its own color.
+  /// Disabled components are dimmed through [disabledColor] and
+  /// [disabledBgColor] rather than fading it, so this stays at `1`;
+  /// lower it to also fade content that sets its own color.
   Token get disabledOpacity =>
       Token(value: disabledOpacityValue, name: '--naki-disabled-opacity');
-
-  /// The theme's on-surface color ([baseTextColor]) at [percent] opacity,
-  /// following the variable so a custom text color carries through.
-  String _onSurfaceAt(int percent) =>
-      'color-mix(in srgb, var(--naki-base-text-color, $baseTextColorValue) '
-      '$percent%, transparent)';
 
   /// Default value for [placeholderOpacity].
   String get placeholderOpacityValue => '0.6';
@@ -695,11 +1084,11 @@ abstract class Tokens {
   /// (default: `16px`, CSS variable: `--naki-glass-blur`).
   Token get glassBlur => const Token(value: '16px', name: '--naki-glass-blur');
 
-  /// Default value for [spinnerSurfaceColor].
-  String get spinnerSurfaceColorValue => surfaceVariantColorValue;
+  /// Default value for [spinnerSurfaceColor]: the [hollow] role.
+  String get spinnerSurfaceColorValue => _alias(hollow);
 
   /// Default spinner surface color
-  /// (default: `var(--naki-surface-variant-color)`,
+  /// (default: the [hollow] role,
   /// CSS variable: `--naki-spinner-surface-color`).
   Token get spinnerSurfaceColor => Token(
     value: spinnerSurfaceColorValue,
@@ -899,11 +1288,11 @@ abstract class Tokens {
   Token get dropdownMenuHeight =>
       const Token(value: '200px', name: '--naki-dropdown-menu-height');
 
-  /// Default value for [dropdownMenuBgColor].
-  String get dropdownMenuBgColorValue => '#ffffff';
+  /// Default value for [dropdownMenuBgColor]: the [float] role.
+  String get dropdownMenuBgColorValue => _alias(float);
 
   /// Background color for dropdown menu
-  /// (default: `#ffffff`, CSS variable: `--naki-dropdown-menu-bg-color`).
+  /// (default: the [float] role, CSS variable: `--naki-dropdown-menu-bg-color`).
   Token get dropdownMenuBgColor => Token(
     value: dropdownMenuBgColorValue,
     name: '--naki-dropdown-menu-bg-color',
@@ -920,55 +1309,55 @@ abstract class Tokens {
   Token get dropdownOptionPadding =>
       const Token(value: '10px', name: '--naki-dropdown-option-padding');
 
-  /// Default value for [inputTextColor].
-  String get inputTextColorValue => '#000000';
+  /// Default value for [inputTextColor]: the [glyph] role.
+  String get inputTextColorValue => _alias(glyph);
 
   /// Text color inside input fields
-  /// (default: `#000000`, CSS variable: `--naki-input-text-color`).
+  /// (default: the [glyph] role, CSS variable: `--naki-input-text-color`).
   Token get inputTextColor => Token(
     value: inputTextColorValue,
     name: '--naki-input-text-color',
     color: const Color('var(--naki-input-text-color)'),
   );
 
-  /// Default value for [labelColor].
-  String get labelColorValue => '#666666';
+  /// Default value for [labelColor]: the [glyphQuiet] role.
+  String get labelColorValue => _alias(glyphQuiet);
 
   /// Form field label color
-  /// (default: `#666666`, CSS variable: `--naki-label-color`).
+  /// (default: the [glyphQuiet] role, CSS variable: `--naki-label-color`).
   Token get labelColor => Token(
     value: labelColorValue,
     name: '--naki-label-color',
     color: const Color('var(--naki-label-color)'),
   );
 
-  /// Default value for [baseTextColor].
-  String get baseTextColorValue => '#0f172a';
+  /// Default value for [baseTextColor]: the [glyph] role.
+  String get baseTextColorValue => _alias(glyph);
 
   /// Base text color
-  /// (default: `#0f172a`, CSS variable: `--naki-base-text-color`).
+  /// (default: the [glyph] role, CSS variable: `--naki-base-text-color`).
   Token get baseTextColor => Token(
     value: baseTextColorValue,
     name: '--naki-base-text-color',
     color: const Color('var(--naki-base-text-color)'),
   );
 
-  /// Default value for [buttonBackgroundColor].
-  String get buttonBackgroundColorValue => 'black';
+  /// Default value for [buttonBackgroundColor]: the [tide] role.
+  String get buttonBackgroundColorValue => _alias(tide);
 
   /// Button background color
-  /// (default: `black`, CSS variable: `--naki-button-bg-color`).
+  /// (default: the [tide] role, CSS variable: `--naki-button-bg-color`).
   Token get buttonBackgroundColor => Token(
     value: buttonBackgroundColorValue,
     name: '--naki-button-bg-color',
     color: const Color('var(--naki-button-bg-color)'),
   );
 
-  /// Default value for [buttonForegroundColor].
-  String get buttonForegroundColorValue => 'white';
+  /// Default value for [buttonForegroundColor]: the [tideGlyph] role.
+  String get buttonForegroundColorValue => _alias(tideGlyph);
 
-  /// Button foreground color
-  /// (default: `white`, CSS variable: `--naki-button-foreground-color`).
+  /// Button foreground color (default: the [tideGlyph] role,
+  /// CSS variable: `--naki-button-foreground-color`).
   Token get buttonForegroundColor => Token(
     value: buttonForegroundColorValue,
     name: '--naki-button-foreground-color',
@@ -989,22 +1378,22 @@ abstract class Tokens {
   Token get buttonWidth =>
       const Token(value: 'auto', name: '--naki-button-width');
 
-  /// Default value for [fieldBackgroundColor].
-  String get fieldBackgroundColorValue => '#ffffff';
+  /// Default value for [fieldBackgroundColor]: the [pane] role.
+  String get fieldBackgroundColorValue => _alias(pane);
 
   /// Form field background color
-  /// (default: `#ffffff`, CSS variable: `--naki-field-bg-color`).
+  /// (default: the [pane] role, CSS variable: `--naki-field-bg-color`).
   Token get fieldBackgroundColor => Token(
     value: fieldBackgroundColorValue,
     name: '--naki-field-bg-color',
     color: const Color('var(--naki-field-bg-color)'),
   );
 
-  /// Default value for [sliderThumbColor].
-  String get sliderThumbColorValue => primaryColorValue;
+  /// Default value for [sliderThumbColor]: the [tide] role.
+  String get sliderThumbColorValue => _alias(tide);
 
   /// Slider thumb color
-  /// (default: `primary color`,
+  /// (default: the [tide] role,
   /// CSS variable: `--naki-slider-thumb-color`).
   Token get sliderThumbColor => Token(
     value: sliderThumbColorValue,
@@ -1012,11 +1401,11 @@ abstract class Tokens {
     color: const Color('var(--naki-slider-thumb-color)'),
   );
 
-  /// Default value for [sliderTrackColor].
-  String get sliderTrackColorValue => secondaryColorValue;
+  /// Default value for [sliderTrackColor]: the [glyphQuiet] role.
+  String get sliderTrackColorValue => _alias(glyphQuiet);
 
   /// Slider track color
-  /// (default: `secondary color`,
+  /// (default: the [glyphQuiet] role,
   /// CSS variable: `--naki-slider-track-color`).
   Token get sliderTrackColor => Token(
     value: sliderTrackColorValue,
@@ -1024,16 +1413,16 @@ abstract class Tokens {
     color: const Color('var(--naki-slider-track-color)'),
   );
 
-  /// Slider thumb size
-  /// (default: `20px`, CSS variable: `--naki-slider-thumb-size`).
+  /// Slider thumb size (default: `20px`,
+  /// CSS variable: `--naki-slider-thumb-size`).
   Token get sliderThumbSize =>
       const Token(value: '20px', name: '--naki-slider-thumb-size');
 
-  /// Default value for [switchThumbColor].
-  String get switchThumbColorValue => primaryColorValue;
+  /// Default value for [switchThumbColor]: the [tide] role.
+  String get switchThumbColorValue => _alias(tide);
 
-  /// Switch thumb color
-  /// (default: `primary color`, CSS variable: `--naki-switch-thumb-color`).
+  /// Switch thumb color (default: the [tide] role,
+  /// CSS variable: `--naki-switch-thumb-color`).
   Token get switchThumbColor => Token(
     value: switchThumbColorValue,
     name: '--naki-switch-thumb-color',
@@ -1045,21 +1434,21 @@ abstract class Tokens {
   Token get radioBtnRadius =>
       const Token(value: '24px', name: '--naki-radio-btn-radius');
 
-  /// Default value for [radioBtnColor].
-  String get radioBtnColorValue => primaryColorValue;
+  /// Default value for [radioBtnColor]: the [tide] role.
+  String get radioBtnColorValue => _alias(tide);
 
-  /// Radio button color
-  /// (default: `primary color`, CSS variable: `--naki-radio-btn-color`).
+  /// Radio button color (default: the [tide] role,
+  /// CSS variable: `--naki-radio-btn-color`).
   Token get radioBtnColor => Token(
     value: radioBtnColorValue,
     name: '--naki-radio-btn-color',
     color: const Color('var(--naki-radio-btn-color)'),
   );
 
-  /// Default value for [appbarBgColor].
-  String get appbarBgColorValue => '#f5f5f5';
+  /// Default value for [appbarBgColor]: the [hollow] role.
+  String get appbarBgColorValue => _alias(hollow);
 
-  /// Appbar background color (default: `#f5f5f5`,
+  /// Appbar background color (default: the [hollow] role,
   /// CSS variable: `--naki-appbar-bg-color`).
   Token get appbarBgColor => Token(
     value: appbarBgColorValue,
@@ -1077,10 +1466,10 @@ abstract class Tokens {
   Token get appbarGlassBlur =>
       const Token(value: '10px', name: '--naki-appbar-glass-blur');
 
-  /// Default value for [bottomNavbarBgColor]
-  String get bottomNavbarBgColorValue => '#f5f5f5';
+  /// Default value for [bottomNavbarBgColor]: the [hollow] role.
+  String get bottomNavbarBgColorValue => _alias(hollow);
 
-  /// Bottom navbar background color (default: `#f5f5f5`,
+  /// Bottom navbar background color (default: the [hollow] role,
   /// CSS variable: `--naki-bottom-navbar-bg-color`).
   Token get bottomNavbarBgColor => Token(
     value: bottomNavbarBgColorValue,
@@ -1224,10 +1613,10 @@ abstract class Tokens {
     name: '--naki-codeblock-highlighted-line-bg-color',
   );
 
-  /// Default value for [codeBlockHighlightedLineBorderColor].
-  String get codeBlockHighlightedLineBorderColorValue => '#61afef';
+  /// Default value for [codeBlockHighlightedLineBorderColor]: the [tide] role.
+  String get codeBlockHighlightedLineBorderColorValue => _alias(tide);
 
-  /// CodeBlock highlighted line left border color (default: `#61afef`,
+  /// CodeBlock highlighted line left border color (default: the [tide] role,
   /// CSS variable: `--naki-codeblock-highlighted-line-border-color`).
   Token get codeBlockHighlightedLineBorderColor => Token(
     value: codeBlockHighlightedLineBorderColorValue,
@@ -1258,10 +1647,10 @@ abstract class Tokens {
     color: const Color('var(--naki-table-header-bg)'),
   );
 
-  /// Default value for [tableHeaderBorderColor]
-  String get tableHeaderBorderColorValue => '#64748b';
+  /// Default value for [tableHeaderBorderColor]: the [edge] role.
+  String get tableHeaderBorderColorValue => _alias(edge);
 
-  /// Table header border color (default: `"#64748b"`,
+  /// Table header border color (default: the [edge] role,
   /// CSS variable: `--naki-table-header-border-color`).
   Token get tableHeaderBorderColor => Token(
     value: tableHeaderBorderColorValue,
@@ -1287,22 +1676,22 @@ abstract class Tokens {
   // Overlay Component Tokens
   // ===========================================================================
 
-  /// Default value for [snackbarBgColor].
-  String get snackbarBgColorValue => '#323232';
+  /// Default value for [snackbarBgColor]: the [flip] role.
+  String get snackbarBgColorValue => _alias(flip);
 
   /// Snackbar background color
-  /// (default: `#323232`, CSS variable: `--naki-snackbar-bg`).
+  /// (default: the [flip] role, CSS variable: `--naki-snackbar-bg`).
   Token get snackbarBgColor => Token(
     value: snackbarBgColorValue,
     name: '--naki-snackbar-bg',
     color: const Color('var(--naki-snackbar-bg)'),
   );
 
-  /// Default value for [snackbarForegroundColor].
-  String get snackbarForegroundColorValue => '#ffffff';
+  /// Default value for [snackbarForegroundColor]: the [glyphFlip] role.
+  String get snackbarForegroundColorValue => _alias(glyphFlip);
 
-  /// Snackbar foreground color
-  /// (default: `#ffffff`, CSS variable: `--naki-snackbar-foreground-color`).
+  /// Snackbar foreground color (default: the [glyphFlip] role,
+  /// CSS variable: `--naki-snackbar-foreground-color`).
   Token get snackbarForegroundColor => Token(
     value: snackbarForegroundColorValue,
     name: '--naki-snackbar-foreground-color',
@@ -1324,22 +1713,22 @@ abstract class Tokens {
   Token get snackbarOffset =>
       const Token(value: '10px', name: '--naki-snackbar-offset-y');
 
-  /// Default value for [bannerBgColor].
-  String get bannerBgColorValue => '#f8fafc';
+  /// Default value for [bannerBgColor]: the [hollow] role.
+  String get bannerBgColorValue => _alias(hollow);
 
   /// Banner background color
-  /// (default: `#f8fafc`, CSS variable: `--naki-banner-bg`).
+  /// (default: the [hollow] role, CSS variable: `--naki-banner-bg`).
   Token get bannerBgColor => Token(
     value: bannerBgColorValue,
     name: '--naki-banner-bg',
     color: const Color('var(--naki-banner-bg)'),
   );
 
-  /// Default value for [bannerForegroundColor].
-  String get bannerForegroundColorValue => '#0f172a';
+  /// Default value for [bannerForegroundColor]: the [glyph] role.
+  String get bannerForegroundColorValue => _alias(glyph);
 
-  /// Banner foreground color
-  /// (default: `#0f172a`, CSS variable: `--naki-banner-foreground-color`).
+  /// Banner foreground color (default: the [glyph] role,
+  /// CSS variable: `--naki-banner-foreground-color`).
   Token get bannerForegroundColor => Token(
     value: bannerForegroundColorValue,
     name: '--naki-banner-foreground-color',
@@ -1356,41 +1745,41 @@ abstract class Tokens {
   Token get bannerPadding =>
       const Token(value: '10px', name: '--naki-banner-padding');
 
-  /// Default value for [bannerBorderColor].
-  String get bannerBorderColorValue => '#e2e8f0';
+  /// Default value for [bannerBorderColor]: the [seam] role.
+  String get bannerBorderColorValue => _alias(seam);
 
-  /// Banner border color
-  /// (default: `#e2e8f0`, CSS variable: `--naki-banner-border-color`).
+  /// Banner border color (default: the [seam] role,
+  /// CSS variable: `--naki-banner-border-color`).
   Token get bannerBorderColor => Token(
     value: bannerBorderColorValue,
     name: '--naki-banner-border-color',
     color: const Color('var(--naki-banner-border-color)'),
   );
 
-  /// Default value for [tooltipBgColor].
-  String get tooltipBgColorValue => '#0f172a';
+  /// Default value for [tooltipBgColor]: the [flip] role.
+  String get tooltipBgColorValue => _alias(flip);
 
-  /// Tooltip background color
-  /// (default: `#0f172a`, CSS variable: `--naki-tooltip-bg`).
+  /// Tooltip background color (default: the [flip] role,
+  /// CSS variable: `--naki-tooltip-bg`).
   Token get tooltipBgColor => Token(
     value: tooltipBgColorValue,
     name: '--naki-tooltip-bg',
     color: const Color('var(--naki-tooltip-bg)'),
   );
 
-  /// Default value for [tooltipTextColor].
-  String get tooltipTextColorValue => '#ffffff';
+  /// Default value for [tooltipTextColor]: the [glyphFlip] role.
+  String get tooltipTextColorValue => _alias(glyphFlip);
 
-  /// Tooltip text color
-  /// (default: `#ffffff`, CSS variable: `--naki-tooltip-color`).
+  /// Tooltip text color (default: the [glyphFlip] role,
+  /// CSS variable: `--naki-tooltip-color`).
   Token get tooltipTextColor => Token(
     value: tooltipTextColorValue,
     name: '--naki-tooltip-color',
     color: const Color('var(--naki-tooltip-color)'),
   );
 
-  /// Tooltip border radius
-  /// (default: `12px`, CSS variable: `--naki-tooltip-border-radius`).
+  /// Tooltip border radius (default: `12px`,
+  /// CSS variable: `--naki-tooltip-border-radius`).
   Token get tooltipBorderRadius =>
       const Token(value: '12px', name: '--naki-tooltip-border-radius');
 
@@ -1404,33 +1793,33 @@ abstract class Tokens {
   Token get tooltipFontSize =>
       const Token(value: '14px', name: '--naki-tooltip-font-size');
 
-  /// Default value for [popoverBgColor].
-  String get popoverBgColorValue => '#ffffff';
+  /// Default value for [popoverBgColor]: the [float] role.
+  String get popoverBgColorValue => _alias(float);
 
   /// Popover background color
-  /// (default: `#ffffff`, CSS variable: `--naki-popover-bg`).
+  /// (default: the [float] role, CSS variable: `--naki-popover-bg`).
   Token get popoverBgColor => Token(
     value: popoverBgColorValue,
     name: '--naki-popover-bg',
     color: const Color('var(--naki-popover-bg)'),
   );
 
-  /// Default value for [popoverTextColor].
-  String get popoverTextColorValue => '#0f172a';
+  /// Default value for [popoverTextColor]: the [glyph] role.
+  String get popoverTextColorValue => _alias(glyph);
 
   /// Popover text color
-  /// (default: `#0f172a`, CSS variable: `--naki-popover-color`).
+  /// (default: the [glyph] role, CSS variable: `--naki-popover-color`).
   Token get popoverTextColor => Token(
     value: popoverTextColorValue,
     name: '--naki-popover-color',
     color: const Color('var(--naki-popover-color)'),
   );
 
-  /// Default value for [popoverBorderColor].
-  String get popoverBorderColorValue => '#e2e8f0';
+  /// Default value for [popoverBorderColor]: the [seam] role.
+  String get popoverBorderColorValue => _alias(seam);
 
-  /// Popover border color
-  /// (default: `#e2e8f0`, CSS variable: `--naki-popover-border-color`).
+  /// Popover border color (default: the [seam] role,
+  /// CSS variable: `--naki-popover-border-color`).
   Token get popoverBorderColor => Token(
     value: popoverBorderColorValue,
     name: '--naki-popover-border-color',
@@ -1458,11 +1847,11 @@ abstract class Tokens {
   Token get popoverShadow =>
       Token(value: popoverShadowValue, name: '--naki-popover-shadow');
 
-  /// Default value for [dialogBgColor].
-  String get dialogBgColorValue => '#ffffff';
+  /// Default value for [dialogBgColor]: the [float] role.
+  String get dialogBgColorValue => _alias(float);
 
   /// Dialog background color
-  /// (default: `#ffffff`, CSS variable: `--naki-dialog-bg`).
+  /// (default: the [float] role, CSS variable: `--naki-dialog-bg`).
   Token get dialogBgColor => Token(
     value: dialogBgColorValue,
     name: '--naki-dialog-bg',
@@ -1479,11 +1868,11 @@ abstract class Tokens {
   Token get dialogPadding =>
       const Token(value: '24px', name: '--naki-dialog-padding');
 
-  /// Default value for [dialogBarrierBg].
-  String get dialogBarrierBgValue => 'rgba(0, 0, 0, 0.5)';
+  /// Default value for [dialogBarrierBg]: the [veil] role.
+  String get dialogBarrierBgValue => _alias(veil);
 
   /// Dialog barrier backdrop color
-  /// (default: `rgba(0, 0, 0, 0.5)`,
+  /// (default: the [veil] role,
   /// CSS variable: `--naki-dialog-barrier-bg`).
   Token get dialogBarrierBg => Token(
     value: dialogBarrierBgValue,
@@ -1491,11 +1880,11 @@ abstract class Tokens {
     color: const Color('var(--naki-dialog-barrier-bg)'),
   );
 
-  /// Default value for [drawerBgColor].
-  String get drawerBgColorValue => '#ffffff';
+  /// Default value for [drawerBgColor]: the [float] role.
+  String get drawerBgColorValue => _alias(float);
 
   /// Drawer background color
-  /// (default: `#ffffff`, CSS variable: `--naki-drawer-bg`).
+  /// (default: the [float] role, CSS variable: `--naki-drawer-bg`).
   Token get drawerBgColor => Token(
     value: drawerBgColorValue,
     name: '--naki-drawer-bg',
@@ -1506,11 +1895,11 @@ abstract class Tokens {
   Token get drawerWidth =>
       const Token(value: '320px', name: '--naki-drawer-width');
 
-  /// Default value for [drawerBarrierBg].
-  String get drawerBarrierBgValue => 'rgba(0, 0, 0, 0.5)';
+  /// Default value for [drawerBarrierBg]: the [veil] role.
+  String get drawerBarrierBgValue => _alias(veil);
 
   /// Drawer barrier backdrop color
-  /// (default: `rgba(0, 0, 0, 0.5)`,
+  /// (default: the [veil] role,
   /// CSS variable: `--naki-drawer-barrier-bg`).
   Token get drawerBarrierBg => Token(
     value: drawerBarrierBgValue,
@@ -1518,11 +1907,11 @@ abstract class Tokens {
     color: const Color('var(--naki-drawer-barrier-bg)'),
   );
 
-  /// Default value for [bottomSheetBgColor].
-  String get bottomSheetBgColorValue => '#ffffff';
+  /// Default value for [bottomSheetBgColor]: the [float] role.
+  String get bottomSheetBgColorValue => _alias(float);
 
   /// BottomSheet background color
-  /// (default: `#ffffff`, CSS variable: `--naki-bottom-sheet-bg`).
+  /// (default: the [float] role, CSS variable: `--naki-bottom-sheet-bg`).
   Token get bottomSheetBgColor => Token(
     value: bottomSheetBgColorValue,
     name: '--naki-bottom-sheet-bg',
@@ -1546,11 +1935,11 @@ abstract class Tokens {
     name: '--naki-bottom-sheet-border-radius',
   );
 
-  /// Default value for [bottomSheetBarrierBg].
-  String get bottomSheetBarrierBgValue => 'rgba(0, 0, 0, 0.5)';
+  /// Default value for [bottomSheetBarrierBg]: the [veil] role.
+  String get bottomSheetBarrierBgValue => _alias(veil);
 
   /// BottomSheet barrier backdrop color
-  /// (default: `rgba(0, 0, 0, 0.5)`,
+  /// (default: the [veil] role,
   /// CSS variable: `--naki-bottom-sheet-barrier-bg`).
   Token get bottomSheetBarrierBg => Token(
     value: bottomSheetBarrierBgValue,
@@ -1710,6 +2099,43 @@ abstract class Tokens {
   Map<String, String> get variables => {
     // Color scheme
     'color-scheme': colorScheme,
+
+    // Colour families
+    ...palette.variables,
+
+    // Colour roles
+    ground.name: ground.value,
+    pane.name: pane.value,
+    float.name: float.value,
+    hollow.name: hollow.value,
+    shoal.name: shoal.value,
+    flip.name: flip.value,
+    glyph.name: glyph.value,
+    glyphQuiet.name: glyphQuiet.value,
+    glyphFaint.name: glyphFaint.value,
+    glyphFlip.name: glyphFlip.value,
+    edge.name: edge.value,
+    seam.name: seam.value,
+    tide.name: tide.value,
+    tideGlyph.name: tideGlyph.value,
+    tideWash.name: tideWash.value,
+    tideWashGlyph.name: tideWashGlyph.value,
+    ember.name: ember.value,
+    emberGlyph.name: emberGlyph.value,
+    emberWash.name: emberWash.value,
+    emberWashGlyph.name: emberWashGlyph.value,
+    moss.name: moss.value,
+    mossGlyph.name: mossGlyph.value,
+    mossWash.name: mossWash.value,
+    mossWashGlyph.name: mossWashGlyph.value,
+    honey.name: honey.value,
+    honeyGlyph.name: honeyGlyph.value,
+    honeyWash.name: honeyWash.value,
+    honeyWashGlyph.name: honeyWashGlyph.value,
+    beacon.name: beacon.value,
+    veil.name: veil.value,
+    dormant.name: dormant.value,
+    dormantPlane.name: dormantPlane.value,
 
     // Brand color tokens
     primaryColor.name: primaryColor.value,

@@ -51,7 +51,7 @@ void main() {
 
   tearDownAll(() => styles.remove());
 
-  for (final theme in <Tokens>[const LightThemeData(), const DarkThemeData()]) {
+  for (final theme in <Tokens>[LightThemeData(), DarkThemeData()]) {
     group('${theme.colorScheme} theme', () {
       setUp(() => loadTheme(theme));
 

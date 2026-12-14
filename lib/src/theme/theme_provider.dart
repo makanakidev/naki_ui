@@ -182,8 +182,8 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
           _brightness = _systemBrightness!;
 
           _tokens = _brightness == Brightness.dark
-              ? (_config?.darkThemeData ?? const DarkThemeData())
-              : (_config?.lightThemeData ?? const LightThemeData());
+              ? (_config?.darkThemeData ?? DarkThemeData())
+              : (_config?.lightThemeData ?? LightThemeData());
         }
 
         setState(() {});
@@ -284,8 +284,8 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
         : (_systemBrightness ?? Brightness.light);
 
     // update tokens
-    final lmTokens = _config?.lightThemeData ?? const LightThemeData();
-    final dmTokens = _config?.darkThemeData ?? const DarkThemeData();
+    final lmTokens = _config?.lightThemeData ?? LightThemeData();
+    final dmTokens = _config?.darkThemeData ?? DarkThemeData();
 
     _tokens = switch (_mode) {
       ThemeMode.dark => dmTokens,

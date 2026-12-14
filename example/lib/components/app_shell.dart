@@ -119,22 +119,20 @@ class _AppShellState extends State<AppShell> {
                 'Change Navbar',
                 backgroundColor: Colors.transparent,
                 foregroundColor: context.textColor,
-                height: const Dim.px(30),
+                padding: const EdgeInsets.all(Dim.px(6)),
                 onTap: () => _changeNavbar(ctx),
               ),
             ),
           ),
 
-          Button.icon(
+          Icon(
             context.themeMode == ThemeMode.dark
                 ? MaterialIcons.icon_twotone_dark_mode
                 : context.themeMode == ThemeMode.light
                 ? MaterialIcons.icon_twotone_light_mode
                 : MaterialIcons.icon_twotone_auto_mode,
-            padding: const EdgeInsets.all(Dim.px(3)),
-            animateOnTap: true,
-            border: const BorderData.only(radius: BorderRadiusData.circular),
-            attributes: const {'aria-label': 'Toggle theme mode'},
+            semanticLabel: 'Toggle theme mode',
+            color: context.textColor,
             onTap: context.toggleTheme,
           ),
         ],
@@ -162,20 +160,18 @@ class _AppShellState extends State<AppShell> {
       floatingActionButton: BreakPointWrapper(
         maxWidth: 780,
         child: Builder(
-          builder: (ctx) => Tooltip(
-            text: 'Change Navbar',
-            position: TooltipPosition.left,
-            child: Button.icon(
-              MaterialIcons.icon_round_shuffle,
+          builder: (ctx) => Card(
+            child: const Icon(MaterialIcons.icon_round_shuffle, size: 28),
+            elevation: 2,
+            decoration: BoxDecoration(
               backgroundColor: context.primaryColor,
               foregroundColor: Colors.white,
-              height: const Dim.px(50),
-              width: const Dim.px(50),
-              size: 28,
-              animateOnTap: true,
-              border: const BorderData.only(radius: BorderRadiusData.circular),
-              onTap: () => _changeNavbar(ctx),
+              alignment: Alignment.center,
             ),
+            height: const Dim.px(50),
+            width: const Dim.px(50),
+            borderRadius: BorderRadiusData.circular,
+            onTap: () => _changeNavbar(ctx),
           ),
         ),
       ),

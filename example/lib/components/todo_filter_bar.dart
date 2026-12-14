@@ -52,42 +52,23 @@ class TodoFilterBar extends StatelessComponent {
               'Toggle scroll physics',
               gradient: Gradient.oceanBreeze,
               margin: const EdgeInsets.only(right: Dim.px(5)),
-              padding: const EdgeInsets.symmetric(horizontal: Dim.px(12)),
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: Dim.rem(0.9),
-                lineHeight: Dim.normal,
-              ),
+              foregroundColor: Colors.white,
               onTap: toggle,
             ),
 
             ...TodoFilter.values.map((filter) {
               if (filter == currentFilter) {
-                return Button.filled(
-                  context.primaryColor,
-                  key: ValueKey('filter-${filter.name}'),
-                  hoverColor: context.primaryColor.withOpacity(0.8),
-                  padding: const EdgeInsets.symmetric(horizontal: Dim.px(12)),
-                  onTap: () => onFilterChanged(filter),
-                  child: NakiText(
-                    filter.label,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: Dim.rem(0.9),
-                      lineHeight: Dim.normal,
-                    ),
-                  ),
-                );
-              } else {
                 return Button.text(
                   filter.label,
-                  key: ValueKey('filter-${filter.name}'),
-                  padding: const EdgeInsets.symmetric(horizontal: Dim.px(12)),
-                  style: const TextStyle(
-                    fontSize: Dim.rem(0.9),
-                    lineHeight: Dim.normal,
-                  ),
                   onTap: () => onFilterChanged(filter),
+                );
+              } else {
+                return Opacity(
+                  opacity: 0.5,
+                  child: Button.text(
+                    filter.label,
+                    onTap: () => onFilterChanged(filter),
+                  ),
                 );
               }
             }),

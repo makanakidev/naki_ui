@@ -125,15 +125,15 @@ void main() {
         NakiApp(
           basePath: Uri.parse(base.href).path,
           themeMode: outerMode,
-          lightTheme: const LightThemeData(
-            component: ComponentScheme(
+          lightTheme: LightThemeData(
+            component: const ComponentScheme(
               codeBlock: CodeBlockScheme(
                 selectedTabForegroundColor: Color('#123456'),
               ),
             ),
           ),
-          darkTheme: const DarkThemeData(
-            component: ComponentScheme(
+          darkTheme: DarkThemeData(
+            component: const ComponentScheme(
               codeBlock: CodeBlockScheme(
                 selectedTabForegroundColor: Color('#fedcba'),
               ),
@@ -182,7 +182,8 @@ void main() {
       final dark = colors('fixed-dark');
 
       void expectLocal(Map<String, String> actual, bool dark) {
-        final foreground = dark ? 'rgb(248, 250, 252)' : 'rgb(15, 23, 42)';
+        // The glyph role: mist-90 in dark, mist-12 in light.
+        final foreground = dark ? 'rgb(225, 226, 232)' : 'rgb(29, 32, 36)';
         final selected = dark ? 'rgb(254, 220, 186)' : 'rgb(18, 52, 86)';
         expect(actual['root'], foreground);
         expect(actual['gutter'], foreground);

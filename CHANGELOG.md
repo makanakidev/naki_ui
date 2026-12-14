@@ -12,6 +12,9 @@
 - Added `Button.events` for extra event handlers on a button. Its `onClick` runs when `onTap` is null, after the same form validation; `onTap` still wins when both are set. Use `onTap` for async actions with `showLoadingIndicator`.
 - Added `context.brightness`, the brightness of the active theme.
 - Added `Switch.activeIcon` and `Switch.inactiveIcon`: an icon drawn on the thumb for each state, for example a sun and a moon for a theme toggle. A switch with icons uses a 52×32 track and a 24px thumb, so the 16px icon fits; switches without icons keep their size.
+- Added colour families: five hues, each a ladder of lightness steps emitted as CSS variables, such as `--naki-tide-40`. **tide** is the brand colour, **mist** the neutrals at tide's hue, **ember** danger, **moss** success and **honey** warning. A step's number is its lightness, so every `40` reads about as strongly as any other on the same background.
+- Added colour roles drawn from the families, which switch steps between light and dark: planes (`--naki-ground`, `pane`, `float`, `hollow`, `shoal`, `flip`), text and icons (`--naki-glyph`, `glyph-quiet`, `glyph-faint`, `glyph-flip`), edges (`--naki-edge`, `seam`), each colour with its text, a soft tint and the tint's text (`--naki-tide`, `tide-glyph`, `tide-wash`, `tide-wash-glyph`, and the same for ember, moss and honey), and `--naki-beacon` (focus), `--naki-veil` (modal barrier) and `--naki-dormant` / `--naki-dormant-plane` (disabled). Every text and background pair meets WCAG AA contrast in both modes.
+- Added `ColorSeed.tide`, `ember`, `moss` and `honey`: one hex colour per family, from which the whole family is generated. `tide` also tints mist, so one seed re-themes every component. Without `tide`, a hex `primary` seeds tide and mist. `NakiPalette` and `NakiColorFamily` expose the generated steps.
 
 ### Fixed
 
@@ -31,13 +34,13 @@
 - Fixed the `Calendar` clear button leaving the cleared dates in the field and not showing a `required` error.
 - Fixed a range `Calendar`'s end date being missing from the form data read inside `onChange`.
 - Fixed a theme in `ThemeMode.system` starting out light in the browser when the device prefers dark: it now reads the device's preference before its first render, so components don't switch from light to dark after the page loads.
-- Fixed a `Tooltip` staying open on touch screens after its child was tapped, until something else was tapped. A touch screen keeps the tapped element hovered, so the tooltip now shows on hover only where the pointer can hover. On touch screens, a long press shows it, and it hides 1.5 seconds after the finger lifts.
 - Fixed a `Slider`'s value label staying up on touch screens after the thumb was let go. It shows while the thumb is dragged or focused from the keyboard, and on hover only where the pointer can hover.
 - Fixed a `Scaffold`'s `FloatingActionButton` and body sitting under its `BottomNavigationBar` until the page hydrated: the room the bar needs was only measured in the browser. The server-rendered page now leaves room for the bar from its type and height, so content and the button sit above it from the first paint, and the measured values take over after hydration.
 
 ### Changed
 
 - A button with a text label is now 35px tall with 16px of padding beside the label. A `padding` or `height` you pass still wins, and icon-only buttons keep their size.
+- Colour tokens such as `--naki-primary-color`, `--naki-bg-color` and the component colours now follow `ColorSeed.tide` and the families. Default colours change: buttons, switches, sliders and radios use tide, surfaces and text use mist, and status colours use ember, moss and honey. Existing `ColorSeed` fields and token overrides still take precedence.
 - Disabled components: instead of fading the whole component to 30%, they draw their content in the text color at 38% and their containers and field outlines in the text color at 12%, in both themes. This covers `Button`, `TextField`, `SegmentedInput`, `Dropdown`, the date picker trigger, `Checkbox`, `Switch`, `RadioButton` and `Slider`. `disabledColor` and `disabledBackgroundColor` now default to these values, and `disabledOpacity` defaults to `1`. Set it lower, as before, to also fade content that sets its own color.
 - A checked `Switch` now outlines its track in the thumb color instead of the grey border color, and keeps that outline, dimmed to 38%, when disabled.
 - Component styles are now added to the page by the components shown on it, gathered in one `<style>` element in the head under `NakiApp` or a standalone `Scaffold`, instead of the styles of every component being shipped.

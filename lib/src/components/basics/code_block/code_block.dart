@@ -171,7 +171,7 @@ class CodeBlockState extends State<CodeBlock>
     setState(() => _indicator = box);
   }
 
-  void _selectTab(int index, {bool focus = false}) {
+  void _selectTab(int index) {
     if (_selectedIndex != index) {
       setState(() {
         _selectedIndex = index;
@@ -181,11 +181,6 @@ class CodeBlockState extends State<CodeBlock>
       });
 
       refreshAfterRender();
-    }
-
-    if (focus) {
-      (document.getElementById('$_codeElementId-tab-$index') as HTMLElement?)
-          ?.focus();
     }
   }
 
@@ -204,7 +199,7 @@ class CodeBlockState extends State<CodeBlock>
     if (next == null) return;
 
     event.preventDefault();
-    _selectTab(next, focus: true);
+    _selectTab(next);
   }
 
   /// Prefers the explicit language, then infers it from the filename.
@@ -296,12 +291,15 @@ class CodeBlockState extends State<CodeBlock>
           ]),
 
         if (component.allowCopy)
-          Icon(
-            MaterialIcons.icon_content_copy,
-            size: 18,
-            color: context.subtitleColor,
-            onTap: _copyToClipboard,
-            semanticLabel: 'Copy code',
+          Margin(
+            margin: const EdgeInsets.only(right: Dim.px(6)),
+            child: Icon(
+              MaterialIcons.icon_content_copy,
+              size: 18,
+              color: context.subtitleColor,
+              onTap: _copyToClipboard,
+              semanticLabel: 'Copy code',
+            ),
           ),
       ],
     );

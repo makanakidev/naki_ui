@@ -638,7 +638,7 @@ class Css {
       'box-sizing': 'border-box',
       'border-color': 'transparent',
       'pointer-events': 'none',
-      'transition': 'grid-template-columns 0.2s',
+      'transition': 'color 0.3s, grid-template-columns 0.2s',
     },
 
     'icons-checked': {'grid-template-columns': '1fr 1fr 0fr'},
@@ -648,6 +648,7 @@ class Css {
       'height': '32px',
       'padding': '2px',
       'border-width': '2px',
+      'border-radius': '15px',
       'grid-template-columns': '0fr 24px 1fr',
     },
 
@@ -661,7 +662,7 @@ class Css {
       'place-items': 'center',
       'color': _var(Tokens.current.backgroundColor),
       'opacity': '0',
-      'transition': 'opacity 0.15s',
+      'transition': 'opacity 0.2s',
     },
 
     'icon-shown': {'opacity': '1'},
@@ -2063,7 +2064,7 @@ class Css {
       'border-top-right-radius': _var(
         Tokens.current.codeBlockTabGroupTopRadius,
       ),
-      'padding': '6px 12px',
+      'padding': '6px',
     },
 
     'tab': {

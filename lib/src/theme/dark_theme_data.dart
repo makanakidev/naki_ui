@@ -29,7 +29,7 @@ class DarkThemeData extends _DarkModeTokens {
   /// Custom CSS key-value variables to inject into dark mode styles.
   final Map<String, String>? styles;
 
-  const DarkThemeData({
+  DarkThemeData({
     this.colorSeed,
     this.typography,
     this.spacing,
@@ -46,6 +46,9 @@ class DarkThemeData extends _DarkModeTokens {
   // ===========================================================================
   // Color Tokens Overrides (String Values)
   // ===========================================================================
+
+  @override
+  NakiPalette get palette => colorSeed?.palette ?? super.palette;
 
   @override
   String get primaryColorValue =>
@@ -151,6 +154,22 @@ class DarkThemeData extends _DarkModeTokens {
       colorSeed?.surfaceMutedColor?.value ?? super.surfaceMutedColorValue;
 
   @override
+  String get focusBorderColorValue =>
+      colorSeed?.focusBorderColor?.value ?? super.focusBorderColorValue;
+
+  @override
+  String get hoverColorValue =>
+      colorSeed?.hoverColor?.value ?? super.hoverColorValue;
+
+  @override
+  String get disabledBgColorValue =>
+      colorSeed?.disabledBackgroundColor?.value ?? super.disabledBgColorValue;
+
+  @override
+  String get disabledColorValue =>
+      colorSeed?.disabledColor?.value ?? super.disabledColorValue;
+
+  @override
   String get shadowColorValue =>
       elevation?.shadowColor?.value ?? super.shadowColorValue;
 
@@ -189,22 +208,6 @@ class DarkThemeData extends _DarkModeTokens {
   @override
   String get cardGlassHoverShadowValue =>
       elevation?.cardGlassHoverShadow ?? super.cardGlassHoverShadowValue;
-
-  @override
-  String get focusBorderColorValue =>
-      colorSeed?.focusBorderColor?.value ?? super.focusBorderColorValue;
-
-  @override
-  String get hoverColorValue =>
-      colorSeed?.hoverColor?.value ?? super.hoverColorValue;
-
-  @override
-  String get disabledBgColorValue =>
-      colorSeed?.disabledBackgroundColor?.value ?? super.disabledBgColorValue;
-
-  @override
-  String get disabledColorValue =>
-      colorSeed?.disabledColor?.value ?? super.disabledColorValue;
 
   // ===========================================================================
   // Border Tokens Overrides

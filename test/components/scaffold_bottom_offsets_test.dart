@@ -68,7 +68,7 @@ void main() {
   final styles = web.document.createElement('style');
 
   setUpAll(() {
-    final variables = const LightThemeData().variables.entries
+    final variables = LightThemeData().variables.entries
         .map((entry) => '${entry.key}: ${entry.value};')
         .join(' ');
 

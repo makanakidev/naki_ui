@@ -1306,12 +1306,7 @@ class Rules {
     ).styles(raw: {'min-height': '35px'}),
 
     // disabled state
-    css('&:disabled').styles(
-      raw: Css.nakiDisabledStyle.combine({
-        'background-color': _var(Tokens.current.disabledBgColor),
-        'border-color': _var(Tokens.current.disabledBgColor),
-      }),
-    ),
+    css('&:disabled').styles(raw: Css.nakiDisabledStyle),
 
     // hover state
     css('&[hvr]:hover').styles(
@@ -2422,12 +2417,15 @@ class Rules {
         raw: {'content': '""', 'position': 'absolute', 'border-style': 'solid'},
       ),
 
+      // force target to be the same size as its child
+      css('.naki-tooltip-target').styles(raw: {'display': 'flex'}),
+
       // show tooltip on keyboard focus of the child inside the target
       css(
         '.naki-tooltip-target:has(:focus-visible) ~ .naki-tooltip-content',
       ).styles(raw: {'opacity': '1', 'display': 'block'}),
 
-      // show tooltip on a touch long press, as touch screens can't hover
+      // show tooltip on a tap, as touch screens can't hover
       css(
         '&[touch-open] .naki-tooltip-content',
       ).styles(raw: {'opacity': '1', 'display': 'block'}),
@@ -3114,10 +3112,6 @@ class Rules {
     css('.naki-codeblock__tabs').styles(raw: Css.nakiCodeBlockStyle['tabs']),
 
     css('.naki-codeblock__label').styles(raw: Css.nakiCodeBlockStyle['label']),
-
-    css(
-      '.naki-codeblock__tab:focus-visible, .naki-codeblock__scroll:focus-visible',
-    ).styles(raw: Css.nakiFocusBorderStyle),
 
     // wrapper
     css('&').styles(raw: Css.nakiCodeBlockStyle['wrapper']),

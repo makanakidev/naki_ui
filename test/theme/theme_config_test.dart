@@ -10,8 +10,8 @@ import 'package:naki_ui/theme.dart';
 void main() {
   group('Theme data & schemes', () {
     test('LightThemeData and DarkThemeData expose expected color schemes', () {
-      const light = LightThemeData();
-      const dark = DarkThemeData();
+      final light = LightThemeData();
+      final dark = DarkThemeData();
 
       expect(light.colorScheme, 'light');
       expect(dark.colorScheme, 'dark');
@@ -22,7 +22,7 @@ void main() {
       () {
         const base = ColorSeed(primary: Color('#0f766e'));
         final updated = base.copyWith(secondary: const Color('#14b8a6'));
-        const light = LightThemeData(colorSeed: base);
+        final light = LightThemeData(colorSeed: base);
 
         expect(light.primaryColorValue, '#0f766e');
         expect(updated.primary, const Color('#0f766e'));
@@ -64,7 +64,7 @@ void main() {
     });
 
     test('custom styles map is merged into theme variables', () {
-      const light = LightThemeData(styles: {'--custom-gap': '12px'});
+      final light = LightThemeData(styles: {'--custom-gap': '12px'});
       expect(light.variables['--custom-gap'], '12px');
     });
 
@@ -87,10 +87,10 @@ void main() {
 
       tester.pumpComponent(
         NakiThemeProvider.fromConfig(
-          configuration: const ThemeConfig(
+          configuration: ThemeConfig(
             initialMode: ThemeMode.dark,
             darkThemeData: DarkThemeData(
-              colorSeed: ColorSeed(primary: Color('#22d3ee')),
+              colorSeed: const ColorSeed(primary: Color('#22d3ee')),
             ),
           ),
           builder: (context) {
@@ -112,14 +112,20 @@ void main() {
     test(
       'new spacing, radius, elevation, and component tokens customize cleanly',
       () {
-        const light = LightThemeData(
-          spacing: SpacingScheme(paddingXs: Dim.px(6), marginXs: Dim.px(6)),
-          radius: RadiusScheme(radiusXs: Dim.px(3), radiusFull: Dim.px(50)),
-          elevation: ElevationScheme(
+        final light = LightThemeData(
+          spacing: const SpacingScheme(
+            paddingXs: Dim.px(6),
+            marginXs: Dim.px(6),
+          ),
+          radius: const RadiusScheme(
+            radiusXs: Dim.px(3),
+            radiusFull: Dim.px(50),
+          ),
+          elevation: const ElevationScheme(
             cardShadow: '0 2px 4px rgba(0,0,0,0.2)',
             appbarShadow: 'none',
           ),
-          component: ComponentScheme(
+          component: const ComponentScheme(
             disabledOpacity: 0.45,
             barrierBlur: Dim.px(12),
             appbarGlassBlur: Dim.px(16),

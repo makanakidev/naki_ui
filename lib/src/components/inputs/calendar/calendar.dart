@@ -439,7 +439,7 @@ class _CalendarState extends State<Calendar>
     HTMLElement anchor,
     ({double top, double right, double bottom, double left}) bounds,
   ) {
-    const tokens = Tokens.current;
+    final tokens = Tokens.current;
     const gap = 10.0;
 
     final style = modal.style;

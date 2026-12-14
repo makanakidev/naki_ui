@@ -1,10 +1,7 @@
 part of '../theme_data.dart';
 
-// /////////////////////////////////////////////////////////////////////////////
-// NAKI THEME CONFIG (USER MODIFIABLE)
-// /////////////////////////////////////////////////////////////////////////////
-
-/// Normalizes a list of font family names by adding quotes to font names that contain spaces.
+/// Normalizes a list of font family names by
+/// adding quotes to font names that contain spaces.
 String _normaliseFontFamily(List<String> fonts) {
   return fonts
       .map(
@@ -17,6 +14,25 @@ String _normaliseFontFamily(List<String> fonts) {
 
 /// Represents customizable base and semantic color variables.
 class ColorSeed {
+  /// Seed of the tide family, the brand colour, and of mist, the neutrals
+  /// at its hue. Every colour role follows it, so one seed re-themes
+  /// the whole UI.
+  ///
+  /// **Must be a `#rgb` or `#rrggbb` colour**.
+  final Color? tide;
+
+  /// Seed of the ember family, used for danger.
+  /// **Must be a `#rgb` or `#rrggbb` colour**.
+  final Color? ember;
+
+  /// Seed of the moss family, used for success.
+  /// **Must be a `#rgb` or `#rrggbb` colour**.
+  final Color? moss;
+
+  /// Seed of the honey family, used for warnings.
+  /// **Must be a `#rgb` or `#rrggbb` colour**.
+  final Color? honey;
+
   /// Primary color.
   final Color? primary;
 
@@ -105,6 +121,10 @@ class ColorSeed {
   final Color? disabledColor;
 
   const ColorSeed({
+    this.tide,
+    this.ember,
+    this.moss,
+    this.honey,
     this.primary,
     this.secondary,
     this.accent,
@@ -136,7 +156,29 @@ class ColorSeed {
     this.disabledColor,
   });
 
+  /// The colour families built from [tide], [ember], [moss] and [honey].
+  ///
+  /// Without [tide], a hex [primary] seeds tide and mist instead, so themes
+  /// that only set [primary] keep their brand hue across the components.
+  NakiPalette get palette => NakiPalette.seeded(
+    tide: tide ?? _hexOrNull(primary),
+    ember: ember,
+    moss: moss,
+    honey: honey,
+  );
+
+  /// [color] when it is a `#rgb` or `#rrggbb` colour, otherwise `null`.
+  static Color? _hexOrNull(Color? color) =>
+      color != null &&
+          RegExp(r'^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$').hasMatch(color.value)
+      ? color
+      : null;
+
   ColorSeed copyWith({
+    Color? tide,
+    Color? ember,
+    Color? moss,
+    Color? honey,
     Color? primary,
     Color? secondary,
     Color? accent,
@@ -168,6 +210,10 @@ class ColorSeed {
     Color? disabledColor,
   }) {
     return ColorSeed(
+      tide: tide ?? this.tide,
+      ember: ember ?? this.ember,
+      moss: moss ?? this.moss,
+      honey: honey ?? this.honey,
       primary: primary ?? this.primary,
       secondary: secondary ?? this.secondary,
       accent: accent ?? this.accent,
@@ -207,6 +253,10 @@ class ColorSeed {
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is ColorSeed &&
+        other.tide == tide &&
+        other.ember == ember &&
+        other.moss == moss &&
+        other.honey == honey &&
         other.primary == primary &&
         other.secondary == secondary &&
         other.accent == accent &&
@@ -240,6 +290,10 @@ class ColorSeed {
 
   @override
   int get hashCode => Object.hashAll([
+    tide,
+    ember,
+    moss,
+    honey,
     primary,
     secondary,
     accent,

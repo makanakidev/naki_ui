@@ -36,8 +36,8 @@ void main() {
   });
 
   test('selected foreground is customizable and radius retains units', () {
-    const theme = LightThemeData(
-      component: ComponentScheme(
+    final theme = LightThemeData(
+      component: const ComponentScheme(
         codeBlock: CodeBlockScheme(
           selectedTabForegroundColor: Color('#123456'),
           tabGroupTopRadius: Dim.px(12),
@@ -48,7 +48,7 @@ void main() {
     expect(theme.codeBlockSelectedTabForegroundColor.value, '#123456');
     expect(theme.codeBlockTabGroupTopRadius.value, '12px');
     expect(
-      const DarkThemeData().codeBlockSelectedTabForegroundColor.value,
+      DarkThemeData().codeBlockSelectedTabForegroundColor.value,
       '#24292e',
     );
   });

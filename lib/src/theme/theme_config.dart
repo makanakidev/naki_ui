@@ -74,22 +74,22 @@ final class ThemeConfig {
 
     css(
       ':is(:root, .naki-light-mode)',
-    ).styles(raw: const _LightModeTokens().variables),
+    ).styles(raw: _LightModeTokens().variables),
 
     css.media(const MediaQuery.all(prefersColorScheme: ColorScheme.light), [
       css(
         ':is(.naki-system-mode, html[data-naki-theme="system"])',
-      ).styles(raw: const _LightModeTokens().variables),
+      ).styles(raw: _LightModeTokens().variables),
     ]),
 
     css(
       ':is(.naki-dark-mode, html[data-naki-theme="dark"])',
-    ).styles(raw: const _DarkModeTokens().variables),
+    ).styles(raw: _DarkModeTokens().variables),
 
     css.media(const MediaQuery.all(prefersColorScheme: ColorScheme.dark), [
       css(
         ':is(.naki-system-mode, html[data-naki-theme="system"])',
-      ).styles(raw: const _DarkModeTokens().variables),
+      ).styles(raw: _DarkModeTokens().variables),
     ]),
   ];
 }

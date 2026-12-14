@@ -21,23 +21,23 @@ class TodoApp extends StatelessComponent {
       cacheThemeMode: true,
       basePath: base,
       favicon: 'assets/favicon.png',
-      lightTheme: const LightThemeData(
-        colorSeed: ColorSeed(
+      lightTheme: LightThemeData(
+        colorSeed: const ColorSeed(
           primary: Color('#2563eb'),
           backgroundColor: Color('#f8fafc'),
           baseTextColor: Color('#0f172a'),
         ),
-        typography: TypographyScheme(
+        typography: const TypographyScheme(
           fontFamily: ['Inter', 'system-ui', 'sans-serif'],
         ),
       ),
-      darkTheme: const DarkThemeData(
-        colorSeed: ColorSeed(
+      darkTheme: DarkThemeData(
+        colorSeed: const ColorSeed(
           primary: Color('#60a5fa'),
           backgroundColor: Color('#090d16'),
           baseTextColor: Color('#f8fafc'),
         ),
-        typography: TypographyScheme(
+        typography: const TypographyScheme(
           fontFamily: ['Inter', 'system-ui', 'sans-serif'],
         ),
       ),

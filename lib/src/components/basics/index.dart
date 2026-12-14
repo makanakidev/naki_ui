@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:jaspr/dom.dart' hide Orientation, Padding, Position;
+import 'package:jaspr/dom.dart' hide Margin, Orientation, Padding, Position;
 import 'package:jaspr/jaspr.dart' hide Element;
 import 'package:jaspr_icons_pack/jaspr_icons_pack.dart';
 import 'package:universal_web/js_interop.dart';
@@ -30,7 +30,7 @@ import '../../utilities/helpers/index.dart';
 import '../../utilities/storage.dart';
 
 import '../inputs/index.dart' show FormBuilder;
-import '../layout/index.dart' show Container, NakiFragment;
+import '../layout/index.dart' show Container, Margin, NakiFragment;
 import '../overlays/index.dart' show Snackbar, closeSnackbar, showSnackbar;
 import '../scrolling/index.dart' show ScrollBarWrapper;
 

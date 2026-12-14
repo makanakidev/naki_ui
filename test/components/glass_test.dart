@@ -137,8 +137,8 @@ void main() {
 
   group('glass theme values', () {
     test('default to the bottom navbar tint and a softer dark rim', () {
-      const light = LightThemeData();
-      const dark = DarkThemeData();
+      final light = LightThemeData();
+      final dark = DarkThemeData();
 
       expect(light.glassTint.value, '15%');
       expect(dark.glassTint.value, '30%');
@@ -149,16 +149,16 @@ void main() {
     });
 
     test('card and dialog glass tint matches the frosted navbar', () {
-      const light = LightThemeData();
-      const dark = DarkThemeData();
+      final light = LightThemeData();
+      final dark = DarkThemeData();
 
       expect(light.glassTint.value, light.bottomNavbarGlassTint.value);
       expect(dark.glassTint.value, dark.bottomNavbarGlassTint.value);
     });
 
     test('come from ComponentScheme', () {
-      const theme = LightThemeData(
-        component: ComponentScheme(
+      final theme = LightThemeData(
+        component: const ComponentScheme(
           glassTint: 30,
           glassRim: 50,
           glassBlur: Dim.px(8),

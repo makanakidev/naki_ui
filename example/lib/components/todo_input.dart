@@ -40,16 +40,16 @@ class _TodoInputState extends State<TodoInput> {
       initialValue: _currentText,
       onTyping: (value) => _currentText = value,
       onSubmit: (_) => _submit(),
-      trailingIcon: Button.filled(
-        context.primaryColor,
+      trailingIcon: Button.icon(
+        MaterialIcons.icon_round_add,
         id: 'add-task-submit-button',
-        hoverColor: context.primaryColor.withValues(alpha: 0.8),
         attributes: const {'aria-label': 'Add new task'},
         onTap: _submit,
         height: const Dim.px(45),
+        width: const Dim.px(45),
         border: BorderData.none,
         foregroundColor: Colors.white,
-        child: const Icon(MaterialIcons.icon_round_add),
+        hoverColor: context.primaryColor.withOpacity(0.8),
       ),
     );
   }

@@ -6,7 +6,10 @@ import '../utilities/enums/index.dart' show ThemeMode;
 import '../utilities/extensions/core_extensions.dart';
 import '../utilities/helpers/collection_helpers.dart' show listEquals;
 
+import 'palette.dart';
 import 'tokens.dart';
+
+export 'palette.dart' show NakiColorFamily, NakiPalette;
 
 part 'dark_theme_data.dart';
 part 'light_theme_data.dart';

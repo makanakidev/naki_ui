@@ -1,6 +1,6 @@
 part of 'index.dart';
 
-/// Returns the theme switching script for the current theme mode.
+/// Returns theme switching and caching script.
 String themeSwitchingScript(String currentMode, bool cache) {
   const String script = '''
 !(function(t){const e=localStorage.getItem("naki-theme-mode"),i="{{MODE}}",s=(t && e) || i,n=document.documentElement;n.setAttribute("data-naki-theme",s);t && !e && localStorage.setItem("naki-theme-mode",i);setTimeout(()=>{const b=document.querySelectorAll("base");b.length>1 && b.forEach((i, index)=>index>0 && i.remove());},1000);})({{CACHE}});

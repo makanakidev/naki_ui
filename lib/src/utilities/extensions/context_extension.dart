@@ -20,10 +20,9 @@ extension ContextExtension on BuildContext {
   /// Defaults to [ThemeMode.system] if no [NakiThemeProvider] ancestor is found.
   ThemeMode get themeMode => NakiThemeProvider.modeOf(this);
 
-  /// Returns the brightness of the active theme for this context.
-  ///
-  /// Defaults to [Brightness.light] if no [NakiThemeProvider] ancestor is found.
-  Brightness get brightness => NakiThemeProvider.brightnessOf(this);
+  /// Returns the brightness of the active theme relative to this context,
+  /// otherwise `null` if no [NakiThemeProvider] ancestor is found.
+  Brightness? get brightness => NakiThemeProvider.brightnessOf(this);
 
   /// Returns the design tokens for the active theme in this context.
   ///

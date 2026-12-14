@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
+import 'package:universal_web/web.dart' show window;
 
 import '../components/layout/index.dart' show NakiFragment, NakiWrapElement;
 import '../framework/framework/index.dart' show NakiStatefulMixin;

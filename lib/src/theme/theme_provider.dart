@@ -112,16 +112,15 @@ class NakiThemeProvider extends StatefulComponent {
 
   /// Brightness of the active theme relative to the [context].
   ///
-  /// Returns [Brightness.light] if no [NakiThemeProvider]
-  /// is in the component tree.
-  static Brightness brightnessOf(BuildContext context) {
-    return of(context)?.brightness ?? Brightness.light;
-  }
+  /// Returns `null` when there's no [NakiThemeProvider]
+  /// in the component tree.
+  static Brightness? brightnessOf(BuildContext context) =>
+      of(context)?.brightness;
 
   /// System brightness is only available in client-side.
   ///
-  /// Returns `null` in server-side or when no [NakiThemeProvider]
-  /// is in the component tree.
+  /// Returns `null` in server-side or when there's no
+  /// [NakiThemeProvider] in the component tree.
   static Brightness? systemBrightness(BuildContext context) =>
       of(context)?.systemBrightness;
 
@@ -148,12 +147,11 @@ class NakiThemeProvider extends StatefulComponent {
 class _NakiThemeProviderState extends State<NakiThemeProvider>
     with NakiStatefulMixin {
   late Tokens _tokens;
+  late ThemeMode _mode;
 
-  ThemeMode _mode = ThemeMode.system;
   Brightness _brightness = Brightness.light;
-
-  ThemeConfig? _config;
   Brightness? _systemBrightness;
+  ThemeConfig? _config;
 
   bool _isRoot = false;
   bool _allowCache = false;
@@ -236,6 +234,13 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
 
     // set cache flag
     _allowCache = component.enableCache;
+
+    if (kIsWeb) {
+      _systemBrightness ??=
+          window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? Brightness.dark
+          : Brightness.light;
+    }
 
     // sync tokens
     _syncTokens(refresh: refresh);
@@ -340,9 +345,7 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
       // light mode styles
       if (lmTokens != null) {
         styles.addAll([
-          css(
-            ':is(.naki-light-mode, html[data-naki-theme="light"])',
-          ).styles(raw: lmTokens.variables),
+          css(':is(:root, .naki-light-mode)').styles(raw: lmTokens.variables),
 
           css.media(
             const MediaQuery.all(prefersColorScheme: ColorScheme.light),
@@ -495,7 +498,7 @@ class _ThemeBuilder extends StatelessComponent {
     return styles.isEmpty
         ? child
         : NakiFragment([
-            Document.head(children: [StyleRules(styles, id: 'tokens')]),
+            Document.head(children: [StyleRules(styles, id: 'naki-tokens')]),
             child,
           ]);
   }

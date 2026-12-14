@@ -73,7 +73,7 @@ final class ThemeConfig {
     ),
 
     css(
-      ':is(.naki-light-mode, html[data-naki-theme="light"])',
+      ':is(:root, .naki-light-mode)',
     ).styles(raw: const _LightModeTokens().variables),
 
     css.media(const MediaQuery.all(prefersColorScheme: ColorScheme.light), [

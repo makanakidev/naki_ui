@@ -1022,10 +1022,16 @@ class Rules {
     css('.naki-slider', [
       css('&').styles(raw: Css.nakiSliderStyle['input']),
 
-      // tooltip visibility
+      // tooltip visibility while dragging or on keyboard focus
       css(
-        '&:is(:hover, :focus-visible, :active) ~ .slider-tooltip',
+        '&:is(:focus-visible, :active) ~ .slider-tooltip',
       ).styles(raw: {'opacity': '1'}),
+
+      // tooltip on hover only where the pointer can hover, since a tap
+      // leaves :hover on the slider until the next tap elsewhere
+      css.media(const MediaQuery.raw('(hover: hover)'), [
+        css('&:hover ~ .slider-tooltip').styles(raw: {'opacity': '1'}),
+      ]),
 
       // track (webkit)
       css(
@@ -2416,10 +2422,23 @@ class Rules {
         raw: {'content': '""', 'position': 'absolute', 'border-style': 'solid'},
       ),
 
-      // show tooltip on target hover or focus
+      // show tooltip on keyboard focus of the child inside the target
       css(
-        '.naki-tooltip-target:is(:hover, :has(:focus-visible)) ~ .naki-tooltip-content',
+        '.naki-tooltip-target:has(:focus-visible) ~ .naki-tooltip-content',
       ).styles(raw: {'opacity': '1', 'display': 'block'}),
+
+      // show tooltip on a touch long press, as touch screens can't hover
+      css(
+        '&[touch-open] .naki-tooltip-content',
+      ).styles(raw: {'opacity': '1', 'display': 'block'}),
+
+      // show tooltip on hover only where the pointer can hover, since a tap
+      // leaves :hover on the target until the next tap elsewhere
+      css.media(const MediaQuery.raw('(hover: hover)'), [
+        css(
+          '.naki-tooltip-target:hover ~ .naki-tooltip-content',
+        ).styles(raw: {'opacity': '1', 'display': 'block'}),
+      ]),
 
       // Escape-dismissed tooltips remain hidden until pointer leave or refocus.
       css(
@@ -2530,7 +2549,8 @@ class Rules {
     // fades a tooltip in as it shows
     const StartingStyleRule(
       '.naki-tooltip .naki-tooltip-target:is(:hover, :has(:focus-visible)) ~ '
-      '.naki-tooltip-content',
+      '.naki-tooltip-content, '
+      '.naki-tooltip[touch-open] .naki-tooltip-content',
       {'opacity': '0'},
     ),
   ];

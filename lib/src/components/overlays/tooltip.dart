@@ -91,6 +91,12 @@ class Tooltip extends StatefulComponent {
 
 class _TooltipState extends State<Tooltip>
     with NakiStatefulMixin, NakiPlacementMixin {
+  /// How long a touch must be held to show the tooltip.
+  static const _touchLongPressDelay = Duration(milliseconds: 500);
+
+  /// How long the tooltip stays up after a long-press finger lifts.
+  static const _touchHideDelay = Duration(milliseconds: 1500);
+
   late final tooltipId = nakiDomId(context, 'tooltip', id: component.id);
 
   /// Parses the maximum border radius from a given string.
@@ -187,10 +193,17 @@ class _TooltipState extends State<Tooltip>
             )
             as HTMLElement?;
 
-    if (root == null || target == null) return null;
+    final pressTarget =
+        root?.querySelector('.naki-tooltip-target') as HTMLElement?;
+
+    if (root == null || pressTarget == null) return null;
 
     final contentId = '${tooltipId}_content';
-    target.setAttribute('aria-describedby', contentId);
+    target?.setAttribute('aria-describedby', contentId);
+
+    final touch = _touchLongPress(root, pressTarget);
+
+    if (target == null) return touch;
 
     final subscriptions = <StreamSubscription<Event>>[
       EventStreamProviders.keyDownEvent.forTarget(root).listen((event) {
@@ -212,6 +225,8 @@ class _TooltipState extends State<Tooltip>
     ];
 
     return () {
+      touch();
+
       if (target.getAttribute('aria-describedby') == contentId) {
         target.removeAttribute('aria-describedby');
       }
@@ -222,14 +237,70 @@ class _TooltipState extends State<Tooltip>
     };
   }
 
+  /// Shows the tooltip on a touch long press of [pressTarget], as touch
+  /// screens can't hover, and hides it [_touchHideDelay] after the finger
+  /// lifts. Returns a callback that cancels the listeners and timers.
+  VoidCallback _touchLongPress(HTMLElement root, HTMLElement pressTarget) {
+    Timer? pressTimer;
+    Timer? hideTimer;
+
+    void hide() {
+      root.removeAttribute('touch-open');
+      stopPlacing();
+    }
+
+    void onPress(PointerEvent event) {
+      if (event.pointerType != 'touch') return;
+
+      pressTimer?.cancel();
+      hideTimer?.cancel();
+
+      pressTimer = Timer(_touchLongPressDelay, () {
+        root
+          ..removeAttribute('dismissed')
+          ..setAttribute('touch-open', '');
+        place();
+      });
+    }
+
+    void onRelease(PointerEvent event) {
+      if (event.pointerType != 'touch') return;
+
+      pressTimer?.cancel();
+
+      if (root.hasAttribute('touch-open')) {
+        hideTimer?.cancel();
+        hideTimer = Timer(_touchHideDelay, hide);
+      }
+    }
+
+    final subscriptions = [
+      const EventStreamProvider<PointerEvent>(
+        'pointerdown',
+      ).forTarget(pressTarget).listen(onPress),
+
+      // a long press often ends in pointercancel, as the browser takes the
+      // touch over for its own long-press gestures
+      for (final type in ['pointerup', 'pointercancel'])
+        EventStreamProvider<PointerEvent>(
+          type,
+        ).forTarget(pressTarget).listen(onRelease),
+    ];
+
+    return () {
+      pressTimer?.cancel();
+      hideTimer?.cancel();
+
+      for (final subscription in subscriptions) {
+        subscription.cancel();
+      }
+    };
+  }
+
   @override
   Component build(BuildContext context) {
     if (component.content == null && component.text.isNullOrEmpty) {
-      return StyleScope(
-        id: 'naki.tooltip',
-        rules: OverlaysStyles.tooltip,
-        child: component.child,
-      );
+      return component.child;
     }
 
     final effectiveStyles = {

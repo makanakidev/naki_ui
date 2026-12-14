@@ -51,6 +51,20 @@ Future<void> _show() async {
   await _settle();
 }
 
+/// Sends a touch pointer event of [type] to the target button.
+void _touch(String type) {
+  web.document
+      .querySelector('.naki-tooltip-target button')!
+      .dispatchEvent(
+        web.PointerEvent(
+          type,
+          web.PointerEventInit(bubbles: true, pointerType: 'touch'),
+        ),
+      );
+}
+
+bool get _shown => web.window.getComputedStyle(_tip).display != 'none';
+
 String _var(String name) => _tip.style.getPropertyValue(name);
 
 double _px(String name) => double.parse(_var(name).replaceAll('px', ''));
@@ -164,5 +178,32 @@ void main() {
         .focus();
 
     expect(_fadingIn(_tip), isTrue);
+  });
+
+  testClient('shows on a touch long press and hides after release', (
+    tester,
+  ) async {
+    tester.pumpComponent(
+      _pinned(offset: const {'top': '200px', 'left': '200px'}),
+    );
+    await _settle();
+
+    // a tap doesn't show it
+    _touch('pointerdown');
+    _touch('pointerup');
+    await Future<void>.delayed(const Duration(milliseconds: 600));
+    expect(_shown, isFalse);
+
+    _touch('pointerdown');
+    await Future<void>.delayed(const Duration(milliseconds: 600));
+    expect(_shown, isTrue);
+
+    _touch('pointercancel');
+    await Future<void>.delayed(const Duration(milliseconds: 1000));
+    expect(_shown, isTrue);
+
+    // hidden 1.5s after release, once its 150ms fade-out ends
+    await Future<void>.delayed(const Duration(milliseconds: 800));
+    expect(_shown, isFalse);
   });
 }

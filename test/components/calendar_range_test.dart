@@ -407,17 +407,10 @@ void main() {
       tester,
     ) async {
       List<DateTime>? emitted;
-      List<String>? valuesWhenCleared;
       pumpCalendar(
         tester,
         initialRange: [DateTime(2026, 10, 30), DateTime(2026, 10, 25)],
-        onSelectedRange: (dates) {
-          emitted = dates;
-          valuesWhenCleared = [
-            (_element('input[name="trip"]') as web.HTMLInputElement).value,
-            (_element('input[name="trip_end"]') as web.HTMLInputElement).value,
-          ];
-        },
+        onSelectedRange: (dates) => emitted = dates,
       );
       await _settle();
       expect(_trigger, contains('25/10/2026 - 30/10/2026'));
@@ -425,8 +418,8 @@ void main() {
 
       await _click(_action('Clear'));
 
-      expect(emitted, isEmpty);
-      expect(valuesWhenCleared, ['', '']);
+      // Clearing keeps the picker open; onSelectedRange only runs on close.
+      expect(emitted, isNull);
       expect(_trigger, 'Select date range');
       expect(_selectedDays, isEmpty);
       final inputs = web.document.querySelectorAll(

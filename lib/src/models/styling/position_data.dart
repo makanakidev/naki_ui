@@ -100,8 +100,8 @@ class PositionData implements NakiStylable {
     extra: (this.extra ?? {}).combine(extra ?? {}),
   );
 
-  /// Converts position attributes to a CSS style map.
   @override
+  /// Converts position attributes to a CSS style map.
   Map<String, String> get props => {
     'top': ?top?.cssText,
     'right': ?right?.cssText,

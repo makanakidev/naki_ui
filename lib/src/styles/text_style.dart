@@ -241,8 +241,8 @@ class TextStyle implements NakiStylable {
   @override
   String get cssText => props.cssText;
 
-  /// Converts the text style attributes to a CSS style map.
   @override
+  /// Converts the text style attributes to a CSS style map.
   Map<String, String> get props => {
     Tokens.current.selectedTextBgColor.name: ?selectionBackgroundColor?.value,
     Tokens.current.selectedTextColor.name: ?selectionTextColor?.value,

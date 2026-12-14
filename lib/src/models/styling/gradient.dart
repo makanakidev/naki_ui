@@ -413,12 +413,12 @@ class Gradient implements NakiStylable {
       direction: LinearGradientDirection.toRight,
     );
 
-  /// Generates a CSS string by concatenating all gradients.
   @override
+  /// Generates a CSS string by concatenating all gradients.
   String get cssText => _gradients.join(', ');
 
-  /// Generates a CSS map entry for the gradient.
   @override
+  /// Generates a CSS map entry for the gradient.
   Map<String, String> get props => {'background-image': cssText};
 
   @override

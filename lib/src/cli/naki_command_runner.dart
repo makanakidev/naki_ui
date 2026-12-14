@@ -79,8 +79,8 @@ class NakiCommandRunner extends CommandRunner<int> {
     }
   }
 
-  /// Prints styled header when help is displayed.
   @override
+  /// Prints styled header when help is displayed.
   void printUsage() {
     stdout.writeln(
       '''

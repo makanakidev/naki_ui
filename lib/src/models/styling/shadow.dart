@@ -77,8 +77,8 @@ class Shadow implements NakiStylable {
     );
   }
 
-  /// Converts shadow attributes to a CSS style map.
   @override
+  /// Converts shadow attributes to a CSS style map.
   Map<String, String> get props {
     final x = (offsetX ?? 0).toPx;
     final y = (offsetY ?? 0).toPx;

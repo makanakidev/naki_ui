@@ -103,8 +103,8 @@ class BorderRadiusData implements NakiStylable {
     return value.trim();
   }
 
-  /// Convert radius attributes to CSS styles.
   @override
+  /// Convert radius attributes to CSS styles.
   Map<String, String> get props => {
     if (topLeft == topRight &&
         bottomLeft == bottomRight &&

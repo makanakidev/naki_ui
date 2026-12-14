@@ -61,8 +61,8 @@ class SizeConstraints implements NakiStylable {
     );
   }
 
-  /// Convert size attributes to CSS styles.
   @override
+  /// Convert size attributes to CSS styles.
   Map<String, String> get props => {
     'width': ?width?.cssText,
     'height': ?height?.cssText,

@@ -148,12 +148,12 @@ class Filter implements NakiStylable {
     ..applyBlur(10)
     ..applyOpacity(const Dim(0.5));
 
-  /// Generates a CSS string by concatenating all the filters.
   @override
+  /// Generates a CSS string by concatenating all the filters.
   String get cssText => _filters.join(' ');
 
-  /// Generates a CSS map entry for the filter.
   @override
+  /// Generates a CSS map entry for the filter.
   Map<String, String> get props => {
     '-webkit-backdrop-filter': cssText,
     'backdrop-filter': cssText,

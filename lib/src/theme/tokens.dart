@@ -18,6 +18,7 @@ class Token {
   /// Creates a constant [Token] definition.
   const Token({required this.value, required this.name, this.color});
 
+  @override
   /// Returns the CSS variable name, allowing the token to
   /// be interpolated directly.
   ///
@@ -25,7 +26,6 @@ class Token {
   /// ```dart
   /// final color = 'var(${Tokens.current.green})'; // var(--naki-green)
   /// ```
-  @override
   String toString() => name;
 }
 

@@ -115,7 +115,7 @@ abstract class BrowserPlatform {
     };
   }
 
-  /// Convert the platform data to a JSON string.
   @override
+  /// Convert the platform data to a JSON string.
   String toString() => jsonEncode(toJson());
 }

@@ -48,8 +48,8 @@ class ComponentStatesColor implements NakiStylable {
     disabledColor: disabledColor ?? this.disabledColor,
   );
 
-  /// Converts state colors to a CSS style map of global variables.
   @override
+  /// Converts state colors to a CSS style map of global variables.
   Map<String, String> get props => {
     Tokens.current.focusBorderColor.name: ?focusBorderColor?.value,
     Tokens.current.fieldHoverColor.name: ?hoverColor?.value,

@@ -166,6 +166,7 @@ class Dim {
     return '$formattedValue${unit.trim()}$suffix';
   }
 
+  @override
   /// String representation of this dimension.
   ///
   /// Example usage:
@@ -173,7 +174,6 @@ class Dim {
   /// final dim = Dim.px(12.0).important;
   /// print('$dim'); // Output: '12px !important'
   /// ```
-  @override
   String toString() => cssText;
 
   @override

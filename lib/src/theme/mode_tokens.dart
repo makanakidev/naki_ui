@@ -35,337 +35,337 @@ class _DarkModeTokens extends Tokens {
 
   // Base Color Overrides
 
-  /// Green accent color (dark: `#4ade80`).
   @override
+  /// Green accent color (dark: `#4ade80`).
   String get greenValue => '#4ade80';
 
-  /// Yellow accent color (dark: `#fbbf24`).
   @override
+  /// Yellow accent color (dark: `#fbbf24`).
   String get yellowValue => '#fbbf24';
 
-  /// Red accent color (dark: `#ff3d00`).
   @override
+  /// Red accent color (dark: `#ff3d00`).
   String get redValue => '#ff3d00';
 
-  /// Default text placeholder color (dark: `#94a3b8`).
   @override
+  /// Default text placeholder color (dark: `#94a3b8`).
   String get placeholderColorValue => '#94a3b8';
 
-  /// Muted background/foreground color (dark: `#94a3b8`).
   @override
+  /// Muted background/foreground color (dark: `#94a3b8`).
   String get mutedColorValue => '#94a3b8';
 
-  /// Subtitle or secondary text color (dark: `#94a3b8`).
   @override
+  /// Subtitle or secondary text color (dark: `#94a3b8`).
   String get subtitleColorValue => '#94a3b8';
 
-  /// Selected item color for dropdowns and list items (dark: `#0f172a`).
   @override
+  /// Selected item color for dropdowns and list items (dark: `#0f172a`).
   String get selectedItemColorValue => '#0f172a';
 
-  /// Selected text background color (dark: `#60a5fa`).
   @override
+  /// Selected text background color (dark: `#60a5fa`).
   String get selectedTextBgColorValue => '#60a5fa';
 
-  /// Selected text color (dark: `#0f172a`).
   @override
+  /// Selected text color (dark: `#0f172a`).
   String get selectedTextColorValue => '#0f172a';
 
+  @override
   /// Selected item background color for dropdowns
   /// and list items (dark: `#60a5fa`).
-  @override
   String get selectedItemBgColorValue => '#60a5fa';
 
-  /// Root background color (dark: `#0f172a`).
   @override
+  /// Root background color (dark: `#0f172a`).
   String get backgroundColorValue => '#0f172a';
 
-  /// Default border color (dark: `#64748b`).
   @override
+  /// Default border color (dark: `#64748b`).
   String get borderColorValue => '#64748b';
 
-  /// Error state color (dark: `#f43f5e`).
   @override
+  /// Error state color (dark: `#f43f5e`).
   String get errorColorValue => '#f43f5e';
 
-  /// Success state color (dark: `#4ade80`).
   @override
+  /// Success state color (dark: `#4ade80`).
   String get successColorValue => '#4ade80';
 
-  /// Warning state color (dark: `#fbbf24`).
   @override
+  /// Warning state color (dark: `#fbbf24`).
   String get warningColorValue => '#fbbf24';
 
-  /// Info state color (dark: `#60a5fa`).
   @override
+  /// Info state color (dark: `#60a5fa`).
   String get infoColorValue => '#60a5fa';
 
-  /// Weak background color for error/alert callouts (dark: `#3f1d24`).
   @override
+  /// Weak background color for error/alert callouts (dark: `#3f1d24`).
   String get errorWeakColorValue => '#3f1d24';
 
-  /// Weak background color for success callouts (dark: `#132e19`).
   @override
+  /// Weak background color for success callouts (dark: `#132e19`).
   String get successWeakColorValue => '#132e19';
 
-  /// Weak background color for warning callouts (dark: `#362415`).
   @override
+  /// Weak background color for warning callouts (dark: `#362415`).
   String get warningWeakColorValue => '#362415';
 
-  /// Weak background color for info callouts (dark: `#162a3d`).
   @override
+  /// Weak background color for info callouts (dark: `#162a3d`).
   String get infoWeakColorValue => '#162a3d';
 
-  /// Secondary surface background color variation (dark: `#334155`).
   @override
+  /// Secondary surface background color variation (dark: `#334155`).
   String get surfaceVariantColorValue => '#334155';
 
-  /// Muted background color for container surfaces (dark: `#1e293b`).
   @override
+  /// Muted background color for container surfaces (dark: `#1e293b`).
   String get surfaceMutedColorValue => '#1e293b';
 
   // Shadow Color Overrides
 
-  /// Default shadow color (dark: `rgba(0, 0, 0, 0.4)`).
   @override
+  /// Default shadow color (dark: `rgba(0, 0, 0, 0.4)`).
   String get shadowColorValue => 'rgba(0, 0, 0, 0.4)';
 
-  /// Small shadow color (dark: `rgba(0, 0, 0, 0.3)`).
   @override
+  /// Small shadow color (dark: `rgba(0, 0, 0, 0.3)`).
   String get smallShadowColorValue => 'rgba(0, 0, 0, 0.3)';
 
-  /// Medium shadow color (dark: `rgba(0, 0, 0, 0.5)`).
   @override
+  /// Medium shadow color (dark: `rgba(0, 0, 0, 0.5)`).
   String get mediumShadowColorValue => 'rgba(0, 0, 0, 0.5)';
 
-  /// Large shadow color (dark: `rgba(0, 0, 0, 0.6)`).
   @override
+  /// Large shadow color (dark: `rgba(0, 0, 0, 0.6)`).
   String get largeShadowColorValue => 'rgba(0, 0, 0, 0.6)';
 
   // State Color Overrides
 
-  /// Hover background color for buttons (dark: `#334155`).
   @override
+  /// Hover background color for buttons (dark: `#334155`).
   String get buttonHoverBgColorValue => '#334155';
 
-  /// Hover color for components (dark: `#334155`).
   @override
+  /// Hover color for components (dark: `#334155`).
   String get hoverColorValue => '#334155';
 
-  /// Border color for focused components (dark: `#60a5fa`).
   @override
+  /// Border color for focused components (dark: `#60a5fa`).
   String get focusBorderColorValue => '#60a5fa';
 
-  /// Border color for hovered form fields (dark: `#64748b`).
   @override
+  /// Border color for hovered form fields (dark: `#64748b`).
   String get fieldHoverColorValue => '#64748b';
 
   // Component Color Overrides
 
-  /// Background color for dropdown menu (dark: `#1e293b`).
   @override
+  /// Background color for dropdown menu (dark: `#1e293b`).
   String get dropdownMenuBgColorValue => '#1e293b';
 
-  /// Text color inside input fields (dark: `#f8fafc`).
   @override
+  /// Text color inside input fields (dark: `#f8fafc`).
   String get inputTextColorValue => '#f8fafc';
 
-  /// Form field label color (dark: `#94a3b8`).
   @override
+  /// Form field label color (dark: `#94a3b8`).
   String get labelColorValue => '#94a3b8';
 
-  /// Base text color (dark: `#f8fafc`).
   @override
+  /// Base text color (dark: `#f8fafc`).
   String get baseTextColorValue => '#f8fafc';
 
-  /// Button background color (dark: `white`).
   @override
+  /// Button background color (dark: `white`).
   String get buttonBackgroundColorValue => 'white';
 
-  /// Button foreground color (dark: `black`).
   @override
+  /// Button foreground color (dark: `black`).
   String get buttonForegroundColorValue => 'black';
 
-  /// Form field background color (dark: `#1e293b`).
   @override
+  /// Form field background color (dark: `#1e293b`).
   String get fieldBackgroundColorValue => '#1e293b';
 
   // Selection Component Overrides
 
-  /// Slider thumb color (dark: `primary color`).
   @override
+  /// Slider thumb color (dark: `primary color`).
   String get sliderThumbColorValue => primaryColorValue;
 
-  /// Slider track color (dark: `secondary color`).
   @override
+  /// Slider track color (dark: `secondary color`).
   String get sliderTrackColorValue => secondaryColorValue;
 
-  /// Switch thumb color (dark: `primary color`).
   @override
+  /// Switch thumb color (dark: `primary color`).
   String get switchThumbColorValue => primaryColorValue;
 
-  /// Radio button color (dark: `primary color`).
   @override
+  /// Radio button color (dark: `primary color`).
   String get radioBtnColorValue => primaryColorValue;
 
-  /// Appbar background color (dark: `#1e293b`).
   @override
+  /// Appbar background color (dark: `#1e293b`).
   String get appbarBgColorValue => '#1e293b';
 
-  /// Bottom navbar background color (dark: `#1e293b`).
   @override
+  /// Bottom navbar background color (dark: `#1e293b`).
   String get bottomNavbarBgColorValue => '#1e293b';
 
-  /// Frosted glass bottom navbar tint (dark: `30%`).
   @override
+  /// Frosted glass bottom navbar tint (dark: `30%`).
   String get bottomNavbarGlassTintValue => '30%';
 
-  /// Frosted glass bottom navbar rim strength (dark: `40%`).
   @override
+  /// Frosted glass bottom navbar rim strength (dark: `40%`).
   String get bottomNavbarGlassRimValue => '40%';
 
-  /// Frosted glass bottom navbar droplet backplate (dark: `50%`).
   @override
+  /// Frosted glass bottom navbar droplet backplate (dark: `50%`).
   String get bottomNavbarGlassDropletValue => '50%';
 
   // Scrolling Component Overrides
 
-  /// Table header background color (dark: `transparent`).
   @override
+  /// Table header background color (dark: `transparent`).
   String get tableHeaderBgValue => 'transparent';
 
-  /// Table row hover background color (dark: `transparent`).
   @override
+  /// Table row hover background color (dark: `transparent`).
   String get tableRowHoverBgValue => 'transparent';
 
-  /// Table header border color (dark: `"#64748b"`).
   @override
+  /// Table header border color (dark: `"#64748b"`).
   String get tableHeaderBorderColorValue => '#64748b';
 
   // Spinner Component Overrides
 
-  /// Spinner track color (dark: `rgba(255, 255, 255, 0.15)`).
   @override
+  /// Spinner track color (dark: `rgba(255, 255, 255, 0.15)`).
   String get spinnerTrackColorValue => 'rgba(255, 255, 255, 0.15)';
 
-  /// Spinner glass surface color (dark: `#1e293b`).
   @override
+  /// Spinner glass surface color (dark: `#1e293b`).
   String get spinnerSurfaceColorValue => '#1e293b';
 
-  /// Card and dialog glass tint (dark: `30%`).
   @override
+  /// Card and dialog glass tint (dark: `30%`).
   String get glassTintValue => '30%';
 
-  /// Card and dialog glass rim strength (dark: `40%`).
   @override
+  /// Card and dialog glass rim strength (dark: `40%`).
   String get glassRimValue => '40%';
 
-  /// Spinner glass rim strength (dark: `40%`).
   @override
+  /// Spinner glass rim strength (dark: `40%`).
   String get spinnerGlassRimValue => '40%';
 
   // Overlay Component Overrides
 
-  /// Snackbar background color (dark: `#1e293b`).
   @override
+  /// Snackbar background color (dark: `#1e293b`).
   String get snackbarBgColorValue => '#1e293b';
 
-  /// Snackbar foreground color (dark: `#f8fafc`).
   @override
+  /// Snackbar foreground color (dark: `#f8fafc`).
   String get snackbarForegroundColorValue => '#f8fafc';
 
-  /// Banner background color (dark: `#1e293b`).
   @override
+  /// Banner background color (dark: `#1e293b`).
   String get bannerBgColorValue => '#1e293b';
 
-  /// Banner foreground color (dark: `#f8fafc`).
   @override
+  /// Banner foreground color (dark: `#f8fafc`).
   String get bannerForegroundColorValue => '#f8fafc';
 
-  /// Banner border color (dark: `#64748b`).
   @override
+  /// Banner border color (dark: `#64748b`).
   String get bannerBorderColorValue => '#64748b';
 
-  /// Tooltip background color (dark: `#334155`).
   @override
+  /// Tooltip background color (dark: `#334155`).
   String get tooltipBgColorValue => '#334155';
 
-  /// Tooltip text color (dark: `#f8fafc`).
   @override
+  /// Tooltip text color (dark: `#f8fafc`).
   String get tooltipTextColorValue => '#f8fafc';
 
-  /// Popover background color (dark: `#1e293b`).
   @override
+  /// Popover background color (dark: `#1e293b`).
   String get popoverBgColorValue => '#1e293b';
 
-  /// Popover text color (dark: `#f8fafc`).
   @override
+  /// Popover text color (dark: `#f8fafc`).
   String get popoverTextColorValue => '#f8fafc';
 
-  /// Popover border color (dark: `#334155`).
   @override
+  /// Popover border color (dark: `#334155`).
   String get popoverBorderColorValue => '#334155';
 
+  @override
   /// Popover box shadow
   /// (dark: `0 10px 15px -3px rgba(0, 0, 0, 0.4),
   /// 0 4px 6px -4px rgba(0, 0, 0, 0.4)`).
-  @override
   String get popoverShadowValue =>
       '0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.4)';
 
-  /// Dialog background color (dark: `#1e293b`).
   @override
+  /// Dialog background color (dark: `#1e293b`).
   String get dialogBgColorValue => '#1e293b';
 
-  /// Dialog barrier backdrop color (dark: `rgba(0, 0, 0, 0.7)`).
   @override
+  /// Dialog barrier backdrop color (dark: `rgba(0, 0, 0, 0.7)`).
   String get dialogBarrierBgValue => 'rgba(0, 0, 0, 0.7)';
 
-  /// Drawer background color (dark: `#1e293b`).
   @override
+  /// Drawer background color (dark: `#1e293b`).
   String get drawerBgColorValue => '#1e293b';
 
-  /// Drawer barrier backdrop color (dark: `rgba(0, 0, 0, 0.7)`).
   @override
+  /// Drawer barrier backdrop color (dark: `rgba(0, 0, 0, 0.7)`).
   String get drawerBarrierBgValue => 'rgba(0, 0, 0, 0.7)';
 
   // BottomSheet Component Overrides
 
-  /// BottomSheet background color (dark: `#1e293b`).
   @override
+  /// BottomSheet background color (dark: `#1e293b`).
   String get bottomSheetBgColorValue => '#1e293b';
 
-  /// BottomSheet barrier backdrop color (dark: `rgba(0, 0, 0, 0.7)`).
   @override
+  /// BottomSheet barrier backdrop color (dark: `rgba(0, 0, 0, 0.7)`).
   String get bottomSheetBarrierBgValue => 'rgba(0, 0, 0, 0.7)';
 
-  /// BottomSheet drag handle color (dark: `rgba(148, 163, 184, 0.4)`).
   @override
+  /// BottomSheet drag handle color (dark: `rgba(148, 163, 184, 0.4)`).
   String get bottomSheetHandleColorValue => 'rgba(148, 163, 184, 0.4)';
 
   // CodeBlock Component Overrides
 
-  /// CodeBlock background color (dark `#282c34`).
   @override
+  /// CodeBlock background color (dark `#282c34`).
   String get codeBlockBgColorValue => '#282c34';
 
-  /// CodeBlock tab group background color (dark `#21252b`).
   @override
+  /// CodeBlock tab group background color (dark `#21252b`).
   String get codeBlockTabGroupBgColorValue => '#21252b';
 
-  /// CodeBlock selected tab background color (dark `#fafafa`).
   @override
+  /// CodeBlock selected tab background color (dark `#fafafa`).
   String get codeBlockSelectedTabBgColorValue => '#fafafa';
 
-  /// CodeBlock selected tab text color (dark: `#24292e`).
   @override
+  /// CodeBlock selected tab text color (dark: `#24292e`).
   String get codeBlockSelectedTabFgColorValue => '#24292e';
 
-  /// CodeBlock translucent highlighted line background color.
   @override
+  /// CodeBlock translucent highlighted line background color.
   String get codeBlockHighlightedLineBgColorValue => 'rgba(88,166,255,0.15)';
 
-  /// CodeBlock highlighted line border color (dark `#64748b`).
   @override
+  /// CodeBlock highlighted line border color (dark `#64748b`).
   String get codeBlockHighlightedLineBorderColorValue => '#64748b';
 }

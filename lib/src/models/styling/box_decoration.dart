@@ -97,8 +97,8 @@ class BoxDecoration implements NakiStylable {
     null => null,
   };
 
-  /// Converts box decoration attributes to a CSS style map.
   @override
+  /// Converts box decoration attributes to a CSS style map.
   Map<String, String> get props => {
     'display': ?display?.value,
     'background-color': ?backgroundColor?.value,

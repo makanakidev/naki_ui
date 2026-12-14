@@ -37,12 +37,12 @@ class TextSpan extends StatelessComponent implements InlineSpan {
   /// Additional CSS classes applied to the text span.
   final String? classes;
 
-  /// Style applied to the text span and its children.
   @override
+  /// Style applied to the text span and its children.
   final TextStyle? style;
 
-  /// Optional screen-reader description for the text span.
   @override
+  /// Optional screen-reader description for the text span.
   final String? semanticsLabel;
 
   /// {@macro TextSpan}

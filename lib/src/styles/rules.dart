@@ -91,9 +91,9 @@ class Rules {
     ),
   ]);
 
-  static const _fastTransition = '100ms cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-  static const _mediumTransition = '250ms cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-  static const _slowTransition = '500ms cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+  /// A press-length transition on the glide curve.
+  static String get _fastTransition =>
+      '${_var(Tokens.current.tempoBlink)} ${_var(Tokens.current.glide)}';
 
   /// Build scrollbar styling rules for a selector.
   static List<StyleRule> buildScrollbarRules(

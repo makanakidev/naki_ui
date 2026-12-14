@@ -1,5 +1,6 @@
 import 'package:jaspr/dom.dart';
 
+import '../utilities/extensions/index.dart';
 import 'palette.dart';
 import 'theme_data.dart' show LightThemeData;
 
@@ -442,6 +443,186 @@ abstract class Tokens {
   /// [glyph] mixed with transparent space at [percent].
   String _glyphAt(int percent) =>
       'color-mix(in srgb, ${_alias(glyph)} $percent%, transparent)';
+
+  // ===========================================================================
+  // Pace (Spacing)
+  // ===========================================================================
+
+  /// The spacing steps, in pixels, on a 4px rhythm.
+  static const paceSteps = [
+    0,
+    2,
+    4,
+    6,
+    8,
+    12,
+    16,
+    20,
+    24,
+    32,
+    40,
+    48,
+    64,
+    80,
+    96,
+  ];
+
+  /// Spacing of [px] pixels, one of [paceSteps]
+  /// (CSS variable: `--naki-pace-<px>`, e.g. `--naki-pace-16` is 16px).
+  ///
+  /// Throws an [ArgumentError] when [px] isn't one of [paceSteps].
+  Token pace(int px) {
+    if (!paceSteps.contains(px)) {
+      throw ArgumentError.value(px, 'px', 'Not one of Tokens.paceSteps');
+    }
+
+    return Token(value: px.toPx, name: '--naki-pace-$px');
+  }
+
+  // ===========================================================================
+  // Round (Corner Radius)
+  // ===========================================================================
+
+  /// No rounding, for tables and full-width bars (default: `0`,
+  /// CSS variable: `--naki-round-square`).
+  Token get roundSquare => const Token(value: '0', name: '--naki-round-square');
+
+  /// Slight rounding, for tooltips and snackbars (default: `4px`,
+  /// CSS variable: `--naki-round-crisp`).
+  Token get roundCrisp => const Token(value: '4px', name: '--naki-round-crisp');
+
+  /// Rounding for fields, menus, code blocks and chips (default: `8px`,
+  /// CSS variable: `--naki-round-soft`).
+  Token get roundSoft => const Token(value: '8px', name: '--naki-round-soft');
+
+  /// Rounding for cards and popovers (default: `12px`,
+  /// CSS variable: `--naki-round-gentle`).
+  Token get roundGentle =>
+      const Token(value: '12px', name: '--naki-round-gentle');
+
+  /// Rounding for large cards and a drawer's trailing edge (default: `16px`,
+  /// CSS variable: `--naki-round-plush`).
+  Token get roundPlush =>
+      const Token(value: '16px', name: '--naki-round-plush');
+
+  /// Rounding for large panels (default: `24px`,
+  /// CSS variable: `--naki-round-cushion`).
+  Token get roundCushion =>
+      const Token(value: '24px', name: '--naki-round-cushion');
+
+  /// Rounding for dialogs and the top of bottom sheets (default: `28px`,
+  /// CSS variable: `--naki-round-pebble`).
+  Token get roundPebble =>
+      const Token(value: '28px', name: '--naki-round-pebble');
+
+  /// Fully round ends, for buttons, switches, badges and the nav pill
+  /// (default: `9999px`, CSS variable: `--naki-round-pill`).
+  Token get roundPill =>
+      const Token(value: '9999px', name: '--naki-round-pill');
+
+  // ===========================================================================
+  // Lift (Shadows)
+  // ===========================================================================
+
+  /// No shadow, for bars that change plane instead (default: `none`,
+  /// CSS variable: `--naki-lift-rest`).
+  Token get liftRest => const Token(value: 'none', name: '--naki-lift-rest');
+
+  /// Default value for [liftLow].
+  String get liftLowValue =>
+      '0 1px 2px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.1)';
+
+  /// Shadow for cards: a tight key layer over a soft ambient one
+  /// (CSS variable: `--naki-lift-low`).
+  Token get liftLow => Token(value: liftLowValue, name: '--naki-lift-low');
+
+  /// Default value for [liftMid].
+  String get liftMidValue =>
+      '0 1px 2px rgb(0 0 0 / 0.08), 0 2px 6px 2px rgb(0 0 0 / 0.08)';
+
+  /// Shadow for menus, popovers and hovered cards
+  /// (CSS variable: `--naki-lift-mid`).
+  Token get liftMid => Token(value: liftMidValue, name: '--naki-lift-mid');
+
+  /// Default value for [liftHigh].
+  String get liftHighValue =>
+      '0 1px 3px rgb(0 0 0 / 0.1), 0 4px 8px 3px rgb(0 0 0 / 0.1)';
+
+  /// Shadow for dialogs, sheets, drawers and snackbars
+  /// (CSS variable: `--naki-lift-high`).
+  Token get liftHigh => Token(value: liftHighValue, name: '--naki-lift-high');
+
+  /// Default value for [liftPeak].
+  String get liftPeakValue =>
+      '0 2px 3px rgb(0 0 0 / 0.12), 0 6px 10px 4px rgb(0 0 0 / 0.12)';
+
+  /// Shadow for items being dragged (CSS variable: `--naki-lift-peak`).
+  Token get liftPeak => Token(value: liftPeakValue, name: '--naki-lift-peak');
+
+  // ===========================================================================
+  // Motion
+  // ===========================================================================
+
+  /// Easing for state changes and slides
+  /// (default: `cubic-bezier(0.2, 0, 0, 1)`, CSS variable: `--naki-glide`).
+  Token get glide =>
+      const Token(value: 'cubic-bezier(0.2, 0, 0, 1)', name: '--naki-glide');
+
+  /// Easing for sheets, drawers and menus coming in
+  /// (default: `cubic-bezier(0.05, 0.7, 0.1, 1)`,
+  /// CSS variable: `--naki-arrive`).
+  Token get arrive => const Token(
+    value: 'cubic-bezier(0.05, 0.7, 0.1, 1)',
+    name: '--naki-arrive',
+  );
+
+  /// Easing for things leaving
+  /// (default: `cubic-bezier(0.3, 0, 0.8, 0.15)`,
+  /// CSS variable: `--naki-depart`).
+  Token get depart => const Token(
+    value: 'cubic-bezier(0.3, 0, 0.8, 0.15)',
+    name: '--naki-depart',
+  );
+
+  /// Duration of a press (default: `100ms`,
+  /// CSS variable: `--naki-tempo-blink`).
+  Token get tempoBlink =>
+      const Token(value: '100ms', name: '--naki-tempo-blink');
+
+  /// Duration of tooltips and hover fades (default: `200ms`,
+  /// CSS variable: `--naki-tempo-quick`).
+  Token get tempoQuick =>
+      const Token(value: '200ms', name: '--naki-tempo-quick');
+
+  /// Duration of menus and popovers (default: `300ms`,
+  /// CSS variable: `--naki-tempo-calm`).
+  Token get tempoCalm => const Token(value: '300ms', name: '--naki-tempo-calm');
+
+  /// Duration of sheets and dialogs (default: `500ms`,
+  /// CSS variable: `--naki-tempo-slow`).
+  Token get tempoSlow => const Token(value: '500ms', name: '--naki-tempo-slow');
+
+  /// Default value for [touchHover].
+  String get touchHoverValue => _glyphAt(8);
+
+  /// Overlay for components that opt in to a hover state
+  /// (default: [glyph] at 8%), CSS variable: `--naki-touch-hover`.
+  Token get touchHover => Token(
+    value: touchHoverValue,
+    name: '--naki-touch-hover',
+    color: const Color('var(--naki-touch-hover)'),
+  );
+
+  /// Default value for [touchPress].
+  String get touchPressValue => _glyphAt(12);
+
+  /// Overlay for components that opt in to a pressed state
+  /// (default: [glyph] at 12%), CSS variable: `--naki-touch-press`.
+  Token get touchPress => Token(
+    value: touchPressValue,
+    name: '--naki-touch-press',
+    color: const Color('var(--naki-touch-press)'),
+  );
 
   // ===========================================================================
   // Base Color Tokens
@@ -1108,82 +1289,91 @@ abstract class Tokens {
   // Spacing Tokens
   // ===========================================================================
 
-  /// Extra small padding spacer (default: `8px`,
+  /// Extra small padding spacer (default: `pace-8`,
   /// CSS variable: `--naki-padding-xs`).
-  Token get paddingXs => const Token(value: '8px', name: '--naki-padding-xs');
+  Token get paddingXs =>
+      Token(value: _alias(pace(8)), name: '--naki-padding-xs');
 
-  /// Small padding/margin spacer (default: `12px`,
+  /// Small padding/margin spacer (default: `pace-12`,
   /// CSS variable: `--naki-padding-sm`).
-  Token get paddingSm => const Token(value: '12px', name: '--naki-padding-sm');
+  Token get paddingSm =>
+      Token(value: _alias(pace(12)), name: '--naki-padding-sm');
 
-  /// Medium padding/margin spacer (default: `20px`,
+  /// Medium padding/margin spacer (default: `pace-20`,
   /// CSS variable: `--naki-padding-md`).
-  Token get paddingMd => const Token(value: '20px', name: '--naki-padding-md');
+  Token get paddingMd =>
+      Token(value: _alias(pace(20)), name: '--naki-padding-md');
 
-  /// Large padding/margin spacer (default: `40px`,
+  /// Large padding/margin spacer (default: `pace-40`,
   /// CSS variable: `--naki-padding-lg`).
-  Token get paddingLg => const Token(value: '40px', name: '--naki-padding-lg');
+  Token get paddingLg =>
+      Token(value: _alias(pace(40)), name: '--naki-padding-lg');
 
-  /// Extra small margin spacer (default: `8px`,
+  /// Extra small margin spacer (default: `pace-8`,
   /// CSS variable: `--naki-margin-xs`).
-  Token get marginXs => const Token(value: '8px', name: '--naki-margin-xs');
+  Token get marginXs => Token(value: _alias(pace(8)), name: '--naki-margin-xs');
 
-  /// Small margin spacer (default: `12px`,
+  /// Small margin spacer (default: `pace-12`,
   /// CSS variable: `--naki-margin-sm`).
-  Token get marginSm => const Token(value: '12px', name: '--naki-margin-sm');
+  Token get marginSm =>
+      Token(value: _alias(pace(12)), name: '--naki-margin-sm');
 
-  /// Medium margin spacer (default: `20px`,
+  /// Medium margin spacer (default: `pace-20`,
   /// CSS variable: `--naki-margin-md`).
-  Token get marginMd => const Token(value: '20px', name: '--naki-margin-md');
+  Token get marginMd =>
+      Token(value: _alias(pace(20)), name: '--naki-margin-md');
 
-  /// Large margin spacer (default: `40px`,
+  /// Large margin spacer (default: `pace-40`,
   /// CSS variable: `--naki-margin-lg`).
-  Token get marginLg => const Token(value: '40px', name: '--naki-margin-lg');
+  Token get marginLg =>
+      Token(value: _alias(pace(40)), name: '--naki-margin-lg');
 
   // ===========================================================================
   // Shadow Tokens
   // ===========================================================================
 
-  /// Default elevation box shadow rule
-  /// (default: `0px 0px 3px 0px var(--naki-shadow-color)`,
+  /// Default value for [boxShadow].
+  String get boxShadowValue => _alias(liftLow);
+
+  /// Default elevation box shadow rule (default: [liftLow],
   /// CSS variable: `--naki-box-shadow`).
-  Token get boxShadow => Token(
-    value: '0px 0px 3px 0px var(${shadowColor.name}, ${shadowColor.value})',
-    name: '--naki-box-shadow',
-  );
+  Token get boxShadow =>
+      Token(value: boxShadowValue, name: '--naki-box-shadow');
 
-  /// Small elevation shadow rule
-  /// (default: `0 0 5px var(--naki-small-shadow-color)`,
+  /// Default value for [smallShadow].
+  String get smallShadowValue => _alias(liftLow);
+
+  /// Small elevation shadow rule (default: [liftLow],
   /// CSS variable: `--naki-small-shadow`).
-  Token get smallShadow => Token(
-    value: '0 0 5px var(${smallShadowColor.name}, ${smallShadowColor.value})',
-    name: '--naki-small-shadow',
-  );
+  Token get smallShadow =>
+      Token(value: smallShadowValue, name: '--naki-small-shadow');
 
-  /// Medium elevation shadow rule
-  /// (default: `0 0 24px var(--naki-medium-shadow-color)`,
+  /// Default value for [mediumShadow].
+  String get mediumShadowValue => _alias(liftMid);
+
+  /// Medium elevation shadow rule (default: [liftMid],
   /// CSS variable: `--naki-medium-shadow`).
-  Token get mediumShadow => Token(
-    value:
-        '0 0 24px var(${mediumShadowColor.name}, ${mediumShadowColor.value})',
-    name: '--naki-medium-shadow',
-  );
+  Token get mediumShadow =>
+      Token(value: mediumShadowValue, name: '--naki-medium-shadow');
 
-  /// Large elevation shadow rule
-  /// (default: `0 0 36px var(--naki-large-shadow-color)`,
+  /// Default value for [largeShadow].
+  String get largeShadowValue => _alias(liftHigh);
+
+  /// Large elevation shadow rule (default: [liftHigh],
   /// CSS variable: `--naki-large-shadow`).
-  Token get largeShadow => Token(
-    value: '0 0 36px var(${largeShadowColor.name}, ${largeShadowColor.value})',
-    name: '--naki-large-shadow',
-  );
+  Token get largeShadow =>
+      Token(value: largeShadowValue, name: '--naki-large-shadow');
+
+  /// A soft glow of [blur] in [color], the shadow style used
+  /// before the lifts; theme data keeps it when a shadow colour is set.
+  String glowShadow(String blur, Token color) =>
+      '0 0 $blur var(${color.name}, ${color.value})';
 
   /// Default value for [cardShadow].
-  String get cardShadowValue =>
-      '0 1px 3px 0 var(${shadowColor.name}, ${shadowColor.value}), '
-      '0 1px 2px -1px var(${shadowColor.name}, ${shadowColor.value})';
+  String get cardShadowValue => _alias(liftLow);
 
-  /// Elevated card box-shadow rule
-  /// (CSS variable: `--naki-card-shadow`).
+  /// Elevated card box-shadow rule (default: [liftLow],
+  /// CSS variable: `--naki-card-shadow`).
   Token get cardShadow =>
       Token(value: cardShadowValue, name: '--naki-card-shadow');
 
@@ -1241,23 +1431,30 @@ abstract class Tokens {
   // Border Radius Tokens
   // ===========================================================================
 
-  /// Extra small border radius (default: `4px`,
+  /// Extra small border radius (default: [roundCrisp], 4px,
   /// CSS variable: `--naki-radius-xs`).
-  Token get radiusXs => const Token(value: '4px', name: '--naki-radius-xs');
+  Token get radiusXs =>
+      Token(value: _alias(roundCrisp), name: '--naki-radius-xs');
 
-  /// Small border radius (default: `6px`, CSS variable: `--naki-radius-sm`).
-  Token get radiusSm => const Token(value: '6px', name: '--naki-radius-sm');
+  /// Small border radius (default: [roundSoft], 8px,
+  /// CSS variable: `--naki-radius-sm`).
+  Token get radiusSm =>
+      Token(value: _alias(roundSoft), name: '--naki-radius-sm');
 
-  /// Medium border radius (default: `12px`, CSS variable: `--naki-radius-md`).
-  Token get radiusMd => const Token(value: '12px', name: '--naki-radius-md');
+  /// Medium border radius (default: [roundGentle], 12px,
+  /// CSS variable: `--naki-radius-md`).
+  Token get radiusMd =>
+      Token(value: _alias(roundGentle), name: '--naki-radius-md');
 
-  /// Large border radius (default: `24px`, CSS variable: `--naki-radius-lg`).
-  Token get radiusLg => const Token(value: '24px', name: '--naki-radius-lg');
+  /// Large border radius (default: [roundCushion], 24px,
+  /// CSS variable: `--naki-radius-lg`).
+  Token get radiusLg =>
+      Token(value: _alias(roundCushion), name: '--naki-radius-lg');
 
-  /// Pill / circular border radius (default: `999px`,
+  /// Pill / circular border radius (default: [roundPill],
   /// CSS variable: `--naki-radius-full`).
   Token get radiusFull =>
-      const Token(value: '999px', name: '--naki-radius-full');
+      Token(value: _alias(roundPill), name: '--naki-radius-full');
 
   // ===========================================================================
   // Component Tokens
@@ -2136,6 +2333,37 @@ abstract class Tokens {
     veil.name: veil.value,
     dormant.name: dormant.value,
     dormantPlane.name: dormantPlane.value,
+
+    // Pace
+    for (final px in paceSteps) pace(px).name: pace(px).value,
+
+    // Round
+    roundSquare.name: roundSquare.value,
+    roundCrisp.name: roundCrisp.value,
+    roundSoft.name: roundSoft.value,
+    roundGentle.name: roundGentle.value,
+    roundPlush.name: roundPlush.value,
+    roundCushion.name: roundCushion.value,
+    roundPebble.name: roundPebble.value,
+    roundPill.name: roundPill.value,
+
+    // Lift
+    liftRest.name: liftRest.value,
+    liftLow.name: liftLow.value,
+    liftMid.name: liftMid.value,
+    liftHigh.name: liftHigh.value,
+    liftPeak.name: liftPeak.value,
+
+    // Motion
+    glide.name: glide.value,
+    arrive.name: arrive.value,
+    depart.name: depart.value,
+    tempoBlink.name: tempoBlink.value,
+    tempoQuick.name: tempoQuick.value,
+    tempoCalm.name: tempoCalm.value,
+    tempoSlow.name: tempoSlow.value,
+    touchHover.name: touchHover.value,
+    touchPress.name: touchPress.value,
 
     // Brand color tokens
     primaryColor.name: primaryColor.value,

@@ -152,6 +152,28 @@ class _DarkModeTokens extends Tokens {
   /// veil (dark: black at 70%).
   String get veilValue => 'rgba(0, 0, 0, 0.7)';
 
+  // Lift Overrides
+
+  @override
+  /// Card lift (dark: twice the light alpha).
+  String get liftLowValue =>
+      '0 1px 2px rgb(0 0 0 / 0.12), 0 1px 3px rgb(0 0 0 / 0.2)';
+
+  @override
+  /// Menu and popover lift (dark: twice the light alpha).
+  String get liftMidValue =>
+      '0 1px 2px rgb(0 0 0 / 0.16), 0 2px 6px 2px rgb(0 0 0 / 0.16)';
+
+  @override
+  /// Dialog, sheet and snackbar lift (dark: twice the light alpha).
+  String get liftHighValue =>
+      '0 1px 3px rgb(0 0 0 / 0.2), 0 4px 8px 3px rgb(0 0 0 / 0.2)';
+
+  @override
+  /// Dragged item lift (dark: twice the light alpha).
+  String get liftPeakValue =>
+      '0 2px 3px rgb(0 0 0 / 0.24), 0 6px 10px 4px rgb(0 0 0 / 0.24)';
+
   // Shadow Color Overrides
 
   @override

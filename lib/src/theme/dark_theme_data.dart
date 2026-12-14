@@ -186,6 +186,30 @@ class DarkThemeData extends _DarkModeTokens {
       elevation?.largeShadowColor?.value ?? super.largeShadowColorValue;
 
   @override
+  /// Keeps the glow from [ElevationScheme.shadowColor] when it's set.
+  String get boxShadowValue => elevation?.shadowColor == null
+      ? super.boxShadowValue
+      : glowShadow('3px', shadowColor);
+
+  @override
+  /// Keeps the glow from [ElevationScheme.smallShadowColor] when it's set.
+  String get smallShadowValue => elevation?.smallShadowColor == null
+      ? super.smallShadowValue
+      : glowShadow('5px', smallShadowColor);
+
+  @override
+  /// Keeps the glow from [ElevationScheme.mediumShadowColor] when it's set.
+  String get mediumShadowValue => elevation?.mediumShadowColor == null
+      ? super.mediumShadowValue
+      : glowShadow('24px', mediumShadowColor);
+
+  @override
+  /// Keeps the glow from [ElevationScheme.largeShadowColor] when it's set.
+  String get largeShadowValue => elevation?.largeShadowColor == null
+      ? super.largeShadowValue
+      : glowShadow('36px', largeShadowColor);
+
+  @override
   String get cardShadowValue => elevation?.cardShadow ?? super.cardShadowValue;
 
   @override

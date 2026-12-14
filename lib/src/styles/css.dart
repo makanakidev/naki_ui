@@ -535,6 +535,30 @@ class Css {
     },
   };
 
+  /// The switch track's box and its three-column thumb grid, shared by the
+  /// input and the thumb icon layer laid over it.
+  static final _switchTrackGeometry = {
+    'border': _var(Tokens.current.border),
+    'display': 'inline-grid',
+    'place-content': 'center',
+    'grid-template-columns': '0fr 1fr 1fr',
+    'border-radius': _var(Tokens.current.radiusMd),
+    'padding': '5px',
+    'width': '40px',
+    'height': '24px',
+  };
+
+  /// The thumb's cell in the track grid, shared by the input's `::before`
+  /// thumb and the icon slot laid over it.
+  static final _switchThumbGeometry = {
+    'position': 'relative',
+    'grid-column-start': '2',
+    'grid-row-start': '1',
+    'aspect-ratio': '1 / 1',
+    'height': '100%',
+    'border-radius': _var(Tokens.current.radiusMd),
+  };
+
   /// Default CSS styles map for styling switches
   /// (track, thumb, checked, and disabled states).
   static final nakiSwitchStyle = {
@@ -547,34 +571,22 @@ class Css {
     },
 
     'input': {
-      'border': _var(Tokens.current.border),
+      ..._switchTrackGeometry,
       'position': 'relative',
-      'display': 'inline-grid',
       'flex-shrink': '0',
       'cursor': 'pointer',
       '-webkit-appearance': 'none',
       'appearance': 'none',
-      'place-content': 'center',
       'vertical-align': 'middle',
-      'grid-template-columns': '0fr 1fr 1fr',
-      'border-radius': _var(Tokens.current.radiusMd),
-      'padding': '5px',
       'transition': 'color 0.3s, grid-template-columns 0.2s',
-      'width': '40px',
-      'height': '24px',
       'margin': '0',
     },
 
     'not-checked': {'color': _var(Tokens.current.secondaryColor)},
 
     'before': {
+      ..._switchThumbGeometry,
       'content': '""',
-      'position': 'relative',
-      'grid-column-start': '2',
-      'grid-row-start': '1',
-      'aspect-ratio': '1 / 1',
-      'height': '100%',
-      'border-radius': _var(Tokens.current.radiusMd),
       'background-color': 'currentcolor',
       'translate': '0',
       'transition':
@@ -599,6 +611,51 @@ class Css {
     'checked-disabled:before': {
       'background-color': _var(Tokens.current.backgroundColor),
     },
+
+    'control': {
+      'position': 'relative',
+      'display': 'inline-grid',
+      'flex-shrink': '0',
+      'vertical-align': 'middle',
+    },
+
+    'icons': {
+      ..._switchTrackGeometry,
+      'position': 'absolute',
+      'top': '0',
+      'left': '0',
+      'box-sizing': 'border-box',
+      'border-color': 'transparent',
+      'pointer-events': 'none',
+      'transition': 'grid-template-columns 0.2s',
+    },
+
+    'icons-checked': {'grid-template-columns': '1fr 1fr 0fr'},
+
+    'icon-track': {
+      'width': '52px',
+      'height': '32px',
+      'padding': '2px',
+      'border-width': '2px',
+      'grid-template-columns': '0fr 24px 1fr',
+    },
+
+    'icon-track-checked': {'grid-template-columns': '1fr 24px 0fr'},
+
+    'icon-slot': {..._switchThumbGeometry, 'display': 'grid'},
+
+    'icon': {
+      'grid-area': '1 / 1',
+      'display': 'grid',
+      'place-items': 'center',
+      'color': _var(Tokens.current.backgroundColor),
+      'opacity': '0',
+      'transition': 'opacity 0.15s',
+    },
+
+    'icon-shown': {'opacity': '1'},
+
+    'icon-disabled': {'color': _var(Tokens.current.disabledColor)},
   };
 
   /// Default CSS styles map for styling range sliders

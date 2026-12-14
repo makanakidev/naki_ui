@@ -17,6 +17,18 @@ part of 'index.dart';
 ///   },
 /// )
 /// ```
+///
+/// Give [activeIcon] and [inactiveIcon] to draw an icon on the thumb, for
+/// example a theme toggle:
+///
+/// ```dart
+/// Switch(
+///   isActive: isDark,
+///   activeIcon: MaterialSymbols.icon_dark_mode,
+///   inactiveIcon: MaterialSymbols.icon_light_mode,
+///   onChange: (dark) => setThemeMode(dark),
+/// )
+/// ```
 /// {@endtemplate}
 class Switch extends StatelessComponent {
   /// The label text displayed next to the switch.
@@ -40,6 +52,12 @@ class Switch extends StatelessComponent {
 
   /// Custom color applied to the switch thumb.
   final Color? thumbColor;
+
+  /// Icon drawn on the thumb while the switch is active.
+  final IconData? activeIcon;
+
+  /// Icon drawn on the thumb while the switch is inactive.
+  final IconData? inactiveIcon;
 
   /// Whether the switch is currently active (toggled `on`).
   final bool isActive;
@@ -71,6 +89,8 @@ class Switch extends StatelessComponent {
     this.classes,
     this.label,
     this.thumbColor,
+    this.activeIcon,
+    this.inactiveIcon,
     this.labelStyle,
   }) : assert(
          labelPosition == Position.left || labelPosition == Position.right,
@@ -85,24 +105,37 @@ class Switch extends StatelessComponent {
 
     const String baseClass = 'naki-switch';
     final String effectiveClasses = joinClasses([?classes, baseClass]);
+    final bool hasIcons = activeIcon != null || inactiveIcon != null;
 
     // Add switch
-    children.add(
-      input<bool>(
-        id: _id,
-        key: key,
-        name: name,
-        value: value,
-        type: InputType.checkbox,
-        classes: effectiveClasses,
-        styles: Styles(
-          raw: {Tokens.current.switchThumbColor.name: ?thumbColor?.value},
-        ),
-        attributes: {'role': 'switch', 'fcs': ?(!disabled ? '' : null)},
-        checked: isActive,
-        disabled: disabled,
-        onChange: disabled ? null : onChange,
+    final control = input<bool>(
+      id: _id,
+      key: key,
+      name: name,
+      value: value,
+      type: InputType.checkbox,
+      classes: effectiveClasses,
+      styles: Styles(
+        raw: {Tokens.current.switchThumbColor.name: ?thumbColor?.value},
       ),
+      attributes: {
+        'role': 'switch',
+        'fcs': ?(!disabled ? '' : null),
+        if (hasIcons) 'data-icons': '',
+      },
+      checked: isActive,
+      disabled: disabled,
+      onChange: disabled ? null : onChange,
+    );
+
+    // Add icons
+    children.add(
+      !hasIcons
+          ? control
+          : span(classes: 'naki-switch__control', [
+              control,
+              _buildThumbIcons(),
+            ]),
     );
 
     // Add label
@@ -128,6 +161,27 @@ class Switch extends StatelessComponent {
             : null,
         children: children,
       ),
+    );
+  }
+
+  /// Builds a decorative layer laid over the input on the same grid as its
+  /// thumb, so each icon sits on the thumb and slides with it.
+  Component _buildThumbIcons() {
+    Component slot(IconData? icon, String state) => span(
+      classes: 'naki-switch__icon',
+      attributes: {'data-state': state},
+      [if (icon != null) Icon(icon, size: 18)],
+    );
+
+    return span(
+      classes: 'naki-switch__icons',
+      attributes: const {'aria-hidden': 'true'},
+      [
+        span(classes: 'naki-switch__icon-slot', [
+          slot(activeIcon, 'active'),
+          slot(inactiveIcon, 'inactive'),
+        ]),
+      ],
     );
   }
 }

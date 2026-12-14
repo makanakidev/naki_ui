@@ -932,7 +932,9 @@ class Rules {
 
       css('&::after').styles(raw: Css.hitbox),
 
-      css('&[fcs]:is(:focus)').styles(raw: Css.nakiFocusBorderStyle),
+      css(
+        '&[fcs]:is(:focus)',
+      ).styles(raw: {...Css.nakiFocusBorderStyle, 'padding': '2px'}),
 
       // track (default)
       css('&:not(:checked)').styles(raw: Css.nakiSwitchStyle['not-checked']),
@@ -955,7 +957,52 @@ class Rules {
       css(
         '&:checked:disabled::before',
       ).styles(raw: Css.nakiSwitchStyle['checked-disabled:before']),
+
+      // thumb icons, laid over the input on the same grid as its thumb
+      css(
+        '&:checked + .naki-switch__icons',
+      ).styles(raw: Css.nakiSwitchStyle['icons-checked']),
+
+      css(
+        '&:checked + .naki-switch__icons [data-state=active], '
+        '&:not(:checked) + .naki-switch__icons [data-state=inactive]',
+      ).styles(raw: Css.nakiSwitchStyle['icon-shown']),
+
+      // the checked and disabled thumb takes the background color
+      css(
+        '&:checked:disabled + .naki-switch__icons .naki-switch__icon',
+      ).styles(raw: Css.nakiSwitchStyle['icon-disabled']),
     ]),
+
+    css(
+      '.naki-switch__control',
+    ).styles(raw: Css.nakiSwitchStyle['control']),
+
+    // larger track and thumb when the switch has icons
+    css(
+      '.naki-switch[data-icons]',
+    ).styles(raw: Css.nakiSwitchStyle['icon-track']),
+
+    css('.naki-switch__icons').styles(
+      raw: {
+        ...?Css.nakiSwitchStyle['icons'],
+        ...?Css.nakiSwitchStyle['icon-track'],
+      },
+    ),
+
+    // the fixed 24px thumb column when an icon switch is checked
+    css('.naki-switch[data-icons]:checked', [
+      css('&').styles(raw: Css.nakiSwitchStyle['icon-track-checked']),
+      css(
+        '& + .naki-switch__icons',
+      ).styles(raw: Css.nakiSwitchStyle['icon-track-checked']),
+    ]),
+
+    css(
+      '.naki-switch__icon-slot',
+    ).styles(raw: Css.nakiSwitchStyle['icon-slot']),
+
+    css('.naki-switch__icon').styles(raw: Css.nakiSwitchStyle['icon']),
   ]);
 
   /// Slider rules

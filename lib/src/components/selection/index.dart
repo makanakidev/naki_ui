@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:jaspr/dom.dart' hide Position;
 import 'package:jaspr/jaspr.dart';
+import 'package:jaspr_icons_pack/jaspr_icons_pack.dart' show IconData;
 import 'package:universal_web/web.dart';
 
 import '../../framework/framework/index.dart';
@@ -15,6 +16,7 @@ import '../../utilities/enums/index.dart';
 import '../../utilities/extensions/index.dart';
 import '../../utilities/helpers/index.dart';
 
+import '../basics/index.dart' show Icon;
 import '../inputs/index.dart';
 import '../layout/index.dart' show NakiWrapElement;
 import '../style_scope.dart';

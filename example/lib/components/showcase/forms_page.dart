@@ -262,6 +262,18 @@ class _FormsPageState extends State<FormsPage> {
               ),
             ),
             Demo(
+              name: 'Switch — thumb icons',
+              child: Switch(
+                id: 'showcase-theme-toggle',
+                label: 'Dark theme',
+                isActive: context.brightness == Brightness.dark,
+                activeIcon: MaterialSymbols.icon_dark_mode,
+                inactiveIcon: MaterialSymbols.icon_light_mode,
+                onChange: (dark) =>
+                    context.setTheme(dark ? ThemeMode.dark : ThemeMode.light),
+              ),
+            ),
+            Demo(
               name: 'Slider',
               child: Slider(
                 id: 'showcase-volume',

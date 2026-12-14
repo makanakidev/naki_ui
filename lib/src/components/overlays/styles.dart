@@ -26,7 +26,7 @@ abstract final class OverlaysStyles {
   static List<StyleRule> get drawer => Rules.nakiDrawerRules;
 
   /// Runtime rules for mounted snackbar components.
-  static List<StyleRule> get snackbar => [Rules.nakiSnackbarRules];
+  static List<StyleRule> get snackbar => Rules.nakiSnackbarRules;
 
   /// Runtime rules for mounted sidebar components.
   static List<StyleRule> get sidebar => Rules.nakiSidebarRules;

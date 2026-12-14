@@ -2012,76 +2012,88 @@ class Rules {
   ]);
 
   /// Snackbar rules
-  static final nakiSnackbarRules = css('.naki-snackbar', [
-    // wrapper
-    css('&').styles(raw: Css.nakiSnackbarStyle),
+  static final nakiSnackbarRules = [
+    css.keyframes('nakiSnackbarFadeIn', {
+      'from': const Styles(raw: {'opacity': '0'}),
+      'to': const Styles(raw: {'opacity': '1'}),
+    }),
 
-    // exit
-    css(
-      '&[data-exiting=true]',
-    ).styles(
-      raw: {
-        'animation':
-            'nakiDialogFadeOut 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards',
-      },
-    ),
+    css.keyframes('nakiSnackbarFadeOut', {
+      'from': const Styles(raw: {'opacity': '1'}),
+      'to': const Styles(raw: {'opacity': '0'}),
+    }),
 
-    // top position
-    css('&.sb-top').styles(
-      raw: {
-        'top':
-            'max(${_var(Tokens.current.snackbarOffset)}, calc(10px + ${Css.safeAreaTop}))',
-        'left': '50%',
-        'transform': 'translateX(-50%)',
-      },
-    ),
+    css('.naki-snackbar', [
+      // wrapper
+      css('&').styles(raw: Css.nakiSnackbarStyle),
 
-    // bottom position
-    css('&.sb-bottom').styles(
-      raw: {
-        'bottom':
-            'max(${_var(Tokens.current.snackbarOffset)}, calc(10px + ${Css.safeAreaBottom}))',
-        'left': '50%',
-        'transform': 'translateX(-50%)',
-      },
-    ),
+      // exit
+      css(
+        '&[data-exiting=true]',
+      ).styles(
+        raw: {
+          'animation':
+              'nakiSnackbarFadeOut 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards',
+        },
+      ),
 
-    // top-left position
-    css('&.sb-top-left').styles(
-      raw: {
-        'top':
-            'max(${_var(Tokens.current.snackbarOffset)}, calc(10px + ${Css.safeAreaTop}))',
-        'left': 'calc(20px + ${Css.safeAreaLeft})',
-      },
-    ),
+      // top position
+      css('&.sb-top').styles(
+        raw: {
+          'top':
+              'max(${_var(Tokens.current.snackbarOffset)}, calc(10px + ${Css.safeAreaTop}))',
+          'left': '50%',
+          'transform': 'translateX(-50%)',
+        },
+      ),
 
-    // top-right position
-    css('&.sb-top-right').styles(
-      raw: {
-        'top':
-            'max(${_var(Tokens.current.snackbarOffset)}, calc(10px + ${Css.safeAreaTop}))',
-        'right': 'calc(20px + ${Css.safeAreaRight})',
-      },
-    ),
+      // bottom position
+      css('&.sb-bottom').styles(
+        raw: {
+          'bottom':
+              'max(${_var(Tokens.current.snackbarOffset)}, calc(10px + ${Css.safeAreaBottom}))',
+          'left': '50%',
+          'transform': 'translateX(-50%)',
+        },
+      ),
 
-    // bottom-left position
-    css('&.sb-bottom-left').styles(
-      raw: {
-        'bottom':
-            'max(${_var(Tokens.current.snackbarOffset)}, calc(10px + ${Css.safeAreaBottom}))',
-        'left': 'calc(20px + ${Css.safeAreaLeft})',
-      },
-    ),
+      // top-left position
+      css('&.sb-top-left').styles(
+        raw: {
+          'top':
+              'max(${_var(Tokens.current.snackbarOffset)}, calc(10px + ${Css.safeAreaTop}))',
+          'left': 'calc(20px + ${Css.safeAreaLeft})',
+        },
+      ),
 
-    // bottom-right position
-    css('&.sb-bottom-right').styles(
-      raw: {
-        'bottom':
-            'max(${_var(Tokens.current.snackbarOffset)}, calc(10px + ${Css.safeAreaBottom}))',
-        'right': 'calc(20px + ${Css.safeAreaRight})',
-      },
-    ),
-  ]);
+      // top-right position
+      css('&.sb-top-right').styles(
+        raw: {
+          'top':
+              'max(${_var(Tokens.current.snackbarOffset)}, calc(10px + ${Css.safeAreaTop}))',
+          'right': 'calc(20px + ${Css.safeAreaRight})',
+        },
+      ),
+
+      // bottom-left position
+      css('&.sb-bottom-left').styles(
+        raw: {
+          'bottom':
+              'max(${_var(Tokens.current.snackbarOffset)}, calc(10px + ${Css.safeAreaBottom}))',
+          'left': 'calc(20px + ${Css.safeAreaLeft})',
+        },
+      ),
+
+      // bottom-right position
+      css('&.sb-bottom-right').styles(
+        raw: {
+          'bottom':
+              'max(${_var(Tokens.current.snackbarOffset)}, calc(10px + ${Css.safeAreaBottom}))',
+          'right': 'calc(20px + ${Css.safeAreaRight})',
+        },
+      ),
+    ]),
+  ];
 
   /// Image rules: with `Image.darkSrc`, both sources render and these rules
   /// hide the one that does not match the active theme, before hydration

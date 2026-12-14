@@ -25,6 +25,9 @@ class Label extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     Component child = .text(text);
+    final tag = fieldId.isNotNullAndEmpty && tooltip.isNullOrEmpty
+        ? 'label'
+        : 'span';
 
     if (tooltip.isNotNullAndEmpty) {
       child = Row(
@@ -34,8 +37,8 @@ class Label extends StatelessComponent {
           child,
           Tooltip(
             child: Icon(
-              MaterialIcons.outline_info,
-              size: 15,
+              MaterialIcons.icon_info,
+              size: 20,
               color: context.subtitleColor,
             ),
             position: TooltipPosition.bottom,
@@ -50,7 +53,7 @@ class Label extends StatelessComponent {
       rules: InputsStyles.label,
       child: .element(
         key: key,
-        tag: fieldId.isNotNullAndEmpty ? 'label' : 'span',
+        tag: tag,
         classes: 'naki-label',
         styles: Styles(raw: style?.props),
         attributes: {'for': ?fieldId},

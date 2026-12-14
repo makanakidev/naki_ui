@@ -51,17 +51,28 @@ Future<void> _show() async {
   await _settle();
 }
 
-/// Sends a touch pointer event of [type] to the target button.
-void _touch(String type) {
-  web.document
-      .querySelector('.naki-tooltip-target button')!
-      .dispatchEvent(
-        web.PointerEvent(
-          type,
-          web.PointerEventInit(bubbles: true, pointerType: 'touch'),
-        ),
-      );
+/// Dispatches a one-finger touch [type] on the tooltip's button at [x], [y].
+void _touch(String type, {double x = 0, double y = 0}) {
+  final target = web.document.querySelector('.naki-tooltip-target button')!;
+  final touch = web.Touch(
+    web.TouchInit(identifier: 1, target: target, clientX: x, clientY: y),
+  );
+  final ended = type == 'touchend' || type == 'touchcancel';
+
+  target.dispatchEvent(
+    web.TouchEvent(
+      type,
+      web.TouchEventInit(
+        bubbles: true,
+        cancelable: true,
+        touches: (ended ? <web.Touch>[] : [touch]).toJS,
+        changedTouches: [touch].toJS,
+      ),
+    ),
+  );
 }
+
+Future<void> _wait(int ms) => Future<void>.delayed(Duration(milliseconds: ms));
 
 bool get _shown => web.window.getComputedStyle(_tip).display != 'none';
 
@@ -180,30 +191,86 @@ void main() {
     expect(_fadingIn(_tip), isTrue);
   });
 
-  testClient('shows on a touch long press and hides after release', (
-    tester,
-  ) async {
+  testClient('a tap shows it until the time runs out', (tester) async {
     tester.pumpComponent(
       _pinned(offset: const {'top': '200px', 'left': '200px'}),
     );
     await _settle();
 
-    // a tap doesn't show it
-    _touch('pointerdown');
-    _touch('pointerup');
-    await Future<void>.delayed(const Duration(milliseconds: 600));
+    // a touch that moves is a scroll
+    _touch('touchstart');
+    _touch('touchmove', y: 40);
+    _touch('touchend');
+    await _settle();
     expect(_shown, isFalse);
 
-    _touch('pointerdown');
-    await Future<void>.delayed(const Duration(milliseconds: 600));
+    _touch('touchstart');
+    _touch('touchend');
+    await _settle();
     expect(_shown, isTrue);
 
-    _touch('pointercancel');
-    await Future<void>.delayed(const Duration(milliseconds: 1000));
+    await _wait(2500);
     expect(_shown, isTrue);
 
-    // hidden 1.5s after release, once its 150ms fade-out ends
-    await Future<void>.delayed(const Duration(milliseconds: 800));
+    // hidden after 3s, once its 150ms fade-out ends
+    await _wait(800);
     expect(_shown, isFalse);
+  });
+
+  testClient('a tap outside hides it', (tester) async {
+    tester.pumpComponent(
+      _pinned(offset: const {'top': '200px', 'left': '200px'}),
+    );
+    await _settle();
+
+    _touch('touchstart');
+    _touch('touchend');
+    await _settle();
+    expect(_shown, isTrue);
+
+    web.document.body!.dispatchEvent(
+      web.PointerEvent(
+        'pointerup',
+        web.PointerEventInit(bubbles: true, pointerType: 'touch'),
+      ),
+    );
+    await _wait(300);
+    expect(_shown, isFalse);
+  });
+
+  testClient('a tap the browser cancels still shows it', (tester) async {
+    tester.pumpComponent(
+      _pinned(offset: const {'top': '200px', 'left': '200px'}),
+    );
+    await _settle();
+
+    // the browser takes a still touch over for its own gestures
+    _touch('touchstart');
+    _touch('touchcancel');
+    await _settle();
+    expect(_shown, isTrue);
+  });
+
+  testClient('stays open through a rebuild', (tester) async {
+    late void Function() rebuild;
+    tester.pumpComponent(
+      StatefulBuilder(
+        builder: (context, setState) {
+          rebuild = () => setState(() {});
+          return _pinned(offset: const {'top': '200px', 'left': '200px'});
+        },
+      ),
+    );
+    await _settle();
+
+    _touch('touchstart');
+    _touch('touchend');
+    await _settle();
+    expect(_shown, isTrue);
+
+    // a phone's toolbar resizing the page rebuilds the tree
+    rebuild();
+    await _settle();
+    expect(_shown, isTrue);
   });
 }

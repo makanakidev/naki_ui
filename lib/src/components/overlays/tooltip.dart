@@ -2,7 +2,8 @@ part of 'index.dart';
 
 /// {@template Tooltip}
 /// A component that displays contextual tooltip text or content when
-/// hovering or focusing over the [child] component.
+/// hovering or focusing over the [child] component. On touch screens a tap
+/// on [child] shows it until a tap elsewhere, or for three seconds.
 ///
 /// It opens at [position] and stays anchored to [child]
 /// inside the safe areas and the Scaffold's bars: it flips to the
@@ -91,13 +92,44 @@ class Tooltip extends StatefulComponent {
 
 class _TooltipState extends State<Tooltip>
     with NakiStatefulMixin, NakiPlacementMixin {
-  /// How long a touch must be held to show the tooltip.
-  static const _touchLongPressDelay = Duration(milliseconds: 500);
+  /// How long a tooltip shown by a tap stays up,
+  /// unless a tap outside hides it first.
+  static const _touchShowDuration = Duration(seconds: 3);
 
-  /// How long the tooltip stays up after a long-press finger lifts.
-  static const _touchHideDelay = Duration(milliseconds: 1500);
+  /// How far, in CSS pixels, a touch may move and still be a tap.
+  static const _touchSlop = 10.0;
 
   late final tooltipId = nakiDomId(context, 'tooltip', id: component.id);
+
+  /// Whether a tap shows the tooltip on a touch screen.
+  bool _touchOpen = false;
+
+  /// Whether Escape dismissed the tooltip.
+  bool _dismissed = false;
+
+  /// Hides a tooltip shown by a tap after [_touchShowDuration].
+  Timer? _touchHideTimer;
+
+  /// Sets the root's `touch-open` attribute at once, so the content shows
+  /// and can be measured, and keeps it in state: a rebuild, such as one
+  /// from a browser toolbar resizing the page, would otherwise remove it.
+  void _setTouchOpen(HTMLElement root, bool open) {
+    open
+        ? root.setAttribute('touch-open', '')
+        : root.removeAttribute('touch-open');
+    if (mounted && _touchOpen != open) setState(() => _touchOpen = open);
+  }
+
+  /// Sets the root's `dismissed` attribute at once and
+  /// keeps it in state, as [_setTouchOpen] does.
+  void _setDismissed(HTMLElement root, bool dismissed) {
+    dismissed
+        ? root.setAttribute('dismissed', '')
+        : root.removeAttribute('dismissed');
+    if (mounted && _dismissed != dismissed) {
+      setState(() => _dismissed = dismissed);
+    }
+  }
 
   /// Parses the maximum border radius from a given string.
   double _parseMaxRadius(String? radiusStr, {double fallback = 12.0}) {
@@ -188,7 +220,7 @@ class _TooltipState extends State<Tooltip>
 
     final target =
         root?.querySelector(
-              ':is(.naki-tooltip-target, .naki-tooltip-target *)'
+              '.naki-tooltip-target *'
               ':is(a[href], button, input, select, textarea, [tabindex])',
             )
             as HTMLElement?;
@@ -201,26 +233,23 @@ class _TooltipState extends State<Tooltip>
     final contentId = '${tooltipId}_content';
     target?.setAttribute('aria-describedby', contentId);
 
-    final touch = _touchLongPress(root, pressTarget);
-
+    final touch = _touchTap(root, pressTarget);
     if (target == null) return touch;
 
-    final subscriptions = <StreamSubscription<Event>>[
+    final subscriptions = [
       EventStreamProviders.keyDownEvent.forTarget(root).listen((event) {
         if (event.key != 'Escape') return;
-
         event.preventDefault();
-        root.setAttribute('dismissed', '');
-
+        _setDismissed(root, true);
         (document.activeElement as HTMLElement?)?.blur();
       }),
 
       EventStreamProviders.mouseLeaveEvent.forTarget(root).listen((_) {
-        root.removeAttribute('dismissed');
+        _setDismissed(root, false);
       }),
 
       EventStreamProviders.focusEvent.forTarget(target).listen((_) {
-        root.removeAttribute('dismissed');
+        _setDismissed(root, false);
       }),
     ];
 
@@ -237,60 +266,65 @@ class _TooltipState extends State<Tooltip>
     };
   }
 
-  /// Shows the tooltip on a touch long press of [pressTarget], as touch
-  /// screens can't hover, and hides it [_touchHideDelay] after the finger
-  /// lifts. Returns a callback that cancels the listeners and timers.
-  VoidCallback _touchLongPress(HTMLElement root, HTMLElement pressTarget) {
-    Timer? pressTimer;
-    Timer? hideTimer;
+  /// Shows the tooltip from a tap and hides it after [_touchShowDuration].
+  ///
+  /// A tap again while it shows restarts the time.
+  void _showTouch(HTMLElement root) {
+    _setDismissed(root, false);
+    _setTouchOpen(root, true);
+    place();
 
-    void hide() {
-      root.removeAttribute('touch-open');
-      stopPlacing();
+    _touchHideTimer?.cancel();
+    _touchHideTimer = Timer(_touchShowDuration, () => _hideTouch(root));
+  }
+
+  /// Hides a tooltip shown by a tap.
+  void _hideTouch(HTMLElement root) {
+    _touchHideTimer?.cancel();
+    _setTouchOpen(root, false);
+    stopPlacing();
+  }
+
+  @override
+  void onTapOutside(Event event) {
+    final root = document.getElementById(tooltipId) as HTMLElement?;
+    if (root != null && _touchOpen) _hideTouch(root);
+  }
+
+  /// Shows the tooltip when [pressTarget] is tapped, as touch screens can't
+  /// hover. Returns a callback that cancels the listeners and the timer.
+  VoidCallback _touchTap(HTMLElement root, HTMLElement pressTarget) {
+    (double, double)? start;
+
+    void onStart(TouchEvent event) {
+      start = null;
+
+      // a second finger is a pinch, not a tap
+      if (event.touches.length != 1) return;
+
+      final touch = event.touches.item(0)!;
+      start = (touch.clientX, touch.clientY);
     }
 
-    void onPress(PointerEvent event) {
-      if (event.pointerType != 'touch') return;
-
-      pressTimer?.cancel();
-      hideTimer?.cancel();
-
-      pressTimer = Timer(_touchLongPressDelay, () {
-        root
-          ..removeAttribute('dismissed')
-          ..setAttribute('touch-open', '');
-        place();
-      });
-    }
-
-    void onRelease(PointerEvent event) {
-      if (event.pointerType != 'touch') return;
-
-      pressTimer?.cancel();
-
-      if (root.hasAttribute('touch-open')) {
-        hideTimer?.cancel();
-        hideTimer = Timer(_touchHideDelay, hide);
-      }
+    void onEnd(TouchEvent event) {
+      final tapped = start != null;
+      start = null;
+      if (tapped) _showTouch(root);
     }
 
     final subscriptions = [
-      const EventStreamProvider<PointerEvent>(
-        'pointerdown',
-      ).forTarget(pressTarget).listen(onPress),
+      const EventStreamProvider<TouchEvent>(
+        'touchstart',
+      ).forTarget(pressTarget).listen(onStart),
 
-      // a long press often ends in pointercancel, as the browser takes the
-      // touch over for its own long-press gestures
-      for (final type in ['pointerup', 'pointercancel'])
-        EventStreamProvider<PointerEvent>(
+      for (final type in ['touchend', 'touchcancel'])
+        EventStreamProvider<TouchEvent>(
           type,
-        ).forTarget(pressTarget).listen(onRelease),
+        ).forTarget(pressTarget).listen(onEnd),
     ];
 
     return () {
-      pressTimer?.cancel();
-      hideTimer?.cancel();
-
+      _touchHideTimer?.cancel();
       for (final subscription in subscriptions) {
         subscription.cancel();
       }
@@ -322,6 +356,10 @@ class _TooltipState extends State<Tooltip>
         id: tooltipId,
         key: component.key,
         classes: 'naki-tooltip',
+        attributes: {
+          if (_touchOpen) 'touch-open': '',
+          if (_dismissed) 'dismissed': '',
+        },
         styles: Styles(raw: effectiveStyles),
         children: [
           // Target

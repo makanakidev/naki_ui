@@ -131,8 +131,6 @@ class Image extends StatelessComponent with NakiStatelessMixin {
     final shouldWrap =
         backgroundColor != null || gradient != null || padding != null;
 
-    const baseClass = 'naki-image';
-
     Component image(String source, {String? shadeClass, Key? imageKey}) {
       final cachedSource = NakiStorage.get<String>(
         nakiStableKey('image', source),
@@ -142,7 +140,7 @@ class Image extends StatelessComponent with NakiStatelessMixin {
         key: imageKey,
         src: cachedSource ?? source,
         alt: alt,
-        classes: joinClasses([?classes, baseClass, ?shadeClass]),
+        classes: joinClasses([?classes, 'naki-image', ?shadeClass]),
         loading: lazyLoad || shadeClass != null
             ? MediaLoading.lazy
             : MediaLoading.eager,

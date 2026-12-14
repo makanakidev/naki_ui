@@ -2752,9 +2752,9 @@ class Rules {
     ),
   ];
 
-  /// A modal scrim fades its own color and blur, as Material 3's scrim is a
-  /// layer of its own. Fading the barrier's opacity would also fade the
-  /// dialog, sheet or drawer inside it.
+  /// A modal scrim fades its own color and blur. Fading the
+  /// barrier's opacity would also fade the dialog, sheet
+  /// or drawer inside it.
   static final _scrimKeyframes = [
     css.keyframes('nakiScrimIn', {
       'from': const Styles(

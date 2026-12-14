@@ -37,8 +37,9 @@ Map<String, String> _colors(web.HTMLElement block) {
       '[role=tab][aria-selected=true] .naki-text',
       'color',
     ),
+    // The sliding indicator draws the selected tab's background.
     'selected background': read(
-      '[role=tab][aria-selected=true]',
+      '.naki-codeblock__indicator',
       'background-color',
     ),
     'header': read('.naki-codeblock__tab-group', 'background-color'),
@@ -66,9 +67,8 @@ CodeBlock _themedBlock() => CodeBlock(
 Future<void> _waitForPalettes() async {
   for (var attempt = 0; attempt < 60; attempt++) {
     final light =
-        web.document.getElementById('cdblk-light') as web.HTMLLinkElement?;
-    final dark =
-        web.document.getElementById('cdblk-dark') as web.HTMLLinkElement?;
+        web.document.getElementById('cb-light') as web.HTMLLinkElement?;
+    final dark = web.document.getElementById('cb-dark') as web.HTMLLinkElement?;
 
     final lightRules = light?.sheet?.cssRules.length ?? 0;
     final darkRules = dark?.sheet?.cssRules.length ?? 0;
@@ -229,11 +229,11 @@ void main() {
       await _waitForPalettes();
 
       expect(
-        web.document.querySelectorAll('#cdblk-light').length,
+        web.document.querySelectorAll('#cb-light').length,
         1,
       );
       expect(
-        web.document.querySelectorAll('#cdblk-dark').length,
+        web.document.querySelectorAll('#cb-dark').length,
         1,
       );
       expect(web.document.querySelectorAll('code[data-highlighted]').length, 2);
@@ -321,10 +321,10 @@ void main() {
     );
 
     expect(
-      web.document.querySelectorAll('#cdblk-light').length,
+      web.document.querySelectorAll('#cb-light').length,
       1,
     );
-    expect(web.document.querySelectorAll('#cdblk-dark').length, 1);
+    expect(web.document.querySelectorAll('#cb-dark').length, 1);
 
     vars.remove();
   });
@@ -395,10 +395,10 @@ void main() {
       'rgb(201, 209, 217)',
     );
     expect(
-      web.document.querySelectorAll('#cdblk-light').length,
+      web.document.querySelectorAll('#cb-light').length,
       1,
     );
-    expect(web.document.querySelectorAll('#cdblk-dark').length, 1);
+    expect(web.document.querySelectorAll('#cb-dark').length, 1);
   });
 
   testClient('long source scrolls within a narrow block', (tester) async {
@@ -427,6 +427,72 @@ void main() {
     );
 
     expect(line.getBoundingClientRect().top, code.getBoundingClientRect().top);
+  });
+
+  testClient('the selected tab background slides to the chosen tab', (
+    tester,
+  ) async {
+    tester.pumpComponent(
+      CodeBlock(
+        tabs: const [
+          CodeTab(content: 'a', label: 'main.dart'),
+          CodeTab(content: 'b', label: 'a_longer_name.json'),
+        ],
+      ),
+    );
+    await settle();
+
+    final tabs = element('.naki-codeblock__tabs');
+    final indicator = element('.naki-codeblock__indicator');
+
+    // Placed under the first tab without sliding in from the edge.
+    expect(tabs.hasAttribute('data-indicator'), isTrue);
+    expect(tabs.hasAttribute('data-slides'), isFalse);
+    expect(indicator.offsetWidth, element('[role=tab]').offsetWidth);
+
+    final second =
+        web.document.querySelectorAll('[role=tab]').item(1)! as web.HTMLElement;
+    second.click();
+    await settle();
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+
+    expect(tabs.hasAttribute('data-slides'), isTrue);
+    expect(
+      web.window.getComputedStyle(indicator).transitionProperty,
+      contains('transform'),
+    );
+    expect(
+      indicator.getBoundingClientRect().left,
+      closeTo(second.getBoundingClientRect().left, 0.5),
+    );
+    expect(indicator.offsetWidth, second.offsetWidth);
+    expect(
+      web.window.getComputedStyle(second).backgroundColor,
+      'rgba(0, 0, 0, 0)',
+    );
+  });
+
+  testClient('code and gutter share one font at a fixed size', (
+    tester,
+  ) async {
+    tester.pumpComponent(
+      CodeBlock.single(content: 'final a = 1;', showLineNumbers: true),
+    );
+    await settle();
+
+    final scroll = web.window.getComputedStyle(
+      element('.naki-codeblock__scroll'),
+    );
+    final code = web.window.getComputedStyle(element('code'));
+    final gutter = web.window.getComputedStyle(
+      element('.naki-codeblock__line-num'),
+    );
+
+    expect(gutter.fontFamily, code.fontFamily);
+    expect(gutter.fontSize, code.fontSize);
+
+    // Stops iOS Safari from enlarging the wide code column on its own.
+    expect(scroll.getPropertyValue('-webkit-text-size-adjust'), '100%');
   });
 
   testClient(

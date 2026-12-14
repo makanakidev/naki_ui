@@ -3036,6 +3036,29 @@ class Rules {
       ).styles(raw: Css.nakiCodeBlockStyle['selected-tab']),
     ]),
 
+    // sliding selected-tab background, shown once it has been measured
+    css(
+      '.naki-codeblock__indicator',
+    ).styles(raw: Css.nakiCodeBlockStyle['indicator']),
+
+    css('.naki-codeblock__tabs[data-indicator]', [
+      css('& > .naki-codeblock__indicator').styles(raw: {'opacity': '1'}),
+
+      css('& > .naki-codeblock__tab').styles(raw: {'position': 'relative'}),
+
+      css(
+        '& > .naki-codeblock__tab[data-selected]',
+      ).styles(raw: {'background-color': 'transparent'}),
+    ]),
+
+    css(
+      '.naki-codeblock__tabs[data-slides] > .naki-codeblock__indicator',
+    ).styles(raw: Css.nakiCodeBlockStyle['indicator-slide']),
+
+    css.media(const MediaQuery.raw('(prefers-reduced-motion: reduce)'), [
+      css('.naki-codeblock__indicator').styles(raw: {'transition': 'none'}),
+    ]),
+
     // scroll wrapper
     css(
       '.naki-codeblock__scroll',

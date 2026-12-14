@@ -599,10 +599,13 @@ class _NakiAppState extends State<NakiApp> {
               .element(tag: 'base', attributes: {'href': normalisedBasePath}),
 
               // default theme tokens
-              StyleRules(ThemeConfig.defaultStyles, id: 'tokens'),
+              StyleRules(ThemeConfig.defaultStyles, id: 'naki-tokens'),
 
-              // theme script
-              script(content: themeScript, id: 'nts'),
+              // theme caching script
+              script(content: themeScript),
+
+              // highlights server-rendered code blocks
+              const script(src: _cbScript, defer: true),
 
               // icon
               if (favicon case (final href, final type))

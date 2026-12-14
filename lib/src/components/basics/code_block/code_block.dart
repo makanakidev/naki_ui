@@ -94,11 +94,22 @@ class CodeBlockState extends State<CodeBlock>
   // Invalidates pending highlighting and clipboard work when tabs change.
   int _revision = 0;
 
+  // The selected tab's box inside the tab list, measured after each render.
+  // Null until measured, so server-rendered and first frames keep the tab's
+  // own background.
+  ({double left, double width})? _indicator;
+
+  // Off for the first placement and turned on by a tab switch, so the
+  // indicator only slides between tabs and never in from the edge.
+  bool _indicatorSlides = false;
+
   CodeTab get _activeTab => component.tabs[_selectedIndex];
 
   @override
   Future<VoidCallback?> afterRender(BuildContext context) async {
     if (component.tabs.isEmpty) return null;
+
+    _measureIndicator();
 
     final revision = _revision;
 
@@ -126,10 +137,45 @@ class CodeBlockState extends State<CodeBlock>
     }
   }
 
+  @override
+  void initState() {
+    super.initState();
+
+    // Tab widths change once the web font replaces the fallback.
+    if (kIsWeb) {
+      document.fonts.ready.toDart.then((_) {
+        if (mounted) _measureIndicator();
+      });
+    }
+  }
+
+  /// Moves the indicator under the selected tab.
+  ///
+  /// Measured from the DOM because tab widths follow their labels. Only
+  /// rebuilds when the box changed, so the rebuild doesn't measure again.
+  void _measureIndicator() {
+    if (component.tabs.length < 2) return;
+
+    final tab =
+        document.getElementById('$_codeElementId-tab-$_selectedIndex')
+            as HTMLElement?;
+    if (tab == null) return;
+
+    final box = (
+      left: tab.offsetLeft.toDouble(),
+      width: tab.offsetWidth.toDouble(),
+    );
+
+    if (box == _indicator) return;
+
+    setState(() => _indicator = box);
+  }
+
   void _selectTab(int index, {bool focus = false}) {
     if (_selectedIndex != index) {
       setState(() {
         _selectedIndex = index;
+        _indicatorSlides = true;
         closeSnackbar();
         _revision++;
       });
@@ -200,6 +246,7 @@ class CodeBlockState extends State<CodeBlock>
     final active = _activeTab;
     final highlighted = active.parsedHighlightLines;
     final multiple = component.tabs.length > 1;
+    final brightness = context.brightness;
 
     return StyleScope(
       id: 'naki.codeBlock',
@@ -207,18 +254,14 @@ class CodeBlockState extends State<CodeBlock>
       child: NakiFragment([
         const Document.head(
           children: [
-            link(id: 'cdblk-light', href: _lightThemePath, rel: 'stylesheet'),
-            link(id: 'cdblk-dark', href: _darkThemePath, rel: 'stylesheet'),
+            link(id: 'cb-light', href: _lightThemePath, rel: 'stylesheet'),
+            link(id: 'cb-dark', href: _darkThemePath, rel: 'stylesheet'),
           ],
         ),
 
         .element(
           tag: 'naki-codeblock',
-          attributes: {
-            'data-code-theme': context.brightness == Brightness.dark
-                ? 'dark'
-                : 'light',
-          },
+          attributes: {if (kIsWeb) 'data-code-theme': ?brightness?.name},
           children: [
             _buildHeader(active, multiple),
             _buildPanel(active, highlighted, multiple),
@@ -236,11 +279,14 @@ class CodeBlockState extends State<CodeBlock>
         if (multiple)
           div(
             classes: 'naki-codeblock__tabs',
-            attributes: const {
+            attributes: {
               'role': 'tablist',
               'aria-label': 'Code tabs',
+              if (_indicator != null) 'data-indicator': '',
+              if (_indicatorSlides) 'data-slides': '',
             },
             [
+              _buildIndicator(),
               for (var i = 0; i < component.tabs.length; i++) _buildTab(i),
             ],
           )
@@ -272,7 +318,14 @@ class CodeBlockState extends State<CodeBlock>
     return div(
       id: panelId,
       classes: 'naki-codeblock__scroll',
-      styles: Styles(raw: {'max-height': ?component.maxHeight?.cssText}),
+      styles: Styles(
+        raw: {
+          'max-height': ?component.maxHeight?.cssText,
+          Tokens.current.fontFamily.name:
+              'ui-monospace, SFMono-Regular, Menlo, Consolas, '
+              '"Liberation Mono", monospace',
+        },
+      ),
       attributes: {
         'tabindex': '0',
         'role': multiple ? 'tabpanel' : 'region',
@@ -328,6 +381,23 @@ class CodeBlockState extends State<CodeBlock>
     );
   }
 
+  /// Builds the selected-tab background that slides between tabs.
+  Component _buildIndicator() {
+    final box = _indicator;
+
+    return span(
+      classes: 'naki-codeblock__indicator',
+      attributes: const {'aria-hidden': 'true'},
+      styles: Styles(
+        raw: {
+          if (box != null) 'width': '${box.width}px',
+          if (box != null) 'transform': 'translateX(${box.left}px)',
+        },
+      ),
+      const [],
+    );
+  }
+
   /// Builds a native tab button with roving keyboard focus.
   Component _buildTab(int index) {
     final selected = _selectedIndex == index;
@@ -366,9 +436,14 @@ Future<bool> _loadCodeHighlighter(String url) {
   if (_codeHighlighter != null) return Future.value(true);
 
   return _codeHighlighterLoads.putIfAbsent(url, () async {
-    final script = HTMLScriptElement()
-      ..src = url
-      ..async = true;
+    final existing =
+        document.querySelector('script[src="$url"]') as HTMLScriptElement?;
+
+    final script =
+        existing ??
+        (HTMLScriptElement()
+          ..src = url
+          ..async = true);
 
     final ready = Completer<bool>();
 
@@ -386,10 +461,12 @@ Future<bool> _loadCodeHighlighter(String url) {
       if (!ready.isCompleted) ready.complete(false);
     });
 
-    try {
-      document.head?.appendChild(script);
-    } catch (_) {
-      if (!ready.isCompleted) ready.complete(false);
+    if (existing == null) {
+      try {
+        document.head?.appendChild(script);
+      } catch (_) {
+        if (!ready.isCompleted) ready.complete(false);
+      }
     }
 
     final success = await ready.future;

@@ -1965,10 +1965,10 @@ class Css {
       'min-width': '0',
       'max-width': '100%',
       'box-sizing': 'border-box',
-      'overflow': 'auto',
     },
 
     'tabs': {
+      'position': 'relative',
       'display': 'flex',
       'gap': '4px',
       'overflow-x': 'auto',
@@ -1980,6 +1980,7 @@ class Css {
       'overflow': 'hidden',
       'text-overflow': 'ellipsis',
       'white-space': 'nowrap',
+      'padding': '6px 12px',
     },
 
     'tab-group': {
@@ -2001,7 +2002,7 @@ class Css {
       'color': 'inherit',
       'flex-shrink': '0',
       'padding': '6px 12px',
-      'border-radius': '6px',
+      'border-radius': '6px 6px 0 0',
       'background-color': 'transparent',
       'cursor': 'pointer',
       '-webkit-user-select': 'none',
@@ -2017,10 +2018,32 @@ class Css {
       'font-weight': '600',
     },
 
+    'indicator': {
+      'position': 'absolute',
+      'top': '0',
+      'bottom': '0',
+      'left': '0',
+      'width': '0',
+      'border-radius': '6px 6px 0 0',
+      'background-color': _var(
+        Tokens.current.codeBlockSelectedTabBackgroundColor,
+      ),
+      'opacity': '0',
+      'pointer-events': 'none',
+    },
+
+    'indicator-slide': {
+      'transition':
+          'transform 250ms cubic-bezier(0.2, 0, 0, 1), '
+          'width 250ms cubic-bezier(0.2, 0, 0, 1)',
+    },
+
     'scroll-wrapper': {
       'overflow': 'auto',
       'font-size': '14px',
       'line-height': '1.5',
+      '-webkit-text-size-adjust': '100%',
+      'text-size-adjust': '100%',
     },
 
     'content-wrapper': {

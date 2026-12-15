@@ -233,41 +233,4 @@ class _DarkModeTokens extends Tokens {
   @override
   /// Spinner glass rim strength (dark: `40%`).
   String get spinnerGlassRimValue => '40%';
-
-  // Overlay Component Overrides
-
-  @override
-  /// Popover box shadow
-  /// (dark: `0 10px 15px -3px rgba(0, 0, 0, 0.4),
-  /// 0 4px 6px -4px rgba(0, 0, 0, 0.4)`).
-  String get popoverShadowValue =>
-      '0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.4)';
-
-  // BottomSheet Component Overrides
-
-  @override
-  /// BottomSheet drag handle color (dark: `rgba(148, 163, 184, 0.4)`).
-  String get bottomSheetHandleColorValue => 'rgba(148, 163, 184, 0.4)';
-
-  // CodeBlock Component Overrides
-
-  @override
-  /// CodeBlock background color (dark `#282c34`).
-  String get codeBlockBgColorValue => '#282c34';
-
-  @override
-  /// CodeBlock tab group background color (dark `#21252b`).
-  String get codeBlockTabGroupBgColorValue => '#21252b';
-
-  @override
-  /// CodeBlock selected tab background color (dark `#fafafa`).
-  String get codeBlockSelectedTabBgColorValue => '#fafafa';
-
-  @override
-  /// CodeBlock selected tab text color (dark: `#24292e`).
-  String get codeBlockSelectedTabFgColorValue => '#24292e';
-
-  @override
-  /// CodeBlock translucent highlighted line background color.
-  String get codeBlockHighlightedLineBgColorValue => 'rgba(88,166,255,0.15)';
 }

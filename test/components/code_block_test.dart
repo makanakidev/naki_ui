@@ -49,7 +49,7 @@ void main() {
     expect(theme.codeBlockTabGroupTopRadius.value, '12px');
     expect(
       DarkThemeData().codeBlockSelectedTabForegroundColor.value,
-      '#24292e',
+      startsWith('var(--naki-tide-glyph,'),
     );
   });
 

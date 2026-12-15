@@ -29,6 +29,25 @@ void main() {
     );
   });
 
+  test('separates a container name from its size query', () {
+    final rule = ContainerStyleRule(
+      name: 'naki-banner',
+      query: 'width >= 560px',
+      styles: [
+        css('.probe').styles(raw: {'opacity': '1'}),
+      ],
+    );
+
+    expect(
+      compactStyleRule(rule),
+      '@container naki-banner (width >= 560px) {.probe{opacity:1;}}',
+    );
+    expect(
+      rule.toCss(),
+      startsWith('@container naki-banner (width >= 560px) {'),
+    );
+  });
+
   test('compacts property descriptors and preserves their values', () {
     expect(
       compactStyleRule(const PropertyStyleRule(name: '--local')),

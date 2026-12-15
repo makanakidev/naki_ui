@@ -9,7 +9,8 @@ import 'showcase.dart';
 
 enum _OverlaysTab {
   overlays('Overlays'),
-  navigator('Navigator');
+  navigator('Navigator')
+  ;
 
   const _OverlaysTab(this.label);
 
@@ -62,7 +63,6 @@ class _OverlaysPageState extends State<OverlaysPage> {
           onTap: controller.close,
           backgroundColor: Colors.red,
           foregroundColor: Colors.white,
-          padding: const EdgeInsets.symmetric(horizontal: Dim.px(20)),
         ),
       ],
     );
@@ -201,21 +201,9 @@ class _OverlaysPageState extends State<OverlaysPage> {
           child: Row(
             spacing: 8,
             children: [
-              Button.text(
-                'Open',
-                onTap: _dialog.open,
-                padding: const EdgeInsets.symmetric(horizontal: Dim.px(12)),
-              ),
-              Button.text(
-                'Open glass',
-                onTap: _glassDialog.open,
-                padding: const EdgeInsets.symmetric(horizontal: Dim.px(20)),
-              ),
-              Button.text(
-                'showDialog',
-                onTap: _askToDelete,
-                padding: const EdgeInsets.symmetric(horizontal: Dim.px(12)),
-              ),
+              Button.text('Open', onTap: _dialog.open),
+              Button.text('Open glass', onTap: _glassDialog.open),
+              Button.text('showDialog', onTap: _askToDelete),
               _dialogFor(_dialog),
               _dialogFor(_glassDialog, glass: true),
             ],
@@ -226,16 +214,8 @@ class _OverlaysPageState extends State<OverlaysPage> {
           child: Row(
             spacing: 8,
             children: [
-              Button.text(
-                'Open',
-                onTap: _sheet.open,
-                padding: const EdgeInsets.symmetric(horizontal: Dim.px(20)),
-              ),
-              Button.text(
-                'showModalBottomSheet',
-                onTap: _pickShareTarget,
-                padding: const EdgeInsets.symmetric(horizontal: Dim.px(12)),
-              ),
+              Button.text('Open', onTap: _sheet.open),
+              Button.text('showModalBottomSheet', onTap: _pickShareTarget),
               BottomSheet(
                 controller: _sheet,
                 child: Padding(
@@ -250,14 +230,12 @@ class _OverlaysPageState extends State<OverlaysPage> {
                         onTap: _sheet.close,
                         width: const Dim.px(200),
                         height: const Dim.px(40),
-                        padding: EdgeInsets.zero,
                       ),
                       Button.text(
                         'Send by email',
                         onTap: _sheet.close,
                         width: const Dim.px(200),
                         height: const Dim.px(40),
-                        padding: EdgeInsets.zero,
                       ),
                     ],
                   ),
@@ -272,11 +250,7 @@ class _OverlaysPageState extends State<OverlaysPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Button.text(
-                'Open',
-                onTap: _drawer.open,
-                padding: const EdgeInsets.symmetric(horizontal: Dim.px(20)),
-              ),
+              Button.text('Open', onTap: _drawer.open),
               Drawer(
                 controller: _drawer,
                 position: DrawerPosition.left,
@@ -295,7 +269,6 @@ class _OverlaysPageState extends State<OverlaysPage> {
                         backgroundColor: Colors.red,
                         foregroundColor: Colors.white,
                         width: const Dim.percent(100),
-                        padding: EdgeInsets.zero,
                       ),
                     ],
                   ),
@@ -310,11 +283,7 @@ class _OverlaysPageState extends State<OverlaysPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Button.text(
-                'Show',
-                onTap: _snackbar.open,
-                padding: const EdgeInsets.symmetric(horizontal: Dim.px(20)),
-              ),
+              Button.text('Show', onTap: _snackbar.open),
               Snackbar(
                 controller: _snackbar,
                 position: SnackbarPosition.top,
@@ -343,16 +312,12 @@ class _OverlaysPageState extends State<OverlaysPage> {
                 child: Button.text(
                   'Left',
                   onTap: () => setState(() => _popoverVisible = 'left'),
-                  padding: const EdgeInsets.symmetric(horizontal: Dim.px(20)),
                 ),
               ),
               Popover(
                 position: PopoverPosition.top,
                 content: const NakiText('Shown on hover or focus'),
-                child: Button.text(
-                  'Hover',
-                  padding: const EdgeInsets.symmetric(horizontal: Dim.px(20)),
-                ),
+                child: Button.text('Hover'),
               ),
               Popover(
                 position: PopoverPosition.bottom,
@@ -364,7 +329,6 @@ class _OverlaysPageState extends State<OverlaysPage> {
                 child: Button.text(
                   'Right',
                   onTap: () => setState(() => _popoverVisible = 'bottom'),
-                  padding: const EdgeInsets.symmetric(horizontal: Dim.px(20)),
                 ),
               ),
             ],
@@ -378,26 +342,17 @@ class _OverlaysPageState extends State<OverlaysPage> {
               Tooltip(
                 text: 'Flips to stay on screen',
                 position: TooltipPosition.left,
-                child: Button.text(
-                  'Left',
-                  padding: const EdgeInsets.symmetric(horizontal: Dim.px(20)),
-                ),
+                child: Button.text('Left'),
               ),
               Tooltip(
                 text: 'Shown on hover or focus',
                 position: TooltipPosition.top,
-                child: Button.text(
-                  'Top',
-                  padding: const EdgeInsets.symmetric(horizontal: Dim.px(20)),
-                ),
+                child: Button.text('Top'),
               ),
               Tooltip(
                 text: 'Slides to stay on screen',
                 position: TooltipPosition.right,
-                child: Button.text(
-                  'Right',
-                  padding: const EdgeInsets.symmetric(horizontal: Dim.px(20)),
-                ),
+                child: Button.text('Right'),
               ),
             ],
           ),

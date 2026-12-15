@@ -269,6 +269,7 @@ class BrowserLifecycleListeners {
             : key?.currentNode);
 
     if (target != null) {
+      _cancelSettle(_elementTag(target));
       _elementResizeCallbacks.remove(target);
       _lastElementSizes.remove(target);
       _resizeObserver?.unobserve(target);
@@ -396,6 +397,12 @@ class BrowserLifecycleListeners {
 
   // Private Fields //
 
+  /// How long resizing must pause before a resize callback runs.
+  static const _resizeSettle = Duration(milliseconds: 150);
+
+  /// Debounce tags of resize callbacks waiting to run.
+  final Set<String> _pendingTags = {};
+
   final List<void Function()> _cleanups = [];
   final List<StreamSubscription<Event>> _subscriptions = [];
 
@@ -500,6 +507,37 @@ class BrowserLifecycleListeners {
     }
   }
 
+  /// Runs [action] on the next frame, once layout has settled, unless this
+  /// listener is disposed first.
+  void _nextFrame(VoidCallback action) => onComponentRendered(() {
+    if (_isRegistered) action();
+  });
+
+  /// Runs [action] once resizing for [tag] pauses for [_resizeSettle], on the
+  /// frame after. Tags are scoped to this listener, so two listeners
+  /// observing the same element don't cancel each other.
+  void _afterSettle(String tag, VoidCallback action) {
+    final key = _settleKey(tag);
+    _pendingTags.add(key);
+
+    NakiDebounce.run(key, _resizeSettle, () {
+      _pendingTags.remove(key);
+      _nextFrame(action);
+    });
+  }
+
+  /// Cancels a pending [_afterSettle] for [tag].
+  void _cancelSettle(String tag) {
+    final key = _settleKey(tag);
+    _pendingTags.remove(key);
+    NakiDebounce.cancel(key);
+  }
+
+  String _settleKey(String tag) => 'naki_lifecycle_${hashCode}_$tag';
+
+  /// Debounce tag of an observed element's resizes.
+  String _elementTag(Element element) => 'element_${element.hashCode}';
+
   void _dispatchWindowResize() {
     final width = window.innerWidth.roundDown * 1.0;
     final height = window.innerHeight.roundDown * 1.0;
@@ -524,19 +562,11 @@ class BrowserLifecycleListeners {
     if (!_isRegistered) return;
 
     if (_whenResized != null && _resizeSub == null) {
-      _dispatchWindowResize();
+      _nextFrame(_dispatchWindowResize);
 
-      _resizeSub = EventStreamProviders.resizeEvent.forTarget(window).listen((
-        _,
-      ) {
-        NakiDebounce.run(
-          'window_resize_debounce_$hashCode',
-          const Duration(milliseconds: 250),
-          () => onComponentRendered(
-            _dispatchWindowResize,
-          ),
-        );
-      });
+      _resizeSub = EventStreamProviders.resizeEvent
+          .forTarget(window)
+          .listen((_) => _afterSettle('window', _dispatchWindowResize));
 
       _subscriptions.add(_resizeSub!);
     } else if (_whenResized == null && _resizeSub != null) {
@@ -765,18 +795,26 @@ class BrowserLifecycleListeners {
               ? Orientation.landscape
               : Orientation.portrait;
 
-          NakiDebounce.run(
-            'element_resize_${element.hashCode}',
-            const Duration(milliseconds: 150),
-            () {
-              final fn = _elementResizeCallbacks[element];
-              if (fn == null) return;
-
-              onComponentRendered(() {
-                fn(Dim.px(height), Dim.px(width), orientation);
-              });
-            },
+          void dispatch() => _elementResizeCallbacks[element]?.call(
+            Dim.px(height),
+            Dim.px(width),
+            orientation,
           );
+
+          // a first size, or one to or from nothing (the element was shown
+          // or hidden), is a one-off change rather than a resize in
+          // progress, so it skips the debounce
+          final shownOrHidden =
+              lastSize == null ||
+              (lastSize.$1 == 0 && lastSize.$2 == 0) ||
+              (width == 0 && height == 0);
+
+          if (shownOrHidden) {
+            _cancelSettle(_elementTag(element));
+            _nextFrame(dispatch);
+          } else {
+            _afterSettle(_elementTag(element), dispatch);
+          }
         }
       }).toJS,
     );
@@ -882,10 +920,8 @@ class BrowserLifecycleListeners {
 
     _isRegistered = false;
 
-    NakiDebounce.cancel('window_resize_debounce_$hashCode');
-    for (final element in _lastElementSizes.keys) {
-      NakiDebounce.cancel('element_resize_${element.hashCode}');
-    }
+    for (final key in _pendingTags) NakiDebounce.cancel(key);
+    _pendingTags.clear();
 
     for (final subscription in List.of(_subscriptions)) subscription.cancel();
     for (final cleanup in List.of(_cleanups)) cleanup();

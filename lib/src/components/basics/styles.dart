@@ -26,7 +26,10 @@ abstract final class BasicsStyles {
   static List<StyleRule> get row => [Rules.nakiRowRules];
 
   /// Runtime rules for mounted banner components.
-  static List<StyleRule> get banner => [Rules.nakiBannerRules];
+  static List<StyleRule> get banner => [
+    Rules.nakiBannerRules,
+    Rules.nakiBannerWideRule,
+  ];
 
   /// Runtime rules registered by mounted Spinner components.
   static List<StyleRule> get spinner => Rules.nakiSpinnerRules;

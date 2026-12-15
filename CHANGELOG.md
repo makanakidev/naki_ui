@@ -23,7 +23,7 @@
 - Fixed a `BottomNavigationBar` outside a `Scaffold` covering its surroundings.
 - Fixed `showTimePicker` opening behind the `Dialog` it was called from.
 - Fixed `Popover` and `Tooltip` opening away from their child inside a stretching `Column`.
-- Fixed `Tooltip` on touch screens: a tap shows it, and a tap elsewhere or three seconds hides it.
+- Fixed `Tooltip` on touch screens: a tap shows it, and a tap elsewhere or three seconds hides it; scrolling doesn't show it.
 - Fixed a `Table` losing its rounded corners inside a rounder parent.
 - Fixed nested wrappers such as `Opacity` and `Transform` dropping an outer wrapper's styles.
 - Fixed tall `Dialog` content spilling past the dialog.
@@ -43,6 +43,8 @@
 - Colour tokens now follow the colour families, so default colours change.
 - Spacing, radius and shadow tokens now follow the new scales.
 - Font tokens now follow the type scale; text uses the system font and fields use 16px text.
+- Components use the new tokens: pill buttons, softer fields, a 64px app bar, rounder dialogs, sheets and drawers, and new code block colours.
+- `Banner` actions sit at the trailing edge, beside the text when the banner is wide.
 - Disabled components use dimmed text and container colours instead of 30% opacity.
 - Component styles are now added only for the components on the page.
 - `BottomSheet` opens at no more than half the screen and expands to `maxHeight` on scroll or a handle drag.

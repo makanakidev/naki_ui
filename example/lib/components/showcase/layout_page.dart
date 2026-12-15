@@ -1,5 +1,5 @@
 import 'package:jaspr/dom.dart'
-    hide AspectRatio, Padding, Transform, Visibility;
+    hide AspectRatio, FontStyle, Padding, Transform, Visibility;
 import 'package:jaspr/jaspr.dart';
 import 'package:naki_ui/framework.dart';
 import 'package:naki_ui/naki_ui.dart';
@@ -376,7 +376,7 @@ class LayoutPage extends StatelessComponent {
                   return Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 8,
+                    spacing: 10,
                     children: [
                       const SubHeading(
                         'Tap the text below to cycle through opacity',
@@ -396,9 +396,9 @@ class LayoutPage extends StatelessComponent {
                             children: [
                               TextSpan(
                                 text: '$_opacity',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.blue,
+                                  color: context.primaryColor,
                                 ),
                               ),
                             ],
@@ -439,28 +439,18 @@ class LayoutPage extends StatelessComponent {
                     children: [
                       Button.text(
                         _visible ? 'Hide' : 'Show',
-                        height: const Dim.px(30),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: Dim.px(12),
-                        ),
                         onTap: () => rebuild(() => _visible = !_visible),
                       ),
 
                       Visibility(
                         visible: _visible,
-                        child: Container(
-                          decoration: BoxDecoration(
-                            backgroundColor: context.primaryColor,
-                            borderRadius: BorderRadiusData.all(const Dim.px(8)),
-                            padding: const EdgeInsets.all(Dim.px(10)),
-                            alignment: Alignment.center,
-                          ),
-                          child: const NakiText(
-                            'Visible!!!',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w600,
-                            ),
+                        child: NakiText(
+                          'Visible!!!',
+                          style: TextStyle(
+                            color: context.primaryColor,
+                            fontWeight: FontWeight.w600,
+                            fontStyle: FontStyle.italic,
+                            fontSize: const Dim.px(15),
                           ),
                         ),
                       ),

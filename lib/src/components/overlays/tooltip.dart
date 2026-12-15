@@ -306,6 +306,18 @@ class _TooltipState extends State<Tooltip>
       start = (touch.clientX, touch.clientY);
     }
 
+    // a touch that moves past the slop is a scroll, not a tap; touch events
+    // keep reporting moves after the browser takes the touch over
+    void onMove(TouchEvent event) {
+      final origin = start;
+      if (origin == null || event.touches.length != 1) return;
+
+      final touch = event.touches.item(0)!;
+      final dx = touch.clientX - origin.$1;
+      final dy = touch.clientY - origin.$2;
+      if (dx * dx + dy * dy > _touchSlop * _touchSlop) start = null;
+    }
+
     void onEnd(TouchEvent event) {
       final tapped = start != null;
       start = null;
@@ -316,6 +328,10 @@ class _TooltipState extends State<Tooltip>
       const EventStreamProvider<TouchEvent>(
         'touchstart',
       ).forTarget(pressTarget).listen(onStart),
+
+      const EventStreamProvider<TouchEvent>(
+        'touchmove',
+      ).forTarget(pressTarget).listen(onMove),
 
       for (final type in ['touchend', 'touchcancel'])
         EventStreamProvider<TouchEvent>(

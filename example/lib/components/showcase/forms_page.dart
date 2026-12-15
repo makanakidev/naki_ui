@@ -46,11 +46,7 @@ class _FormsPageState extends State<FormsPage> {
       child: Row(
         spacing: 12,
         children: [
-          Button.text(
-            buttonLabel,
-            onTap: onTap,
-            padding: const EdgeInsets.symmetric(horizontal: Dim.px(12)),
-          ),
+          Button.text(buttonLabel, onTap: onTap),
 
           if (selectedText != null)
             NakiText(

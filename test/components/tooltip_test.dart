@@ -212,7 +212,7 @@ void main() {
     await _wait(2500);
     expect(_shown, isTrue);
 
-    // hidden after 3s, once its 150ms fade-out ends
+    // hidden after 3s, once its 200ms fade-out ends
     await _wait(800);
     expect(_shown, isFalse);
   });

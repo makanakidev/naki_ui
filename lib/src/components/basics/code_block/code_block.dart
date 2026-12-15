@@ -171,7 +171,9 @@ class CodeBlockState extends State<CodeBlock>
     setState(() => _indicator = box);
   }
 
-  void _selectTab(int index) {
+  /// Selects the tab at [index]. With [focus], also moves keyboard focus
+  /// there, so the next arrow key counts from the newly selected tab.
+  void _selectTab(int index, {bool focus = false}) {
     if (_selectedIndex != index) {
       setState(() {
         _selectedIndex = index;
@@ -181,6 +183,11 @@ class CodeBlockState extends State<CodeBlock>
       });
 
       refreshAfterRender();
+    }
+
+    if (focus) {
+      (document.getElementById('$_codeElementId-tab-$index') as HTMLElement?)
+          ?.focus();
     }
   }
 
@@ -199,7 +206,7 @@ class CodeBlockState extends State<CodeBlock>
     if (next == null) return;
 
     event.preventDefault();
-    _selectTab(next);
+    _selectTab(next, focus: true);
   }
 
   /// Prefers the explicit language, then infers it from the filename.
@@ -295,7 +302,7 @@ class CodeBlockState extends State<CodeBlock>
             margin: const EdgeInsets.only(right: Dim.px(6)),
             child: Icon(
               MaterialIcons.icon_content_copy,
-              size: 18,
+              size: 20,
               color: context.subtitleColor,
               onTap: _copyToClipboard,
               semanticLabel: 'Copy code',

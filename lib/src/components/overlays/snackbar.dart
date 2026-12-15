@@ -210,8 +210,9 @@ class _SnackbarState extends State<Snackbar>
       String appbarHeight = Tokens.current.appbarHeight.name;
       String bottomNavbarHeight = Tokens.current.bottomNavbarHeight.name;
 
-      appbarHeight = 'var($appbarHeight, 56px)';
-      bottomNavbarHeight = 'var($bottomNavbarHeight, 64px)';
+      appbarHeight = 'var($appbarHeight, ${Tokens.current.appbarHeight.value})';
+      bottomNavbarHeight =
+          'var($bottomNavbarHeight, ${Tokens.current.bottomNavbarHeight.value})';
 
       final appbarOffset =
           'var(${Tokens.current.appbarOffset}, '
@@ -271,16 +272,12 @@ class _SnackbarState extends State<Snackbar>
 
       // optional close icon
       if (component.showCloseIcon)
-        Button.icon(
+        Icon(
           MaterialIcons.icon_round_close,
           size: 20,
-          padding: EdgeInsets.zero,
-          backgroundColor: Colors.transparent,
-          foregroundColor: component.closeIconColor ?? context.red,
-          height: Dim.auto,
-          width: Dim.auto,
+          color: component.closeIconColor ?? context.red,
           onTap: _close,
-          attributes: const {'aria-label': 'Close notification'},
+          semanticLabel: 'Close notification',
         ),
     ];
 

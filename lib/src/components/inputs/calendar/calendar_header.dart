@@ -58,7 +58,7 @@ class NakiCalendarHeader extends StatelessComponent {
             text: visibleDate.toMonthYear,
             classes: 'naki-calendar-year-btn',
             height: const Dim.px(40),
-            iconSize: 28,
+            iconSize: 24,
             foregroundColor: context.placeholderColor,
             backgroundColor: Colors.transparent,
             hoverColor: Colors.transparent,

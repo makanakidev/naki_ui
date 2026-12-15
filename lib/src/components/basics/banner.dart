@@ -22,8 +22,10 @@ class Banner extends StatelessComponent {
   /// Optional component displayed below [primary].
   final Component? secondary;
 
-  /// Optional list of action components such as buttons or icons
-  /// displayed below [primary] and [secondary].
+  /// Optional list of action components such as buttons or icons.
+  ///
+  /// They sit at the trailing edge below [primary] and [secondary], or beside
+  /// them once the banner is at least 560px wide.
   final List<Component>? actions;
 
   /// Severity status (info, success, warning, error, neutral).
@@ -101,36 +103,18 @@ class Banner extends StatelessComponent {
       ...?gradient?.props,
     };
 
+    final hasActions = actions?.isNotEmpty ?? false;
+
     final baseClass = 'naki-banner banner-${severity.name}';
-    final effectiveClasses = joinClasses([?classes, baseClass]);
+    final effectiveClasses = joinClasses([
+      ?classes,
+      baseClass,
+      if (hasActions) 'banner-has-actions',
+    ]);
 
-    final List<Component> effectiveChildren = [
-      // leading icon
-      ?icon,
-
-      // content area
-      span(classes: 'banner-content', [
-        // primary component (e.g title)
-        ?primary,
-
-        // secondary component (e.g subtitle)
-        ?secondary,
-
-        // action buttons
-        if (actions != null && actions!.isNotEmpty)
-          span(classes: 'banner-actions', actions!),
-      ]),
-
-      // trailing close button
-      if (dismissible)
-        Icon(
-          MaterialIcons.icon_round_close,
-          size: 20,
-          color: closeIconColor ?? context.red,
-          onTap: onClose,
-          semanticLabel: 'Dismiss banner',
-        ),
-    ];
+    final effectiveChildren = hasActions
+        ? [_buildActionsLayout(context)]
+        : _buildRow(context);
 
     return StyleScope(
       id: 'naki.banner',
@@ -145,4 +129,53 @@ class Banner extends StatelessComponent {
       ),
     );
   }
+
+  /// Builds the single row used without actions: icon, content and close.
+  List<Component> _buildRow(BuildContext context) => [
+    // leading icon
+    ?icon,
+
+    // content area
+    span(classes: 'banner-content', [
+      // primary component (e.g title)
+      ?primary,
+
+      // secondary component (e.g subtitle)
+      ?secondary,
+    ]),
+
+    // trailing close button
+    if (dismissible) _buildCloseIcon(context),
+  ];
+
+  /// Builds the grid used with actions.
+  ///
+  /// The banner is a size container, so the grid can put the actions under
+  /// the content at the trailing edge, or beside it on a wide banner, from
+  /// the banner's own width rather than the viewport's.
+  Component _buildActionsLayout(BuildContext context) {
+    return span(classes: 'banner-layout', [
+      // leading icon
+      if (icon != null) span(classes: 'banner-icon', [icon!]),
+
+      // content area
+      span(classes: 'banner-content', [?primary, ?secondary]),
+
+      // action buttons
+      span(classes: 'banner-actions', actions!),
+
+      // trailing close button
+      if (dismissible)
+        span(classes: 'banner-close', [_buildCloseIcon(context)]),
+    ]);
+  }
+
+  /// Builds the close icon that calls [onClose].
+  Component _buildCloseIcon(BuildContext context) => Icon(
+    MaterialIcons.icon_round_close,
+    size: 20,
+    color: closeIconColor ?? context.red,
+    onTap: onClose,
+    semanticLabel: 'Dismiss banner',
+  );
 }

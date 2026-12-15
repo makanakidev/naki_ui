@@ -5,23 +5,40 @@ const _cssPropSpace = kDebugMode || kGenerateMode ? '\n' : ' ';
 
 /// A @container rule registering a CSS container query.
 class ContainerStyleRule implements StyleRule {
-  /// Container type e.g `normal`, `inline-size`, `size`, `scroll-state`, `anchored`
+  /// Optional container name, e.g `naki-banner`, matching the
+  /// `container-name` of the container to query. Without it, the query
+  /// matches the nearest container of a fitting type.
+  final String? name;
+
+  /// Query function, e.g `scroll-state` or `anchored`. Empty for a size
+  /// query, whose [query] is a plain condition in brackets.
   final String type;
 
-  /// Query expression e.g `(width >= 100px)` or `(height >= 50rem)`
+  /// Query expression without its brackets, e.g `width >= 100px` or
+  /// `scrollable: inline-start`.
   final String query;
 
+  /// Rules that apply while the query matches.
   final List<StyleRule> styles;
 
   const ContainerStyleRule({
-    required this.type,
+    this.name,
+    this.type = '',
     required this.query,
     required this.styles,
   });
 
+  /// The rule's prelude, e.g `@container naki-banner (width >= 560px)` or
+  /// `@container scroll-state(scrollable: inline-start)`.
+  ///
+  /// The name is followed by a space, since a name touching `(` would read
+  /// as a function.
+  String get prelude =>
+      '@container ${name == null ? '' : '$name '}$type($query)';
+
   @override
   String toCss([String indent = '']) {
-    return '$indent@container $type($query) {$_cssPropSpace'
+    return '$indent$prelude {$_cssPropSpace'
         '${styles.map((r) => r.toCss('$indent$_cssBlockInset') + _cssPropSpace).join()}'
         '$indent}';
   }

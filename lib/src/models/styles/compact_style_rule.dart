@@ -33,7 +33,7 @@ String compactStyleRule(StyleRule rule) => switch (rule) {
         '${rule.styles.entries.map((entry) => '${entry.key}{${_declarations(entry.value)}}').join()}'
         '}',
   ContainerStyleRule() =>
-    '@container ${rule.type}(${rule.query}) {'
+    '${rule.prelude} {'
         '${rule.styles.map(compactStyleRule).join()}}',
   PropertyStyleRule() =>
     '@property ${rule.name}{'

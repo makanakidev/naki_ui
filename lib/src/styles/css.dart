@@ -389,18 +389,18 @@ class Css {
     'icon-wrapper': {
       'height': _var(Tokens.current.inputHeight),
       'background-color': _var(Tokens.current.fieldBackgroundColor),
-      'border-radius': _var(Tokens.current.radiusMd),
+      'border-radius': _var(Tokens.current.roundSoft),
       'border': _var(Tokens.current.border),
       'overflow': 'clip',
     },
 
     'input': {
-      'padding': '0 15px',
+      'padding': '0 16px',
       'background-color': _var(Tokens.current.fieldBackgroundColor),
       'color': _var(Tokens.current.inputTextColor),
       'font-size': _var(Tokens.current.fontSizeInput),
       'margin': '0',
-      'border-radius': _var(Tokens.current.radiusMd),
+      'border-radius': _var(Tokens.current.roundSoft),
       'width': 'auto',
       'line-height': 'normal',
       'height': _var(Tokens.current.inputHeight),
@@ -414,7 +414,7 @@ class Css {
     'icon-wrapper': {
       'min-height': _var(Tokens.current.inputHeight),
       'background-color': _var(Tokens.current.fieldBackgroundColor),
-      'border-radius': _var(Tokens.current.radiusMd),
+      'border-radius': _var(Tokens.current.roundSoft),
       'border': _var(Tokens.current.border),
       'overflow': 'clip',
     },
@@ -426,9 +426,9 @@ class Css {
       'background-color': _var(Tokens.current.fieldBackgroundColor),
       'border': _var(Tokens.current.border),
       'max-height': '250px',
-      'padding': '10px 15px',
+      'padding': '10px 16px',
       'line-height': _var(Tokens.current.typeProseRoomy.line),
-      'border-radius': _var(Tokens.current.radiusMd),
+      'border-radius': _var(Tokens.current.roundSoft),
       'width': 'auto',
       'margin': '0',
       'overflow': 'clip',
@@ -454,7 +454,7 @@ class Css {
       'color': _var(Tokens.current.inputTextColor),
       'background-color': _var(Tokens.current.fieldBackgroundColor),
       'border': _var(Tokens.current.border),
-      'border-radius': _var(Tokens.current.radiusMd),
+      'border-radius': _var(Tokens.current.roundSoft),
       'outline': 'none',
       'transition': 'border-color 0.2s, box-shadow 0.2s, background 0.2s',
       'box-sizing': 'border-box',
@@ -553,7 +553,7 @@ class Css {
     'display': 'inline-grid',
     'place-content': 'center',
     'grid-template-columns': '0fr 1fr 1fr',
-    'border-radius': _var(Tokens.current.radiusMd),
+    'border-radius': _var(Tokens.current.roundPill),
     'padding': '5px',
     'width': '40px',
     'height': '24px',
@@ -567,7 +567,7 @@ class Css {
     'grid-row-start': '1',
     'aspect-ratio': '1 / 1',
     'height': '100%',
-    'border-radius': _var(Tokens.current.radiusMd),
+    'border-radius': _var(Tokens.current.roundPill),
   };
 
   /// Default CSS styles map for styling switches
@@ -648,7 +648,7 @@ class Css {
       'height': '32px',
       'padding': '2px',
       'border-width': '2px',
-      'border-radius': '15px',
+      'border-radius': _var(Tokens.current.roundPill),
       'grid-template-columns': '0fr 24px 1fr',
     },
 
@@ -990,6 +990,7 @@ class Css {
     },
 
     'label': {
+      ...Tokens.current.typeControlFine.styles,
       'text-overflow': 'ellipsis',
       'overflow': 'hidden',
       'white-space': 'nowrap',
@@ -1029,7 +1030,7 @@ class Css {
     'padding': _var(Tokens.current.paddingXs),
     'border': 'none',
     'cursor': 'pointer',
-    'border-radius': _var(Tokens.current.radiusMd),
+    'border-radius': _var(Tokens.current.roundPill),
     'background-color': _var(Tokens.current.buttonBackgroundColor),
     'justify-content': 'center',
     'align-items': 'center',
@@ -1122,6 +1123,9 @@ class Css {
           'calc(20px + ${_var(Tokens.current.bottomNavbarOffset, 'var($kScaffoldBottomOffsetVar, 0px)')} '
           '+ $safeAreaBottom)',
       'right': 'calc(24px + $safeAreaRight)',
+      'transition':
+          'bottom ${_var(Tokens.current.tempoBlink)} '
+          '${_var(Tokens.current.arrive)}',
       'z-index': _fabZindex,
     },
   };
@@ -1193,9 +1197,9 @@ class Css {
       'color': _var(Tokens.current.inputTextColor),
       'font-size': _var(Tokens.current.fontSizeInput),
       'background-color': _var(Tokens.current.fieldBackgroundColor),
-      'border-radius': _var(Tokens.current.radiusMd),
+      'border-radius': _var(Tokens.current.roundSoft),
       'border': _var(Tokens.current.border),
-      'padding': '0 15px',
+      'padding': '0 16px',
       'width': '100%',
       'height': _var(Tokens.current.dropdownHeight),
       'text-overflow': 'ellipsis',
@@ -1272,8 +1276,9 @@ class Css {
       'height': 'fit-content',
       'overscroll-behavior': 'none',
       'background-color': _var(Tokens.current.dropdownMenuBgColor),
-      'border': _var(Tokens.current.border),
-      'border-radius': _var(Tokens.current.radiusMd),
+      'border': '1px solid ${_var(Tokens.current.seam)}',
+      'border-radius': _var(Tokens.current.roundSoft),
+      'box-shadow': _var(Tokens.current.mediumShadow),
       'line-height': 'normal',
       'max-height': _var(Tokens.current.dropdownMenuHeight),
     },
@@ -1540,11 +1545,13 @@ class Css {
     'color': _var(Tokens.current.snackbarForegroundColor),
     'border-radius': _var(Tokens.current.snackbarBorderRadius),
     'padding': _var(Tokens.current.snackbarPadding),
+    'align-items': 'center',
     'box-shadow': _var(Tokens.current.largeShadow),
     'box-sizing': 'border-box',
-    'line-height': 'normal',
+    ...Tokens.current.typeProse.styles,
     'animation':
-        'nakiSnackbarFadeIn 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards',
+        'nakiSnackbarFadeIn ${_var(Tokens.current.tempoQuick)} '
+        '${_var(Tokens.current.arrive)} forwards',
   };
 
   /// Default CSS styles map for Banner.
@@ -1561,6 +1568,66 @@ class Css {
     'width': '100%',
     'line-height': 'normal',
     'align-items': 'center',
+  };
+
+  /// CSS styles map for a Banner with actions.
+  ///
+  /// The banner becomes a size container; `layout` is the grid inside it.
+  /// Gaps come from margins rather than `column-gap`, so a missing icon or
+  /// close button leaves no empty gap behind.
+  static final nakiBannerActionsStyle = {
+    'root': {
+      'display': 'block',
+      'container-type': 'inline-size',
+      'container-name': 'naki-banner',
+    },
+
+    'layout': {
+      'display': 'grid',
+      'grid-template-columns': 'auto minmax(0, 1fr) auto',
+      'row-gap': _var(Tokens.current.pace(12)),
+      'align-items': 'start',
+    },
+
+    'icon': {
+      'grid-column': '1',
+      'grid-row': '1',
+      'display': 'flex',
+      'margin-inline-end': _var(Tokens.current.pace(12)),
+    },
+
+    'content': {'grid-column': '2', 'grid-row': '1'},
+
+    'actions': {
+      'grid-column': '2 / -1',
+      'grid-row': '2',
+      'justify-self': 'end',
+      'justify-content': 'flex-end',
+      'flex-wrap': 'wrap',
+      'gap': _var(Tokens.current.pace(8)),
+      'margin-top': '0',
+    },
+
+    'close': {
+      'grid-column': '3',
+      'grid-row': '1',
+      'display': 'flex',
+      'margin-inline-start': _var(Tokens.current.pace(12)),
+    },
+
+    // at 560px and wider: actions beside the content, close at the end
+    'wide-layout': {
+      'grid-template-columns': 'auto minmax(0, 1fr) auto auto',
+      'align-items': 'center',
+    },
+
+    'wide-actions': {
+      'grid-column': '3',
+      'grid-row': '1',
+      'margin-inline-start': _var(Tokens.current.pace(16)),
+    },
+
+    'wide-close': {'grid-column': '4'},
   };
 
   /// Default CSS styles map for Tooltip.
@@ -1584,14 +1651,18 @@ class Css {
       'pointer-events': 'none',
       'opacity': '0',
       'display': 'none',
-      'transition': 'opacity 0.15s ease, display 0.15s ease',
+      'transition':
+          'opacity ${_var(Tokens.current.tempoQuick)} '
+          '${_var(Tokens.current.glide)}, '
+          'display ${_var(Tokens.current.tempoQuick)} '
+          '${_var(Tokens.current.glide)}',
       'transition-behavior': 'allow-discrete',
       'width': 'max-content',
       'max-width':
           'min(380px, calc(100dvw - 16px - $safeAreaLeft - $safeAreaRight))',
+      'min-height': '24px',
       'height': 'fit-content',
       'overflow': 'visible',
-      'box-shadow': _var(Tokens.current.smallShadow),
     },
   };
 
@@ -1810,7 +1881,7 @@ class Css {
           'max-height 250ms cubic-bezier(0.2, 0, 0, 1), '
           'translate 200ms cubic-bezier(0.2, 0, 0, 1)',
       'animation':
-          'nakiBottomSheetSlideUp 210ms cubic-bezier(0.2, 0.05, 0.25, 1) both',
+          'nakiBottomSheetSlideUp 210ms ${_var(Tokens.current.arrive)} both',
     },
 
     'expanded': {'max-height': _var(Tokens.current.bottomSheetMaxHeight)},
@@ -1833,7 +1904,7 @@ class Css {
     'handle-track': {
       'width': '60px',
       'height': '4px',
-      'border-radius': _var(Tokens.current.radiusMd),
+      'border-radius': _var(Tokens.current.roundPill),
       'background-color': _var(Tokens.current.bottomSheetHandleColor),
     },
   };
@@ -1847,8 +1918,8 @@ class Css {
       'color': _var(Tokens.current.inputTextColor),
       'font-size': _var(Tokens.current.fontSizeInput),
       'background-color': _var(Tokens.current.fieldBackgroundColor),
-      'border-radius': _var(Tokens.current.radiusMd),
-      'padding': '0 15px',
+      'border-radius': _var(Tokens.current.roundSoft),
+      'padding': '0 16px',
       'border': _var(Tokens.current.border),
       '-webkit-user-select': 'none',
       'user-select': 'none',
@@ -1931,17 +2002,29 @@ class Css {
     'root': {
       'display': 'block',
       'box-sizing': 'border-box',
-      'background-color': _var(Tokens.current.backgroundColor),
+      'background-color': _var(Tokens.current.pane),
       'color': _var(Tokens.current.baseTextColor),
       'border-radius': _var(Tokens.current.radiusMd),
       'transition':
-          'box-shadow 200ms ease, transform 200ms ease, border-color 200ms ease',
+          'box-shadow ${_var(Tokens.current.tempoQuick)} '
+          '${_var(Tokens.current.glide)}, '
+          'transform ${_var(Tokens.current.tempoQuick)} '
+          '${_var(Tokens.current.glide)}, '
+          'border-color ${_var(Tokens.current.tempoQuick)} '
+          '${_var(Tokens.current.glide)}',
     },
 
-    'elevated': {'box-shadow': _var(Tokens.current.cardShadow)},
+    'elevated': {
+      'box-shadow': _var(Tokens.current.cardShadow),
+
+      // forced-colours mode drops shadows; the transparent outline keeps
+      // an edge there without changing the card's size
+      'outline': '1px solid transparent',
+      'outline-offset': '-1px',
+    },
 
     'outlined': {
-      'border': '1px solid ${_var(Tokens.current.borderColor)}',
+      'border': '1px solid ${_var(Tokens.current.seam)}',
       'box-shadow': 'none',
     },
 
@@ -2085,7 +2168,6 @@ class Css {
         Tokens.current.codeBlockSelectedTabBackgroundColor,
       ),
       'color': _var(Tokens.current.codeBlockSelectedTabForegroundColor),
-      'font-weight': '600',
     },
 
     'indicator': {
@@ -2153,8 +2235,7 @@ class Css {
       'display': 'flex',
       'flex-direction': 'column',
       'text-align': 'right',
-      'color': 'inherit',
-      'opacity': '0.7',
+      'color': _var(Tokens.current.glyphQuiet),
       '-webkit-user-select': 'none',
       'user-select': 'none',
     },

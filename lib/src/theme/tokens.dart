@@ -1520,18 +1520,19 @@ abstract class Tokens {
       Token(value: cardShadowValue, name: '--naki-card-shadow');
 
   /// Default value for [appbarShadow].
-  String get appbarShadowValue => '0px 1px 2px rgba(0, 0, 0, 0.1)';
+  String get appbarShadowValue => '0 1px 0 ${_alias(seam)}';
 
-  /// AppBar box-shadow rule (default: `0px 1px 2px rgba(0, 0, 0, 0.1)`,
+  /// AppBar box-shadow rule: no lift, only a [seam] hairline below
+  /// (default: `0 1px 0 seam`,
   /// CSS variable: `--naki-appbar-shadow`).
   Token get appbarShadow =>
       Token(value: appbarShadowValue, name: '--naki-appbar-shadow');
 
   /// Default value for [bottomNavbarShadow].
-  String get bottomNavbarShadowValue => '0px -1px 0px rgba(0, 0, 0, 0.06)';
+  String get bottomNavbarShadowValue => '0 -1px 0 ${_alias(seam)}';
 
-  /// Fixed bottom navigation bar box-shadow rule
-  /// (default: `0px -1px 0px rgba(0, 0, 0, 0.06)`,
+  /// Fixed bottom navigation bar box-shadow rule: no lift, only a [seam]
+  /// hairline above (default: `0 -1px 0 seam`,
   /// CSS variable: `--naki-bottom-navbar-shadow`).
   Token get bottomNavbarShadow => Token(
     value: bottomNavbarShadowValue,
@@ -1644,9 +1645,9 @@ abstract class Tokens {
       const Token(value: '14px', name: '--naki-dropdown-option-font-size');
 
   /// Padding for dropdown options
-  /// (default: `10px`, CSS variable: `--naki-dropdown-option-padding`).
+  /// (default: `pace-12`, CSS variable: `--naki-dropdown-option-padding`).
   Token get dropdownOptionPadding =>
-      const Token(value: '10px', name: '--naki-dropdown-option-padding');
+      Token(value: _alias(pace(12)), name: '--naki-dropdown-option-padding');
 
   /// Default value for [inputTextColor]: the [glyph] role.
   String get inputTextColorValue => _alias(glyph);
@@ -1796,9 +1797,9 @@ abstract class Tokens {
   );
 
   /// Default appbar height
-  /// (default: `56px`, CSS variable: `--naki-appbar-height`).
+  /// (default: `64px`, CSS variable: `--naki-appbar-height`).
   Token get appbarHeight =>
-      const Token(value: '56px', name: '--naki-appbar-height');
+      const Token(value: '64px', name: '--naki-appbar-height');
 
   /// Backdrop blur of a blurred appbar
   /// (default: `10px`, CSS variable: `--naki-appbar-glass-blur`).
@@ -1885,17 +1886,17 @@ abstract class Tokens {
   // ===========================================================================
 
   /// Default value for [codeBlockBgColor].
-  String get codeBlockBgColorValue => '#fafafa';
+  String get codeBlockBgColorValue => _alias(hollow);
 
-  /// CodeBlock background color (default: `#fafafa`,
+  /// CodeBlock background color (default: the [hollow] role,
   /// CSS variable: `--naki-codeblock-bg-color`).
   Token get codeBlockBgColor =>
       Token(value: codeBlockBgColorValue, name: '--naki-codeblock-bg-color');
 
   /// Default value for [codeBlockBorderRadius].
-  String get codeBlockBorderRadiusValue => '8px';
+  String get codeBlockBorderRadiusValue => _alias(roundSoft);
 
-  /// CodeBlock border radius (default: `8px`,
+  /// CodeBlock border radius (default: [roundSoft],
   /// CSS variable: `--naki-codeblock-border-radius`).
   Token get codeBlockBorderRadius => Token(
     value: codeBlockBorderRadiusValue,
@@ -1903,9 +1904,9 @@ abstract class Tokens {
   );
 
   /// Default value for [codeBlockTabGroupBackgroundColor].
-  String get codeBlockTabGroupBgColorValue => '#eaecef';
+  String get codeBlockTabGroupBgColorValue => _alias(shoal);
 
-  /// CodeBlock tab group background color (default: `#eaecef`,
+  /// CodeBlock tab group background color (default: the [shoal] role,
   /// CSS variable: `--naki-codeblock-tab-group-bg-color`).
   Token get codeBlockTabGroupBackgroundColor => Token(
     value: codeBlockTabGroupBgColorValue,
@@ -1913,9 +1914,10 @@ abstract class Tokens {
   );
 
   /// Default value for [codeBlockTabGroupTopRadius].
-  String get codeBlockTabGroupTopRadiusValue => '8px';
+  String get codeBlockTabGroupTopRadiusValue => _alias(roundSoft);
 
-  /// CodeBlock tab group top-left and top-right border radius (default: `8px`,
+  /// CodeBlock tab group top-left and top-right border radius
+  /// (default: [roundSoft],
   /// CSS variable: `--naki-codeblock-tab-group-top-radius`).
   Token get codeBlockTabGroupTopRadius => Token(
     value: codeBlockTabGroupTopRadiusValue,
@@ -1923,9 +1925,9 @@ abstract class Tokens {
   );
 
   /// Default value for [codeBlockSelectedTabBackgroundColor].
-  String get codeBlockSelectedTabBgColorValue => '#282c34';
+  String get codeBlockSelectedTabBgColorValue => _alias(tide);
 
-  /// CodeBlock selected tab background color (default: `#282c34`,
+  /// CodeBlock selected tab background color (default: the [tide] role,
   /// CSS variable: `--naki-codeblock-selected-tab-bg-color`).
   Token get codeBlockSelectedTabBackgroundColor => Token(
     value: codeBlockSelectedTabBgColorValue,
@@ -1933,9 +1935,9 @@ abstract class Tokens {
   );
 
   /// Default value for [codeBlockSelectedTabForegroundColor].
-  String get codeBlockSelectedTabFgColorValue => '#ffffff';
+  String get codeBlockSelectedTabFgColorValue => _alias(tideGlyph);
 
-  /// CodeBlock selected tab text color (default: `#ffffff`,
+  /// CodeBlock selected tab text color (default: the [tideGlyph] role,
   /// CSS variable: `--naki-codeblock-selected-tab-fg-color`).
   Token get codeBlockSelectedTabForegroundColor => Token(
     value: codeBlockSelectedTabFgColorValue,
@@ -1943,9 +1945,11 @@ abstract class Tokens {
   );
 
   /// Default value for [codeBlockHighlightedLineBackgroundColor].
-  String get codeBlockHighlightedLineBgColorValue => 'rgba(9,105,218,0.10)';
+  String get codeBlockHighlightedLineBgColorValue =>
+      'color-mix(in srgb, ${_alias(tide)} 12%, transparent)';
 
-  /// CodeBlock highlighted line background color (default: `rgba(9,105,218,0.10)`,
+  /// CodeBlock highlighted line background color
+  /// (default: the [tide] role at 12%,
   /// CSS variable: `--naki-codeblock-highlighted-line-bg-color`).
   Token get codeBlockHighlightedLineBackgroundColor => Token(
     value: codeBlockHighlightedLineBgColorValue,
@@ -2038,14 +2042,16 @@ abstract class Tokens {
   );
 
   /// Snackbar border radius
-  /// (default: `12px`, CSS variable: `--naki-snackbar-border-radius`).
+  /// (default: [roundCrisp], CSS variable: `--naki-snackbar-border-radius`).
   Token get snackbarBorderRadius =>
-      const Token(value: '12px', name: '--naki-snackbar-border-radius');
+      Token(value: _alias(roundCrisp), name: '--naki-snackbar-border-radius');
 
-  /// Snackbar padding
-  /// (default: `10px`, CSS variable: `--naki-snackbar-padding`).
-  Token get snackbarPadding =>
-      const Token(value: '10px', name: '--naki-snackbar-padding');
+  /// Snackbar padding: compact, so a one-line snackbar is 36px tall
+  /// (default: `pace-8 pace-12`, CSS variable: `--naki-snackbar-padding`).
+  Token get snackbarPadding => Token(
+    value: '${_alias(pace(8))} ${_alias(pace(12))}',
+    name: '--naki-snackbar-padding',
+  );
 
   /// Snackbar vertical offset
   /// (default: `10px`, CSS variable: `--naki-snackbar-offset-y`).
@@ -2117,15 +2123,17 @@ abstract class Tokens {
     color: const Color('var(--naki-tooltip-color)'),
   );
 
-  /// Tooltip border radius (default: `12px`,
+  /// Tooltip border radius (default: [roundCrisp],
   /// CSS variable: `--naki-tooltip-border-radius`).
   Token get tooltipBorderRadius =>
-      const Token(value: '12px', name: '--naki-tooltip-border-radius');
+      Token(value: _alias(roundCrisp), name: '--naki-tooltip-border-radius');
 
   /// Tooltip padding
-  /// (default: `5px 10px`, CSS variable: `--naki-tooltip-padding`).
-  Token get tooltipPadding =>
-      const Token(value: '5px 10px', name: '--naki-tooltip-padding');
+  /// (default: `pace-4 pace-8`, CSS variable: `--naki-tooltip-padding`).
+  Token get tooltipPadding => Token(
+    value: '${_alias(pace(4))} ${_alias(pace(8))}',
+    name: '--naki-tooltip-padding',
+  );
 
   /// Tooltip font size
   /// (default: the [typeFine] size, CSS variable: `--naki-tooltip-font-size`).
@@ -2154,7 +2162,8 @@ abstract class Tokens {
     color: const Color('var(--naki-popover-color)'),
   );
 
-  /// Default value for [popoverBorderColor]: the [seam] role.
+  /// Default value for [popoverBorderColor]: the [seam] role, which keeps an
+  /// edge where the lift barely shows, as on dark planes.
   String get popoverBorderColorValue => _alias(seam);
 
   /// Popover border color (default: the [seam] role,
@@ -2166,22 +2175,19 @@ abstract class Tokens {
   );
 
   /// Popover border radius
-  /// (default: `12px`, CSS variable: `--naki-popover-border-radius`).
+  /// (default: [roundGentle], CSS variable: `--naki-popover-border-radius`).
   Token get popoverBorderRadius =>
-      const Token(value: '12px', name: '--naki-popover-border-radius');
+      Token(value: _alias(roundGentle), name: '--naki-popover-border-radius');
 
   /// Popover padding
-  /// (default: `10px`, CSS variable: `--naki-popover-padding`).
+  /// (default: `pace-12`, CSS variable: `--naki-popover-padding`).
   Token get popoverPadding =>
-      const Token(value: '10px', name: '--naki-popover-padding');
+      Token(value: _alias(pace(12)), name: '--naki-popover-padding');
 
   /// Default value for [popoverShadow].
-  String get popoverShadowValue =>
-      '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)';
+  String get popoverShadowValue => _alias(liftMid);
 
-  /// Popover box shadow
-  /// (default: `0 10px 15px -3px rgba(0, 0, 0, 0.1),
-  /// 0 4px 6px -4px rgba(0, 0, 0, 0.1)`,
+  /// Popover box shadow (default: [liftMid],
   /// CSS variable: `--naki-popover-shadow`).
   Token get popoverShadow =>
       Token(value: popoverShadowValue, name: '--naki-popover-shadow');
@@ -2198,9 +2204,9 @@ abstract class Tokens {
   );
 
   /// Dialog border radius
-  /// (default: `12px`, CSS variable: `--naki-dialog-border-radius`).
+  /// (default: [roundPebble], CSS variable: `--naki-dialog-border-radius`).
   Token get dialogBorderRadius =>
-      const Token(value: '12px', name: '--naki-dialog-border-radius');
+      Token(value: _alias(roundPebble), name: '--naki-dialog-border-radius');
 
   /// Dialog padding (default: `24px`,
   /// CSS variable: `--naki-dialog-padding`).
@@ -2230,9 +2236,12 @@ abstract class Tokens {
     color: const Color('var(--naki-drawer-bg)'),
   );
 
-  /// Drawer width (default: `320px`, CSS variable: `--naki-drawer-width`).
-  Token get drawerWidth =>
-      const Token(value: '320px', name: '--naki-drawer-width');
+  /// Drawer width: 360px, leaving 56px of the screen uncovered on narrow
+  /// screens (CSS variable: `--naki-drawer-width`).
+  Token get drawerWidth => const Token(
+    value: 'min(360px, calc(100dvw - 56px))',
+    name: '--naki-drawer-width',
+  );
 
   /// Default value for [drawerBarrierBg]: the [veil] role.
   String get drawerBarrierBgValue => _alias(veil);
@@ -2267,10 +2276,10 @@ abstract class Tokens {
   );
 
   /// BottomSheet border radius
-  /// (default: `12px 12px 0 0`,
+  /// (default: [roundPebble] on the top corners,
   /// CSS variable: `--naki-bottom-sheet-border-radius`).
-  Token get bottomSheetBorderRadius => const Token(
-    value: '12px 12px 0 0',
+  Token get bottomSheetBorderRadius => Token(
+    value: '${_alias(roundPebble)} ${_alias(roundPebble)} 0 0',
     name: '--naki-bottom-sheet-border-radius',
   );
 
@@ -2287,10 +2296,11 @@ abstract class Tokens {
   );
 
   /// Default value for [bottomSheetHandleColor].
-  String get bottomSheetHandleColorValue => 'rgba(150, 150, 150, 0.4)';
+  String get bottomSheetHandleColorValue =>
+      'color-mix(in srgb, ${_alias(glyphQuiet)} 40%, transparent)';
 
   /// BottomSheet drag handle color
-  /// (default: `rgba(150, 150, 150, 0.4)`,
+  /// (default: the [glyphQuiet] role at 40%,
   /// CSS variable: `--naki-bottom-sheet-handle-color`).
   Token get bottomSheetHandleColor => Token(
     value: bottomSheetHandleColorValue,

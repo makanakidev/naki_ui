@@ -1520,11 +1520,7 @@ class Rules {
 
       // hover state
       css('&[hvr]:hover').styles(
-        raw: {
-          'box-shadow':
-              '0 4px 6px -1px ${_var(Tokens.current.mediumShadowColor)}, '
-              '0 2px 4px -2px ${_var(Tokens.current.mediumShadowColor)}',
-        },
+        raw: {'box-shadow': _var(Tokens.current.mediumShadow)},
       ),
     ]),
   ]);
@@ -2114,7 +2110,8 @@ class Rules {
       ).styles(
         raw: {
           'animation':
-              'nakiSnackbarFadeOut 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards',
+              'nakiSnackbarFadeOut ${_var(Tokens.current.tempoBlink)} '
+              '${_var(Tokens.current.depart)} forwards',
         },
       ),
 
@@ -2399,7 +2396,48 @@ class Rules {
         'border-color': _var(Tokens.current.errorColor),
       },
     ),
+
+    // with actions: a size container holding a grid
+    css('&.banner-has-actions', [
+      css('&').styles(raw: Css.nakiBannerActionsStyle['root']),
+
+      css(
+        '.banner-layout',
+      ).styles(raw: Css.nakiBannerActionsStyle['layout']),
+
+      css('.banner-icon').styles(raw: Css.nakiBannerActionsStyle['icon']),
+
+      css(
+        '.banner-content',
+      ).styles(raw: Css.nakiBannerActionsStyle['content']),
+
+      css(
+        '.banner-actions',
+      ).styles(raw: Css.nakiBannerActionsStyle['actions']),
+
+      css('.banner-close').styles(raw: Css.nakiBannerActionsStyle['close']),
+    ]),
   ]);
+
+  /// Banner rules for a wide banner with actions: the
+  /// actions move beside the content.
+  static final nakiBannerWideRule = ContainerStyleRule(
+    name: 'naki-banner',
+    query: 'width >= 560px',
+    styles: [
+      css(
+        '.naki-banner.banner-has-actions .banner-layout',
+      ).styles(raw: Css.nakiBannerActionsStyle['wide-layout']),
+
+      css(
+        '.naki-banner.banner-has-actions .banner-actions',
+      ).styles(raw: Css.nakiBannerActionsStyle['wide-actions']),
+
+      css(
+        '.naki-banner.banner-has-actions .banner-close',
+      ).styles(raw: Css.nakiBannerActionsStyle['wide-close']),
+    ],
+  );
 
   /// Tooltip rules
   static final nakiTooltipRules = [
@@ -2975,8 +3013,11 @@ class Rules {
           'width':
               'calc(${_var(Tokens.current.drawerWidth)} + '
               '${Css.safeAreaLeft})',
+          'border-radius':
+              '0 ${_var(Tokens.current.roundPlush)} '
+              '${_var(Tokens.current.roundPlush)} 0',
           'animation':
-              'nakiDrawerSlideInLeft 210ms cubic-bezier(0.2, 0.05, 0.25, 1) both',
+              'nakiDrawerSlideInLeft 210ms ${_var(Tokens.current.arrive)} both',
         },
       ),
 
@@ -2984,7 +3025,7 @@ class Rules {
       css('.drawer-left[data-exiting="true"]').styles(
         raw: {
           'animation':
-              'nakiDrawerSlideOutLeft 120ms cubic-bezier(0.25, 0.3, 0.15, 1) both',
+              'nakiDrawerSlideOutLeft 120ms ${_var(Tokens.current.depart)} both',
         },
       ),
 
@@ -2996,8 +3037,11 @@ class Rules {
           'width':
               'calc(${_var(Tokens.current.drawerWidth)} + '
               '${Css.safeAreaRight})',
+          'border-radius':
+              '${_var(Tokens.current.roundPlush)} 0 0 '
+              '${_var(Tokens.current.roundPlush)}',
           'animation':
-              'nakiDrawerSlideInRight 210ms cubic-bezier(0.2, 0.05, 0.25, 1) both',
+              'nakiDrawerSlideInRight 210ms ${_var(Tokens.current.arrive)} both',
         },
       ),
 
@@ -3005,7 +3049,7 @@ class Rules {
       css('.drawer-right[data-exiting="true"]').styles(
         raw: {
           'animation':
-              'nakiDrawerSlideOutRight 120ms cubic-bezier(0.25, 0.3, 0.15, 1) both',
+              'nakiDrawerSlideOutRight 120ms ${_var(Tokens.current.depart)} both',
         },
       ),
     ]),
@@ -3086,7 +3130,7 @@ class Rules {
       css('.naki-bottomsheet-content[data-exiting="true"]').styles(
         raw: {
           'animation':
-              'nakiBottomSheetSlideDown 120ms cubic-bezier(0.25, 0.3, 0.15, 1) both',
+              'nakiBottomSheetSlideDown 120ms ${_var(Tokens.current.depart)} both',
         },
       ),
 

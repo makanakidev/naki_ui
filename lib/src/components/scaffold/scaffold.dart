@@ -129,6 +129,12 @@ class ScaffoldState extends State<Scaffold> with NakiStatefulMixin {
   late final _drawerController = OverlayController();
   String? _bottomNavbarInset;
 
+  /// DOM id of this scaffold's element, which is observed for size changes.
+  late final String _scaffoldId = nakiDomId(context, 'scaffold');
+
+  /// This scaffold's element, or `null` once it's gone.
+  HTMLElement? get _scaffoldElement => getVisibleElement('#$_scaffoldId');
+
   /// Controller managing the scaffold's modal drawer open/close state.
   OverlayController? get drawerController => switch (component.drawer) {
     final Drawer d => d.controller ?? _drawerController,
@@ -197,6 +203,14 @@ class ScaffoldState extends State<Scaffold> with NakiStatefulMixin {
 
     observer.register();
 
+    // A route pushed above this scaffold hides it and writes the shared bar
+    // offsets for its own bars. Showing it again after the pop changes its
+    // size from nothing, so measure the bars again then.
+    observer.observeComponentSize(
+      (_, _, _) => _syncInsets(),
+      id: _scaffoldId,
+    );
+
     return () {
       observer.dispose();
       for (final subscription in viewportSubscriptions) {
@@ -261,6 +275,11 @@ class ScaffoldState extends State<Scaffold> with NakiStatefulMixin {
   }
 
   void _syncInsets() {
+    // a hidden scaffold, as under a pushed route,
+    // leaves the shared offset to the visible one
+    final scaffold = _scaffoldElement;
+    if (scaffold == null) return;
+
     final wrapper = getVisibleElement('.naki-navbar-wrapper');
     final appBar = getVisibleElement('.naki-appbar-wrapper .naki-appbar');
     final bottombar = getVisibleElement('.naki-navbar-wrapper .naki-bottombar');
@@ -415,6 +434,7 @@ class ScaffoldState extends State<Scaffold> with NakiStatefulMixin {
         return .element(
           key: component.key,
           tag: 'naki-scaffold',
+          id: _scaffoldId,
           classes: effectiveClasses,
           styles: _barHeightStyles,
           children: [

@@ -40,7 +40,6 @@ class _BasicsPageState extends State<BasicsPage> {
                   Button.filled(
                     context.primaryColor,
                     foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(horizontal: Dim.px(12)),
                     child: const NakiText('Filled'),
                   ),
                   Button.outlined(
@@ -48,7 +47,6 @@ class _BasicsPageState extends State<BasicsPage> {
                       color: context.primaryColor,
                       width: const Dim.px(2),
                     ),
-                    padding: const EdgeInsets.symmetric(horizontal: Dim.px(12)),
                     backgroundColor: Colors.transparent,
                     foregroundColor: context.primaryColor,
                     child: const NakiText('Outlined'),
@@ -56,12 +54,10 @@ class _BasicsPageState extends State<BasicsPage> {
                   Button.text(
                     'Text',
                     foregroundColor: context.primaryColor,
-                    padding: const EdgeInsets.symmetric(horizontal: Dim.px(12)),
                     backgroundColor: Colors.transparent,
                   ),
                   Button.iconText(
                     icon: MaterialIcons.icon_round_add,
-                    padding: const EdgeInsets.symmetric(horizontal: Dim.px(12)),
                     text: 'With icon',
                     iconSize: 18,
                     iconPosition: Position.left,
@@ -226,9 +222,20 @@ class _BasicsPageState extends State<BasicsPage> {
                       severity: BannerType.info,
                       icon: const Icon(MaterialIcons.icon_round_info),
                       primary: const NakiText('Update available'),
-                      secondary: const NakiText('Dismiss me to see it go.'),
+                      secondary: const NakiText(
+                        'Version 2.0 brings faster startup and offline sync.',
+                      ),
                       dismissible: true,
                       onClose: () => setState(() => _showBanner = false),
+                      actions: [
+                        Button.text(
+                          'Later',
+                          foregroundColor: context.primaryColor,
+                          backgroundColor: Colors.transparent,
+                          onTap: () => setState(() => _showBanner = false),
+                        ),
+                        Button.text('Update now'),
+                      ],
                     )
                   : Button.text(
                       'Show banner',

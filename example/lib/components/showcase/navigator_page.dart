@@ -738,7 +738,6 @@ Component _showcaseButton(
 }) {
   return Button.text(
     label,
-    padding: const EdgeInsets.symmetric(horizontal: Dim.px(12)),
     backgroundColor: destructive ? Colors.red : null,
     foregroundColor: destructive ? Colors.white : null,
     onTap: onTap,

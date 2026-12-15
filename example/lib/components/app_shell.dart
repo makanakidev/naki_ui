@@ -1,4 +1,4 @@
-import 'package:jaspr/dom.dart';
+import 'package:jaspr/dom.dart' hide Padding;
 import 'package:jaspr/jaspr.dart';
 import 'package:naki_ui/framework.dart';
 import 'package:naki_ui/naki_ui.dart';
@@ -125,15 +125,18 @@ class _AppShellState extends State<AppShell> {
             ),
           ),
 
-          Icon(
-            context.themeMode == ThemeMode.dark
-                ? MaterialIcons.icon_twotone_dark_mode
-                : context.themeMode == ThemeMode.light
-                ? MaterialIcons.icon_twotone_light_mode
-                : MaterialIcons.icon_twotone_auto_mode,
-            semanticLabel: 'Toggle theme mode',
-            color: context.textColor,
-            onTap: context.toggleTheme,
+          Padding(
+            padding: const EdgeInsets.all(Dim.px(6)),
+            child: Icon(
+              context.themeMode == ThemeMode.dark
+                  ? MaterialIcons.icon_twotone_dark_mode
+                  : context.themeMode == ThemeMode.light
+                  ? MaterialIcons.icon_twotone_light_mode
+                  : MaterialIcons.icon_twotone_auto_mode,
+              semanticLabel: 'Toggle theme mode',
+              color: context.textColor,
+              onTap: context.toggleTheme,
+            ),
           ),
         ],
       ),

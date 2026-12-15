@@ -10,7 +10,6 @@ List<StyleRule> customStyleRules({int height = 11}) => [
     initialValue: '7px',
   ),
   ContainerStyleRule(
-    type: '',
     query: 'width >= 100px',
     styles: [
       css('.custom-rule-probe').styles(

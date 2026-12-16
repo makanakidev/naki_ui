@@ -2180,8 +2180,7 @@ class Rules {
     const dark = '.naki-image-dark';
     const local = ':is(.naki-light-mode, .naki-dark-mode, .naki-system-mode)';
     const app = ':not($local *):not($local)';
-    const rootSystem =
-        'html:not([data-naki-theme="light"]):not([data-naki-theme="dark"])';
+    const rootSystem = 'html:not(.naki-light-mode):not(.naki-dark-mode)';
     const hidden = {'display': 'none'};
 
     String inMode(String mode, String image) => '.$mode $image, $image.$mode';
@@ -2190,8 +2189,8 @@ class Rules {
       css(':where(.naki-image)').styles(raw: {'display': 'block'}),
 
       css(
-        'html[data-naki-theme="dark"] $light$app, '
-        'html[data-naki-theme="light"] $dark$app, '
+        'html.naki-dark-mode $light$app, '
+        'html.naki-light-mode $dark$app, '
         '${inMode('naki-dark-mode', light)}, '
         '${inMode('naki-light-mode', dark)}',
       ).styles(raw: hidden),
@@ -2232,8 +2231,7 @@ class Rules {
     // a nested NakiThemeProvider's mode class, then the OS preference
     const local = ':is(.naki-light-mode, .naki-dark-mode, .naki-system-mode)';
     const app = ':not($local *):not($local)';
-    const rootSystem =
-        'html:not([data-naki-theme="light"]):not([data-naki-theme="dark"])';
+    const rootSystem = 'html:not(.naki-light-mode):not(.naki-dark-mode)';
     String inMode(String mode) => '.$mode $auto, $auto.$mode';
 
     return <StyleRule>[
@@ -2335,7 +2333,7 @@ class Rules {
       ]),
 
       css(
-        'html[data-naki-theme="dark"] $auto$app, ${inMode('naki-dark-mode')}',
+        'html.naki-dark-mode $auto$app, ${inMode('naki-dark-mode')}',
       ).styles(raw: dark),
       css.media(const MediaQuery.all(prefersColorScheme: ColorScheme.dark), [
         css(

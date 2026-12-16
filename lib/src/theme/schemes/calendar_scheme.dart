@@ -15,50 +15,53 @@ part of '../theme_data.dart';
 /// )
 /// ```
 class CalendarScheme {
-  /// Day cell width and height (default: `42px`).
+  /// Day cell width and height.
   final Dim? cellSize;
 
-  /// Day number font size (default: `14px`).
+  /// Day number font size.
   final Dim? dateFontSize;
 
-  /// Weekday header font size (default: `13px`).
+  /// Weekday header font size.
   final Dim? weekdayFontSize;
 
-  /// Spacing around weekday headers (default: `5px`).
+  /// Spacing around weekday headers.
   final Dim? weekdayGap;
 
-  /// Month / year title font size (default: `15px`).
+  /// Month / year title font size.
   final Dim? titleFontSize;
 
-  /// Time stepper width (default: `100px`).
+  /// Time stepper width.
   final Dim? stepperWidth;
 
-  /// Time stepper input height (default: `50px`).
+  /// Time stepper input height.
   final Dim? stepperHeight;
 
-  /// Time stepper font size (default: `18px`).
+  /// Time stepper font size.
   final Dim? stepperFontSize;
 
-  /// Small-screen cap for [cellSize] (default: fits 7 columns, min `28px`).
+  /// Small-screen cap for [cellSize].
   final Dim? compactCellSize;
 
-  /// Small-screen cap for [dateFontSize] (default: `13px`).
+  /// Small-screen cap for [dateFontSize].
   final Dim? compactDateFontSize;
 
-  /// Small-screen cap for [weekdayFontSize] (default: `12px`).
+  /// Small-screen cap for [weekdayFontSize].
   final Dim? compactWeekdayFontSize;
 
-  /// Small-screen cap for [weekdayGap] (default: `2px`).
+  /// Small-screen cap for [weekdayGap].
   final Dim? compactWeekdayGap;
 
-  /// Small-screen cap for [titleFontSize] (default: `15px`).
+  /// Small-screen cap for [titleFontSize].
   final Dim? compactTitleFontSize;
 
-  /// Small-screen cap for [stepperHeight] (default: `40px`).
+  /// Small-screen cap for [stepperHeight].
   final Dim? compactStepperHeight;
 
-  /// Small-screen cap for [stepperFontSize] (default: `16px`).
+  /// Small-screen cap for [stepperFontSize].
   final Dim? compactStepperFontSize;
+
+  /// Gap between the calendar picker and its trigger.
+  final Dim? pickerGap;
 
   const CalendarScheme({
     this.cellSize,
@@ -76,6 +79,7 @@ class CalendarScheme {
     this.compactTitleFontSize,
     this.compactStepperHeight,
     this.compactStepperFontSize,
+    this.pickerGap,
   });
 
   CalendarScheme copyWith({
@@ -94,6 +98,7 @@ class CalendarScheme {
     Dim? compactTitleFontSize,
     Dim? compactStepperHeight,
     Dim? compactStepperFontSize,
+    Dim? pickerGap,
   }) {
     return CalendarScheme(
       cellSize: cellSize ?? this.cellSize,
@@ -113,6 +118,7 @@ class CalendarScheme {
       compactStepperHeight: compactStepperHeight ?? this.compactStepperHeight,
       compactStepperFontSize:
           compactStepperFontSize ?? this.compactStepperFontSize,
+      pickerGap: pickerGap ?? this.pickerGap,
     );
   }
 
@@ -134,7 +140,8 @@ class CalendarScheme {
         other.compactWeekdayGap == compactWeekdayGap &&
         other.compactTitleFontSize == compactTitleFontSize &&
         other.compactStepperHeight == compactStepperHeight &&
-        other.compactStepperFontSize == compactStepperFontSize;
+        other.compactStepperFontSize == compactStepperFontSize &&
+        other.pickerGap == pickerGap;
   }
 
   @override
@@ -154,5 +161,6 @@ class CalendarScheme {
     compactTitleFontSize,
     compactStepperHeight,
     compactStepperFontSize,
+    pickerGap,
   );
 }

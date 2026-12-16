@@ -3,7 +3,7 @@ part of 'index.dart';
 /// Returns theme switching and caching script.
 String themeSwitchingScript(String currentMode, bool cache) {
   const String script = '''
-!(function(t){const e=localStorage.getItem("naki-theme-mode"),i="{{MODE}}",s=(t && e) || i,n=document.documentElement;n.setAttribute("data-naki-theme",s);t && !e && localStorage.setItem("naki-theme-mode",i);setTimeout(()=>{const b=document.querySelectorAll("base");b.length>1 && b.forEach((i, index)=>index>0 && i.remove());},1000);})({{CACHE}});
+!(function(t){const e=localStorage.getItem("naki-theme-mode"),i="{{MODE}}",s=(t && e) || i,r=document.documentElement;r.classList.add(`naki-\${s}-mode`);t && !e && localStorage.setItem("naki-theme-mode",i);setTimeout(()=>{const b=document.querySelectorAll("base");b.length>1 && b.forEach((i, index)=>index>0 && i.remove());},1000);})({{CACHE}});
 ''';
 
   return script
@@ -17,7 +17,12 @@ void updateRootTheme(String mode) {
 
   void applyTheme() {
     final root = document.documentElement as HTMLElement;
-    root.setAttribute('data-naki-theme', mode);
+    final modeClass = root.className
+        .split(' ')
+        .where((c) => c.startsWith('naki-') && c.endsWith('-mode'))
+        .firstOrNull;
+    if (modeClass != null) root.classList.remove(modeClass);
+    root.classList.add('naki-$mode-mode');
   }
 
   // WebKit paints the transition from flat snapshots: they drop backdrop
@@ -37,7 +42,7 @@ void updateRootTheme(String mode) {
       [for (final name in colorVars) '$name 120ms ease-out'].join(', '),
     );
 
-    // Start from the current values rather than the pre-registration ones.
+    // start from the current values rather than the pre-registration ones
     window.getComputedStyle(root).getPropertyValue('transition');
 
     applyTheme();
@@ -88,9 +93,9 @@ List<String> _registerThemeColorVars() {
       rule as CSSStyleRule;
 
       final selector = rule.selectorText;
-      final target = selector.contains('data-naki-theme="light"')
+      final target = selector.contains(':root')
           ? light
-          : selector.contains('data-naki-theme="dark"')
+          : selector.contains('.naki-dark-mode')
           ? dark
           : null;
       if (target == null) continue;

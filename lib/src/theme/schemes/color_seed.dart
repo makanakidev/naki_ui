@@ -108,6 +108,9 @@ class ColorSeed {
   /// Muted background color for container surfaces.
   final Color? surfaceMutedColor;
 
+  /// Default border colour; sets the [edge] role.
+  final Color? borderColor;
+
   /// Border color for focused components.
   final Color? focusBorderColor;
 
@@ -150,6 +153,7 @@ class ColorSeed {
     this.infoWeakColor,
     this.surfaceVariantColor,
     this.surfaceMutedColor,
+    this.borderColor,
     this.focusBorderColor,
     this.hoverColor,
     this.disabledBackgroundColor,
@@ -204,6 +208,7 @@ class ColorSeed {
     Color? infoWeakColor,
     Color? surfaceVariantColor,
     Color? surfaceMutedColor,
+    Color? borderColor,
     Color? focusBorderColor,
     Color? hoverColor,
     Color? disabledBackgroundColor,
@@ -241,6 +246,7 @@ class ColorSeed {
       infoWeakColor: infoWeakColor ?? this.infoWeakColor,
       surfaceVariantColor: surfaceVariantColor ?? this.surfaceVariantColor,
       surfaceMutedColor: surfaceMutedColor ?? this.surfaceMutedColor,
+      borderColor: borderColor ?? this.borderColor,
       focusBorderColor: focusBorderColor ?? this.focusBorderColor,
       hoverColor: hoverColor ?? this.hoverColor,
       disabledBackgroundColor:
@@ -282,6 +288,7 @@ class ColorSeed {
         other.infoWeakColor == infoWeakColor &&
         other.surfaceVariantColor == surfaceVariantColor &&
         other.surfaceMutedColor == surfaceMutedColor &&
+        other.borderColor == borderColor &&
         other.focusBorderColor == focusBorderColor &&
         other.hoverColor == hoverColor &&
         other.disabledBackgroundColor == disabledBackgroundColor &&
@@ -319,6 +326,7 @@ class ColorSeed {
     infoWeakColor,
     surfaceVariantColor,
     surfaceMutedColor,
+    borderColor,
     focusBorderColor,
     hoverColor,
     disabledBackgroundColor,

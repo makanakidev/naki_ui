@@ -114,27 +114,34 @@ void main() {
       ('light', LightThemeData()),
       ('dark', DarkThemeData()),
     ]) {
-      test('$name emits families and roles, and every reference resolves', () {
-        final variables = tokens.variables;
+      test(
+        '$name emits used family tones and roles, and every reference resolves',
+        () {
+          final variables = tokens.variables;
 
-        for (final family in NakiPalette.standard.families) {
-          for (final step in family.steps.keys) {
-            expect(variables, contains(family.variable(step)));
-          }
-        }
-        for (final role in _roles) {
-          expect(variables, contains(role));
-        }
-        for (final MapEntry(:key, :value) in variables.entries) {
-          for (final reference in _references(value)) {
+          for (final family in NakiPalette.standard.families) {
             expect(
-              variables,
-              contains(reference),
-              reason: '$key refers to $reference',
+              variables.keys.where(
+                (key) => key.startsWith('--naki-${family.name}-'),
+              ),
+              isNotEmpty,
+              reason: family.name,
             );
           }
-        }
-      });
+          for (final role in _roles) {
+            expect(variables, contains(role));
+          }
+          for (final MapEntry(:key, :value) in variables.entries) {
+            for (final reference in _references(value)) {
+              expect(
+                variables,
+                contains(reference),
+                reason: '$key refers to $reference',
+              );
+            }
+          }
+        },
+      );
     }
 
     test('light and dark draw roles from different steps', () {
@@ -149,22 +156,36 @@ void main() {
       expect(dark.veilValue, 'rgba(0, 0, 0, 0.7)');
     });
 
-    test('existing colour tokens alias roles', () {
+    test('existing colour tokens resolve to their roles', () {
       final light = LightThemeData();
 
-      expect(light.primaryColorValue, startsWith('var(--naki-tide,'));
-      expect(light.backgroundColorValue, startsWith('var(--naki-ground,'));
-      expect(light.errorColorValue, startsWith('var(--naki-ember,'));
-      expect(light.focusBorderColorValue, startsWith('var(--naki-beacon,'));
+      expect(light.primaryColor.name, '--naki-tide');
+      expect(light.backgroundColor.name, '--naki-ground');
+      expect(light.errorColor.name, '--naki-ember');
+      expect(light.focusBorderColor.name, '--naki-beacon');
       expect(light.dialogBarrierBgValue, startsWith('var(--naki-veil,'));
-      expect(
-        light.surfaceVariantColorValue,
-        startsWith('var(--naki-shoal,'),
+      expect(light.surfaceVariantColor.name, '--naki-shoal');
+      expect(light.surfaceMutedColor.name, '--naki-hollow');
+      expect(light.primaryColor.color, light.tide.color);
+      expect(light.variables, isNot(contains('--naki-primary-color')));
+      expect(light.variables, isNot(contains('--naki-border-color')));
+    });
+
+    test('theme fields set their role; component fields keep their own', () {
+      final light = LightThemeData(
+        colorSeed: const ColorSeed(
+          borderColor: Color('#111111'),
+          mutedColor: Color('#222222'),
+        ),
+        component: const ComponentScheme(
+          dialogBackgroundColor: Color('#333333'),
+        ),
       );
-      expect(
-        light.surfaceMutedColorValue,
-        startsWith('var(--naki-hollow,'),
-      );
+
+      expect(light.variables['--naki-edge'], '#111111');
+      expect(light.variables['--naki-glyph-quiet'], '#222222');
+      expect(light.variables['--naki-dialog-bg'], '#333333');
+      expect(light.variables['--naki-float'], LightThemeData().floatValue);
     });
 
     test('ColorSeed.tide re-seeds the palette; older seeds still win', () {
@@ -186,7 +207,7 @@ void main() {
           primary: Color('#123456'),
         ),
       );
-      expect(both.primaryColorValue, '#123456');
+      expect(both.tideValue, '#123456');
       expect(both.palette, palette);
     });
 

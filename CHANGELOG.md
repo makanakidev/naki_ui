@@ -16,6 +16,7 @@
 - Added `ColorSeed.tide`, `ember`, `moss` and `honey`, which generate the colour families.
 - Added spacing (`--naki-pace-*`), corner (`--naki-round-*`), shadow (`--naki-lift-*`) and motion tokens.
 - Added type tokens: faces, sizes, line heights and type roles (`--naki-type-*`).
+- Added `ColorSeed.borderColor`, `ElevationScheme.popoverShadow`, `CalendarScheme.pickerGap`, and `ComponentScheme` paddings, `snackbarOffset`, `bottomSheetBorderRadius`, `placeholderOpacity` and list item extents.
 
 ### Fixed
 
@@ -36,12 +37,15 @@
 - Fixed `ThemeMode.system` starting light on devices that prefer dark.
 - Fixed a `Slider`'s value label staying up on touch screens.
 - Fixed a `Scaffold`'s body and `FloatingActionButton` sitting under its `BottomNavigationBar` before hydration.
+- Fixed `ComponentScheme.spinnerColor`, `spinnerBladeColor`, `dropdownOptionFontSize`, `tableHeaderBorderColor` and `RadiusScheme.shapeRadius` having no effect.
 
 ### Changed
 
 - Text buttons are now 35px tall with 16px side padding.
 - Colour tokens now follow the colour families, so default colours change.
 - Spacing, radius and shadow tokens now follow the new scales.
+- Theme-wide colour, shadow, spacing, radius and font-size tokens are now their roles; `--naki-primary-color`, `--naki-padding-xs`, `--naki-radius-sm`, `--naki-font-size-md` and the like are no longer emitted.
+- Only the spacing, font, line height and colour family steps in use are emitted.
 - Font tokens now follow the type scale; text uses the system font and fields use 16px text.
 - Components use the new tokens: pill buttons, softer fields, a 64px app bar, rounder dialogs, sheets and drawers, and new code block colours.
 - `Banner` actions sit at the trailing edge, beside the text when the banner is wide.

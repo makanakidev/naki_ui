@@ -1,9 +1,11 @@
 @TestOn('vm')
 library;
 
+import 'dart:io';
+
 import 'package:jaspr/dom.dart';
 import 'package:jaspr_test/jaspr_test.dart';
-import 'package:naki_ui/src/theme/tokens.dart';
+import 'package:naki_ui/src/theme/token_steps.dart';
 import 'package:naki_ui/theme.dart';
 
 /// The round, lift and motion tokens every theme emits.
@@ -38,11 +40,12 @@ void main() {
       ('light', LightThemeData()),
       ('dark', DarkThemeData()),
     ]) {
-      test('$name emits pace, round, lift and motion', () {
+      test('$name emits used pace steps, round, lift and motion', () {
         final variables = tokens.variables;
 
-        for (final px in Tokens.paceSteps) {
-          expect(variables['--naki-pace-$px'], '${px}px');
+        for (final px in TokenSteps.paceSteps) {
+          final value = variables['--naki-pace-$px'];
+          if (value != null) expect(value, '${px}px');
         }
         for (final scale in _scales) {
           expect(variables, contains(scale));
@@ -72,16 +75,18 @@ void main() {
       ('light', LightThemeData()),
       ('dark', DarkThemeData()),
     ]) {
-      test('$name emits faces, sizes, line heights and roles', () {
+      test('$name emits faces, used size and line steps, and roles', () {
         final variables = tokens.variables;
 
         expect(variables, contains('--naki-face-text'));
         expect(variables, contains('--naki-face-code'));
-        for (final px in Tokens.fontSteps) {
-          expect(variables['--naki-font-$px'], '${px}px');
+        for (final px in TokenSteps.fontSteps) {
+          final value = variables['--naki-font-$px'];
+          if (value != null) expect(value, '${px}px');
         }
-        for (final px in Tokens.lineSteps) {
-          expect(variables['--naki-line-$px'], '${px}px');
+        for (final px in TokenSteps.lineSteps) {
+          final value = variables['--naki-line-$px'];
+          if (value != null) expect(value, '${px}px');
         }
         for (final role in tokens.typeRoles) {
           for (final part in ['size', 'line', 'weight', 'tracking']) {
@@ -127,14 +132,14 @@ void main() {
     test('spacing, radius and shadows point at pace, round and lift', () {
       final light = LightThemeData();
 
-      expect(light.paddingXs.value, 'var(--naki-pace-8, 8px)');
-      expect(light.marginLg.value, 'var(--naki-pace-40, 40px)');
-      expect(light.radiusSm.value, 'var(--naki-round-soft, 8px)');
-      expect(light.radiusMd.value, 'var(--naki-round-gentle, 12px)');
-      expect(light.radiusFull.value, 'var(--naki-round-pill, 9999px)');
+      expect(light.paddingXs.name, '--naki-pace-8');
+      expect(light.marginLg.name, '--naki-pace-40');
+      expect(light.radiusSm.name, '--naki-round-soft');
+      expect(light.radiusMd.name, '--naki-round-gentle');
+      expect(light.radiusFull.name, '--naki-round-pill');
       expect(light.cardShadowValue, startsWith('var(--naki-lift-low,'));
-      expect(light.mediumShadowValue, startsWith('var(--naki-lift-mid,'));
-      expect(light.largeShadowValue, startsWith('var(--naki-lift-high,'));
+      expect(light.mediumShadow.name, '--naki-lift-mid');
+      expect(light.largeShadow.name, '--naki-lift-high');
     });
 
     test('a scheme shadow colour keeps the older glow', () {
@@ -147,10 +152,10 @@ void main() {
 
       for (final tokens in [light, dark]) {
         expect(
-          tokens.largeShadowValue,
+          tokens.liftHighValue,
           '0 0 36px var(--naki-large-shadow-color, #123456)',
         );
-        expect(tokens.smallShadowValue, startsWith('var(--naki-lift-low,'));
+        expect(tokens.smallShadow.name, '--naki-lift-low');
       }
     });
 
@@ -158,8 +163,8 @@ void main() {
       final light = LightThemeData();
 
       expect(light.fontFamily.value, startsWith('var(--naki-face-text,'));
-      expect(light.fontSizeMd.value, 'var(--naki-font-14, 14px)');
-      expect(light.fontSize4xl.value, 'var(--naki-font-30, 30px)');
+      expect(light.fontSizeMd.name, '--naki-font-14');
+      expect(light.fontSize4xl.name, '--naki-font-30');
       expect(
         light.fontSizeInput.value,
         startsWith('var(--naki-type-prose-roomy-size,'),
@@ -188,6 +193,64 @@ void main() {
       );
 
       expect(light.paddingXs.value, '6px');
+    });
+  });
+
+  group('Step emission', () {
+    test('drops steps that nothing reads', () {
+      for (final tokens in [LightThemeData(), DarkThemeData()]) {
+        final vars = tokens.variables;
+
+        expect(vars, isNot(contains('--naki-pace-96')));
+        expect(vars, isNot(contains('--naki-pace-80')));
+        expect(vars, contains(tokens.tide.name));
+      }
+    });
+
+    test('keeps every step a component style reads directly', () {
+      final direct = RegExp(r'\b(pace|font|line)\((\d+)\)');
+      final names = <String>{
+        for (final file in Directory('lib/src').listSync(recursive: true))
+          if (file is File &&
+              file.path.endsWith('.dart') &&
+              !file.path.contains('${Platform.pathSeparator}theme'))
+            for (final match in direct.allMatches(file.readAsStringSync()))
+              '--naki-${match[1]}-${match[2]}',
+      };
+
+      final light = LightThemeData();
+      names.addAll([
+        for (final token in [
+          light.paddingXs,
+          light.paddingSm,
+          light.paddingMd,
+          light.paddingLg,
+          light.marginXs,
+          light.marginSm,
+          light.marginMd,
+          light.marginLg,
+          light.fontSizeSm,
+          light.fontSizeMd,
+          light.fontSizeLg,
+          light.fontSizeXl,
+          light.fontSize2xl,
+          light.fontSize3xl,
+          light.fontSize4xl,
+          light.fontSize5xl,
+        ])
+          token.name,
+      ]);
+
+      expect(names, isNotEmpty);
+      for (final tokens in [LightThemeData(), DarkThemeData()]) {
+        expect(tokens.variables.keys, containsAll(names));
+      }
+    });
+
+    test('keeps a step set in custom variables', () {
+      final light = LightThemeData(styles: {'--naki-pace-96': '100px'});
+
+      expect(light.variables['--naki-pace-96'], '100px');
     });
   });
 }

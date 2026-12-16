@@ -76,11 +76,11 @@ void main() {
 
       expect(
         css,
-        contains('html[data-naki-theme="dark"] .naki-image-light'),
+        contains('html.naki-dark-mode .naki-image-light'),
       );
       expect(
         css,
-        contains('html[data-naki-theme="light"] .naki-image-dark'),
+        contains('html.naki-light-mode .naki-image-dark'),
       );
       expect(css, contains('.naki-dark-mode .naki-image-light'));
       expect(css, contains('.naki-image-light.naki-dark-mode'));

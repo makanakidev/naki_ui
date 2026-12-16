@@ -17,6 +17,9 @@ class ElevationScheme {
   /// Elevated card box-shadow value.
   final String? cardShadow;
 
+  /// Popover shadow.
+  final String? popoverShadow;
+
   /// AppBar box-shadow value.
   final String? appbarShadow;
 
@@ -38,6 +41,7 @@ class ElevationScheme {
     this.mediumShadowColor,
     this.largeShadowColor,
     this.cardShadow,
+    this.popoverShadow,
     this.appbarShadow,
     this.bottomNavbarShadow,
     this.bottomNavbarFloatingShadow,
@@ -51,6 +55,7 @@ class ElevationScheme {
     Color? mediumShadowColor,
     Color? largeShadowColor,
     String? cardShadow,
+    String? popoverShadow,
     String? appbarShadow,
     String? bottomNavbarShadow,
     String? bottomNavbarFloatingShadow,
@@ -63,6 +68,7 @@ class ElevationScheme {
       mediumShadowColor: mediumShadowColor ?? this.mediumShadowColor,
       largeShadowColor: largeShadowColor ?? this.largeShadowColor,
       cardShadow: cardShadow ?? this.cardShadow,
+      popoverShadow: popoverShadow ?? this.popoverShadow,
       appbarShadow: appbarShadow ?? this.appbarShadow,
       bottomNavbarShadow: bottomNavbarShadow ?? this.bottomNavbarShadow,
       bottomNavbarFloatingShadow:
@@ -81,6 +87,7 @@ class ElevationScheme {
         other.mediumShadowColor == mediumShadowColor &&
         other.largeShadowColor == largeShadowColor &&
         other.cardShadow == cardShadow &&
+        other.popoverShadow == popoverShadow &&
         other.appbarShadow == appbarShadow &&
         other.bottomNavbarShadow == bottomNavbarShadow &&
         other.bottomNavbarFloatingShadow == bottomNavbarFloatingShadow &&
@@ -95,6 +102,7 @@ class ElevationScheme {
     mediumShadowColor,
     largeShadowColor,
     cardShadow,
+    popoverShadow,
     appbarShadow,
     bottomNavbarShadow,
     bottomNavbarFloatingShadow,

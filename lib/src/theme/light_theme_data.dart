@@ -40,6 +40,148 @@ class LightThemeData extends _LightModeTokens {
     this.styles,
   }) : super(styles);
 
+  /// The [tide] role, set by the theme fields that alias it.
+  ///
+  /// [ColorSeed.primary] alone seeds the tide palette, so each mode keeps a
+  /// tone that suits it; set beside [ColorSeed.tide], it pins this colour.
+  @override
+  String get tideValue =>
+      (colorSeed?.tide == null ? null : colorSeed?.primary?.value) ??
+      colorSeed?.accent?.value ??
+      colorSeed?.infoColor?.value ??
+      super.tideValue;
+
+  /// The [glyphQuiet] role, set by the theme fields that alias it.
+  @override
+  String get glyphQuietValue =>
+      colorSeed?.secondary?.value ??
+      colorSeed?.mutedColor?.value ??
+      colorSeed?.subtitleColor?.value ??
+      colorSeed?.hoverColor?.value ??
+      super.glyphQuietValue;
+
+  /// The [moss] role, set by the theme fields that alias it.
+  @override
+  String get mossValue =>
+      colorSeed?.green?.value ??
+      colorSeed?.successColor?.value ??
+      super.mossValue;
+
+  /// The [honey] role, set by the theme fields that alias it.
+  @override
+  String get honeyValue =>
+      colorSeed?.yellow?.value ??
+      colorSeed?.warningColor?.value ??
+      super.honeyValue;
+
+  /// The [ember] role, set by the theme fields that alias it.
+  @override
+  String get emberValue =>
+      colorSeed?.red?.value ?? colorSeed?.errorColor?.value ?? super.emberValue;
+
+  /// The [glyph] role, set by the theme fields that alias it.
+  @override
+  String get glyphValue => colorSeed?.baseTextColor?.value ?? super.glyphValue;
+
+  /// The [glyphFaint] role, set by the theme fields that alias it.
+  @override
+  String get glyphFaintValue =>
+      colorSeed?.placeholderColor?.value ?? super.glyphFaintValue;
+
+  /// The [tideWashGlyph] role, set by the theme fields that alias it.
+  @override
+  String get tideWashGlyphValue =>
+      colorSeed?.selectedItemColor?.value ??
+      colorSeed?.selectedTextColor?.value ??
+      super.tideWashGlyphValue;
+
+  /// The [tideWash] role, set by the theme fields that alias it.
+  @override
+  String get tideWashValue =>
+      colorSeed?.selectedTextBackgroundColor?.value ??
+      colorSeed?.selectedItemBackgroundColor?.value ??
+      colorSeed?.infoWeakColor?.value ??
+      super.tideWashValue;
+
+  /// The [ground] role, set by the theme fields that alias it.
+  @override
+  String get groundValue =>
+      colorSeed?.backgroundColor?.value ?? super.groundValue;
+
+  /// The [edge] role, set by the theme fields that alias it.
+  @override
+  String get edgeValue =>
+      colorSeed?.borderColor?.value ??
+      borderWidth?.borderColor?.value ??
+      super.edgeValue;
+
+  /// The [emberWash] role, set by the theme fields that alias it.
+  @override
+  String get emberWashValue =>
+      colorSeed?.errorWeakColor?.value ?? super.emberWashValue;
+
+  /// The [mossWash] role, set by the theme fields that alias it.
+  @override
+  String get mossWashValue =>
+      colorSeed?.successWeakColor?.value ?? super.mossWashValue;
+
+  /// The [honeyWash] role, set by the theme fields that alias it.
+  @override
+  String get honeyWashValue =>
+      colorSeed?.warningWeakColor?.value ?? super.honeyWashValue;
+
+  /// The [shoal] role, set by the theme fields that alias it.
+  @override
+  String get shoalValue =>
+      colorSeed?.surfaceVariantColor?.value ?? super.shoalValue;
+
+  /// The [hollow] role, set by the theme fields that alias it.
+  @override
+  String get hollowValue =>
+      colorSeed?.surfaceMutedColor?.value ?? super.hollowValue;
+
+  /// The [beacon] role, set by the theme fields that alias it.
+  @override
+  String get beaconValue =>
+      colorSeed?.focusBorderColor?.value ?? super.beaconValue;
+
+  /// The [dormantPlane] role, set by the theme fields that alias it.
+  @override
+  String get dormantPlaneValue =>
+      colorSeed?.disabledBackgroundColor?.value ?? super.dormantPlaneValue;
+
+  /// The [dormant] role, set by the theme fields that alias it.
+  @override
+  String get dormantValue =>
+      colorSeed?.disabledColor?.value ?? super.dormantValue;
+
+  /// The [liftLow] role, set by the theme fields that alias it.
+  @override
+  String get liftLowValue =>
+      (elevation?.shadowColor == null
+          ? null
+          : glowShadow('3px', shadowColor)) ??
+      (elevation?.smallShadowColor == null
+          ? null
+          : glowShadow('5px', smallShadowColor)) ??
+      super.liftLowValue;
+
+  /// The [liftMid] role, set by the theme fields that alias it.
+  @override
+  String get liftMidValue =>
+      (elevation?.mediumShadowColor == null
+          ? null
+          : glowShadow('24px', mediumShadowColor)) ??
+      super.liftMidValue;
+
+  /// The [liftHigh] role, set by the theme fields that alias it.
+  @override
+  String get liftHighValue =>
+      (elevation?.largeShadowColor == null
+          ? null
+          : glowShadow('36px', largeShadowColor)) ??
+      super.liftHighValue;
+
   @override
   String get colorScheme => 'light';
 
@@ -49,125 +191,6 @@ class LightThemeData extends _LightModeTokens {
 
   @override
   NakiPalette get palette => colorSeed?.palette ?? super.palette;
-
-  @override
-  String get primaryColorValue =>
-      colorSeed?.primary?.value ?? super.primaryColorValue;
-
-  @override
-  String get secondaryColorValue =>
-      colorSeed?.secondary?.value ?? super.secondaryColorValue;
-
-  @override
-  String get accentColorValue =>
-      colorSeed?.accent?.value ?? super.accentColorValue;
-
-  @override
-  String get greenValue => colorSeed?.green?.value ?? super.greenValue;
-
-  @override
-  String get yellowValue => colorSeed?.yellow?.value ?? super.yellowValue;
-
-  @override
-  String get redValue => colorSeed?.red?.value ?? super.redValue;
-
-  @override
-  String get baseTextColorValue =>
-      colorSeed?.baseTextColor?.value ?? super.baseTextColorValue;
-
-  @override
-  String get placeholderColorValue =>
-      colorSeed?.placeholderColor?.value ?? super.placeholderColorValue;
-
-  @override
-  String get mutedColorValue =>
-      colorSeed?.mutedColor?.value ?? super.mutedColorValue;
-
-  @override
-  String get subtitleColorValue =>
-      colorSeed?.subtitleColor?.value ?? super.subtitleColorValue;
-
-  @override
-  String get selectedItemColorValue =>
-      colorSeed?.selectedItemColor?.value ?? super.selectedItemColorValue;
-
-  @override
-  String get selectedTextBgColorValue =>
-      colorSeed?.selectedTextBackgroundColor?.value ??
-      super.selectedTextBgColorValue;
-
-  @override
-  String get selectedTextColorValue =>
-      colorSeed?.selectedTextColor?.value ?? super.selectedTextColorValue;
-
-  @override
-  String get selectedItemBgColorValue =>
-      colorSeed?.selectedItemBackgroundColor?.value ??
-      super.selectedItemBgColorValue;
-
-  @override
-  String get backgroundColorValue =>
-      colorSeed?.backgroundColor?.value ?? super.backgroundColorValue;
-
-  @override
-  String get borderColorValue =>
-      borderWidth?.borderColor?.value ?? super.borderColorValue;
-
-  @override
-  String get errorColorValue =>
-      colorSeed?.errorColor?.value ?? super.errorColorValue;
-
-  @override
-  String get successColorValue =>
-      colorSeed?.successColor?.value ?? super.successColorValue;
-
-  @override
-  String get warningColorValue =>
-      colorSeed?.warningColor?.value ?? super.warningColorValue;
-
-  @override
-  String get infoColorValue =>
-      colorSeed?.infoColor?.value ?? super.infoColorValue;
-
-  @override
-  String get errorWeakColorValue =>
-      colorSeed?.errorWeakColor?.value ?? super.errorWeakColorValue;
-
-  @override
-  String get successWeakColorValue =>
-      colorSeed?.successWeakColor?.value ?? super.successWeakColorValue;
-
-  @override
-  String get warningWeakColorValue =>
-      colorSeed?.warningWeakColor?.value ?? super.warningWeakColorValue;
-
-  @override
-  String get infoWeakColorValue =>
-      colorSeed?.infoWeakColor?.value ?? super.infoWeakColorValue;
-
-  @override
-  String get surfaceVariantColorValue =>
-      colorSeed?.surfaceVariantColor?.value ?? super.surfaceVariantColorValue;
-
-  @override
-  String get surfaceMutedColorValue =>
-      colorSeed?.surfaceMutedColor?.value ?? super.surfaceMutedColorValue;
-
-  @override
-  String get focusBorderColorValue =>
-      colorSeed?.focusBorderColor?.value ?? super.focusBorderColorValue;
-
-  @override
-  String get hoverColorValue =>
-      colorSeed?.hoverColor?.value ?? super.hoverColorValue;
-
-  @override
-  String get disabledBgColorValue =>
-      colorSeed?.disabledBackgroundColor?.value ?? super.disabledBgColorValue;
-
-  @override
-  String get disabledColorValue =>
-      colorSeed?.disabledColor?.value ?? super.disabledColorValue;
 
   @override
   String get shadowColorValue =>
@@ -184,30 +207,6 @@ class LightThemeData extends _LightModeTokens {
   @override
   String get largeShadowColorValue =>
       elevation?.largeShadowColor?.value ?? super.largeShadowColorValue;
-
-  @override
-  /// Keeps the glow from [ElevationScheme.shadowColor] when it's set.
-  String get boxShadowValue => elevation?.shadowColor == null
-      ? super.boxShadowValue
-      : glowShadow('3px', shadowColor);
-
-  @override
-  /// Keeps the glow from [ElevationScheme.smallShadowColor] when it's set.
-  String get smallShadowValue => elevation?.smallShadowColor == null
-      ? super.smallShadowValue
-      : glowShadow('5px', smallShadowColor);
-
-  @override
-  /// Keeps the glow from [ElevationScheme.mediumShadowColor] when it's set.
-  String get mediumShadowValue => elevation?.mediumShadowColor == null
-      ? super.mediumShadowValue
-      : glowShadow('24px', mediumShadowColor);
-
-  @override
-  /// Keeps the glow from [ElevationScheme.largeShadowColor] when it's set.
-  String get largeShadowValue => elevation?.largeShadowColor == null
-      ? super.largeShadowValue
-      : glowShadow('36px', largeShadowColor);
 
   @override
   String get cardShadowValue => elevation?.cardShadow ?? super.cardShadowValue;
@@ -287,70 +286,6 @@ class LightThemeData extends _LightModeTokens {
       : super.fontFamily;
 
   @override
-  Token get fontSizeSm => typography?.fontSizeSm != null
-      ? Token(
-          value: typography!.fontSizeSm!.cssText,
-          name: super.fontSizeSm.name,
-        )
-      : super.fontSizeSm;
-
-  @override
-  Token get fontSizeMd => typography?.fontSizeMd != null
-      ? Token(
-          value: typography!.fontSizeMd!.cssText,
-          name: super.fontSizeMd.name,
-        )
-      : super.fontSizeMd;
-
-  @override
-  Token get fontSizeLg => typography?.fontSizeLg != null
-      ? Token(
-          value: typography!.fontSizeLg!.cssText,
-          name: super.fontSizeLg.name,
-        )
-      : super.fontSizeLg;
-
-  @override
-  Token get fontSizeXl => typography?.fontSizeXl != null
-      ? Token(
-          value: typography!.fontSizeXl!.cssText,
-          name: super.fontSizeXl.name,
-        )
-      : super.fontSizeXl;
-
-  @override
-  Token get fontSize2xl => typography?.fontSize2xl != null
-      ? Token(
-          value: typography!.fontSize2xl!.cssText,
-          name: super.fontSize2xl.name,
-        )
-      : super.fontSize2xl;
-
-  @override
-  Token get fontSize3xl => typography?.fontSize3xl != null
-      ? Token(
-          value: typography!.fontSize3xl!.cssText,
-          name: super.fontSize3xl.name,
-        )
-      : super.fontSize3xl;
-
-  @override
-  Token get fontSize4xl => typography?.fontSize4xl != null
-      ? Token(
-          value: typography!.fontSize4xl!.cssText,
-          name: super.fontSize4xl.name,
-        )
-      : super.fontSize4xl;
-
-  @override
-  Token get fontSize5xl => typography?.fontSize5xl != null
-      ? Token(
-          value: typography!.fontSize5xl!.cssText,
-          name: super.fontSize5xl.name,
-        )
-      : super.fontSize5xl;
-
-  @override
   Token get fontSizeError => typography?.fontSizeError != null
       ? Token(
           value: typography!.fontSizeError!.cssText,
@@ -424,77 +359,36 @@ class LightThemeData extends _LightModeTokens {
       : super.fontWeightSectionHeader;
 
   // ===========================================================================
-  // Spacing Tokens Overrides
-  // ===========================================================================
-
-  @override
-  Token get paddingXs => spacing?.paddingXs != null
-      ? Token(value: spacing!.paddingXs!.cssText, name: super.paddingXs.name)
-      : super.paddingXs;
-
-  @override
-  Token get paddingSm => spacing?.paddingSm != null
-      ? Token(value: spacing!.paddingSm!.cssText, name: super.paddingSm.name)
-      : super.paddingSm;
-
-  @override
-  Token get paddingMd => spacing?.paddingMd != null
-      ? Token(value: spacing!.paddingMd!.cssText, name: super.paddingMd.name)
-      : super.paddingMd;
-
-  @override
-  Token get paddingLg => spacing?.paddingLg != null
-      ? Token(value: spacing!.paddingLg!.cssText, name: super.paddingLg.name)
-      : super.paddingLg;
-
-  @override
-  Token get marginXs => spacing?.marginXs != null
-      ? Token(value: spacing!.marginXs!.cssText, name: super.marginXs.name)
-      : super.marginXs;
-
-  @override
-  Token get marginSm => spacing?.marginSm != null
-      ? Token(value: spacing!.marginSm!.cssText, name: super.marginSm.name)
-      : super.marginSm;
-
-  @override
-  Token get marginMd => spacing?.marginMd != null
-      ? Token(value: spacing!.marginMd!.cssText, name: super.marginMd.name)
-      : super.marginMd;
-
-  @override
-  Token get marginLg => spacing?.marginLg != null
-      ? Token(value: spacing!.marginLg!.cssText, name: super.marginLg.name)
-      : super.marginLg;
-
-  // ===========================================================================
   // Border Radius Tokens Overrides
   // ===========================================================================
 
+  /// The [roundCrisp] role, set by [RadiusScheme.radiusXs].
   @override
-  Token get radiusXs => radius?.radiusXs != null
-      ? Token(value: radius!.radiusXs!.cssText, name: super.radiusXs.name)
-      : super.radiusXs;
+  String get roundCrispValue =>
+      radius?.radiusXs?.cssText ?? super.roundCrispValue;
 
+  /// The [roundSoft] role, set by [RadiusScheme.radiusSm].
   @override
-  Token get radiusSm => radius?.radiusSm != null
-      ? Token(value: radius!.radiusSm!.cssText, name: super.radiusSm.name)
-      : super.radiusSm;
+  String get roundSoftValue =>
+      radius?.radiusSm?.cssText ?? super.roundSoftValue;
 
+  /// The [roundCushion] role, set by [RadiusScheme.radiusLg].
   @override
-  Token get radiusMd => radius?.radiusMd != null
-      ? Token(value: radius!.radiusMd!.cssText, name: super.radiusMd.name)
-      : super.radiusMd;
+  String get roundCushionValue =>
+      radius?.radiusLg?.cssText ?? super.roundCushionValue;
 
+  /// The [roundPill] role, set by [RadiusScheme.radiusFull].
   @override
-  Token get radiusLg => radius?.radiusLg != null
-      ? Token(value: radius!.radiusLg!.cssText, name: super.radiusLg.name)
-      : super.radiusLg;
+  String get roundPillValue =>
+      radius?.radiusFull?.cssText ?? super.roundPillValue;
 
+  /// The [roundGentle] role, set by [RadiusScheme.radiusMd] or
+  /// [RadiusScheme.shapeRadius].
   @override
-  Token get radiusFull => radius?.radiusFull != null
-      ? Token(value: radius!.radiusFull!.cssText, name: super.radiusFull.name)
-      : super.radiusFull;
+  String get roundGentleValue =>
+      radius?.radiusMd?.cssText ??
+      radius?.shapeRadius?.cssText ??
+      super.roundGentleValue;
 
   // ===========================================================================
   // Component Tokens Overrides
@@ -615,12 +509,36 @@ class LightThemeData extends _LightModeTokens {
       : super.dropdownOptionPadding;
 
   @override
+  Token get fontSizeDropdownOption => component?.dropdownOptionFontSize != null
+      ? Token(
+          value: component!.dropdownOptionFontSize!.cssText,
+          name: super.fontSizeDropdownOption.name,
+        )
+      : super.fontSizeDropdownOption;
+
+  @override
   Token get spinnerSize => component?.spinnerSize != null
       ? Token(
           value: component!.spinnerSize!.cssText,
           name: super.spinnerSize.name,
         )
       : super.spinnerSize;
+
+  @override
+  Token get spinnerColor => component?.spinnerColor != null
+      ? Token(
+          value: component!.spinnerColor!.value,
+          name: super.spinnerColor.name,
+        )
+      : super.spinnerColor;
+
+  @override
+  Token get spinnerBladeColor => component?.spinnerBladeColor != null
+      ? Token(
+          value: component!.spinnerBladeColor!.value,
+          name: super.spinnerBladeColor.name,
+        )
+      : super.spinnerBladeColor;
 
   @override
   Token get spinnerBorderWidth => component?.spinnerBorderWidth != null
@@ -778,6 +696,11 @@ class LightThemeData extends _LightModeTokens {
       component?.tableHeaderBackgroundColor?.value ?? super.tableHeaderBgValue;
 
   @override
+  String get tableHeaderBorderColorValue =>
+      component?.tableHeaderBorderColor?.value ??
+      super.tableHeaderBorderColorValue;
+
+  @override
   String get tableRowHoverBgValue =>
       component?.tableRowHoverColor?.value ?? super.tableRowHoverBgValue;
 
@@ -804,6 +727,22 @@ class LightThemeData extends _LightModeTokens {
       : super.snackbarBorderRadius;
 
   @override
+  Token get snackbarPadding => component?.snackbarPadding?.value != null
+      ? Token(
+          value: component!.snackbarPadding!.value!,
+          name: super.snackbarPadding.name,
+        )
+      : super.snackbarPadding;
+
+  @override
+  Token get snackbarOffset => component?.snackbarOffset != null
+      ? Token(
+          value: component!.snackbarOffset!.cssText,
+          name: super.snackbarOffset.name,
+        )
+      : super.snackbarOffset;
+
+  @override
   String get bannerBgColorValue =>
       component?.bannerBackgroundColor?.value ?? super.bannerBgColorValue;
 
@@ -819,6 +758,14 @@ class LightThemeData extends _LightModeTokens {
           name: super.bannerBorderRadius.name,
         )
       : super.bannerBorderRadius;
+
+  @override
+  Token get bannerPadding => component?.bannerPadding?.value != null
+      ? Token(
+          value: component!.bannerPadding!.value!,
+          name: super.bannerPadding.name,
+        )
+      : super.bannerPadding;
 
   @override
   String get bannerBorderColorValue =>
@@ -841,6 +788,14 @@ class LightThemeData extends _LightModeTokens {
       : super.tooltipBorderRadius;
 
   @override
+  Token get tooltipPadding => component?.tooltipPadding?.value != null
+      ? Token(
+          value: component!.tooltipPadding!.value!,
+          name: super.tooltipPadding.name,
+        )
+      : super.tooltipPadding;
+
+  @override
   Token get tooltipFontSize => component?.tooltipFontSize != null
       ? Token(
           value: component!.tooltipFontSize!.cssText,
@@ -861,12 +816,24 @@ class LightThemeData extends _LightModeTokens {
       component?.popoverBorderColor?.value ?? super.popoverBorderColorValue;
 
   @override
+  String get popoverShadowValue =>
+      elevation?.popoverShadow ?? super.popoverShadowValue;
+
+  @override
   Token get popoverBorderRadius => component?.popoverBorderRadius != null
       ? Token(
           value: component!.popoverBorderRadius!.cssText,
           name: super.popoverBorderRadius.name,
         )
       : super.popoverBorderRadius;
+
+  @override
+  Token get popoverPadding => component?.popoverPadding?.value != null
+      ? Token(
+          value: component!.popoverPadding!.value!,
+          name: super.popoverPadding.name,
+        )
+      : super.popoverPadding;
 
   @override
   String get dialogBgColorValue =>
@@ -879,6 +846,14 @@ class LightThemeData extends _LightModeTokens {
           name: super.dialogBorderRadius.name,
         )
       : super.dialogBorderRadius;
+
+  @override
+  Token get dialogPadding => component?.dialogPadding?.value != null
+      ? Token(
+          value: component!.dialogPadding!.value!,
+          name: super.dialogPadding.name,
+        )
+      : super.dialogPadding;
 
   @override
   String get dialogBarrierBgValue =>
@@ -916,6 +891,33 @@ class LightThemeData extends _LightModeTokens {
       : super.bottomSheetMaxHeight;
 
   @override
+  Token get bottomSheetBorderRadius =>
+      component?.bottomSheetBorderRadius != null
+      ? Token(
+          value: component!.bottomSheetBorderRadius!.value,
+          name: super.bottomSheetBorderRadius.name,
+        )
+      : super.bottomSheetBorderRadius;
+
+  @override
+  Token get listViewItemExtentHeight =>
+      component?.listViewItemExtentHeight != null
+      ? Token(
+          value: component!.listViewItemExtentHeight!.cssText,
+          name: super.listViewItemExtentHeight.name,
+        )
+      : super.listViewItemExtentHeight;
+
+  @override
+  Token get listViewItemExtentWidth =>
+      component?.listViewItemExtentWidth != null
+      ? Token(
+          value: component!.listViewItemExtentWidth!.cssText,
+          name: super.listViewItemExtentWidth.name,
+        )
+      : super.listViewItemExtentWidth;
+
+  @override
   String get bottomSheetBarrierBgValue =>
       component?.bottomSheetBarrierBackgroundColor?.value ??
       super.bottomSheetBarrierBgValue;
@@ -944,6 +946,22 @@ class LightThemeData extends _LightModeTokens {
           name: super.calendarCellSize.name,
         )
       : super.calendarCellSize;
+
+  @override
+  Token get calendarGap => component?.calendar?.pickerGap != null
+      ? Token(
+          value: component!.calendar!.pickerGap!.cssText,
+          name: super.calendarGap.name,
+        )
+      : super.calendarGap;
+
+  @override
+  Token get placeholderOpacity => component?.placeholderOpacity != null
+      ? Token(
+          value: component!.placeholderOpacity!.toCleanString,
+          name: super.placeholderOpacity.name,
+        )
+      : super.placeholderOpacity;
 
   @override
   Token get calendarDateFontSize => component?.calendar?.dateFontSize != null

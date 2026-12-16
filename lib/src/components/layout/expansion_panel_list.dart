@@ -181,7 +181,6 @@ class _ExpansionPanelListState extends State<ExpansionPanelList> {
     final effectiveClasses = joinClasses([?component.classes, baseClass]);
 
     final effectiveStyles = {
-      Tokens.current.hoverColor.name: component.hoverColor?.value ?? 'initial',
       'background-color': ?component.color?.value,
       ...?component.borderRadius?.props,
       ...?component.border?.props,
@@ -221,7 +220,7 @@ class _ExpansionPanelListState extends State<ExpansionPanelList> {
             },
           ),
           [
-            // Header button
+            // Header
             Button(
               id: headerId,
               classes: 'naki-expansion-panel__header',
@@ -247,7 +246,7 @@ class _ExpansionPanelListState extends State<ExpansionPanelList> {
                   trailing,
                 ],
               ),
-              hoverColor: panel.backgroundColor ?? Colors.transparent,
+              hoverColor: component.hoverColor,
               disabled: panel.disabled,
               attributes: {
                 'aria-expanded': '$isExpanded',

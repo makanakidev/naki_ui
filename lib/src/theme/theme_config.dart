@@ -65,31 +65,16 @@ final class ThemeConfig {
 
   /// The default styles for theme modes
   static final defaultStyles = [
-    css(':root').styles(
-      raw: {
-        Tokens.current.defaultStylesMarker.name:
-            Tokens.current.defaultStylesMarker.value,
-      },
-    ),
+    css('html').styles(raw: {'naki-default-styles': 'true'}),
 
-    css(
-      ':is(:root, .naki-light-mode)',
-    ).styles(raw: _LightModeTokens().variables),
-
+    css(':root, .naki-light-mode').styles(raw: _LightModeTokens().variables),
     css.media(const MediaQuery.all(prefersColorScheme: ColorScheme.light), [
-      css(
-        ':is(.naki-system-mode, html[data-naki-theme="system"])',
-      ).styles(raw: _LightModeTokens().variables),
+      css('.naki-system-mode').styles(raw: _LightModeTokens().variables),
     ]),
 
-    css(
-      ':is(.naki-dark-mode, html[data-naki-theme="dark"])',
-    ).styles(raw: _DarkModeTokens().variables),
-
+    css('.naki-dark-mode').styles(raw: _DarkModeTokens().variables),
     css.media(const MediaQuery.all(prefersColorScheme: ColorScheme.dark), [
-      css(
-        ':is(.naki-system-mode, html[data-naki-theme="system"])',
-      ).styles(raw: _DarkModeTokens().variables),
+      css('.naki-system-mode').styles(raw: _DarkModeTokens().variables),
     ]),
   ];
 }

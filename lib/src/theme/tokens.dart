@@ -2,6 +2,7 @@ import 'package:jaspr/dom.dart';
 
 import 'palette.dart';
 import 'theme_data.dart' show LightThemeData;
+import 'token_steps.dart';
 import 'type_role.dart';
 
 /// Represents an individual design token consisting of a fallback CSS value
@@ -445,68 +446,62 @@ abstract class Tokens {
       'color-mix(in srgb, ${_alias(glyph)} $percent%, transparent)';
 
   // ===========================================================================
-  // Pace (Spacing)
-  // ===========================================================================
-
-  /// The spacing steps, in pixels, on a 4px rhythm.
-  static const paceSteps = [
-    0, 2, 4, 6, 8, 12, //
-    16, 20, 24, 32, 40, //
-    48, 64, 80, 96,
-  ];
-
-  /// Spacing of [px] pixels, one of [paceSteps]
-  /// (CSS variable: `--naki-pace-<px>`, e.g. `--naki-pace-16` is 16px).
-  ///
-  /// Throws an [ArgumentError] when [px] isn't one of [paceSteps].
-  Token pace(int px) {
-    if (!paceSteps.contains(px)) {
-      throw ArgumentError.value(px, 'px', 'Not one of Tokens.paceSteps');
-    }
-
-    return Token(value: '${px}px', name: '--naki-pace-$px');
-  }
-
-  // ===========================================================================
   // Round (Corner Radius)
   // ===========================================================================
 
   /// No rounding, for tables and full-width bars (default: `0`,
   /// CSS variable: `--naki-round-square`).
-  Token get roundSquare => const Token(value: '0', name: '--naki-round-square');
+  Token get square => const Token(value: '0', name: '--naki-round-square');
+
+  /// Default value for [roundCrisp].
+  String get roundCrispValue => '4px';
 
   /// Slight rounding, for tooltips and snackbars (default: `4px`,
   /// CSS variable: `--naki-round-crisp`).
-  Token get roundCrisp => const Token(value: '4px', name: '--naki-round-crisp');
+  Token get roundCrisp =>
+      Token(value: roundCrispValue, name: '--naki-round-crisp');
+
+  /// Default value for [roundSoft].
+  String get roundSoftValue => '8px';
 
   /// Rounding for fields, menus, code blocks and chips (default: `8px`,
   /// CSS variable: `--naki-round-soft`).
-  Token get roundSoft => const Token(value: '8px', name: '--naki-round-soft');
+  Token get roundSoft =>
+      Token(value: roundSoftValue, name: '--naki-round-soft');
+
+  /// Default value for [roundGentle].
+  String get roundGentleValue => '12px';
 
   /// Rounding for cards and popovers (default: `12px`,
   /// CSS variable: `--naki-round-gentle`).
   Token get roundGentle =>
-      const Token(value: '12px', name: '--naki-round-gentle');
+      Token(value: roundGentleValue, name: '--naki-round-gentle');
 
   /// Rounding for large cards and a drawer's trailing edge (default: `16px`,
   /// CSS variable: `--naki-round-plush`).
   Token get roundPlush =>
       const Token(value: '16px', name: '--naki-round-plush');
 
+  /// Default value for [roundCushion].
+  String get roundCushionValue => '24px';
+
   /// Rounding for large panels (default: `24px`,
   /// CSS variable: `--naki-round-cushion`).
   Token get roundCushion =>
-      const Token(value: '24px', name: '--naki-round-cushion');
+      Token(value: roundCushionValue, name: '--naki-round-cushion');
 
   /// Rounding for dialogs and the top of bottom sheets (default: `28px`,
   /// CSS variable: `--naki-round-pebble`).
   Token get roundPebble =>
       const Token(value: '28px', name: '--naki-round-pebble');
 
+  /// Default value for [roundPill].
+  String get roundPillValue => '9999px';
+
   /// Fully round ends, for buttons, switches, badges and the nav pill
   /// (default: `9999px`, CSS variable: `--naki-round-pill`).
   Token get roundPill =>
-      const Token(value: '9999px', name: '--naki-round-pill');
+      Token(value: roundPillValue, name: '--naki-round-pill');
 
   // ===========================================================================
   // Lift (Shadows)
@@ -634,36 +629,6 @@ abstract class Tokens {
     name: '--naki-face-code',
   );
 
-  /// The font size steps, in pixels.
-  static const fontSteps = [12, 14, 16, 18, 20, 24, 30, 36, 48];
-
-  /// The line height steps, in pixels.
-  static const lineSteps = [16, 20, 21, 24, 28, 32, 36, 44, 56];
-
-  /// Font size of [px] pixels, one of [fontSteps]
-  /// (CSS variable: `--naki-font-<px>`).
-  ///
-  /// Throws an [ArgumentError] when [px] isn't one of [fontSteps].
-  Token font(int px) {
-    if (!fontSteps.contains(px)) {
-      throw ArgumentError.value(px, 'px', 'Not one of Tokens.fontSteps');
-    }
-
-    return Token(value: '${px}px', name: '--naki-font-$px');
-  }
-
-  /// Line height of [px] pixels, one of [lineSteps]
-  /// (CSS variable: `--naki-line-<px>`).
-  ///
-  /// Throws an [ArgumentError] when [px] isn't one of [lineSteps].
-  Token line(int px) {
-    if (!lineSteps.contains(px)) {
-      throw ArgumentError.value(px, 'px', 'Not one of Tokens.lineSteps');
-    }
-
-    return Token(value: '${px}px', name: '--naki-line-$px');
-  }
-
   /// A type role named [name] at [size] over [height], with [weight],
   /// [tracking] and, when set, its own [face].
   NakiTypeRole _typeRole(
@@ -676,7 +641,10 @@ abstract class Tokens {
   }) => NakiTypeRole(
     name: name,
     size: Token(value: _alias(font(size)), name: '--naki-type-$name-size'),
-    line: Token(value: _alias(line(height)), name: '--naki-type-$name-line'),
+    line: Token(
+      value: _alias(this.line(height)),
+      name: '--naki-type-$name-line',
+    ),
     weight: Token(value: '$weight', name: '--naki-type-$name-weight'),
     tracking: Token(value: tracking, name: '--naki-type-$name-tracking'),
     face: face == null
@@ -770,287 +738,80 @@ abstract class Tokens {
   // Base Color Tokens
   // ===========================================================================
 
-  /// Default value for [green]: the [moss] role.
-  String get greenValue => _alias(moss);
+  /// Green accent color: the [moss] role (CSS variable: `--naki-moss`).
+  Token get green => moss;
 
-  /// Green accent color (default: the [moss] role,
-  /// CSS variable: `--naki-green`).
-  Token get green => Token(
-    value: greenValue,
-    name: '--naki-green',
-    color: const Color('var(--naki-green)'),
-  );
+  /// Yellow accent color: the [honey] role (CSS variable: `--naki-honey`).
+  Token get yellow => honey;
 
-  /// Default value for [yellow]: the [honey] role.
-  String get yellowValue => _alias(honey);
+  /// Red accent/danger color: the [ember] role (CSS variable: `--naki-ember`).
+  Token get red => ember;
 
-  /// Yellow accent color (default: the [honey] role,
-  /// CSS variable: `--naki-yellow`).
-  Token get yellow => Token(
-    value: yellowValue,
-    name: '--naki-yellow',
-    color: const Color('var(--naki-yellow)'),
-  );
+  /// Primary color: the [tide] role (CSS variable: `--naki-tide`).
+  Token get primaryColor => tide;
 
-  /// Default value for [red]: the [ember] role.
-  String get redValue => _alias(ember);
+  /// Secondary color: the [glyphQuiet] role (CSS variable: `--naki-glyph-quiet`).
+  Token get secondaryColor => glyphQuiet;
 
-  /// Red accent/danger color (default: the [ember] role,
-  /// CSS variable: `--naki-red`).
-  Token get red => Token(
-    value: redValue,
-    name: '--naki-red',
-    color: const Color('var(--naki-red)'),
-  );
+  /// Accent color: the [tide] role (CSS variable: `--naki-tide`).
+  Token get accentColor => tide;
 
-  /// Default value for [primaryColor]: the [tide] role.
-  String get primaryColorValue => _alias(tide);
+  /// Default text placeholder color: the [glyphFaint] role (CSS variable: `--naki-glyph-faint`).
+  Token get placeholderColor => glyphFaint;
 
-  /// Primary color (default: the [tide] role,
-  /// CSS variable: `--naki-primary-color`).
-  Token get primaryColor => Token(
-    value: primaryColorValue,
-    name: '--naki-primary-color',
-    color: const Color('var(--naki-primary-color)'),
-  );
+  /// Muted background/foreground color: the [glyphQuiet] role (CSS variable: `--naki-glyph-quiet`).
+  Token get mutedColor => glyphQuiet;
 
-  /// Default value for [secondaryColor]: the [glyphQuiet] role.
-  String get secondaryColorValue => _alias(glyphQuiet);
+  /// Subtitle or secondary text color: the [glyphQuiet] role (CSS variable: `--naki-glyph-quiet`).
+  Token get subtitleColor => glyphQuiet;
 
-  /// Secondary color (default: the [glyphQuiet] role,
-  /// CSS variable: `--naki-secondary-color`).
-  Token get secondaryColor => Token(
-    value: secondaryColorValue,
-    name: '--naki-secondary-color',
-    color: const Color('var(--naki-secondary-color)'),
-  );
+  /// Selected item color for dropdowns and list items: the [tideWashGlyph] role (CSS variable: `--naki-tide-wash-glyph`).
+  Token get selectedItemColor => tideWashGlyph;
 
-  /// Default value for [accentColor]: the [tide] role.
-  String get accentColorValue => _alias(tide);
+  /// Selected text background color: the [tideWash] role (CSS variable: `--naki-tide-wash`).
+  Token get selectedTextBgColor => tideWash;
 
-  /// Accent color (default: the [tide] role,
-  /// CSS variable: `--naki-accent-color`).
-  Token get accentColor => Token(
-    value: accentColorValue,
-    name: '--naki-accent-color',
-    color: const Color('var(--naki-accent-color)'),
-  );
+  /// Selected text color: the [tideWashGlyph] role (CSS variable: `--naki-tide-wash-glyph`).
+  Token get selectedTextColor => tideWashGlyph;
 
-  /// Default value for [placeholderColor]: the [glyphFaint] role.
-  String get placeholderColorValue => _alias(glyphFaint);
+  /// Selected item background color for dropdowns and list items: the [tideWash] role (CSS variable: `--naki-tide-wash`).
+  Token get selectedItemBgColor => tideWash;
 
-  /// Default text placeholder color (default: the [glyphFaint] role,
-  /// CSS variable: `--naki-placeholder-color`).
-  Token get placeholderColor => Token(
-    value: placeholderColorValue,
-    name: '--naki-placeholder-color',
-    color: const Color('var(--naki-placeholder-color)'),
-  );
+  /// Root background color: the [ground] role (CSS variable: `--naki-ground`).
+  Token get backgroundColor => ground;
 
-  /// Default value for [mutedColor]: the [glyphQuiet] role.
-  String get mutedColorValue => _alias(glyphQuiet);
+  /// Default border color: the [edge] role (CSS variable: `--naki-edge`).
+  Token get borderColor => edge;
 
-  /// Muted background/foreground color
-  /// (default: the [glyphQuiet] role, CSS variable: `--naki-muted-color`).
-  Token get mutedColor => Token(
-    value: mutedColorValue,
-    name: '--naki-muted-color',
-    color: const Color('var(--naki-muted-color)'),
-  );
+  /// Error state color: the [ember] role (CSS variable: `--naki-ember`).
+  Token get errorColor => ember;
 
-  /// Default value for [subtitleColor]: the [glyphQuiet] role.
-  String get subtitleColorValue => _alias(glyphQuiet);
+  /// Success state color: the [moss] role (CSS variable: `--naki-moss`).
+  Token get successColor => moss;
 
-  /// Subtitle or secondary text color
-  /// (default: the [glyphQuiet] role, CSS variable: `--naki-subtitle-color`).
-  Token get subtitleColor => Token(
-    value: subtitleColorValue,
-    name: '--naki-subtitle-color',
-    color: const Color('var(--naki-subtitle-color)'),
-  );
+  /// Warning state color: the [honey] role (CSS variable: `--naki-honey`).
+  Token get warningColor => honey;
 
-  /// Default value for [selectedItemColor]: the [tideWashGlyph] role.
-  String get selectedItemColorValue => _alias(tideWashGlyph);
+  /// Info state color: the [tide] role (CSS variable: `--naki-tide`).
+  Token get infoColor => tide;
 
-  /// Selected item color for dropdowns and list items
-  /// (default: the [tideWashGlyph] role,
-  /// CSS variable: `--naki-selected-item-color`).
-  Token get selectedItemColor => Token(
-    value: selectedItemColorValue,
-    name: '--naki-selected-item-color',
-    color: const Color('var(--naki-selected-item-color)'),
-  );
+  /// Weak background color for error/alert callouts: the [emberWash] role (CSS variable: `--naki-ember-wash`).
+  Token get errorWeakColor => emberWash;
 
-  /// Default value for [selectedTextBgColor]: the [tideWash] role.
-  String get selectedTextBgColorValue => _alias(tideWash);
+  /// Weak background color for success callouts: the [mossWash] role (CSS variable: `--naki-moss-wash`).
+  Token get successWeakColor => mossWash;
 
-  /// Selected text background color (default: the [tideWash] role,
-  /// CSS variable: `--naki-selected-text-background-color`).
-  Token get selectedTextBgColor => Token(
-    value: selectedTextBgColorValue,
-    name: '--naki-selected-text-background-color',
-    color: const Color('var(--naki-selected-text-background-color)'),
-  );
+  /// Weak background color for warning callouts: the [honeyWash] role (CSS variable: `--naki-honey-wash`).
+  Token get warningWeakColor => honeyWash;
 
-  /// Default value for [selectedTextColor]: the [tideWashGlyph] role.
-  String get selectedTextColorValue => _alias(tideWashGlyph);
+  /// Weak background color for info callouts: the [tideWash] role (CSS variable: `--naki-tide-wash`).
+  Token get infoWeakColor => tideWash;
 
-  /// Selected text color (default: the [tideWashGlyph] role,
-  /// CSS variable: `--naki-selected-text-color`).
-  Token get selectedTextColor => Token(
-    value: selectedTextColorValue,
-    name: '--naki-selected-text-color',
-    color: const Color('var(--naki-selected-text-color)'),
-  );
+  /// Secondary surface background color variation: the [shoal] role (CSS variable: `--naki-shoal`).
+  Token get surfaceVariantColor => shoal;
 
-  /// Default value for [selectedItemBgColor]: the [tideWash] role.
-  String get selectedItemBgColorValue => _alias(tideWash);
-
-  /// Selected item background color for dropdowns and list items
-  /// (default: the [tideWash] role, CSS variable: `--naki-selected-item-bg-color`).
-  Token get selectedItemBgColor => Token(
-    value: selectedItemBgColorValue,
-    name: '--naki-selected-item-bg-color',
-    color: const Color('var(--naki-selected-item-bg-color)'),
-  );
-
-  /// Default value for [backgroundColor]: the [ground] role.
-  String get backgroundColorValue => _alias(ground);
-
-  /// Root background color (default: the [ground] role,
-  /// CSS variable: `--naki-bg-color`).
-  Token get backgroundColor => Token(
-    value: backgroundColorValue,
-    name: '--naki-bg-color',
-    color: const Color('var(--naki-bg-color)'),
-  );
-
-  /// Default value for [borderColor]: the [edge] role.
-  String get borderColorValue => _alias(edge);
-
-  /// Default border color (default: the [edge] role,
-  /// CSS variable: `--naki-border-color`).
-  Token get borderColor => Token(
-    value: borderColorValue,
-    name: '--naki-border-color',
-    color: const Color('var(--naki-border-color)'),
-  );
-
-  /// Default value for [errorColor]: the [ember] role.
-  String get errorColorValue => _alias(ember);
-
-  /// Error state color (default: the [ember] role,
-  /// CSS variable: `--naki-error-color`).
-  Token get errorColor => Token(
-    value: errorColorValue,
-    name: '--naki-error-color',
-    color: const Color('var(--naki-error-color)'),
-  );
-
-  /// Default value for [successColor]: the [moss] role.
-  String get successColorValue => _alias(moss);
-
-  /// Success state color (default: the [moss] role,
-  /// CSS variable: `--naki-success-color`).
-  Token get successColor => Token(
-    value: successColorValue,
-    name: '--naki-success-color',
-    color: const Color('var(--naki-success-color)'),
-  );
-
-  /// Default value for [warningColor]: the [honey] role.
-  String get warningColorValue => _alias(honey);
-
-  /// Warning state color (default: the [honey] role,
-  /// CSS variable: `--naki-warning-color`).
-  Token get warningColor => Token(
-    value: warningColorValue,
-    name: '--naki-warning-color',
-    color: const Color('var(--naki-warning-color)'),
-  );
-
-  /// Default value for [infoColor]: the [tide] role.
-  String get infoColorValue => _alias(tide);
-
-  /// Info state color (default: the [tide] role,
-  /// CSS variable: `--naki-info-color`).
-  Token get infoColor => Token(
-    value: infoColorValue,
-    name: '--naki-info-color',
-    color: const Color('var(--naki-info-color)'),
-  );
-
-  /// Default value for [errorWeakColor]: the [emberWash] role.
-  String get errorWeakColorValue => _alias(emberWash);
-
-  /// Weak background color for error/alert callouts
-  /// (default: the [emberWash] role,
-  /// CSS variable: `--naki-error-weak-color`).
-  Token get errorWeakColor => Token(
-    value: errorWeakColorValue,
-    name: '--naki-error-weak-color',
-    color: const Color('var(--naki-error-weak-color)'),
-  );
-
-  /// Default value for [successWeakColor]: the [mossWash] role.
-  String get successWeakColorValue => _alias(mossWash);
-
-  /// Weak background color for success callouts
-  /// (default: the [mossWash] role,
-  /// CSS variable: `--naki-success-weak-color`).
-  Token get successWeakColor => Token(
-    value: successWeakColorValue,
-    name: '--naki-success-weak-color',
-    color: const Color('var(--naki-success-weak-color)'),
-  );
-
-  /// Default value for [warningWeakColor]: the [honeyWash] role.
-  String get warningWeakColorValue => _alias(honeyWash);
-
-  /// Weak background color for warning callouts
-  /// (default: the [honeyWash] role,
-  /// CSS variable: `--naki-warning-weak-color`).
-  Token get warningWeakColor => Token(
-    value: warningWeakColorValue,
-    name: '--naki-warning-weak-color',
-    color: const Color('var(--naki-warning-weak-color)'),
-  );
-
-  /// Default value for [infoWeakColor]: the [tideWash] role.
-  String get infoWeakColorValue => _alias(tideWash);
-
-  /// Weak background color for info callouts
-  /// (default: the [tideWash] role,
-  /// CSS variable: `--naki-info-weak-color`).
-  Token get infoWeakColor => Token(
-    value: infoWeakColorValue,
-    name: '--naki-info-weak-color',
-    color: const Color('var(--naki-info-weak-color)'),
-  );
-
-  /// Default value for [surfaceVariantColor]: the [shoal] role.
-  String get surfaceVariantColorValue => _alias(shoal);
-
-  /// Secondary surface background color variation
-  /// (default: the [shoal] role,
-  /// CSS variable: `--naki-surface-variant-color`).
-  Token get surfaceVariantColor => Token(
-    value: surfaceVariantColorValue,
-    name: '--naki-surface-variant-color',
-    color: const Color('var(--naki-surface-variant-color)'),
-  );
-
-  /// Default value for [surfaceMutedColor]: the [hollow] role.
-  String get surfaceMutedColorValue => _alias(hollow);
-
-  /// Muted background color for container surfaces
-  /// (default: the [hollow] role,
-  /// CSS variable: `--naki-surface-muted-color`).
-  Token get surfaceMutedColor => Token(
-    value: surfaceMutedColorValue,
-    name: '--naki-surface-muted-color',
-    color: const Color('var(--naki-surface-muted-color)'),
-  );
+  /// Muted background color for container surfaces: the [hollow] role (CSS variable: `--naki-hollow`).
+  Token get surfaceMutedColor => hollow;
 
   // ===========================================================================
   // Shadow Color Tokens
@@ -1115,27 +876,11 @@ abstract class Tokens {
     color: const Color('var(--naki-button-hover-bg-color)'),
   );
 
-  /// Default value for [hoverColor]: the [glyphQuiet] role.
-  String get hoverColorValue => _alias(glyphQuiet);
+  /// Color for hovered components: the [glyphQuiet] role (CSS variable: `--naki-glyph-quiet`).
+  Token get hoverColor => glyphQuiet;
 
-  /// Color for hovered components (default: the [glyphQuiet] role,
-  /// CSS variable: `--naki-hover-color`).
-  Token get hoverColor => Token(
-    value: hoverColorValue,
-    name: '--naki-hover-color',
-    color: const Color('var(--naki-hover-color)'),
-  );
-
-  /// Default value for [focusBorderColor]: the [beacon] role.
-  String get focusBorderColorValue => _alias(beacon);
-
-  /// Border color for focused components (default: the [beacon] role,
-  /// CSS variable: `--naki-focus-border-color`).
-  Token get focusBorderColor => Token(
-    value: focusBorderColorValue,
-    name: '--naki-focus-border-color',
-    color: const Color('var(--naki-focus-border-color)'),
-  );
+  /// Border color for focused components: the [beacon] role (CSS variable: `--naki-beacon`).
+  Token get focusBorderColor => beacon;
 
   /// Default value for [fieldHoverColor]: the [glyphQuiet] role.
   String get fieldHoverColorValue => _alias(glyphQuiet);
@@ -1148,27 +893,11 @@ abstract class Tokens {
     color: const Color('var(--naki-field-hover-color)'),
   );
 
-  /// Default value for [disabledBgColor]: the [dormantPlane] role.
-  String get disabledBgColorValue => _alias(dormantPlane);
+  /// Container color for disabled components: the [dormantPlane] role (CSS variable: `--naki-dormant-plane`).
+  Token get disabledBgColor => dormantPlane;
 
-  /// Container color for disabled components (default: the [dormantPlane] role,
-  /// CSS variable: `--naki-disabled-bg-color`).
-  Token get disabledBgColor => Token(
-    value: disabledBgColorValue,
-    name: '--naki-disabled-bg-color',
-    color: const Color('var(--naki-disabled-bg-color)'),
-  );
-
-  /// Default value for [disabledColor]: the [dormant] role.
-  String get disabledColorValue => _alias(dormant);
-
-  /// Content color (text, icons, outlines, handles) for disabled components
-  /// (default: the [dormant] role, CSS variable: `--naki-disabled-color`).
-  Token get disabledColor => Token(
-    value: disabledColorValue,
-    name: '--naki-disabled-color',
-    color: const Color('var(--naki-disabled-color)'),
-  );
+  /// Content color (text, icons, outlines, handles) for disabled components: the [dormant] role (CSS variable: `--naki-dormant`).
+  Token get disabledColor => dormant;
 
   /// Default value for [disabledOpacity].
   String get disabledOpacityValue => '1';
@@ -1234,42 +963,29 @@ abstract class Tokens {
   Token get fontFamily =>
       Token(value: _alias(faceText), name: '--naki-font-family');
 
-  /// Small font size (default: `font-12`, CSS variable: `--naki-font-size-sm`).
-  Token get fontSizeSm =>
-      Token(value: _alias(font(12)), name: '--naki-font-size-sm');
+  /// Small font size: the `font-12` step (CSS variable: `--naki-font-12`).
+  Token get fontSizeSm => font(12);
 
-  /// Medium font size (default: `font-14`, CSS variable: `--naki-font-size-md`).
-  Token get fontSizeMd =>
-      Token(value: _alias(font(14)), name: '--naki-font-size-md');
+  /// Medium font size: the `font-14` step (CSS variable: `--naki-font-14`).
+  Token get fontSizeMd => font(14);
 
-  /// Large font size (default: `font-16`, CSS variable: `--naki-font-size-lg`).
-  Token get fontSizeLg =>
-      Token(value: _alias(font(16)), name: '--naki-font-size-lg');
+  /// Large font size: the `font-16` step (CSS variable: `--naki-font-16`).
+  Token get fontSizeLg => font(16);
 
-  /// Extra large font size (default: `font-18`,
-  /// CSS variable: `--naki-font-size-xl`).
-  Token get fontSizeXl =>
-      Token(value: _alias(font(18)), name: '--naki-font-size-xl');
+  /// Extra large font size: the `font-18` step (CSS variable: `--naki-font-18`).
+  Token get fontSizeXl => font(18);
 
-  /// 2X large title font size (default: `font-20`,
-  /// CSS variable: `--naki-font-size-2xl`).
-  Token get fontSize2xl =>
-      Token(value: _alias(font(20)), name: '--naki-font-size-2xl');
+  /// 2X large title font size: the `font-20` step (CSS variable: `--naki-font-20`).
+  Token get fontSize2xl => font(20);
 
-  /// 3X large title font size (default: `font-24`,
-  /// CSS variable: `--naki-font-size-3xl`).
-  Token get fontSize3xl =>
-      Token(value: _alias(font(24)), name: '--naki-font-size-3xl');
+  /// 3X large title font size: the `font-24` step (CSS variable: `--naki-font-24`).
+  Token get fontSize3xl => font(24);
 
-  /// 4X large title font size (default: `font-30`,
-  /// CSS variable: `--naki-font-size-4xl`).
-  Token get fontSize4xl =>
-      Token(value: _alias(font(30)), name: '--naki-font-size-4xl');
+  /// 4X large title font size: the `font-30` step (CSS variable: `--naki-font-30`).
+  Token get fontSize4xl => font(30);
 
-  /// 5X large title font size (default: `font-36`,
-  /// CSS variable: `--naki-font-size-5xl`).
-  Token get fontSize5xl =>
-      Token(value: _alias(font(36)), name: '--naki-font-size-5xl');
+  /// 5X large title font size: the `font-36` step (CSS variable: `--naki-font-36`).
+  Token get fontSize5xl => font(36);
 
   /// Section header font size (default: `font-16`,
   /// CSS variable: `--naki-font-size-section-header`).
@@ -1431,80 +1147,45 @@ abstract class Tokens {
   // Spacing Tokens
   // ===========================================================================
 
-  /// Extra small padding spacer (default: `pace-8`,
-  /// CSS variable: `--naki-padding-xs`).
-  Token get paddingXs =>
-      Token(value: _alias(pace(8)), name: '--naki-padding-xs');
+  /// Extra small padding spacer: the `pace-8` step (CSS variable: `--naki-pace-8`).
+  Token get paddingXs => pace(8);
 
-  /// Small padding/margin spacer (default: `pace-12`,
-  /// CSS variable: `--naki-padding-sm`).
-  Token get paddingSm =>
-      Token(value: _alias(pace(12)), name: '--naki-padding-sm');
+  /// Small padding/margin spacer: the `pace-12` step (CSS variable: `--naki-pace-12`).
+  Token get paddingSm => pace(12);
 
-  /// Medium padding/margin spacer (default: `pace-20`,
-  /// CSS variable: `--naki-padding-md`).
-  Token get paddingMd =>
-      Token(value: _alias(pace(20)), name: '--naki-padding-md');
+  /// Medium padding/margin spacer: the `pace-20` step (CSS variable: `--naki-pace-20`).
+  Token get paddingMd => pace(20);
 
-  /// Large padding/margin spacer (default: `pace-40`,
-  /// CSS variable: `--naki-padding-lg`).
-  Token get paddingLg =>
-      Token(value: _alias(pace(40)), name: '--naki-padding-lg');
+  /// Large padding/margin spacer: the `pace-40` step (CSS variable: `--naki-pace-40`).
+  Token get paddingLg => pace(40);
 
-  /// Extra small margin spacer (default: `pace-8`,
-  /// CSS variable: `--naki-margin-xs`).
-  Token get marginXs => Token(value: _alias(pace(8)), name: '--naki-margin-xs');
+  /// Extra small margin spacer: the `pace-8` step (CSS variable: `--naki-pace-8`).
+  Token get marginXs => pace(8);
 
-  /// Small margin spacer (default: `pace-12`,
-  /// CSS variable: `--naki-margin-sm`).
-  Token get marginSm =>
-      Token(value: _alias(pace(12)), name: '--naki-margin-sm');
+  /// Small margin spacer: the `pace-12` step (CSS variable: `--naki-pace-12`).
+  Token get marginSm => pace(12);
 
-  /// Medium margin spacer (default: `pace-20`,
-  /// CSS variable: `--naki-margin-md`).
-  Token get marginMd =>
-      Token(value: _alias(pace(20)), name: '--naki-margin-md');
+  /// Medium margin spacer: the `pace-20` step (CSS variable: `--naki-pace-20`).
+  Token get marginMd => pace(20);
 
-  /// Large margin spacer (default: `pace-40`,
-  /// CSS variable: `--naki-margin-lg`).
-  Token get marginLg =>
-      Token(value: _alias(pace(40)), name: '--naki-margin-lg');
+  /// Large margin spacer: the `pace-40` step (CSS variable: `--naki-pace-40`).
+  Token get marginLg => pace(40);
 
   // ===========================================================================
   // Shadow Tokens
   // ===========================================================================
 
-  /// Default value for [boxShadow].
-  String get boxShadowValue => _alias(liftLow);
+  /// Default elevation box shadow rule: the [liftLow] role (CSS variable: `--naki-lift-low`).
+  Token get boxShadow => liftLow;
 
-  /// Default elevation box shadow rule (default: [liftLow],
-  /// CSS variable: `--naki-box-shadow`).
-  Token get boxShadow =>
-      Token(value: boxShadowValue, name: '--naki-box-shadow');
+  /// Small elevation shadow rule: the [liftLow] role (CSS variable: `--naki-lift-low`).
+  Token get smallShadow => liftLow;
 
-  /// Default value for [smallShadow].
-  String get smallShadowValue => _alias(liftLow);
+  /// Medium elevation shadow rule: the [liftMid] role (CSS variable: `--naki-lift-mid`).
+  Token get mediumShadow => liftMid;
 
-  /// Small elevation shadow rule (default: [liftLow],
-  /// CSS variable: `--naki-small-shadow`).
-  Token get smallShadow =>
-      Token(value: smallShadowValue, name: '--naki-small-shadow');
-
-  /// Default value for [mediumShadow].
-  String get mediumShadowValue => _alias(liftMid);
-
-  /// Medium elevation shadow rule (default: [liftMid],
-  /// CSS variable: `--naki-medium-shadow`).
-  Token get mediumShadow =>
-      Token(value: mediumShadowValue, name: '--naki-medium-shadow');
-
-  /// Default value for [largeShadow].
-  String get largeShadowValue => _alias(liftHigh);
-
-  /// Large elevation shadow rule (default: [liftHigh],
-  /// CSS variable: `--naki-large-shadow`).
-  Token get largeShadow =>
-      Token(value: largeShadowValue, name: '--naki-large-shadow');
+  /// Large elevation shadow rule: the [liftHigh] role (CSS variable: `--naki-lift-high`).
+  Token get largeShadow => liftHigh;
 
   /// A soft glow of [blur] in [color], the shadow style used
   /// before the lifts; theme data keeps it when a shadow colour is set.
@@ -1574,30 +1255,20 @@ abstract class Tokens {
   // Border Radius Tokens
   // ===========================================================================
 
-  /// Extra small border radius (default: [roundCrisp], 4px,
-  /// CSS variable: `--naki-radius-xs`).
-  Token get radiusXs =>
-      Token(value: _alias(roundCrisp), name: '--naki-radius-xs');
+  /// Extra small border radius: the [roundCrisp] role (CSS variable: `--naki-round-crisp`).
+  Token get radiusXs => roundCrisp;
 
-  /// Small border radius (default: [roundSoft], 8px,
-  /// CSS variable: `--naki-radius-sm`).
-  Token get radiusSm =>
-      Token(value: _alias(roundSoft), name: '--naki-radius-sm');
+  /// Small border radius: the [roundSoft] role (CSS variable: `--naki-round-soft`).
+  Token get radiusSm => roundSoft;
 
-  /// Medium border radius (default: [roundGentle], 12px,
-  /// CSS variable: `--naki-radius-md`).
-  Token get radiusMd =>
-      Token(value: _alias(roundGentle), name: '--naki-radius-md');
+  /// Medium border radius: the [roundGentle] role (CSS variable: `--naki-round-gentle`).
+  Token get radiusMd => roundGentle;
 
-  /// Large border radius (default: [roundCushion], 24px,
-  /// CSS variable: `--naki-radius-lg`).
-  Token get radiusLg =>
-      Token(value: _alias(roundCushion), name: '--naki-radius-lg');
+  /// Large border radius: the [roundCushion] role (CSS variable: `--naki-round-cushion`).
+  Token get radiusLg => roundCushion;
 
-  /// Pill / circular border radius (default: [roundPill],
-  /// CSS variable: `--naki-radius-full`).
-  Token get radiusFull =>
-      Token(value: _alias(roundPill), name: '--naki-radius-full');
+  /// Pill / circular border radius: the [roundPill] role (CSS variable: `--naki-round-pill`).
+  Token get radiusFull => roundPill;
 
   // ===========================================================================
   // Component Tokens
@@ -1671,16 +1342,8 @@ abstract class Tokens {
     color: const Color('var(--naki-label-color)'),
   );
 
-  /// Default value for [baseTextColor]: the [glyph] role.
-  String get baseTextColorValue => _alias(glyph);
-
-  /// Base text color
-  /// (default: the [glyph] role, CSS variable: `--naki-base-text-color`).
-  Token get baseTextColor => Token(
-    value: baseTextColorValue,
-    name: '--naki-base-text-color',
-    color: const Color('var(--naki-base-text-color)'),
-  );
+  /// Base text color: the [glyph] role (CSS variable: `--naki-glyph`).
+  Token get baseTextColor => glyph;
 
   /// Default value for [buttonBackgroundColor]: the [tide] role.
   String get buttonBackgroundColorValue => _alias(tide);
@@ -2439,13 +2102,71 @@ abstract class Tokens {
     name: '--naki-calendar-compact-stepper-font-size',
   );
 
-  /// Marker variable on the first default style rule
-  /// (CSS variable: `--naki-default-styles`).
-  Token get defaultStylesMarker =>
-      const Token(value: '""', name: '--naki-default-styles');
+  /// Returns a map of the CSS variable names this theme emits to their
+  /// values.
+  ///
+  /// Scale steps (`pace`, `font`, `line`) and palette tones are emitted only
+  /// when another variable, [customVariables] or a component style reads
+  /// them, so unused steps add nothing to the page.
+  Map<String, String> get variables {
+    final all = _allVariables;
 
-  /// Returns a map of all CSS variable names to their values.
-  Map<String, String> get variables => {
+    final steps = {
+      ...palette.variables.keys,
+      for (final px in TokenSteps.paceSteps) pace(px).name,
+      for (final px in TokenSteps.fontSteps) font(px).name,
+      for (final px in TokenSteps.lineSteps) this.line(px).name,
+    };
+
+    final read = [
+      for (final MapEntry(:key, :value) in all.entries)
+        if (!steps.contains(key)) value,
+    ].join(' ');
+
+    final styleSteps = _styleSteps;
+
+    bool consumed(String name) =>
+        styleSteps.contains(name) ||
+        (customVariables?.containsKey(name) ?? false) ||
+        read.contains('var($name,') ||
+        read.contains('var($name)');
+
+    return {
+      for (final MapEntry(:key, :value) in all.entries)
+        if (!steps.contains(key) || consumed(key)) key: value,
+    };
+  }
+
+  /// Scale steps that component styles read directly: the spacing and font
+  /// size tokens, which are steps themselves, and the steps component styles
+  /// name outright.
+  Set<String> get _styleSteps => {
+    for (final token in [
+      paddingXs,
+      paddingSm,
+      paddingMd,
+      paddingLg,
+      marginXs,
+      marginSm,
+      marginMd,
+      marginLg,
+      fontSizeSm,
+      fontSizeMd,
+      fontSizeLg,
+      fontSizeXl,
+      fontSize2xl,
+      fontSize3xl,
+      fontSize4xl,
+      fontSize5xl,
+    ])
+      token.name,
+    pace(8).name,
+    pace(12).name,
+    pace(16).name,
+  };
+
+  /// Every CSS variable of this theme, before unused steps are dropped.
+  Map<String, String> get _allVariables => {
     // Color scheme
     'color-scheme': colorScheme,
 
@@ -2487,10 +2208,10 @@ abstract class Tokens {
     dormantPlane.name: dormantPlane.value,
 
     // Pace
-    for (final px in paceSteps) pace(px).name: pace(px).value,
+    for (final px in TokenSteps.paceSteps) pace(px).name: pace(px).value,
 
     // Round
-    roundSquare.name: roundSquare.value,
+    square.name: square.value,
     roundCrisp.name: roundCrisp.value,
     roundSoft.name: roundSoft.value,
     roundGentle.name: roundGentle.value,
@@ -2520,89 +2241,33 @@ abstract class Tokens {
     // Type
     faceText.name: faceText.value,
     faceCode.name: faceCode.value,
-    for (final px in fontSteps) font(px).name: font(px).value,
-    for (final px in lineSteps) line(px).name: line(px).value,
+    for (final px in TokenSteps.fontSteps) font(px).name: font(px).value,
+    for (final px in TokenSteps.lineSteps)
+      this.line(px).name: this.line(px).value,
     for (final role in typeRoles) ...role.variables,
 
-    // Brand color tokens
-    primaryColor.name: primaryColor.value,
-    secondaryColor.name: secondaryColor.value,
-    accentColor.name: accentColor.value,
-
-    // Primary color tokens
-    green.name: green.value,
-    yellow.name: yellow.value,
-    red.name: red.value,
-
-    // Text color tokens
-    placeholderColor.name: placeholderColor.value,
-    mutedColor.name: mutedColor.value,
-    subtitleColor.name: subtitleColor.value,
-
-    // Selected color tokens
-    selectedItemColor.name: selectedItemColor.value,
-    selectedTextBgColor.name: selectedTextBgColor.value,
-    selectedTextColor.name: selectedTextColor.value,
-    selectedItemBgColor.name: selectedItemBgColor.value,
-
-    // Background color tokens
-    backgroundColor.name: backgroundColor.value,
-
-    // Error color tokens
-    errorColor.name: errorColor.value,
-    errorWeakColor.name: errorWeakColor.value,
-
-    // Success color tokens
-    successColor.name: successColor.value,
-    successWeakColor.name: successWeakColor.value,
-
-    // Warning color tokens
-    warningColor.name: warningColor.value,
-    warningWeakColor.name: warningWeakColor.value,
-
-    // Info color tokens
-    infoColor.name: infoColor.value,
-    infoWeakColor.name: infoWeakColor.value,
-
-    // Surface tokens
-    surfaceVariantColor.name: surfaceVariantColor.value,
-    surfaceMutedColor.name: surfaceMutedColor.value,
-
-    // Shadow tokens
+    // Shadow
     shadowColor.name: shadowColor.value,
     smallShadowColor.name: smallShadowColor.value,
     mediumShadowColor.name: mediumShadowColor.value,
     largeShadowColor.name: largeShadowColor.value,
 
-    // State color tokens
+    // State color
     buttonHoverBgColor.name: buttonHoverBgColor.value,
-    hoverColor.name: hoverColor.value,
-    focusBorderColor.name: focusBorderColor.value,
     fieldHoverColor.name: fieldHoverColor.value,
-    disabledBgColor.name: disabledBgColor.value,
-    disabledColor.name: disabledColor.value,
     disabledOpacity.name: disabledOpacity.value,
     placeholderOpacity.name: placeholderOpacity.value,
 
-    // Border tokens
+    // Border
     border.name: border.value,
-    borderColor.name: borderColor.value,
     fieldHoverBorder.name: fieldHoverBorder.value,
     focusBorder.name: focusBorder.value,
     errorBorder.name: errorBorder.value,
 
-    // FontFamily tokens
+    // Font family
     fontFamily.name: fontFamily.value,
 
-    // FontSize tokens
-    fontSizeSm.name: fontSizeSm.value,
-    fontSizeMd.name: fontSizeMd.value,
-    fontSizeLg.name: fontSizeLg.value,
-    fontSizeXl.name: fontSizeXl.value,
-    fontSize2xl.name: fontSize2xl.value,
-    fontSize3xl.name: fontSize3xl.value,
-    fontSize4xl.name: fontSize4xl.value,
-    fontSize5xl.name: fontSize5xl.value,
+    // Font size
     fontSizeSectionHeader.name: fontSizeSectionHeader.value,
     fontSizeInput.name: fontSizeInput.value,
     fontSizeError.name: fontSizeError.value,
@@ -2610,14 +2275,14 @@ abstract class Tokens {
     fontSizeLabel.name: fontSizeLabel.value,
     fontSizeDropdownOption.name: fontSizeDropdownOption.value,
 
-    // FontWeight tokens
+    // Font weight
     fontWeightNormal.name: fontWeightNormal.value,
     fontWeightMedium.name: fontWeightMedium.value,
     fontWeightSemiBold.name: fontWeightSemiBold.value,
     fontWeightBold.name: fontWeightBold.value,
     fontWeightSectionHeader.name: fontWeightSectionHeader.value,
 
-    // Spinner tokens
+    // Spinner
     spinnerSize.name: spinnerSize.value,
     spinnerBorderWidth.name: spinnerBorderWidth.value,
     spinnerTrackColor.name: spinnerTrackColor.value,
@@ -2627,21 +2292,7 @@ abstract class Tokens {
     spinnerGlassBlur.name: spinnerGlassBlur.value,
     spinnerBladeColor.name: spinnerBladeColor.value,
 
-    // Spacing tokens
-    paddingXs.name: paddingXs.value,
-    paddingSm.name: paddingSm.value,
-    paddingMd.name: paddingMd.value,
-    paddingLg.name: paddingLg.value,
-    marginXs.name: marginXs.value,
-    marginSm.name: marginSm.value,
-    marginMd.name: marginMd.value,
-    marginLg.name: marginLg.value,
-
-    // Shadow tokens
-    boxShadow.name: boxShadow.value,
-    smallShadow.name: smallShadow.value,
-    mediumShadow.name: mediumShadow.value,
-    largeShadow.name: largeShadow.value,
+    // Shadow
     cardShadow.name: cardShadow.value,
     appbarShadow.name: appbarShadow.value,
     bottomNavbarShadow.name: bottomNavbarShadow.value,
@@ -2649,18 +2300,11 @@ abstract class Tokens {
     glassShadow.name: glassShadow.value,
     cardGlassHoverShadow.name: cardGlassHoverShadow.value,
 
-    // Radius tokens
-    radiusXs.name: radiusXs.value,
-    radiusSm.name: radiusSm.value,
-    radiusMd.name: radiusMd.value,
-    radiusLg.name: radiusLg.value,
-    radiusFull.name: radiusFull.value,
-
-    // Input tokens
+    // Input
     inputHeight.name: inputHeight.value,
     inputTextColor.name: inputTextColor.value,
 
-    // Dropdown tokens
+    // Dropdown
     dropdownHeight.name: dropdownHeight.value,
     dropdownWidth.name: dropdownWidth.value,
     dropdownMenuHeight.name: dropdownMenuHeight.value,
@@ -2668,36 +2312,35 @@ abstract class Tokens {
     dropdownOptionFontSize.name: dropdownOptionFontSize.value,
     dropdownOptionPadding.name: dropdownOptionPadding.value,
 
-    // Text tokens
+    // Text
     textMaxLines.name: textMaxLines.value,
     labelColor.name: labelColor.value,
-    baseTextColor.name: baseTextColor.value,
 
-    // Button tokens
+    // Button
     buttonBackgroundColor.name: buttonBackgroundColor.value,
     buttonForegroundColor.name: buttonForegroundColor.value,
     buttonHeight.name: buttonHeight.value,
     buttonWidth.name: buttonWidth.value,
 
-    // Field tokens
+    // Field
     fieldBackgroundColor.name: fieldBackgroundColor.value,
 
-    // Slider tokens
+    // Slider
     sliderThumbColor.name: sliderThumbColor.value,
     sliderTrackColor.name: sliderTrackColor.value,
     sliderThumbSize.name: sliderThumbSize.value,
 
-    // Switch tokens
+    // Switch
     switchThumbColor.name: switchThumbColor.value,
     radioBtnRadius.name: radioBtnRadius.value,
     radioBtnColor.name: radioBtnColor.value,
 
-    // Appbar tokens
+    // Appbar
     appbarBgColor.name: appbarBgColor.value,
     appbarHeight.name: appbarHeight.value,
     appbarGlassBlur.name: appbarGlassBlur.value,
 
-    // Bottom navbar tokens
+    // Bottom navbar
     bottomNavbarBgColor.name: bottomNavbarBgColor.value,
     bottomNavbarHeight.name: bottomNavbarHeight.value,
     bottomNavbarGlassTint.name: bottomNavbarGlassTint.value,
@@ -2708,40 +2351,40 @@ abstract class Tokens {
     glassRim.name: glassRim.value,
     glassBlur.name: glassBlur.value,
 
-    // Carousel tokens
+    // Carousel
     carouselItemExtent.name: carouselItemExtent.value,
     carouselGap.name: carouselGap.value,
 
-    // Table tokens
+    // Table
     tableHeaderBg.name: tableHeaderBg.value,
     tableRowHoverBg.name: tableRowHoverBg.value,
     tableHeaderBorderColor.name: tableHeaderBorderColor.value,
 
-    // Grid tokens
+    // Grid
     gridGap.name: gridGap.value,
 
-    // Snackbar tokens
+    // Snackbar
     snackbarBgColor.name: snackbarBgColor.value,
     snackbarForegroundColor.name: snackbarForegroundColor.value,
     snackbarBorderRadius.name: snackbarBorderRadius.value,
     snackbarPadding.name: snackbarPadding.value,
     snackbarOffset.name: snackbarOffset.value,
 
-    // Banner tokens
+    // Banner
     bannerBgColor.name: bannerBgColor.value,
     bannerForegroundColor.name: bannerForegroundColor.value,
     bannerBorderRadius.name: bannerBorderRadius.value,
     bannerPadding.name: bannerPadding.value,
     bannerBorderColor.name: bannerBorderColor.value,
 
-    // Tooltip tokens
+    // Tooltip
     tooltipBgColor.name: tooltipBgColor.value,
     tooltipTextColor.name: tooltipTextColor.value,
     tooltipBorderRadius.name: tooltipBorderRadius.value,
     tooltipPadding.name: tooltipPadding.value,
     tooltipFontSize.name: tooltipFontSize.value,
 
-    // Popover tokens
+    // Popover
     popoverBgColor.name: popoverBgColor.value,
     popoverTextColor.name: popoverTextColor.value,
     popoverBorderColor.name: popoverBorderColor.value,
@@ -2749,18 +2392,18 @@ abstract class Tokens {
     popoverPadding.name: popoverPadding.value,
     popoverShadow.name: popoverShadow.value,
 
-    // Dialog tokens
+    // Dialog
     dialogBgColor.name: dialogBgColor.value,
     dialogBorderRadius.name: dialogBorderRadius.value,
     dialogPadding.name: dialogPadding.value,
     dialogBarrierBg.name: dialogBarrierBg.value,
 
-    // Drawer tokens
+    // Drawer
     drawerBgColor.name: drawerBgColor.value,
     drawerWidth.name: drawerWidth.value,
     drawerBarrierBg.name: drawerBarrierBg.value,
 
-    // BottomSheet tokens
+    // Bottom sheet
     bottomSheetBgColor.name: bottomSheetBgColor.value,
     bottomSheetMaxHeight.name: bottomSheetMaxHeight.value,
     bottomSheetBorderRadius.name: bottomSheetBorderRadius.value,
@@ -2768,11 +2411,11 @@ abstract class Tokens {
     bottomSheetHandleColor.name: bottomSheetHandleColor.value,
     barrierBlur.name: barrierBlur.value,
 
-    // ListView tokens
+    // ListView
     listViewItemExtentHeight.name: listViewItemExtentHeight.value,
     listViewItemExtentWidth.name: listViewItemExtentWidth.value,
 
-    // Calendar tokens
+    // Calendar
     calendarCellSize.name: calendarCellSize.value,
     calendarDateFontSize.name: calendarDateFontSize.value,
     calendarWeekdayFontSize.name: calendarWeekdayFontSize.value,
@@ -2794,7 +2437,7 @@ abstract class Tokens {
     calendarShiftX.name: calendarShiftX.value,
     calendarMaxHeight.name: calendarMaxHeight.value,
 
-    // CodeBlock tokens
+    // Code block
     codeBlockBgColor.name: codeBlockBgColor.value,
     codeBlockBorderRadius.name: codeBlockBorderRadius.value,
     codeBlockTabGroupBackgroundColor.name:

@@ -345,15 +345,10 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
       // light mode styles
       if (lmTokens != null) {
         styles.addAll([
-          css(':is(:root, .naki-light-mode)').styles(raw: lmTokens.variables),
-
+          css(':root, .naki-light-mode').styles(raw: lmTokens.variables),
           css.media(
             const MediaQuery.all(prefersColorScheme: ColorScheme.light),
-            [
-              css(
-                ':is(.naki-system-mode, html[data-naki-theme="system"])',
-              ).styles(raw: lmTokens.variables),
-            ],
+            [css('.naki-system-mode').styles(raw: lmTokens.variables)],
           ),
         ]);
       } else {
@@ -363,17 +358,10 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
       // dark mode styles
       if (dmTokens != null) {
         styles.addAll([
-          css(
-            ':is(.naki-dark-mode, html[data-naki-theme="dark"])',
-          ).styles(raw: dmTokens.variables),
-
+          css('.naki-dark-mode').styles(raw: dmTokens.variables),
           css.media(
             const MediaQuery.all(prefersColorScheme: ColorScheme.dark),
-            [
-              css(
-                ':is(.naki-system-mode, html[data-naki-theme="system"])',
-              ).styles(raw: dmTokens.variables),
-            ],
+            [css('.naki-system-mode').styles(raw: dmTokens.variables)],
           ),
         ]);
       } else {

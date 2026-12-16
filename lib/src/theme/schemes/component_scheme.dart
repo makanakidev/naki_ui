@@ -152,6 +152,12 @@ class ComponentScheme {
   /// Table header border color.
   final Color? tableHeaderBorderColor;
 
+  /// ListView item height for vertical lists with `itemExtent`.
+  final Dim? listViewItemExtentHeight;
+
+  /// ListView item width for horizontal lists with `itemExtent`.
+  final Dim? listViewItemExtentWidth;
+
   /// Grid gap.
   final Dim? gridGap;
 
@@ -163,6 +169,12 @@ class ComponentScheme {
 
   /// Snackbar border radius.
   final Dim? snackbarBorderRadius;
+
+  /// Snackbar padding.
+  final EdgeInsets? snackbarPadding;
+
+  /// Snackbar distance from the screen edge.
+  final Dim? snackbarOffset;
 
   /// Banner background color.
   final Color? bannerBackgroundColor;
@@ -176,6 +188,9 @@ class ComponentScheme {
   /// Banner border color.
   final Color? bannerBorderColor;
 
+  /// Banner padding.
+  final EdgeInsets? bannerPadding;
+
   /// Tooltip background color.
   final Color? tooltipBackgroundColor;
 
@@ -187,6 +202,9 @@ class ComponentScheme {
 
   /// Tooltip font size.
   final Dim? tooltipFontSize;
+
+  /// Tooltip padding.
+  final EdgeInsets? tooltipPadding;
 
   /// Popover background color.
   final Color? popoverBackgroundColor;
@@ -200,11 +218,17 @@ class ComponentScheme {
   /// Popover border radius.
   final Dim? popoverBorderRadius;
 
+  /// Popover padding.
+  final EdgeInsets? popoverPadding;
+
   /// Dialog background color.
   final Color? dialogBackgroundColor;
 
   /// Dialog border radius.
   final Dim? dialogBorderRadius;
+
+  /// Dialog padding.
+  final EdgeInsets? dialogPadding;
 
   /// Dialog barrier backdrop color.
   final Color? dialogBarrierBackgroundColor;
@@ -224,6 +248,9 @@ class ComponentScheme {
   /// Bottom sheet max height.
   final Dim? bottomSheetMaxHeight;
 
+  /// Bottom sheet corner radius.
+  final BorderRadiusData? bottomSheetBorderRadius;
+
   /// Bottom sheet barrier backdrop color.
   final Color? bottomSheetBarrierBackgroundColor;
 
@@ -241,6 +268,9 @@ class ComponentScheme {
 
   /// Opacity for disabled components.
   final double? disabledOpacity;
+
+  /// Opacity of input placeholder text, from 0 to 1.
+  final double? placeholderOpacity;
 
   /// Calendar picker sizes.
   final CalendarScheme? calendar;
@@ -297,35 +327,45 @@ class ComponentScheme {
     this.carouselGap,
     this.tableHeaderBackgroundColor,
     this.tableHeaderBorderColor,
+    this.listViewItemExtentHeight,
+    this.listViewItemExtentWidth,
     this.tableRowHoverColor,
     this.gridGap,
     this.snackbarBackgroundColor,
     this.snackbarForegroundColor,
     this.snackbarBorderRadius,
+    this.snackbarPadding,
+    this.snackbarOffset,
     this.bannerBackgroundColor,
     this.bannerForegroundColor,
     this.bannerBorderRadius,
     this.bannerBorderColor,
+    this.bannerPadding,
     this.tooltipBackgroundColor,
     this.tooltipTextColor,
     this.tooltipBorderRadius,
     this.tooltipFontSize,
+    this.tooltipPadding,
     this.popoverBackgroundColor,
     this.popoverTextColor,
     this.popoverBorderColor,
     this.popoverBorderRadius,
+    this.popoverPadding,
     this.dialogBackgroundColor,
     this.dialogBorderRadius,
+    this.dialogPadding,
     this.dialogBarrierBackgroundColor,
     this.drawerBackgroundColor,
     this.drawerWidth,
     this.drawerBarrierBackgroundColor,
     this.bottomSheetBackgroundColor,
     this.bottomSheetMaxHeight,
+    this.bottomSheetBorderRadius,
     this.bottomSheetBarrierBackgroundColor,
     this.bottomSheetHandleColor,
     this.barrierBlur,
     this.disabledOpacity,
+    this.placeholderOpacity,
     this.buttonHoverBgColor,
     this.calendar,
     this.codeBlock,
@@ -379,37 +419,47 @@ class ComponentScheme {
     Dim? carouselGap,
     Color? tableHeaderBackgroundColor,
     Color? tableHeaderBorderColor,
+    Dim? listViewItemExtentHeight,
+    Dim? listViewItemExtentWidth,
     Color? tableRowHoverColor,
     Dim? gridGap,
     Color? snackbarBackgroundColor,
     Color? snackbarForegroundColor,
     Dim? snackbarBorderRadius,
+    EdgeInsets? snackbarPadding,
+    Dim? snackbarOffset,
     Color? bannerBackgroundColor,
     Color? bannerForegroundColor,
     Dim? bannerBorderRadius,
     Color? bannerBorderColor,
+    EdgeInsets? bannerPadding,
     Color? tooltipBackgroundColor,
     Color? tooltipTextColor,
     Dim? tooltipBorderRadius,
     Dim? tooltipFontSize,
+    EdgeInsets? tooltipPadding,
     Color? popoverBackgroundColor,
     Color? popoverTextColor,
     Color? popoverBorderColor,
     Dim? popoverBorderRadius,
+    EdgeInsets? popoverPadding,
     Color? dialogBackgroundColor,
     Dim? dialogBorderRadius,
+    EdgeInsets? dialogPadding,
     Color? dialogBarrierBackgroundColor,
     Color? drawerBackgroundColor,
     Dim? drawerWidth,
     Color? drawerBarrierBackgroundColor,
     Color? bottomSheetBackgroundColor,
     Dim? bottomSheetMaxHeight,
+    BorderRadiusData? bottomSheetBorderRadius,
     Color? bottomSheetBarrierBackgroundColor,
     Color? bottomSheetHandleColor,
     Dim? barrierBlur,
     Dim? appbarGlassBlur,
     Dim? spinnerGlassBlur,
     double? disabledOpacity,
+    double? placeholderOpacity,
     CalendarScheme? calendar,
     CodeBlockScheme? codeBlock,
   }) => ComponentScheme(
@@ -467,6 +517,10 @@ class ComponentScheme {
         tableHeaderBackgroundColor ?? this.tableHeaderBackgroundColor,
     tableHeaderBorderColor:
         tableHeaderBorderColor ?? this.tableHeaderBorderColor,
+    listViewItemExtentHeight:
+        listViewItemExtentHeight ?? this.listViewItemExtentHeight,
+    listViewItemExtentWidth:
+        listViewItemExtentWidth ?? this.listViewItemExtentWidth,
     tableRowHoverColor: tableRowHoverColor ?? this.tableRowHoverColor,
     gridGap: gridGap ?? this.gridGap,
     snackbarBackgroundColor:
@@ -474,22 +528,28 @@ class ComponentScheme {
     snackbarForegroundColor:
         snackbarForegroundColor ?? this.snackbarForegroundColor,
     snackbarBorderRadius: snackbarBorderRadius ?? this.snackbarBorderRadius,
+    snackbarPadding: snackbarPadding ?? this.snackbarPadding,
+    snackbarOffset: snackbarOffset ?? this.snackbarOffset,
     bannerBackgroundColor: bannerBackgroundColor ?? this.bannerBackgroundColor,
     bannerForegroundColor: bannerForegroundColor ?? this.bannerForegroundColor,
     bannerBorderRadius: bannerBorderRadius ?? this.bannerBorderRadius,
     bannerBorderColor: bannerBorderColor ?? this.bannerBorderColor,
+    bannerPadding: bannerPadding ?? this.bannerPadding,
     tooltipBackgroundColor:
         tooltipBackgroundColor ?? this.tooltipBackgroundColor,
     tooltipTextColor: tooltipTextColor ?? this.tooltipTextColor,
     tooltipBorderRadius: tooltipBorderRadius ?? this.tooltipBorderRadius,
     tooltipFontSize: tooltipFontSize ?? this.tooltipFontSize,
+    tooltipPadding: tooltipPadding ?? this.tooltipPadding,
     popoverBackgroundColor:
         popoverBackgroundColor ?? this.popoverBackgroundColor,
     popoverTextColor: popoverTextColor ?? this.popoverTextColor,
     popoverBorderColor: popoverBorderColor ?? this.popoverBorderColor,
     popoverBorderRadius: popoverBorderRadius ?? this.popoverBorderRadius,
+    popoverPadding: popoverPadding ?? this.popoverPadding,
     dialogBackgroundColor: dialogBackgroundColor ?? this.dialogBackgroundColor,
     dialogBorderRadius: dialogBorderRadius ?? this.dialogBorderRadius,
+    dialogPadding: dialogPadding ?? this.dialogPadding,
     dialogBarrierBackgroundColor:
         dialogBarrierBackgroundColor ?? this.dialogBarrierBackgroundColor,
     drawerBackgroundColor: drawerBackgroundColor ?? this.drawerBackgroundColor,
@@ -499,6 +559,8 @@ class ComponentScheme {
     bottomSheetBackgroundColor:
         bottomSheetBackgroundColor ?? this.bottomSheetBackgroundColor,
     bottomSheetMaxHeight: bottomSheetMaxHeight ?? this.bottomSheetMaxHeight,
+    bottomSheetBorderRadius:
+        bottomSheetBorderRadius ?? this.bottomSheetBorderRadius,
     bottomSheetBarrierBackgroundColor:
         bottomSheetBarrierBackgroundColor ??
         this.bottomSheetBarrierBackgroundColor,
@@ -508,6 +570,7 @@ class ComponentScheme {
     appbarGlassBlur: appbarGlassBlur ?? this.appbarGlassBlur,
     spinnerGlassBlur: spinnerGlassBlur ?? this.spinnerGlassBlur,
     disabledOpacity: disabledOpacity ?? this.disabledOpacity,
+    placeholderOpacity: placeholderOpacity ?? this.placeholderOpacity,
     calendar: calendar ?? this.calendar,
     codeBlock: codeBlock ?? this.codeBlock,
   );
@@ -563,31 +626,40 @@ class ComponentScheme {
         other.carouselGap == carouselGap &&
         other.tableHeaderBackgroundColor == tableHeaderBackgroundColor &&
         other.tableHeaderBorderColor == tableHeaderBorderColor &&
+        other.listViewItemExtentHeight == listViewItemExtentHeight &&
+        other.listViewItemExtentWidth == listViewItemExtentWidth &&
         other.tableRowHoverColor == tableRowHoverColor &&
         other.gridGap == gridGap &&
         other.snackbarBackgroundColor == snackbarBackgroundColor &&
         other.snackbarForegroundColor == snackbarForegroundColor &&
         other.snackbarBorderRadius == snackbarBorderRadius &&
+        other.snackbarPadding == snackbarPadding &&
+        other.snackbarOffset == snackbarOffset &&
         other.bannerBackgroundColor == bannerBackgroundColor &&
         other.bannerForegroundColor == bannerForegroundColor &&
         other.bannerBorderRadius == bannerBorderRadius &&
         other.bannerBorderColor == bannerBorderColor &&
+        other.bannerPadding == bannerPadding &&
         other.tooltipBackgroundColor == tooltipBackgroundColor &&
         other.tooltipTextColor == tooltipTextColor &&
         other.tooltipBorderRadius == tooltipBorderRadius &&
         other.tooltipFontSize == tooltipFontSize &&
+        other.tooltipPadding == tooltipPadding &&
         other.popoverBackgroundColor == popoverBackgroundColor &&
         other.popoverTextColor == popoverTextColor &&
         other.popoverBorderColor == popoverBorderColor &&
         other.popoverBorderRadius == popoverBorderRadius &&
+        other.popoverPadding == popoverPadding &&
         other.dialogBackgroundColor == dialogBackgroundColor &&
         other.dialogBorderRadius == dialogBorderRadius &&
+        other.dialogPadding == dialogPadding &&
         other.dialogBarrierBackgroundColor == dialogBarrierBackgroundColor &&
         other.drawerBackgroundColor == drawerBackgroundColor &&
         other.drawerWidth == drawerWidth &&
         other.drawerBarrierBackgroundColor == drawerBarrierBackgroundColor &&
         other.bottomSheetBackgroundColor == bottomSheetBackgroundColor &&
         other.bottomSheetMaxHeight == bottomSheetMaxHeight &&
+        other.bottomSheetBorderRadius == bottomSheetBorderRadius &&
         other.bottomSheetBarrierBackgroundColor ==
             bottomSheetBarrierBackgroundColor &&
         other.bottomSheetHandleColor == bottomSheetHandleColor &&
@@ -595,6 +667,7 @@ class ComponentScheme {
         other.appbarGlassBlur == appbarGlassBlur &&
         other.spinnerGlassBlur == spinnerGlassBlur &&
         other.disabledOpacity == disabledOpacity &&
+        other.placeholderOpacity == placeholderOpacity &&
         other.calendar == calendar &&
         other.codeBlock == codeBlock;
   }
@@ -649,36 +722,46 @@ class ComponentScheme {
     tableHeaderBackgroundColor,
     tableRowHoverColor,
     tableHeaderBorderColor,
+    listViewItemExtentHeight,
+    listViewItemExtentWidth,
     gridGap,
     snackbarBackgroundColor,
     snackbarForegroundColor,
     snackbarBorderRadius,
+    snackbarPadding,
+    snackbarOffset,
     bannerBackgroundColor,
     bannerForegroundColor,
     bannerBorderRadius,
     bannerBorderColor,
+    bannerPadding,
     tooltipBackgroundColor,
     tooltipTextColor,
     tooltipBorderRadius,
     tooltipFontSize,
+    tooltipPadding,
     popoverBackgroundColor,
     popoverTextColor,
     popoverBorderColor,
     popoverBorderRadius,
+    popoverPadding,
     dialogBackgroundColor,
     dialogBorderRadius,
+    dialogPadding,
     dialogBarrierBackgroundColor,
     drawerBackgroundColor,
     drawerWidth,
     drawerBarrierBackgroundColor,
     bottomSheetBackgroundColor,
     bottomSheetMaxHeight,
+    bottomSheetBorderRadius,
     bottomSheetBarrierBackgroundColor,
     bottomSheetHandleColor,
     barrierBlur,
     appbarGlassBlur,
     spinnerGlassBlur,
     disabledOpacity,
+    placeholderOpacity,
     calendar,
     codeBlock,
   ]);

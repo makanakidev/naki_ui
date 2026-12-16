@@ -1,7 +1,7 @@
 import 'package:jaspr/dom.dart';
 
 import '../models/naki/scroll_bar_configuration.dart';
-import '../models/styling/index.dart' show BorderRadiusData, Dim;
+import '../models/styling/index.dart' show BorderRadiusData, Dim, EdgeInsets;
 import '../utilities/enums/index.dart' show ThemeMode;
 import '../utilities/extensions/core_extensions.dart';
 import '../utilities/helpers/collection_helpers.dart' show listEquals;

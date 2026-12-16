@@ -24,7 +24,7 @@ void main() {
         final updated = base.copyWith(secondary: const Color('#14b8a6'));
         final light = LightThemeData(colorSeed: base);
 
-        expect(light.primaryColorValue, '#0f766e');
+        expect(light.tideValue, isNot(LightThemeData().tideValue));
         expect(updated.primary, const Color('#0f766e'));
         expect(updated.secondary, const Color('#14b8a6'));
         expect(base == base.copyWith(), isTrue);
@@ -106,7 +106,10 @@ void main() {
       expect(activeBrightness, Brightness.dark);
       expect(activeMode, ThemeMode.dark);
       expect(activeTokens, isNotNull);
-      expect(activeTokens!.primaryColorValue, '#22d3ee');
+      expect(
+        (activeTokens! as DarkThemeData).colorSeed?.primary,
+        const Color('#22d3ee'),
+      );
     });
 
     test(
@@ -134,10 +137,10 @@ void main() {
           ),
         );
 
-        expect(light.variables['--naki-padding-xs'], '6px');
-        expect(light.variables['--naki-margin-xs'], '6px');
-        expect(light.variables['--naki-radius-xs'], '3px');
-        expect(light.variables['--naki-radius-full'], '50px');
+        expect(light.variables['--naki-pace-8'], '6px');
+        expect(light.variables, isNot(contains('--naki-padding-xs')));
+        expect(light.variables['--naki-round-crisp'], '3px');
+        expect(light.variables['--naki-round-pill'], '50px');
         expect(
           light.variables['--naki-card-shadow'],
           '0 2px 4px rgba(0,0,0,0.2)',

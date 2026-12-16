@@ -117,7 +117,7 @@ void main() {
       expect(_bar.classList.contains('navbar__frosted-glass'), isTrue);
       expect(_bar.classList.contains('navbar__liquid-glass'), isTrue);
       expect(_index(), '1');
-      expect(_tile(0), contains('--naki-muted-color'));
+      expect(_tile(0), contains('--naki-glyph-quiet'));
     });
   });
 
@@ -150,22 +150,22 @@ void main() {
       pumpBar(tester);
       await _settle();
 
-      expect(_tile(1), contains('--naki-muted-color'));
-      expect(_tile(0), isNot(contains('--naki-muted-color')));
+      expect(_tile(1), contains('--naki-glyph-quiet'));
+      expect(_tile(0), isNot(contains('--naki-glyph-quiet')));
     });
 
     testClient('unSelectedIconColor overrides the muted color', (tester) async {
       pumpBar(tester, unSelectedIconColor: const Color('#ff0000'));
       await _settle();
 
-      expect(_tile(1), isNot(contains('--naki-muted-color')));
+      expect(_tile(1), isNot(contains('--naki-glyph-quiet')));
     });
 
     testClient('other types keep the secondary color', (tester) async {
       pumpBar(tester, type: BottomNavigationBarType.floating);
       await _settle();
 
-      expect(_tile(1), contains('--naki-secondary-color'));
+      expect(_tile(1), contains('--naki-glyph-quiet'));
     });
 
     testClient('frosted glass is never marked as refracted', (tester) async {

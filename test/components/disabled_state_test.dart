@@ -63,10 +63,10 @@ void main() {
         final button = _style('.naki-button');
 
         expect(button.opacity, '1');
-        expect(button.color, _onSurfaceAt(theme.baseTextColorValue, 38));
+        expect(button.color, _onSurfaceAt(theme.glyphValue, 38));
         expect(
           button.backgroundColor,
-          _onSurfaceAt(theme.baseTextColorValue, 12),
+          _onSurfaceAt(theme.glyphValue, 12),
         );
       });
 
@@ -80,10 +80,10 @@ void main() {
         final input = _style('input');
 
         expect(input.opacity, '1');
-        expect(input.color, _onSurfaceAt(theme.baseTextColorValue, 38));
+        expect(input.color, _onSurfaceAt(theme.glyphValue, 38));
         expect(
           input.borderTopColor,
-          _onSurfaceAt(theme.baseTextColorValue, 12),
+          _onSurfaceAt(theme.glyphValue, 12),
         );
       });
 
@@ -101,11 +101,11 @@ void main() {
         expect(track.opacity, '1');
         expect(
           track.backgroundColor,
-          _onSurfaceAt(theme.baseTextColorValue, 12),
+          _onSurfaceAt(theme.glyphValue, 12),
         );
         expect(
           thumb.backgroundColor,
-          _onSurfaceAt(theme.baseTextColorValue, 38),
+          _onSurfaceAt(theme.glyphValue, 38),
         );
       });
 
@@ -119,7 +119,7 @@ void main() {
         expect(track.borderTopColor, track.color);
         expect(
           track.borderTopColor,
-          isNot(_onSurfaceAt(theme.borderColorValue, 100)),
+          isNot(_onSurfaceAt(theme.edgeValue, 100)),
         );
       });
 
@@ -132,7 +132,7 @@ void main() {
 
         expect(
           _style('.naki-switch').borderTopColor,
-          _onSurfaceAt(theme.baseTextColorValue, 38),
+          _onSurfaceAt(theme.glyphValue, 38),
         );
       });
 
@@ -143,7 +143,7 @@ void main() {
 
         expect(
           _style('.naki-slider-active-track').backgroundColor,
-          _onSurfaceAt(theme.baseTextColorValue, 38),
+          _onSurfaceAt(theme.glyphValue, 38),
         );
       });
     });

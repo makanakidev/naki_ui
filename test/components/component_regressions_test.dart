@@ -87,27 +87,27 @@ void main() {
     });
 
     test('ThemeConfig instances are isolated', () {
-      final light = LightThemeData(
-        colorSeed: const ColorSeed(primary: Color('#123456')),
+      const light = NakiThemeData(
+        colorSeed: ColorSeed(primary: Color('#123456')),
       );
-      final dark = DarkThemeData(
-        colorSeed: const ColorSeed(primary: Color('#abcdef')),
+      const dark = NakiThemeData(
+        colorSeed: ColorSeed(primary: Color('#abcdef')),
       );
 
-      final first = ThemeConfig(
+      const first = ThemeConfig(
         initialMode: ThemeMode.light,
-        lightThemeData: light,
+        theme: light,
       );
-      final second = ThemeConfig(
+      const second = ThemeConfig(
         initialMode: ThemeMode.dark,
-        darkThemeData: dark,
+        darkTheme: dark,
       );
 
       expect(identical(first, second), isFalse);
       expect(first.initialMode, ThemeMode.light);
       expect(second.initialMode, ThemeMode.dark);
-      expect(first.lightThemeData, same(light));
-      expect(second.darkThemeData, same(dark));
+      expect(first.theme, same(light));
+      expect(second.darkTheme, same(dark));
     });
   });
 
@@ -162,6 +162,42 @@ void main() {
               component.events?.containsKey('click') == true &&
               component.events?.containsKey('keydown') == true,
           description: 'keyboard-operable card',
+        ),
+        findsOneComponent,
+      );
+    });
+
+    testComponents('cards show a hover shadow only when given one', (
+      tester,
+    ) async {
+      bool isCard(Component component, {required bool hover}) =>
+          component is DomComponent &&
+          component.tag == 'naki-card' &&
+          component.attributes?.containsKey('hvr') == hover;
+
+      tester.pumpComponent(
+        div([
+          Card(child: const NakiText('Plain'), onTap: () {}),
+          const Card.glass(
+            hoverShadow: Shadow(offsetY: 12, blurRadius: 36),
+            child: NakiText('Hover'),
+          ),
+        ]),
+      );
+      await tester.pump();
+
+      expect(
+        find.byComponentPredicate((c) => isCard(c, hover: false)),
+        findsOneComponent,
+      );
+      expect(
+        find.byComponentPredicate(
+          (c) =>
+              isCard(c, hover: true) &&
+              (c as DomComponent)
+                      .styles!
+                      .properties['--naki-card-hover-shadow'] !=
+                  null,
         ),
         findsOneComponent,
       );

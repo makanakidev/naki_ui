@@ -188,15 +188,22 @@ class NakiApp extends StatefulComponent {
   /// - `system` - the system theme
   final ThemeMode themeMode;
 
-  /// Light mode theme configuration.
+  /// The theme, used in light mode and, without [darkTheme], in dark mode.
   ///
   /// When `null`, the default light mode configuration is used.
-  final LightThemeData? lightTheme;
-
-  /// Dark mode theme configuration.
   ///
-  /// When `null`, the default dark mode configuration is used.
-  final DarkThemeData? darkTheme;
+  /// {@macro NakiThemeData}
+  final NakiThemeData? theme;
+
+  /// The theme used in dark mode.
+  ///
+  /// When `null`, dark mode reuses [theme] (its seed colours only seeding the
+  /// colour families), or the default dark mode configuration.
+  final NakiThemeData? darkTheme;
+
+  /// Light mode theme configuration.
+  @Deprecated('Use theme. lightTheme will be removed in 2.0.')
+  final NakiThemeData? lightTheme;
 
   /// Enables theme mode caching and restoration.
   ///
@@ -248,10 +255,17 @@ class NakiApp extends StatefulComponent {
     this.seo,
     this.title,
     this.textStyle,
-    this.lightTheme,
+    this.theme,
     this.darkTheme,
+    @Deprecated('Use theme. lightTheme will be removed in 2.0.')
+    this.lightTheme,
     this.scrollBarConfiguration,
   }) : assert(
+         // ignore: deprecated_member_use_from_same_package
+         theme == null || lightTheme == null,
+         'Set theme or the deprecated lightTheme, not both.',
+       ),
+       assert(
          // ignore: deprecated_member_use_from_same_package
          home != null || builder != null || pageBuilder != null,
          'Either home, builder, or pageBuilder must be provided',
@@ -345,10 +359,17 @@ class NakiApp extends StatefulComponent {
     this.textStyle,
     this.errorPage,
     this.navigatorKey,
-    this.lightTheme,
+    this.theme,
     this.darkTheme,
+    @Deprecated('Use theme. lightTheme will be removed in 2.0.')
+    this.lightTheme,
     this.scrollBarConfiguration,
   }) : assert(
+         // ignore: deprecated_member_use_from_same_package
+         theme == null || lightTheme == null,
+         'Set theme or the deprecated lightTheme, not both.',
+       ),
+       assert(
          basePath == null || basePath.startsWith('/'),
          'basePath must start with a leading slash "/"',
        ),
@@ -377,8 +398,9 @@ class _NakiAppState extends State<NakiApp> {
 
   void _syncThemeConfig() {
     _themeConfig = ThemeConfig(
-      lightThemeData: component.lightTheme,
-      darkThemeData: component.darkTheme,
+      // ignore: deprecated_member_use_from_same_package
+      theme: component.theme ?? component.lightTheme,
+      darkTheme: component.darkTheme,
       cacheThemeMode: component.cacheThemeMode,
       initialMode: component.themeMode,
       scrollBarConfiguration: component.scrollBarConfiguration,
@@ -389,7 +411,9 @@ class _NakiAppState extends State<NakiApp> {
   void didUpdateComponent(NakiApp oldComponent) {
     super.didUpdateComponent(oldComponent);
 
-    if (oldComponent.lightTheme != component.lightTheme ||
+    if (oldComponent.theme != component.theme ||
+        // ignore: deprecated_member_use_from_same_package
+        oldComponent.lightTheme != component.lightTheme ||
         oldComponent.darkTheme != component.darkTheme ||
         oldComponent.cacheThemeMode != component.cacheThemeMode ||
         oldComponent.themeMode != component.themeMode ||

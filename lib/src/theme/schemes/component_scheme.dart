@@ -20,7 +20,10 @@ class ComponentScheme {
   /// Input background color.
   final Color? fieldBackgroundColor;
 
-  /// Input hover border color.
+  /// Has no effect: hover is opt-in.
+  @Deprecated(
+    'Set InputDecoration.hoverBorderColor instead. Will be removed in 2.0.',
+  )
   final Color? fieldHoverColor;
 
   /// Button background color.
@@ -29,7 +32,11 @@ class ComponentScheme {
   /// Button text color.
   final Color? buttonColor;
 
-  /// Button hover background color.
+  /// Has no effect: buttons have no theme hover color.
+  @Deprecated(
+    'Buttons have no theme hover color. Set Button.hoverColor instead. '
+    'Will be removed in 2.0.',
+  )
   final Color? buttonHoverBgColor;
 
   /// Button height.
@@ -146,7 +153,10 @@ class ComponentScheme {
   /// Table header background color.
   final Color? tableHeaderBackgroundColor;
 
-  /// Table row hover background color.
+  /// Has no effect: hover is opt-in.
+  @Deprecated(
+    'Set Table.rowHoverColor instead. Will be removed in 2.0.',
+  )
   final Color? tableRowHoverColor;
 
   /// Table header border color.
@@ -285,6 +295,9 @@ class ComponentScheme {
     this.labelColor,
     this.fontSizeInput,
     this.fieldBackgroundColor,
+    @Deprecated(
+      'Set InputDecoration.hoverBorderColor instead. Will be removed in 2.0.',
+    )
     this.fieldHoverColor,
     this.buttonBackgroundColor,
     this.buttonColor,
@@ -329,6 +342,9 @@ class ComponentScheme {
     this.tableHeaderBorderColor,
     this.listViewItemExtentHeight,
     this.listViewItemExtentWidth,
+    @Deprecated(
+      'Set Table.rowHoverColor instead. Will be removed in 2.0.',
+    )
     this.tableRowHoverColor,
     this.gridGap,
     this.snackbarBackgroundColor,
@@ -366,6 +382,7 @@ class ComponentScheme {
     this.barrierBlur,
     this.disabledOpacity,
     this.placeholderOpacity,
+    @Deprecated('Set Button.hoverColor instead. Will be removed in 2.0.')
     this.buttonHoverBgColor,
     this.calendar,
     this.codeBlock,
@@ -378,9 +395,13 @@ class ComponentScheme {
     Color? labelColor,
     Dim? fontSizeInput,
     Color? fieldBackgroundColor,
+    @Deprecated(
+      'Set InputDecoration.hoverBorderColor instead. Will be removed in 2.0.',
+    )
     Color? fieldHoverColor,
     Color? buttonBackgroundColor,
     Color? buttonColor,
+    @Deprecated('Set Button.hoverColor instead. Will be removed in 2.0.')
     Color? buttonHoverBgColor,
     Dim? buttonHeight,
     Dim? buttonWidth,
@@ -421,6 +442,9 @@ class ComponentScheme {
     Color? tableHeaderBorderColor,
     Dim? listViewItemExtentHeight,
     Dim? listViewItemExtentWidth,
+    @Deprecated(
+      'Set Table.rowHoverColor instead. Will be removed in 2.0.',
+    )
     Color? tableRowHoverColor,
     Dim? gridGap,
     Color? snackbarBackgroundColor,
@@ -469,9 +493,11 @@ class ComponentScheme {
     labelColor: labelColor ?? this.labelColor,
     fontSizeInput: fontSizeInput ?? this.fontSizeInput,
     fieldBackgroundColor: fieldBackgroundColor ?? this.fieldBackgroundColor,
+    // ignore: deprecated_member_use_from_same_package
     fieldHoverColor: fieldHoverColor ?? this.fieldHoverColor,
     buttonBackgroundColor: buttonBackgroundColor ?? this.buttonBackgroundColor,
     buttonColor: buttonColor ?? this.buttonColor,
+    // ignore: deprecated_member_use_from_same_package
     buttonHoverBgColor: buttonHoverBgColor ?? this.buttonHoverBgColor,
     buttonHeight: buttonHeight ?? this.buttonHeight,
     buttonWidth: buttonWidth ?? this.buttonWidth,
@@ -521,6 +547,7 @@ class ComponentScheme {
         listViewItemExtentHeight ?? this.listViewItemExtentHeight,
     listViewItemExtentWidth:
         listViewItemExtentWidth ?? this.listViewItemExtentWidth,
+    // ignore: deprecated_member_use_from_same_package
     tableRowHoverColor: tableRowHoverColor ?? this.tableRowHoverColor,
     gridGap: gridGap ?? this.gridGap,
     snackbarBackgroundColor:
@@ -585,9 +612,11 @@ class ComponentScheme {
         other.labelColor == labelColor &&
         other.fontSizeInput == fontSizeInput &&
         other.fieldBackgroundColor == fieldBackgroundColor &&
+        // ignore: deprecated_member_use_from_same_package
         other.fieldHoverColor == fieldHoverColor &&
         other.buttonBackgroundColor == buttonBackgroundColor &&
         other.buttonColor == buttonColor &&
+        // ignore: deprecated_member_use_from_same_package
         other.buttonHoverBgColor == buttonHoverBgColor &&
         other.buttonHeight == buttonHeight &&
         other.buttonWidth == buttonWidth &&
@@ -628,6 +657,7 @@ class ComponentScheme {
         other.tableHeaderBorderColor == tableHeaderBorderColor &&
         other.listViewItemExtentHeight == listViewItemExtentHeight &&
         other.listViewItemExtentWidth == listViewItemExtentWidth &&
+        // ignore: deprecated_member_use_from_same_package
         other.tableRowHoverColor == tableRowHoverColor &&
         other.gridGap == gridGap &&
         other.snackbarBackgroundColor == snackbarBackgroundColor &&
@@ -680,9 +710,11 @@ class ComponentScheme {
     labelColor,
     fontSizeInput,
     fieldBackgroundColor,
+    // ignore: deprecated_member_use_from_same_package
     fieldHoverColor,
     buttonBackgroundColor,
     buttonColor,
+    // ignore: deprecated_member_use_from_same_package
     buttonHoverBgColor,
     buttonHeight,
     buttonWidth,
@@ -720,6 +752,7 @@ class ComponentScheme {
     carouselItemExtent,
     carouselGap,
     tableHeaderBackgroundColor,
+    // ignore: deprecated_member_use_from_same_package
     tableRowHoverColor,
     tableHeaderBorderColor,
     listViewItemExtentHeight,

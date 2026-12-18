@@ -30,7 +30,7 @@ class TodoFilterBar extends StatelessComponent {
       children: [
         // item counter
         BreakPointWrapper(
-          minWidth: 480,
+          minWidth: 500,
           child: NakiText(
             '$activeCount ${activeCount <= 1 ? 'item' : 'items'} left',
             style: TextStyle(
@@ -47,7 +47,6 @@ class TodoFilterBar extends StatelessComponent {
           spacing: 6,
           mainAxisSize: MainAxisSize.min,
           children: [
-            // toggle scroll physics button
             Button.text(
               'Toggle scroll physics',
               gradient: Gradient.oceanBreeze,

@@ -119,24 +119,26 @@ class _AppShellState extends State<AppShell> {
                 'Change Navbar',
                 backgroundColor: Colors.transparent,
                 foregroundColor: context.textColor,
-                padding: const EdgeInsets.all(Dim.px(6)),
+                hoverColor: context.textColor.withOpacity(0.1),
+                padding: const EdgeInsets.all(Dim.px(10)),
                 onTap: () => _changeNavbar(ctx),
+                attributes: const {'aria-label': 'Change navbar type'},
               ),
             ),
           ),
 
-          Padding(
+          Button.icon(
+            context.themeMode == ThemeMode.dark
+                ? MaterialIcons.icon_twotone_dark_mode
+                : context.themeMode == ThemeMode.light
+                ? MaterialIcons.icon_twotone_light_mode
+                : MaterialIcons.icon_twotone_auto_mode,
             padding: const EdgeInsets.all(Dim.px(6)),
-            child: Icon(
-              context.themeMode == ThemeMode.dark
-                  ? MaterialIcons.icon_twotone_dark_mode
-                  : context.themeMode == ThemeMode.light
-                  ? MaterialIcons.icon_twotone_light_mode
-                  : MaterialIcons.icon_twotone_auto_mode,
-              semanticLabel: 'Toggle theme mode',
-              color: context.textColor,
-              onTap: context.toggleTheme,
-            ),
+            backgroundColor: Colors.transparent,
+            foregroundColor: context.textColor,
+            hoverColor: context.textColor.withOpacity(0.1),
+            onTap: context.toggleTheme,
+            semanticLabel: 'Toggle theme mode',
           ),
         ],
       ),

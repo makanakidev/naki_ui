@@ -462,7 +462,7 @@ class _ButtonState extends State<Button> {
           ?component.foregroundColor?.value,
       Tokens.current.disabledBgColor.name:
           ?component.disabledBackgroundColor?.value,
-      Tokens.current.buttonHoverBgColor.name: ?component.hoverColor?.value,
+      Tokens.buttonHoverVariable: ?component.hoverColor?.value,
       Tokens.current.buttonHeight.name: ?component.height?.cssText,
       Tokens.current.buttonWidth.name: ?component.width?.cssText,
       ...?component.border?.props,

@@ -18,6 +18,6 @@ import 'styles.dart';
 import 'theme_data.dart';
 import 'tokens.dart';
 
-export 'theme_data.dart';
+export 'theme_data.dart' hide ThemeConfigTokens, modeStyleRules;
 
 part 'theme_provider.dart';

@@ -16,6 +16,8 @@ import 'package:naki_ui/src/styles/rules.dart';
 import 'package:naki_ui/theme.dart';
 import 'package:universal_web/web.dart' as web;
 
+import '../theme/theme_tokens.dart';
+
 const _items = [
   BottomNavigationBarItem(icon: MaterialIcons.icon_round_home, label: 'Home'),
   BottomNavigationBarItem(
@@ -68,7 +70,7 @@ void main() {
   final styles = web.document.createElement('style');
 
   setUpAll(() {
-    final variables = LightThemeData().variables.entries
+    final variables = lightTokens().variables.entries
         .map((entry) => '${entry.key}: ${entry.value};')
         .join(' ');
 

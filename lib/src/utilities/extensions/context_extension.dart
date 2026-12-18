@@ -141,17 +141,28 @@ extension ContextExtension on BuildContext {
 
   // Interactive & State Component Colors
 
-  /// Hover background color for buttons.
-  Color get buttonHoverColor => themeTokens.buttonHoverBgColor.color!;
+  /// The hollow role, formerly the default button hover background.
+  @Deprecated(
+    'Set Button.hoverColor instead. Will be removed in 2.0.',
+  )
+  Color get buttonHoverColor => themeTokens.hollow.color!;
 
-  /// Hover color for components.
-  Color get hoverColor => themeTokens.hoverColor.color!;
+  /// The glyph-quiet role, formerly the component hover color.
+  @Deprecated(
+    'Set the component\'s own hover color instead. '
+    'Will be removed in 2.0.',
+  )
+  Color get hoverColor => themeTokens.glyphQuiet.color!;
 
   /// Border color for focused components.
   Color get focusBorderColor => themeTokens.focusBorderColor.color!;
 
-  /// Border color for hovered inputs.
-  Color get fieldHoverColor => themeTokens.fieldHoverColor.color!;
+  /// The glyph-quiet role, formerly the field hover border color.
+  @Deprecated(
+    'Set InputDecoration.hoverBorderColor instead. '
+    'Will be removed in 2.0.',
+  )
+  Color get fieldHoverColor => themeTokens.glyphQuiet.color!;
 
   /// Background color for disabled components.
   Color get disabledBgColor => themeTokens.disabledBgColor.color!;
@@ -206,8 +217,11 @@ extension ContextExtension on BuildContext {
   /// Table header background color.
   Color get tableHeaderBg => themeTokens.tableHeaderBg.color!;
 
-  /// Table row hover background color.
-  Color get tableRowHoverBg => themeTokens.tableRowHoverBg.color!;
+  /// Transparent, formerly the table row hover background.
+  @Deprecated(
+    'Set Table.rowHoverColor instead. Will be removed in 2.0.',
+  )
+  Color get tableRowHoverBg => Colors.transparent;
 
   /// Table header border color.
   Color get tableHeaderBorderColor => themeTokens.tableHeaderBorderColor.color!;

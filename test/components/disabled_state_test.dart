@@ -9,8 +9,9 @@ import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/src/styles/rules.dart';
 import 'package:naki_ui/src/theme/tokens.dart';
-import 'package:naki_ui/theme.dart';
 import 'package:universal_web/web.dart' as web;
+
+import '../theme/theme_tokens.dart';
 
 /// The computed color of on-surface ([Tokens.baseTextColorValue]) at
 /// [percent], read from a probe so the format matches the browser's.
@@ -51,7 +52,7 @@ void main() {
 
   tearDownAll(() => styles.remove());
 
-  for (final theme in <Tokens>[LightThemeData(), DarkThemeData()]) {
+  for (final theme in <Tokens>[lightTokens(), darkTokens()]) {
     group('${theme.colorScheme} theme', () {
       setUp(() => loadTheme(theme));
 

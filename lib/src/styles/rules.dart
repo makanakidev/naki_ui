@@ -1310,7 +1310,7 @@ class Rules {
 
     // hover state
     css('&[hvr]:hover').styles(
-      raw: {'background-color': _var(Tokens.current.buttonHoverBgColor)},
+      raw: {'background-color': 'var(${Tokens.buttonHoverVariable})'},
     ),
 
     // scale down when tapped
@@ -1499,30 +1499,24 @@ class Rules {
     css('&.naki-card--glass', [
       css('&').styles(raw: Css.nakiCardStyle['glass']),
 
-      css(
-        '&.naki-card--interactive[hvr]:hover',
-      ).styles(raw: Css.nakiCardStyle['glass-hover']),
+      css('&[hvr]:hover').styles(raw: Css.nakiCardStyle['glass-hover']),
 
       ..._glassFallbacks(Css.nakiCardStyle),
     ]),
 
     // interactive card
-    css('&.naki-card--interactive', [
-      css(
-        '&',
-      ).styles(
-        raw: {
-          'cursor': 'pointer',
-          '-webkit-user-select': 'none',
-          'user-select': 'none',
-        },
-      ),
+    css('&.naki-card--interactive').styles(
+      raw: {
+        'cursor': 'pointer',
+        '-webkit-user-select': 'none',
+        'user-select': 'none',
+      },
+    ),
 
-      // hover state
-      css('&[hvr]:hover').styles(
-        raw: {'box-shadow': _var(Tokens.current.mediumShadow)},
-      ),
-    ]),
+    // hover state, when the card sets a hover shadow
+    css('&[hvr]:hover').styles(
+      raw: {'box-shadow': 'var(${Tokens.cardHoverShadowVariable})'},
+    ),
   ]);
 
   /// ExpansionPanelList and ExpansionTile rules
@@ -1693,7 +1687,7 @@ class Rules {
         ).styles(
           raw: {
             'background-color': Css.applyOpacity(
-              Tokens.current.hoverColor,
+              Tokens.current.glyphQuiet,
               12,
             ).value,
           },
@@ -1801,7 +1795,7 @@ class Rules {
         ).styles(
           raw: {
             'background-color': Css.applyOpacity(
-              Tokens.current.hoverColor,
+              Tokens.current.glyphQuiet,
               12,
             ).value,
           },
@@ -1994,7 +1988,9 @@ class Rules {
       // row hover state
       css(
         'tbody tr[hvr]:hover',
-      ).styles(raw: {'background-color': _var(Tokens.current.tableRowHoverBg)}),
+      ).styles(
+        raw: {'background-color': 'var(${Tokens.tableRowHoverVariable})'},
+      ),
     ]),
 
     ContainerStyleRule(

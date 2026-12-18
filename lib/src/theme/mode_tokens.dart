@@ -6,33 +6,27 @@ part of 'theme_data.dart';
 
 /// Default light theme mode tokens extending [Tokens].
 class _LightModeTokens extends Tokens {
-  final Map<String, String>? cssVariables;
-
-  /// Creates a [_LightModeTokens] instance with
-  /// optional custom CSS variable overrides.
-  _LightModeTokens([this.cssVariables]);
+  /// Creates the default light mode tokens.
+  _LightModeTokens();
 
   @override
   String get colorScheme => 'light';
 
   @override
-  Map<String, String>? get customVariables => cssVariables;
+  Map<String, String>? get customVariables => null;
 }
 
 /// Dark theme mode tokens extending [Tokens], overriding
 /// color-related variables for dark theme.
 class _DarkModeTokens extends Tokens {
-  final Map<String, String>? cssVariables;
-
-  /// Creates a [_DarkModeTokens] instance with
-  /// optional custom CSS variable overrides.
-  _DarkModeTokens([this.cssVariables]);
+  /// Creates the default dark mode tokens.
+  _DarkModeTokens();
 
   @override
   String get colorScheme => 'dark';
 
   @override
-  Map<String, String>? get customVariables => cssVariables;
+  Map<String, String>? get customVariables => null;
 
   // Colour Role Overrides
 
@@ -212,10 +206,6 @@ class _DarkModeTokens extends Tokens {
   /// Table header background color (dark: `transparent`).
   String get tableHeaderBgValue => 'transparent';
 
-  @override
-  /// Table row hover background color (dark: `transparent`).
-  String get tableRowHoverBgValue => 'transparent';
-
   // Spinner Component Overrides
 
   @override
@@ -233,4 +223,48 @@ class _DarkModeTokens extends Tokens {
   @override
   /// Spinner glass rim strength (dark: `40%`).
   String get spinnerGlassRimValue => '40%';
+}
+
+/// Light mode tokens customised by a [NakiThemeData].
+class _LightThemeTokens extends _LightModeTokens with _ThemeOverrides {
+  @override
+  final NakiThemeData theme;
+
+  /// Creates light mode tokens for [theme].
+  _LightThemeTokens(this.theme);
+
+  @override
+  bool get _useLightSeed => false;
+
+  @override
+  bool operator ==(Object other) =>
+      other is _LightThemeTokens && other.theme == theme;
+
+  @override
+  int get hashCode => Object.hash(_LightThemeTokens, theme);
+}
+
+/// Dark mode tokens customised by a [NakiThemeData].
+class _DarkThemeTokens extends _DarkModeTokens with _ThemeOverrides {
+  @override
+  final NakiThemeData theme;
+
+  @override
+  final bool _useLightSeed;
+
+  /// Creates dark mode tokens for [theme].
+  ///
+  /// [useLightSeed] is `true` when [theme] is the light theme reused for dark
+  /// mode, so its seed colours only seed the colour families.
+  _DarkThemeTokens(this.theme, {bool useLightSeed = false})
+    : _useLightSeed = useLightSeed;
+
+  @override
+  bool operator ==(Object other) =>
+      other is _DarkThemeTokens &&
+      other.theme == theme &&
+      other._useLightSeed == _useLightSeed;
+
+  @override
+  int get hashCode => Object.hash(_DarkThemeTokens, theme, _useLightSeed);
 }

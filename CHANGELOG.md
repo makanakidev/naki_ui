@@ -17,6 +17,8 @@
 - Added spacing (`--naki-pace-*`), corner (`--naki-round-*`), shadow (`--naki-lift-*`) and motion tokens.
 - Added type tokens: faces, sizes, line heights and type roles (`--naki-type-*`).
 - Added `ColorSeed.borderColor`, `ElevationScheme.popoverShadow`, `CalendarScheme.pickerGap`, and `ComponentScheme` paddings, `snackbarOffset`, `bottomSheetBorderRadius`, `placeholderOpacity` and list item extents.
+- Added `NakiThemeData`, set with `NakiApp.theme` and `darkTheme` or `ThemeConfig.theme` and `darkTheme`; without `darkTheme`, dark mode reuses `theme`.
+- Added `Card.hoverShadow`, a shadow shown while the card is hovered.
 
 ### Fixed
 
@@ -44,7 +46,6 @@
 - Text buttons are now 35px tall with 16px side padding.
 - Colour tokens now follow the colour families, so default colours change.
 - Spacing, radius and shadow tokens now follow the new scales.
-- Theme-wide colour, shadow, spacing, radius and font-size tokens are now their roles; `--naki-primary-color`, `--naki-padding-xs`, `--naki-radius-sm`, `--naki-font-size-md` and the like are no longer emitted.
 - Only the spacing, font, line height and colour family steps in use are emitted.
 - Font tokens now follow the type scale; text uses the system font and fields use 16px text.
 - Components use the new tokens: pill buttons, softer fields, a 64px app bar, rounder dialogs, sheets and drawers, and new code block colours.
@@ -52,6 +53,13 @@
 - Disabled components use dimmed text and container colours instead of 30% opacity.
 - Component styles are now added only for the components on the page.
 - `BottomSheet` opens at no more than half the screen and expands to `maxHeight` on scroll or a handle drag.
+- Theme values that are the same in light and dark mode are emitted once.
+
+### Deprecated
+
+- Deprecated `LightThemeData` and `DarkThemeData` (removal in 2.0.0). Use `NakiThemeData` instead.
+- Deprecated `NakiApp.lightTheme`, `ThemeConfig.lightThemeData` and `ThemeConfig.darkThemeData` (removal in 2.0.0). Use `theme` and `darkTheme` instead.
+- Deprecated `ComponentScheme.buttonHoverBgColor`, `fieldHoverColor` and `tableRowHoverColor`, `BorderScheme.fieldHoverBorderWidth`, `ElevationScheme.cardGlassHoverShadow`, and `context.buttonHoverColor`, `hoverColor`, `fieldHoverColor` and `tableRowHoverBg` (removal in 2.0.0); hover is opt-in, so they had no effect. Set the component's own hover colour instead.
 
 ## 1.0.9
 

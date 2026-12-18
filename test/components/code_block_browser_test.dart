@@ -125,15 +125,15 @@ void main() {
         NakiApp(
           basePath: Uri.parse(base.href).path,
           themeMode: outerMode,
-          lightTheme: LightThemeData(
-            component: const ComponentScheme(
+          theme: const NakiThemeData(
+            component: ComponentScheme(
               codeBlock: CodeBlockScheme(
                 selectedTabForegroundColor: Color('#123456'),
               ),
             ),
           ),
-          darkTheme: DarkThemeData(
-            component: const ComponentScheme(
+          darkTheme: const NakiThemeData(
+            component: ComponentScheme(
               codeBlock: CodeBlockScheme(
                 selectedTabForegroundColor: Color('#fedcba'),
               ),

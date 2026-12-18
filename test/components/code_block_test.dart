@@ -7,6 +7,8 @@ import 'package:jaspr_test/jaspr_test.dart';
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/theme.dart';
 
+import '../theme/theme_tokens.dart';
+
 void main() {
   test('line ranges are bounded, comma-separated and validated', () {
     const tab = CodeTab(
@@ -36,11 +38,13 @@ void main() {
   });
 
   test('selected foreground is customizable and radius retains units', () {
-    final theme = LightThemeData(
-      component: const ComponentScheme(
-        codeBlock: CodeBlockScheme(
-          selectedTabForegroundColor: Color('#123456'),
-          tabGroupTopRadius: Dim.px(12),
+    final theme = lightTokens(
+      const NakiThemeData(
+        component: ComponentScheme(
+          codeBlock: CodeBlockScheme(
+            selectedTabForegroundColor: Color('#123456'),
+            tabGroupTopRadius: Dim.px(12),
+          ),
         ),
       ),
     );
@@ -48,7 +52,7 @@ void main() {
     expect(theme.codeBlockSelectedTabForegroundColor.value, '#123456');
     expect(theme.codeBlockTabGroupTopRadius.value, '12px');
     expect(
-      DarkThemeData().codeBlockSelectedTabForegroundColor.value,
+      darkTokens().codeBlockSelectedTabForegroundColor.value,
       startsWith('var(--naki-tide-glyph,'),
     );
   });

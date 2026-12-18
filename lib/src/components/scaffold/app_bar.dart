@@ -97,7 +97,7 @@ class AppBar extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     final effectiveActions = actions != null && actions!.isNotEmpty
-        ? div(classes: 'naki-appbar-actions', actions!)
+        ? span(classes: 'naki-appbar-actions', actions!)
         : null;
 
     final effectiveTitle = titleText.isNotNullAndEmpty

@@ -1,7 +1,6 @@
 import 'package:jaspr/dom.dart';
 
 import 'palette.dart';
-import 'theme_data.dart' show LightThemeData;
 import 'token_steps.dart';
 import 'type_role.dart';
 
@@ -43,7 +42,19 @@ abstract class Tokens {
   ///
   /// Active theme values are request-local and available from
   /// `NakiThemeProvider.tokensOf` or `context.themeTokens`.
-  static Tokens current = LightThemeData();
+  static Tokens current = _DefaultTokens();
+
+  /// The CSS variable holding a button's hover background colour.
+  static const buttonHoverVariable = '--naki-button-hover-bg-color';
+
+  /// The CSS variable holding a field's hover border colour.
+  static const fieldHoverVariable = '--naki-field-hover-color';
+
+  /// The CSS variable holding a table row's hover background.
+  static const tableRowHoverVariable = '--naki-table-row-hover-bg';
+
+  /// The CSS variable holding a card's hover shadow.
+  static const cardHoverShadowVariable = '--naki-card-hover-shadow';
 
   /// User-defined style properties applied on top of [current] theme
   /// tokens when [variables] is called.
@@ -405,7 +416,7 @@ abstract class Tokens {
   Token get beacon => Token(
     value: beaconValue,
     name: '--naki-beacon',
-    color: const Color('var(--naki-beacon)'),
+    color: Color(beaconValue),
   );
 
   /// Default value for [veil].
@@ -865,38 +876,16 @@ abstract class Tokens {
   // State Color Tokens
   // ===========================================================================
 
-  /// Default value for [buttonHoverBgColor]: the [hollow] role.
-  String get buttonHoverBgColorValue => _alias(hollow);
-
-  /// Hover background color for buttons (default: the [hollow] role,
-  /// CSS variable: `--naki-button-hover-bg-color`).
-  Token get buttonHoverBgColor => Token(
-    value: buttonHoverBgColorValue,
-    name: '--naki-button-hover-bg-color',
-    color: const Color('var(--naki-button-hover-bg-color)'),
-  );
-
-  /// Color for hovered components: the [glyphQuiet] role (CSS variable: `--naki-glyph-quiet`).
-  Token get hoverColor => glyphQuiet;
-
-  /// Border color for focused components: the [beacon] role (CSS variable: `--naki-beacon`).
+  /// Border color for focused components: the [beacon] role
+  /// (CSS variable: `--naki-beacon`).
   Token get focusBorderColor => beacon;
 
-  /// Default value for [fieldHoverColor]: the [glyphQuiet] role.
-  String get fieldHoverColorValue => _alias(glyphQuiet);
-
-  /// Color for hovered form fields (default: the [glyphQuiet] role,
-  /// CSS variable: `--naki-field-hover-color`).
-  Token get fieldHoverColor => Token(
-    value: fieldHoverColorValue,
-    name: '--naki-field-hover-color',
-    color: const Color('var(--naki-field-hover-color)'),
-  );
-
-  /// Container color for disabled components: the [dormantPlane] role (CSS variable: `--naki-dormant-plane`).
+  /// Container color for disabled components: the [dormantPlane] role
+  /// (CSS variable: `--naki-dormant-plane`).
   Token get disabledBgColor => dormantPlane;
 
-  /// Content color (text, icons, outlines, handles) for disabled components: the [dormant] role (CSS variable: `--naki-dormant`).
+  /// Content color (text, icons, outlines, handles) for disabled
+  /// components: the [dormant] role (CSS variable: `--naki-dormant`).
   Token get disabledColor => dormant;
 
   /// Default value for [disabledOpacity].
@@ -928,14 +917,6 @@ abstract class Tokens {
   Token get border => Token(
     value: '1px solid var(${borderColor.name}, ${borderColor.value})',
     name: '--naki-border',
-  );
-
-  /// Input hover border styling
-  /// (default: `1px solid var(--naki-field-hover-color)`,
-  /// CSS variable: `--naki-field-hover-border`).
-  Token get fieldHoverBorder => Token(
-    value: '1px solid var(${fieldHoverColor.name}, ${fieldHoverColor.value})',
-    name: '--naki-field-hover-border',
   );
 
   /// Input focus border styling
@@ -1132,7 +1113,7 @@ abstract class Tokens {
   Token get spinnerSurfaceColor => Token(
     value: spinnerSurfaceColorValue,
     name: '--naki-spinner-surface-color',
-    color: const Color('var(--naki-spinner-surface-color)'),
+    color: Color(spinnerSurfaceColorValue),
   );
 
   /// Default value for [spinnerGlassRim].
@@ -1240,17 +1221,6 @@ abstract class Tokens {
   Token get glassShadow =>
       Token(value: glassShadowValue, name: '--naki-glass-shadow');
 
-  /// Default value for [cardGlassHoverShadow].
-  String get cardGlassHoverShadowValue =>
-      '0 12px 36px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.1)';
-
-  /// Hover box-shadow rule for glass cards
-  /// (CSS variable: `--naki-card-glass-hover-shadow`).
-  Token get cardGlassHoverShadow => Token(
-    value: cardGlassHoverShadowValue,
-    name: '--naki-card-glass-hover-shadow',
-  );
-
   // ===========================================================================
   // Border Radius Tokens
   // ===========================================================================
@@ -1307,7 +1277,7 @@ abstract class Tokens {
   Token get dropdownMenuBgColor => Token(
     value: dropdownMenuBgColorValue,
     name: '--naki-dropdown-menu-bg-color',
-    color: const Color('var(--naki-dropdown-menu-bg-color)'),
+    color: Color(dropdownMenuBgColorValue),
   );
 
   /// Font size of dropdown menu options
@@ -1328,7 +1298,7 @@ abstract class Tokens {
   Token get inputTextColor => Token(
     value: inputTextColorValue,
     name: '--naki-input-text-color',
-    color: const Color('var(--naki-input-text-color)'),
+    color: Color(inputTextColorValue),
   );
 
   /// Default value for [labelColor]: the [glyphQuiet] role.
@@ -1339,7 +1309,7 @@ abstract class Tokens {
   Token get labelColor => Token(
     value: labelColorValue,
     name: '--naki-label-color',
-    color: const Color('var(--naki-label-color)'),
+    color: Color(labelColorValue),
   );
 
   /// Base text color: the [glyph] role (CSS variable: `--naki-glyph`).
@@ -1353,7 +1323,7 @@ abstract class Tokens {
   Token get buttonBackgroundColor => Token(
     value: buttonBackgroundColorValue,
     name: '--naki-button-bg-color',
-    color: const Color('var(--naki-button-bg-color)'),
+    color: Color(buttonBackgroundColorValue),
   );
 
   /// Default value for [buttonForegroundColor]: the [tideGlyph] role.
@@ -1364,7 +1334,7 @@ abstract class Tokens {
   Token get buttonForegroundColor => Token(
     value: buttonForegroundColorValue,
     name: '--naki-button-foreground-color',
-    color: const Color('var(--naki-button-foreground-color)'),
+    color: Color(buttonForegroundColorValue),
   );
 
   // ///////////////////////////////////////////////////////////////////////////
@@ -1389,7 +1359,7 @@ abstract class Tokens {
   Token get fieldBackgroundColor => Token(
     value: fieldBackgroundColorValue,
     name: '--naki-field-bg-color',
-    color: const Color('var(--naki-field-bg-color)'),
+    color: Color(fieldBackgroundColorValue),
   );
 
   /// Default value for [sliderThumbColor]: the [tide] role.
@@ -1401,7 +1371,7 @@ abstract class Tokens {
   Token get sliderThumbColor => Token(
     value: sliderThumbColorValue,
     name: '--naki-slider-thumb-color',
-    color: const Color('var(--naki-slider-thumb-color)'),
+    color: Color(sliderThumbColorValue),
   );
 
   /// Default value for [sliderTrackColor]: the [glyphQuiet] role.
@@ -1413,7 +1383,7 @@ abstract class Tokens {
   Token get sliderTrackColor => Token(
     value: sliderTrackColorValue,
     name: '--naki-slider-track-color',
-    color: const Color('var(--naki-slider-track-color)'),
+    color: Color(sliderTrackColorValue),
   );
 
   /// Slider thumb size (default: `20px`,
@@ -1429,7 +1399,7 @@ abstract class Tokens {
   Token get switchThumbColor => Token(
     value: switchThumbColorValue,
     name: '--naki-switch-thumb-color',
-    color: const Color('var(--naki-switch-thumb-color)'),
+    color: Color(switchThumbColorValue),
   );
 
   /// Radio button radius
@@ -1445,7 +1415,7 @@ abstract class Tokens {
   Token get radioBtnColor => Token(
     value: radioBtnColorValue,
     name: '--naki-radio-btn-color',
-    color: const Color('var(--naki-radio-btn-color)'),
+    color: Color(radioBtnColorValue),
   );
 
   /// Default value for [appbarBgColor]: the [hollow] role.
@@ -1456,7 +1426,7 @@ abstract class Tokens {
   Token get appbarBgColor => Token(
     value: appbarBgColorValue,
     name: '--naki-appbar-bg-color',
-    color: const Color('var(--naki-appbar-bg-color)'),
+    color: Color(appbarBgColorValue),
   );
 
   /// Default appbar height
@@ -1477,7 +1447,7 @@ abstract class Tokens {
   Token get bottomNavbarBgColor => Token(
     value: bottomNavbarBgColorValue,
     name: '--naki-bottom-navbar-bg-color',
-    color: const Color('var(--naki-bottom-navbar-bg-color)'),
+    color: Color(bottomNavbarBgColorValue),
   );
 
   /// Default bottom navbar height
@@ -1661,18 +1631,7 @@ abstract class Tokens {
   Token get tableHeaderBorderColor => Token(
     value: tableHeaderBorderColorValue,
     name: '--naki-table-header-border-color',
-    color: const Color('var(--naki-table-header-border-color)'),
-  );
-
-  /// Default value for [tableRowHoverBg].
-  String get tableRowHoverBgValue => 'transparent';
-
-  /// Table row hover background color (default: `transparent`,
-  /// CSS variable: `--naki-table-row-hover-bg`).
-  Token get tableRowHoverBg => Token(
-    value: tableRowHoverBgValue,
-    name: '--naki-table-row-hover-bg',
-    color: const Color('var(--naki-table-row-hover-bg)'),
+    color: Color(tableHeaderBorderColorValue),
   );
 
   /// Grid gap (default: `16px`, CSS variable: `--naki-grid-gap`).
@@ -1690,7 +1649,7 @@ abstract class Tokens {
   Token get snackbarBgColor => Token(
     value: snackbarBgColorValue,
     name: '--naki-snackbar-bg',
-    color: const Color('var(--naki-snackbar-bg)'),
+    color: Color(snackbarBgColorValue),
   );
 
   /// Default value for [snackbarForegroundColor]: the [glyphFlip] role.
@@ -1701,7 +1660,7 @@ abstract class Tokens {
   Token get snackbarForegroundColor => Token(
     value: snackbarForegroundColorValue,
     name: '--naki-snackbar-foreground-color',
-    color: const Color('var(--naki-snackbar-foreground-color)'),
+    color: Color(snackbarForegroundColorValue),
   );
 
   /// Snackbar border radius
@@ -1729,7 +1688,7 @@ abstract class Tokens {
   Token get bannerBgColor => Token(
     value: bannerBgColorValue,
     name: '--naki-banner-bg',
-    color: const Color('var(--naki-banner-bg)'),
+    color: Color(bannerBgColorValue),
   );
 
   /// Default value for [bannerForegroundColor]: the [glyph] role.
@@ -1740,7 +1699,7 @@ abstract class Tokens {
   Token get bannerForegroundColor => Token(
     value: bannerForegroundColorValue,
     name: '--naki-banner-foreground-color',
-    color: const Color('var(--naki-banner-foreground-color)'),
+    color: Color(bannerForegroundColorValue),
   );
 
   /// Banner border radius
@@ -1761,7 +1720,7 @@ abstract class Tokens {
   Token get bannerBorderColor => Token(
     value: bannerBorderColorValue,
     name: '--naki-banner-border-color',
-    color: const Color('var(--naki-banner-border-color)'),
+    color: Color(bannerBorderColorValue),
   );
 
   /// Default value for [tooltipBgColor]: the [flip] role.
@@ -1772,7 +1731,7 @@ abstract class Tokens {
   Token get tooltipBgColor => Token(
     value: tooltipBgColorValue,
     name: '--naki-tooltip-bg',
-    color: const Color('var(--naki-tooltip-bg)'),
+    color: Color(tooltipBgColorValue),
   );
 
   /// Default value for [tooltipTextColor]: the [glyphFlip] role.
@@ -1783,7 +1742,7 @@ abstract class Tokens {
   Token get tooltipTextColor => Token(
     value: tooltipTextColorValue,
     name: '--naki-tooltip-color',
-    color: const Color('var(--naki-tooltip-color)'),
+    color: Color(tooltipTextColorValue),
   );
 
   /// Tooltip border radius (default: [roundCrisp],
@@ -1811,7 +1770,7 @@ abstract class Tokens {
   Token get popoverBgColor => Token(
     value: popoverBgColorValue,
     name: '--naki-popover-bg',
-    color: const Color('var(--naki-popover-bg)'),
+    color: Color(popoverBgColorValue),
   );
 
   /// Default value for [popoverTextColor]: the [glyph] role.
@@ -1822,7 +1781,7 @@ abstract class Tokens {
   Token get popoverTextColor => Token(
     value: popoverTextColorValue,
     name: '--naki-popover-color',
-    color: const Color('var(--naki-popover-color)'),
+    color: Color(popoverTextColorValue),
   );
 
   /// Default value for [popoverBorderColor]: the [seam] role, which keeps an
@@ -1834,7 +1793,7 @@ abstract class Tokens {
   Token get popoverBorderColor => Token(
     value: popoverBorderColorValue,
     name: '--naki-popover-border-color',
-    color: const Color('var(--naki-popover-border-color)'),
+    color: Color(popoverBorderColorValue),
   );
 
   /// Popover border radius
@@ -1863,7 +1822,7 @@ abstract class Tokens {
   Token get dialogBgColor => Token(
     value: dialogBgColorValue,
     name: '--naki-dialog-bg',
-    color: const Color('var(--naki-dialog-bg)'),
+    color: Color(dialogBgColorValue),
   );
 
   /// Dialog border radius
@@ -1885,7 +1844,7 @@ abstract class Tokens {
   Token get dialogBarrierBg => Token(
     value: dialogBarrierBgValue,
     name: '--naki-dialog-barrier-bg',
-    color: const Color('var(--naki-dialog-barrier-bg)'),
+    color: Color(dialogBarrierBgValue),
   );
 
   /// Default value for [drawerBgColor]: the [float] role.
@@ -1896,7 +1855,7 @@ abstract class Tokens {
   Token get drawerBgColor => Token(
     value: drawerBgColorValue,
     name: '--naki-drawer-bg',
-    color: const Color('var(--naki-drawer-bg)'),
+    color: Color(drawerBgColorValue),
   );
 
   /// Drawer width: 360px, leaving 56px of the screen uncovered on narrow
@@ -1915,7 +1874,7 @@ abstract class Tokens {
   Token get drawerBarrierBg => Token(
     value: drawerBarrierBgValue,
     name: '--naki-drawer-barrier-bg',
-    color: const Color('var(--naki-drawer-barrier-bg)'),
+    color: Color(drawerBarrierBgValue),
   );
 
   /// Default value for [bottomSheetBgColor]: the [float] role.
@@ -1926,7 +1885,7 @@ abstract class Tokens {
   Token get bottomSheetBgColor => Token(
     value: bottomSheetBgColorValue,
     name: '--naki-bottom-sheet-bg',
-    color: const Color('var(--naki-bottom-sheet-bg)'),
+    color: Color(bottomSheetBgColorValue),
   );
 
   /// BottomSheet maximum height once expanded; the sheet first opens at
@@ -1955,7 +1914,7 @@ abstract class Tokens {
   Token get bottomSheetBarrierBg => Token(
     value: bottomSheetBarrierBgValue,
     name: '--naki-bottom-sheet-barrier-bg',
-    color: const Color('var(--naki-bottom-sheet-barrier-bg)'),
+    color: Color(bottomSheetBarrierBgValue),
   );
 
   /// Default value for [bottomSheetHandleColor].
@@ -2253,14 +2212,11 @@ abstract class Tokens {
     largeShadowColor.name: largeShadowColor.value,
 
     // State color
-    buttonHoverBgColor.name: buttonHoverBgColor.value,
-    fieldHoverColor.name: fieldHoverColor.value,
     disabledOpacity.name: disabledOpacity.value,
     placeholderOpacity.name: placeholderOpacity.value,
 
     // Border
     border.name: border.value,
-    fieldHoverBorder.name: fieldHoverBorder.value,
     focusBorder.name: focusBorder.value,
     errorBorder.name: errorBorder.value,
 
@@ -2298,7 +2254,6 @@ abstract class Tokens {
     bottomNavbarShadow.name: bottomNavbarShadow.value,
     bottomNavbarFloatingShadow.name: bottomNavbarFloatingShadow.value,
     glassShadow.name: glassShadow.value,
-    cardGlassHoverShadow.name: cardGlassHoverShadow.value,
 
     // Input
     inputHeight.name: inputHeight.value,
@@ -2357,7 +2312,6 @@ abstract class Tokens {
 
     // Table
     tableHeaderBg.name: tableHeaderBg.value,
-    tableRowHoverBg.name: tableRowHoverBg.value,
     tableHeaderBorderColor.name: tableHeaderBorderColor.value,
 
     // Grid
@@ -2455,4 +2409,13 @@ abstract class Tokens {
     // Custom styles
     ...?customVariables,
   };
+}
+
+/// The default light tokens behind [Tokens.current].
+class _DefaultTokens extends Tokens {
+  @override
+  String get colorScheme => 'light';
+
+  @override
+  Map<String, String>? get customVariables => null;
 }

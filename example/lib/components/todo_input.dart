@@ -49,7 +49,7 @@ class _TodoInputState extends State<TodoInput> {
         border: BorderData.none,
         backgroundColor: context.primaryColor,
         foregroundColor: Colors.white,
-        hoverColor: context.primaryColor.withOpacity(0.6),
+        hoverColor: context.primaryColor.withLightness(0.5),
       ),
     );
   }

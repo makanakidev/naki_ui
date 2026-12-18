@@ -452,7 +452,7 @@ class _SegmentedInputState extends State<SegmentedInput>
     ]);
 
     final effectiveContainerStyles = {
-      Tokens.current.fieldHoverColor.name: ?hoverColor?.value,
+      Tokens.fieldHoverVariable: ?hoverColor?.value,
       Tokens.current.focusBorderColor.name: ?focusColor?.value,
       Tokens.current.errorColor.name: ?errorColor?.value,
       Tokens.current.fontSizeHint.name: ?helperStyle?.fontSize?.cssText,

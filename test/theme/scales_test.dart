@@ -8,6 +8,8 @@ import 'package:jaspr_test/jaspr_test.dart';
 import 'package:naki_ui/src/theme/token_steps.dart';
 import 'package:naki_ui/theme.dart';
 
+import 'theme_tokens.dart';
+
 /// The round, lift and motion tokens every theme emits.
 const _scales = [
   '--naki-round-square',
@@ -37,8 +39,8 @@ const _scales = [
 void main() {
   group('Scale token emission', () {
     for (final (name, tokens) in [
-      ('light', LightThemeData()),
-      ('dark', DarkThemeData()),
+      ('light', lightTokens()),
+      ('dark', darkTokens()),
     ]) {
       test('$name emits used pace steps, round, lift and motion', () {
         final variables = tokens.variables;
@@ -54,15 +56,15 @@ void main() {
     }
 
     test('pace only takes its steps', () {
-      final tokens = LightThemeData();
+      final tokens = lightTokens();
 
       expect(tokens.pace(16).name, '--naki-pace-16');
       expect(() => tokens.pace(10), throwsArgumentError);
     });
 
     test('dark lifts are stronger than light ones', () {
-      final light = LightThemeData();
-      final dark = DarkThemeData();
+      final light = lightTokens();
+      final dark = darkTokens();
 
       expect(light.liftHighValue, contains('/ 0.1)'));
       expect(dark.liftHighValue, contains('/ 0.2)'));
@@ -72,8 +74,8 @@ void main() {
 
   group('Type token emission', () {
     for (final (name, tokens) in [
-      ('light', LightThemeData()),
-      ('dark', DarkThemeData()),
+      ('light', lightTokens()),
+      ('dark', darkTokens()),
     ]) {
       test('$name emits faces, used size and line steps, and roles', () {
         final variables = tokens.variables;
@@ -97,7 +99,7 @@ void main() {
     }
 
     test('roles draw on the size and line steps', () {
-      final prose = LightThemeData().typeProse;
+      final prose = lightTokens().typeProse;
 
       expect(prose.size.value, 'var(--naki-font-14, 14px)');
       expect(prose.line.value, 'var(--naki-line-20, 20px)');
@@ -111,7 +113,7 @@ void main() {
     });
 
     test('only the script role sets its own face', () {
-      final tokens = LightThemeData();
+      final tokens = lightTokens();
 
       expect(
         tokens.typeScript.styles['font-family'],
@@ -121,7 +123,7 @@ void main() {
     });
 
     test('font and line only take their steps', () {
-      final tokens = LightThemeData();
+      final tokens = lightTokens();
 
       expect(() => tokens.font(15), throwsArgumentError);
       expect(() => tokens.line(18), throwsArgumentError);
@@ -130,7 +132,7 @@ void main() {
 
   group('Existing tokens alias the scales', () {
     test('spacing, radius and shadows point at pace, round and lift', () {
-      final light = LightThemeData();
+      final light = lightTokens();
 
       expect(light.paddingXs.name, '--naki-pace-8');
       expect(light.marginLg.name, '--naki-pace-40');
@@ -143,11 +145,15 @@ void main() {
     });
 
     test('a scheme shadow colour keeps the older glow', () {
-      final light = LightThemeData(
-        elevation: const ElevationScheme(largeShadowColor: Color('#123456')),
+      final light = lightTokens(
+        const NakiThemeData(
+          elevation: ElevationScheme(largeShadowColor: Color('#123456')),
+        ),
       );
-      final dark = DarkThemeData(
-        elevation: const ElevationScheme(largeShadowColor: Color('#123456')),
+      final dark = darkTokens(
+        const NakiThemeData(
+          elevation: ElevationScheme(largeShadowColor: Color('#123456')),
+        ),
       );
 
       for (final tokens in [light, dark]) {
@@ -160,7 +166,7 @@ void main() {
     });
 
     test('font tokens point at the type steps and roles', () {
-      final light = LightThemeData();
+      final light = lightTokens();
 
       expect(light.fontFamily.value, startsWith('var(--naki-face-text,'));
       expect(light.fontSizeMd.name, '--naki-font-14');
@@ -176,10 +182,12 @@ void main() {
     });
 
     test('typography schemes still replace the alias', () {
-      final light = LightThemeData(
-        typography: const TypographyScheme(
-          fontFamily: ['Inter'],
-          fontSizeMd: Dim(15, unit: 'px'),
+      final light = lightTokens(
+        const NakiThemeData(
+          typography: TypographyScheme(
+            fontFamily: ['Inter'],
+            fontSizeMd: Dim(15, unit: 'px'),
+          ),
         ),
       );
 
@@ -188,8 +196,10 @@ void main() {
     });
 
     test('spacing schemes still replace the alias', () {
-      final light = LightThemeData(
-        spacing: const SpacingScheme(paddingXs: Dim(6, unit: 'px')),
+      final light = lightTokens(
+        const NakiThemeData(
+          spacing: SpacingScheme(paddingXs: Dim(6, unit: 'px')),
+        ),
       );
 
       expect(light.paddingXs.value, '6px');
@@ -198,7 +208,7 @@ void main() {
 
   group('Step emission', () {
     test('drops steps that nothing reads', () {
-      for (final tokens in [LightThemeData(), DarkThemeData()]) {
+      for (final tokens in [lightTokens(), darkTokens()]) {
         final vars = tokens.variables;
 
         expect(vars, isNot(contains('--naki-pace-96')));
@@ -218,7 +228,7 @@ void main() {
               '--naki-${match[1]}-${match[2]}',
       };
 
-      final light = LightThemeData();
+      final light = lightTokens();
       names.addAll([
         for (final token in [
           light.paddingXs,
@@ -242,13 +252,15 @@ void main() {
       ]);
 
       expect(names, isNotEmpty);
-      for (final tokens in [LightThemeData(), DarkThemeData()]) {
+      for (final tokens in [lightTokens(), darkTokens()]) {
         expect(tokens.variables.keys, containsAll(names));
       }
     });
 
     test('keeps a step set in custom variables', () {
-      final light = LightThemeData(styles: {'--naki-pace-96': '100px'});
+      final light = lightTokens(
+        const NakiThemeData(styles: {'--naki-pace-96': '100px'}),
+      );
 
       expect(light.variables['--naki-pace-96'], '100px');
     });

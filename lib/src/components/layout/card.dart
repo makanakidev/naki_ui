@@ -77,9 +77,14 @@ class Card extends StatelessComponent {
 
   /// Optional callback invoked when the card is clicked.
   ///
-  /// When provided, the card renders with an interactive
-  /// pointer cursor and hover feedback.
+  /// When provided, the card renders with a pointer cursor and can be
+  /// focused and activated from the keyboard.
   final FutureOr<void> Function()? onTap;
+
+  /// Shadow shown while the card is hovered.
+  ///
+  /// A glass card keeps its edge highlight on top of this shadow.
+  final Shadow? hoverShadow;
 
   final CardVariant _variant;
   final BorderData? _border;
@@ -99,6 +104,7 @@ class Card extends StatelessComponent {
     this.height,
     this.constraints,
     this.onTap,
+    this.hoverShadow,
     this.classes,
   }) : _variant = CardVariant.elevated,
        _border = null;
@@ -121,6 +127,7 @@ class Card extends StatelessComponent {
     this.constraints,
     this.classes,
     this.onTap,
+    this.hoverShadow,
   }) : elevation = 0,
        _border = border,
        _variant = CardVariant.outlined;
@@ -143,6 +150,7 @@ class Card extends StatelessComponent {
     this.constraints,
     this.classes,
     this.onTap,
+    this.hoverShadow,
   }) : elevation = 0,
        _border = null,
        _variant = CardVariant.filled;
@@ -169,6 +177,7 @@ class Card extends StatelessComponent {
     this.constraints,
     this.classes,
     this.onTap,
+    this.hoverShadow,
   }) : elevation = 0,
        _border = null,
        _variant = CardVariant.glass;
@@ -190,6 +199,7 @@ class Card extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     final isInteractive = onTap != null;
+    final canHover = hoverShadow != null;
     final variantClass = 'naki-card--${_variant.name}';
     final interactiveClass = isInteractive ? 'naki-card--interactive' : '';
 
@@ -224,6 +234,7 @@ class Card extends StatelessComponent {
         'box-shadow': ?_elevationToBoxShadow(elevation, shadow?.color),
       if (elevation == 0 && _variant == CardVariant.elevated)
         'box-shadow': 'none',
+      Tokens.cardHoverShadowVariable: ?hoverShadow?.value,
     };
 
     return StyleScope(
@@ -237,8 +248,7 @@ class Card extends StatelessComponent {
         events: isInteractive
             ? Events(
                 onClick: (_) async {
-                  final value = onTap!();
-                  if (value is Future) await value;
+                  await onTap!();
                 },
                 onKeyDown: (event) {
                   if (event.key == 'Enter' || event.key == ' ') {
@@ -248,7 +258,10 @@ class Card extends StatelessComponent {
                 },
               ).toMap
             : null,
-        attributes: isInteractive ? {'tabindex': '0', 'role': 'button'} : null,
+        attributes: {
+          if (isInteractive) ...{'tabindex': '0', 'role': 'button'},
+          'hvr': ?(canHover ? '' : null),
+        },
         children: [child],
       ),
     );

@@ -11,6 +11,8 @@ import 'package:naki_ui/src/styles/css.dart';
 import 'package:naki_ui/theme.dart';
 import 'package:universal_web/web.dart' as web;
 
+import '../theme/theme_tokens.dart';
+
 web.HTMLElement _element(String selector) =>
     web.document.querySelector(selector)! as web.HTMLElement;
 
@@ -137,8 +139,8 @@ void main() {
 
   group('glass theme values', () {
     test('default to the bottom navbar tint and a softer dark rim', () {
-      final light = LightThemeData();
-      final dark = DarkThemeData();
+      final light = lightTokens();
+      final dark = darkTokens();
 
       expect(light.glassTint.value, '15%');
       expect(dark.glassTint.value, '30%');
@@ -149,20 +151,22 @@ void main() {
     });
 
     test('card and dialog glass tint matches the frosted navbar', () {
-      final light = LightThemeData();
-      final dark = DarkThemeData();
+      final light = lightTokens();
+      final dark = darkTokens();
 
       expect(light.glassTint.value, light.bottomNavbarGlassTint.value);
       expect(dark.glassTint.value, dark.bottomNavbarGlassTint.value);
     });
 
     test('come from ComponentScheme', () {
-      final theme = LightThemeData(
-        component: const ComponentScheme(
-          glassTint: 30,
-          glassRim: 50,
-          glassBlur: Dim.px(8),
-          bottomNavbarGlassRefraction: 0,
+      final theme = lightTokens(
+        const NakiThemeData(
+          component: ComponentScheme(
+            glassTint: 30,
+            glassRim: 50,
+            glassBlur: Dim.px(8),
+            bottomNavbarGlassRefraction: 0,
+          ),
         ),
       );
 

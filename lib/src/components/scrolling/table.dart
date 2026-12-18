@@ -304,7 +304,7 @@ class Table extends StatelessComponent with NakiStatelessMixin {
 
     final effectiveStyles = {
       Tokens.current.tableHeaderBg.name: ?headerBackgroundColor?.value,
-      Tokens.current.tableRowHoverBg.name: ?rowHoverColor?.value,
+      Tokens.tableRowHoverVariable: ?rowHoverColor?.value,
       Tokens.current.tableHeaderBorderColor.name: headerBorderColor.value,
       ...?border?.props,
     };

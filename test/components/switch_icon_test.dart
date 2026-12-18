@@ -7,8 +7,9 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/src/styles/rules.dart';
-import 'package:naki_ui/theme.dart';
 import 'package:universal_web/web.dart' as web;
+
+import '../theme/theme_tokens.dart';
 
 /// Waits past the thumb's 0.2s slide so layout reads its resting place.
 Future<void> _settle() =>
@@ -42,7 +43,7 @@ void main() {
   final styles = web.document.createElement('style');
 
   setUpAll(() {
-    final variables = LightThemeData().variables.entries
+    final variables = lightTokens().variables.entries
         .map((entry) => '${entry.key}: ${entry.value};')
         .join(' ');
 

@@ -915,7 +915,7 @@ class _CalendarState extends State<Calendar>
             Tokens.current.fontSizeError.name: ?errorStyle?.fontSize?.cssText,
             Tokens.current.fontSizeHint.name: ?helperStyle?.fontSize?.cssText,
             Tokens.current.mutedColor.name: ?helperStyle?.color?.value,
-            Tokens.current.fieldHoverColor.name: ?hoverColor?.value,
+            Tokens.fieldHoverVariable: ?hoverColor?.value,
             Tokens.current.focusBorderColor.name: ?focusColor?.value,
             Tokens.current.dropdownMenuBgColor.name: ?backgroundColor?.value,
             ...?decoration?.margin?.mProps,

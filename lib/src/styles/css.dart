@@ -367,7 +367,7 @@ class Css {
 
   /// Default styling rule applied to input fields on hover.
   static final nakiFieldHoverStyle = {
-    'border': '${_var(Tokens.current.fieldHoverBorder)} !important',
+    'border': '1px solid var(${Tokens.fieldHoverVariable}) !important',
   };
 
   /// Default placeholder text styling rule inside inputs.
@@ -804,7 +804,6 @@ class Css {
     'actions': {
       'margin-left': 'auto',
       'display': 'flex',
-      'gap': '6px',
       'align-items': 'center',
     },
   };
@@ -2044,7 +2043,7 @@ class Css {
 
     'glass-hover': {
       'box-shadow':
-          '${_var(Tokens.current.cardGlassHoverShadow)}, '
+          'var(${Tokens.cardHoverShadowVariable}), '
           '${_glassEdge(Tokens.current.glassRim)}',
     },
 

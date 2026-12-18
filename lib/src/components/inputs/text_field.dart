@@ -502,7 +502,7 @@ class TextField extends StatelessComponent with NakiStatelessMixin {
             Tokens.current.fontSizeHint.name: ?helperStyle?.fontSize?.cssText,
             Tokens.current.mutedColor.name: ?helperStyle?.color?.value,
             Tokens.current.placeholderColor.name: ?placeholderColor?.value,
-            Tokens.current.fieldHoverColor.name: ?hoverColor?.value,
+            Tokens.fieldHoverVariable: ?hoverColor?.value,
             Tokens.current.focusBorderColor.name: ?focusColor?.value,
             if (expand) 'width': '100%',
             ...?margin?.mProps,

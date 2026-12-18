@@ -6,6 +6,8 @@ import 'package:jaspr_test/jaspr_test.dart';
 import 'package:naki_ui/src/theme/palette.dart';
 import 'package:naki_ui/theme.dart';
 
+import 'theme_tokens.dart';
+
 /// The role tokens every theme emits.
 const _roles = [
   '--naki-ground',
@@ -111,8 +113,8 @@ void main() {
 
   group('Colour token emission', () {
     for (final (name, tokens) in [
-      ('light', LightThemeData()),
-      ('dark', DarkThemeData()),
+      ('light', lightTokens()),
+      ('dark', darkTokens()),
     ]) {
       test(
         '$name emits used family tones and roles, and every reference resolves',
@@ -145,8 +147,8 @@ void main() {
     }
 
     test('light and dark draw roles from different steps', () {
-      final light = LightThemeData();
-      final dark = DarkThemeData();
+      final light = lightTokens();
+      final dark = darkTokens();
 
       expect(light.groundValue, contains('--naki-mist-98'));
       expect(dark.groundValue, contains('--naki-mist-6'));
@@ -157,7 +159,7 @@ void main() {
     });
 
     test('existing colour tokens resolve to their roles', () {
-      final light = LightThemeData();
+      final light = lightTokens();
 
       expect(light.primaryColor.name, '--naki-tide');
       expect(light.backgroundColor.name, '--naki-ground');
@@ -172,26 +174,28 @@ void main() {
     });
 
     test('theme fields set their role; component fields keep their own', () {
-      final light = LightThemeData(
-        colorSeed: const ColorSeed(
-          borderColor: Color('#111111'),
-          mutedColor: Color('#222222'),
-        ),
-        component: const ComponentScheme(
-          dialogBackgroundColor: Color('#333333'),
+      final light = lightTokens(
+        const NakiThemeData(
+          colorSeed: ColorSeed(
+            borderColor: Color('#111111'),
+            mutedColor: Color('#222222'),
+          ),
+          component: ComponentScheme(
+            dialogBackgroundColor: Color('#333333'),
+          ),
         ),
       );
 
       expect(light.variables['--naki-edge'], '#111111');
       expect(light.variables['--naki-glyph-quiet'], '#222222');
       expect(light.variables['--naki-dialog-bg'], '#333333');
-      expect(light.variables['--naki-float'], LightThemeData().floatValue);
+      expect(light.variables['--naki-float'], lightTokens().floatValue);
     });
 
     test('ColorSeed.tide re-seeds the palette; older seeds still win', () {
       const seed = ColorSeed(tide: Color('#0f766e'));
-      final light = LightThemeData(colorSeed: seed);
-      final dark = DarkThemeData(colorSeed: seed);
+      final light = lightTokens(const NakiThemeData(colorSeed: seed));
+      final dark = darkTokens(const NakiThemeData(colorSeed: seed));
       final palette = NakiPalette.seeded(tide: const Color('#0f766e'));
 
       expect(light.palette, palette);
@@ -201,28 +205,35 @@ void main() {
         palette.tide[40].value,
       );
 
-      final both = LightThemeData(
-        colorSeed: const ColorSeed(
-          tide: Color('#0f766e'),
-          primary: Color('#123456'),
+      final both = lightTokens(
+        const NakiThemeData(
+          colorSeed: ColorSeed(
+            tide: Color('#0f766e'),
+            primary: Color('#123456'),
+          ),
         ),
       );
       expect(both.tideValue, '#123456');
       expect(both.palette, palette);
     });
 
-    test('a hex primary seeds tide when tide is not set', () {
-      final light = LightThemeData(
-        colorSeed: const ColorSeed(primary: Color('#2563eb')),
+    test('primary sets tide and, without tide, seeds the palette', () {
+      final light = lightTokens(
+        const NakiThemeData(
+          colorSeed: ColorSeed(primary: Color('#2563eb')),
+        ),
       );
-      final named = LightThemeData(
-        colorSeed: const ColorSeed(primary: Color('rebeccapurple')),
+      final named = lightTokens(
+        const NakiThemeData(
+          colorSeed: ColorSeed(primary: Color('rebeccapurple')),
+        ),
       );
 
       expect(
         light.palette,
         NakiPalette.seeded(tide: const Color('#2563eb')),
       );
+      expect(light.tideValue, '#2563eb');
       expect(named.palette, NakiPalette.standard);
     });
   });

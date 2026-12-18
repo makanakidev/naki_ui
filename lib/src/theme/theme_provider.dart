@@ -182,8 +182,8 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
           _brightness = _systemBrightness!;
 
           _tokens = _brightness == Brightness.dark
-              ? (_config?.darkThemeData ?? DarkThemeData())
-              : (_config?.lightThemeData ?? LightThemeData());
+              ? _config.darkTokens
+              : _config.lightTokens;
         }
 
         setState(() {});
@@ -284,8 +284,8 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
         : (_systemBrightness ?? Brightness.light);
 
     // update tokens
-    final lmTokens = _config?.lightThemeData ?? LightThemeData();
-    final dmTokens = _config?.darkThemeData ?? DarkThemeData();
+    final lmTokens = _config.lightTokens;
+    final dmTokens = _config.darkTokens;
 
     _tokens = switch (_mode) {
       ThemeMode.dark => dmTokens,
@@ -311,10 +311,8 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
 
   @override
   Component build(BuildContext context) {
-    final lmTokens = _config?.lightThemeData;
-    final dmTokens = _config?.darkThemeData;
     final scrollBarConfig = _config?.scrollBarConfiguration;
-    final hasCustomTokens = lmTokens != null || dmTokens != null;
+    final hasCustomTokens = _config.hasTheme;
 
     final styles = <StyleRule>[];
     final baseStyles = ThemeConfig.defaultStyles;
@@ -342,31 +340,8 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
         styles.addAll(Rules.buildScrollbarRules(':root', scrollBarConfig));
       }
 
-      // light mode styles
-      if (lmTokens != null) {
-        styles.addAll([
-          css(':root, .naki-light-mode').styles(raw: lmTokens.variables),
-          css.media(
-            const MediaQuery.all(prefersColorScheme: ColorScheme.light),
-            [css('.naki-system-mode').styles(raw: lmTokens.variables)],
-          ),
-        ]);
-      } else {
-        styles.addAll([baseStyles[1], baseStyles[2]]);
-      }
-
-      // dark mode styles
-      if (dmTokens != null) {
-        styles.addAll([
-          css('.naki-dark-mode').styles(raw: dmTokens.variables),
-          css.media(
-            const MediaQuery.all(prefersColorScheme: ColorScheme.dark),
-            [css('.naki-system-mode').styles(raw: dmTokens.variables)],
-          ),
-        ]);
-      } else {
-        styles.addAll([baseStyles[3], baseStyles[4]]);
-      }
+      // light and dark mode styles
+      styles.addAll(modeStyleRules(_config.lightTokens, _config.darkTokens));
 
       // custom style rules
       styles.addAll(_config?.styles ?? []);

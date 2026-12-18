@@ -32,7 +32,10 @@ class ElevationScheme {
   /// Glassmorphism surface box-shadow value.
   final String? glassShadow;
 
-  /// Hover box-shadow value for glass cards.
+  /// Has no effect: card hover is opt-in.
+  @Deprecated(
+    'Set Card.hoverShadow instead. Will be removed in 2.0.',
+  )
   final String? cardGlassHoverShadow;
 
   const ElevationScheme({
@@ -46,6 +49,7 @@ class ElevationScheme {
     this.bottomNavbarShadow,
     this.bottomNavbarFloatingShadow,
     this.glassShadow,
+    @Deprecated('Set Card.hoverShadow instead. Will be removed in 2.0.')
     this.cardGlassHoverShadow,
   });
 
@@ -60,6 +64,7 @@ class ElevationScheme {
     String? bottomNavbarShadow,
     String? bottomNavbarFloatingShadow,
     String? glassShadow,
+    @Deprecated('Set Card.hoverShadow instead. Will be removed in 2.0.')
     String? cardGlassHoverShadow,
   }) {
     return ElevationScheme(
@@ -74,6 +79,7 @@ class ElevationScheme {
       bottomNavbarFloatingShadow:
           bottomNavbarFloatingShadow ?? this.bottomNavbarFloatingShadow,
       glassShadow: glassShadow ?? this.glassShadow,
+      // ignore: deprecated_member_use_from_same_package
       cardGlassHoverShadow: cardGlassHoverShadow ?? this.cardGlassHoverShadow,
     );
   }
@@ -92,6 +98,7 @@ class ElevationScheme {
         other.bottomNavbarShadow == bottomNavbarShadow &&
         other.bottomNavbarFloatingShadow == bottomNavbarFloatingShadow &&
         other.glassShadow == glassShadow &&
+        // ignore: deprecated_member_use_from_same_package
         other.cardGlassHoverShadow == cardGlassHoverShadow;
   }
 
@@ -107,6 +114,7 @@ class ElevationScheme {
     bottomNavbarShadow,
     bottomNavbarFloatingShadow,
     glassShadow,
+    // ignore: deprecated_member_use_from_same_package
     cardGlassHoverShadow,
   );
 }

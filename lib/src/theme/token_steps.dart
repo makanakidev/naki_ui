@@ -1,6 +1,11 @@
-import 'theme_data.dart'
-    show DarkThemeData, LightThemeData, SpacingScheme, TypographyScheme;
+import 'theme_data.dart' show NakiThemeData, SpacingScheme, TypographyScheme;
 import 'tokens.dart';
+
+/// Tokens built from a [NakiThemeData].
+abstract interface class ThemedTokens {
+  /// The theme these tokens apply.
+  NakiThemeData get theme;
+}
 
 /// The spacing, font size and line height steps of [Tokens].
 extension TokenSteps on Tokens {
@@ -63,8 +68,7 @@ extension TokenSteps on Tokens {
   /// if any: each padding size, else the margin of the same size.
   String? _spacingValue(int px) {
     final spacing = switch (this) {
-      LightThemeData(:final spacing) ||
-      DarkThemeData(:final spacing) => spacing,
+      ThemedTokens(:final theme) => theme.spacing,
       _ => null,
     };
 
@@ -81,8 +85,7 @@ extension TokenSteps on Tokens {
   /// the `font` step [px], if any.
   String? _typographyValue(int px) {
     final typography = switch (this) {
-      LightThemeData(:final typography) ||
-      DarkThemeData(:final typography) => typography,
+      ThemedTokens(:final theme) => theme.typography,
       _ => null,
     };
 

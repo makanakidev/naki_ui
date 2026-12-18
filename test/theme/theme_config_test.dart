@@ -4,14 +4,19 @@ library;
 import 'package:jaspr/dom.dart';
 import 'package:jaspr_test/jaspr_test.dart';
 import 'package:naki_ui/framework.dart';
+import 'package:naki_ui/src/theme/palette.dart';
+import 'package:naki_ui/src/theme/theme_data.dart';
+import 'package:naki_ui/src/theme/token_steps.dart';
 import 'package:naki_ui/src/theme/tokens.dart';
 import 'package:naki_ui/theme.dart';
+
+import 'theme_tokens.dart';
 
 void main() {
   group('Theme data & schemes', () {
     test('LightThemeData and DarkThemeData expose expected color schemes', () {
-      final light = LightThemeData();
-      final dark = DarkThemeData();
+      final light = lightTokens();
+      final dark = darkTokens();
 
       expect(light.colorScheme, 'light');
       expect(dark.colorScheme, 'dark');
@@ -22,9 +27,9 @@ void main() {
       () {
         const base = ColorSeed(primary: Color('#0f766e'));
         final updated = base.copyWith(secondary: const Color('#14b8a6'));
-        final light = LightThemeData(colorSeed: base);
+        final light = lightTokens(const NakiThemeData(colorSeed: base));
 
-        expect(light.tideValue, isNot(LightThemeData().tideValue));
+        expect(light.tideValue, isNot(lightTokens().tideValue));
         expect(updated.primary, const Color('#0f766e'));
         expect(updated.secondary, const Color('#14b8a6'));
         expect(base == base.copyWith(), isTrue);
@@ -64,7 +69,9 @@ void main() {
     });
 
     test('custom styles map is merged into theme variables', () {
-      final light = LightThemeData(styles: {'--custom-gap': '12px'});
+      final light = lightTokens(
+        const NakiThemeData(styles: {'--custom-gap': '12px'}),
+      );
       expect(light.variables['--custom-gap'], '12px');
     });
 
@@ -87,10 +94,10 @@ void main() {
 
       tester.pumpComponent(
         NakiThemeProvider.fromConfig(
-          configuration: ThemeConfig(
+          configuration: const ThemeConfig(
             initialMode: ThemeMode.dark,
-            darkThemeData: DarkThemeData(
-              colorSeed: const ColorSeed(primary: Color('#22d3ee')),
+            darkTheme: NakiThemeData(
+              colorSeed: ColorSeed(primary: Color('#22d3ee')),
             ),
           ),
           builder: (context) {
@@ -107,7 +114,7 @@ void main() {
       expect(activeMode, ThemeMode.dark);
       expect(activeTokens, isNotNull);
       expect(
-        (activeTokens! as DarkThemeData).colorSeed?.primary,
+        (activeTokens! as ThemedTokens).theme.colorSeed?.primary,
         const Color('#22d3ee'),
       );
     });
@@ -115,25 +122,27 @@ void main() {
     test(
       'new spacing, radius, elevation, and component tokens customize cleanly',
       () {
-        final light = LightThemeData(
-          spacing: const SpacingScheme(
-            paddingXs: Dim.px(6),
-            marginXs: Dim.px(6),
-          ),
-          radius: const RadiusScheme(
-            radiusXs: Dim.px(3),
-            radiusFull: Dim.px(50),
-          ),
-          elevation: const ElevationScheme(
-            cardShadow: '0 2px 4px rgba(0,0,0,0.2)',
-            appbarShadow: 'none',
-          ),
-          component: const ComponentScheme(
-            disabledOpacity: 0.45,
-            barrierBlur: Dim.px(12),
-            appbarGlassBlur: Dim.px(16),
-            spinnerGlassBlur: Dim.px(10),
-            bottomSheetHandleColor: Color('#334155'),
+        final light = lightTokens(
+          const NakiThemeData(
+            spacing: SpacingScheme(
+              paddingXs: Dim.px(6),
+              marginXs: Dim.px(6),
+            ),
+            radius: RadiusScheme(
+              radiusXs: Dim.px(3),
+              radiusFull: Dim.px(50),
+            ),
+            elevation: ElevationScheme(
+              cardShadow: '0 2px 4px rgba(0,0,0,0.2)',
+              appbarShadow: 'none',
+            ),
+            component: ComponentScheme(
+              disabledOpacity: 0.45,
+              barrierBlur: Dim.px(12),
+              appbarGlassBlur: Dim.px(16),
+              spinnerGlassBlur: Dim.px(10),
+              bottomSheetHandleColor: Color('#334155'),
+            ),
           ),
         );
 
@@ -153,5 +162,100 @@ void main() {
         expect(light.variables['--naki-bottom-sheet-handle-color'], '#334155');
       },
     );
+  });
+
+  group('NakiThemeData', () {
+    test('compares by value and copies with changes', () {
+      const theme = NakiThemeData(
+        colorSeed: ColorSeed(primary: Color('#2563eb')),
+        styles: {'--naki-x': '1px'},
+      );
+
+      expect(
+        theme,
+        const NakiThemeData(
+          colorSeed: ColorSeed(primary: Color('#2563eb')),
+          styles: {'--naki-x': '1px'},
+        ),
+      );
+      expect(
+        theme.hashCode,
+        NakiThemeData(
+          colorSeed: theme.colorSeed,
+          styles: {...?theme.styles},
+        ).hashCode,
+      );
+      expect(
+        theme.copyWith(styles: {'--naki-x': '2px'}).styles,
+        {'--naki-x': '2px'},
+      );
+      expect(theme.copyWith().colorSeed, theme.colorSeed);
+    });
+
+    test('dark mode reuses the theme, seeding the palette only', () {
+      const theme = NakiThemeData(
+        colorSeed: ColorSeed(primary: Color('#2563eb')),
+      );
+      final dark = const ThemeConfig(theme: theme).darkTokens;
+
+      expect(
+        dark.tideValue,
+        NakiPalette.seeded(tide: const Color('#2563eb')).tide.reference(80),
+      );
+      expect(const ThemeConfig(theme: theme).lightTokens.tideValue, '#2563eb');
+    });
+
+    test('a dark theme sets dark mode exactly', () {
+      final dark = const ThemeConfig(
+        theme: NakiThemeData(colorSeed: ColorSeed(primary: Color('#2563eb'))),
+        darkTheme: NakiThemeData(
+          colorSeed: ColorSeed(primary: Color('#60a5fa')),
+        ),
+      ).darkTokens;
+
+      expect(dark.tideValue, '#60a5fa');
+      expect(dark.colorScheme, 'dark');
+    });
+
+    test('deprecated theme fields still theme the app', () {
+      const config = ThemeConfig(
+        // ignore: deprecated_member_use_from_same_package
+        lightThemeData: LightThemeData(
+          colorSeed: ColorSeed(primary: Color('#123456')),
+        ),
+      );
+
+      expect(config.lightTokens.tideValue, '#123456');
+    });
+
+    test('values shared by both modes are declared once on :root', () {
+      final rules = modeStyleRules(
+        const ThemeConfig().lightTokens,
+        const ThemeConfig().darkTokens,
+      ).map((rule) => rule.toCss()).toList();
+
+      final [root, light, ...] = rules;
+
+      expect(root, startsWith(':root {'));
+      expect(root, contains('--naki-pace-8:'));
+      expect(root, isNot(contains('--naki-tide:')));
+      expect(light, isNot(contains('--naki-pace-8:')));
+      expect(light, contains('--naki-tide:'));
+
+      // type roles read only shared steps, even through another role
+      expect(root, contains('--naki-type-prose-size:'));
+      expect(root, contains('--naki-font-size-input:'));
+      expect(light, isNot(contains('--naki-type-prose-size:')));
+
+      // a :root value never reads a variable that changes with the mode
+      final declared = {
+        for (final match in RegExp(r'(--[\w-]+):').allMatches(root)) match[1],
+      };
+      final reads = {
+        for (final match in RegExp(r'var\((--[\w-]+)').allMatches(root))
+          match[1],
+      };
+      expect(declared.containsAll(reads), isTrue);
+    });
   });
 }

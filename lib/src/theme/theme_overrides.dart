@@ -1,159 +1,168 @@
 part of 'theme_data.dart';
 
-/// Theme data for light mode used in [ThemeConfig].
-///
-/// Allows customization of colors, typography, spacing, borders, elevation,
-/// border radius, shapes, and component-specific token overrides.
-class LightThemeData extends _LightModeTokens {
+/// The token overrides of a [NakiThemeData], shared by light and dark mode:
+/// each theme field sets the tokens it customises, on top of the mode's
+/// defaults.
+mixin _ThemeOverrides on Tokens implements ThemedTokens {
+  /// The theme these tokens apply.
+  @override
+  NakiThemeData get theme;
+
+  /// Whether these are dark mode tokens reusing the light theme's seed.
+  ///
+  /// The seed then only seeds the colour families, and dark mode keeps its
+  /// own tones; otherwise [ColorSeed] colours set their roles exactly.
+  bool get _useLightSeed;
+
+  /// The seed whose colours set the roles, unless [_useLightSeed].
+  ColorSeed? get _roleSeed => _useLightSeed ? null : colorSeed;
+
   /// Seed for customizing base and semantic color tokens.
-  final ColorSeed? colorSeed;
+  ColorSeed? get colorSeed => theme.colorSeed;
 
   /// Seed for customizing font family, sizes, and weights.
-  final TypographyScheme? typography;
+  TypographyScheme? get typography => theme.typography;
 
   /// Seed for customizing global padding and margin spacing tokens.
-  final SpacingScheme? spacing;
+  SpacingScheme? get spacing => theme.spacing;
 
   /// Seed for customizing border width tokens.
-  final BorderScheme? borderWidth;
+  BorderScheme? get borderWidth => theme.borderWidth;
 
   /// Seed for customizing shadow and elevation color tokens.
-  final ElevationScheme? elevation;
+  ElevationScheme? get elevation => theme.elevation;
 
   /// Seed for customizing radius tokens.
-  final RadiusScheme? radius;
+  RadiusScheme? get radius => theme.radius;
 
   /// Seed for customizing component-specific token overrides.
-  final ComponentScheme? component;
+  ComponentScheme? get component => theme.component;
 
-  /// Custom CSS key-value variables to inject into light mode styles.
-  final Map<String, String>? styles;
+  @override
+  Map<String, String>? get customVariables => theme.styles;
 
-  LightThemeData({
-    this.colorSeed,
-    this.typography,
-    this.spacing,
-    this.borderWidth,
-    this.elevation,
-    this.radius,
-    this.component,
-    this.styles,
-  }) : super(styles);
+  // ===========================================================================
+  // Color Families Overrides
+  // ===========================================================================
 
   /// The [tide] role, set by the theme fields that alias it.
   ///
-  /// [ColorSeed.primary] alone seeds the tide palette, so each mode keeps a
-  /// tone that suits it; set beside [ColorSeed.tide], it pins this colour.
+  /// [ColorSeed.primary] is used exactly as given; without [ColorSeed.tide],
+  /// it also seeds the rest of the tide palette.
   @override
   String get tideValue =>
-      (colorSeed?.tide == null ? null : colorSeed?.primary?.value) ??
-      colorSeed?.accent?.value ??
-      colorSeed?.infoColor?.value ??
+      _roleSeed?.primary?.value ??
+      _roleSeed?.accent?.value ??
+      _roleSeed?.infoColor?.value ??
       super.tideValue;
 
   /// The [glyphQuiet] role, set by the theme fields that alias it.
   @override
   String get glyphQuietValue =>
-      colorSeed?.secondary?.value ??
-      colorSeed?.mutedColor?.value ??
-      colorSeed?.subtitleColor?.value ??
-      colorSeed?.hoverColor?.value ??
+      _roleSeed?.secondary?.value ??
+      _roleSeed?.mutedColor?.value ??
+      _roleSeed?.subtitleColor?.value ??
+      _roleSeed?.hoverColor?.value ??
       super.glyphQuietValue;
 
   /// The [moss] role, set by the theme fields that alias it.
   @override
   String get mossValue =>
-      colorSeed?.green?.value ??
-      colorSeed?.successColor?.value ??
+      _roleSeed?.green?.value ??
+      _roleSeed?.successColor?.value ??
       super.mossValue;
 
   /// The [honey] role, set by the theme fields that alias it.
   @override
   String get honeyValue =>
-      colorSeed?.yellow?.value ??
-      colorSeed?.warningColor?.value ??
+      _roleSeed?.yellow?.value ??
+      _roleSeed?.warningColor?.value ??
       super.honeyValue;
 
   /// The [ember] role, set by the theme fields that alias it.
   @override
   String get emberValue =>
-      colorSeed?.red?.value ?? colorSeed?.errorColor?.value ?? super.emberValue;
+      _roleSeed?.red?.value ?? _roleSeed?.errorColor?.value ?? super.emberValue;
 
   /// The [glyph] role, set by the theme fields that alias it.
   @override
-  String get glyphValue => colorSeed?.baseTextColor?.value ?? super.glyphValue;
+  String get glyphValue => _roleSeed?.baseTextColor?.value ?? super.glyphValue;
 
   /// The [glyphFaint] role, set by the theme fields that alias it.
   @override
   String get glyphFaintValue =>
-      colorSeed?.placeholderColor?.value ?? super.glyphFaintValue;
+      _roleSeed?.placeholderColor?.value ?? super.glyphFaintValue;
 
   /// The [tideWashGlyph] role, set by the theme fields that alias it.
   @override
   String get tideWashGlyphValue =>
-      colorSeed?.selectedItemColor?.value ??
-      colorSeed?.selectedTextColor?.value ??
+      _roleSeed?.selectedItemColor?.value ??
+      _roleSeed?.selectedTextColor?.value ??
       super.tideWashGlyphValue;
 
   /// The [tideWash] role, set by the theme fields that alias it.
   @override
   String get tideWashValue =>
-      colorSeed?.selectedTextBackgroundColor?.value ??
-      colorSeed?.selectedItemBackgroundColor?.value ??
-      colorSeed?.infoWeakColor?.value ??
+      _roleSeed?.selectedTextBackgroundColor?.value ??
+      _roleSeed?.selectedItemBackgroundColor?.value ??
+      _roleSeed?.infoWeakColor?.value ??
       super.tideWashValue;
 
   /// The [ground] role, set by the theme fields that alias it.
   @override
   String get groundValue =>
-      colorSeed?.backgroundColor?.value ?? super.groundValue;
+      _roleSeed?.backgroundColor?.value ?? super.groundValue;
 
   /// The [edge] role, set by the theme fields that alias it.
   @override
   String get edgeValue =>
-      colorSeed?.borderColor?.value ??
+      _roleSeed?.borderColor?.value ??
       borderWidth?.borderColor?.value ??
       super.edgeValue;
 
   /// The [emberWash] role, set by the theme fields that alias it.
   @override
   String get emberWashValue =>
-      colorSeed?.errorWeakColor?.value ?? super.emberWashValue;
+      _roleSeed?.errorWeakColor?.value ?? super.emberWashValue;
 
   /// The [mossWash] role, set by the theme fields that alias it.
   @override
   String get mossWashValue =>
-      colorSeed?.successWeakColor?.value ?? super.mossWashValue;
+      _roleSeed?.successWeakColor?.value ?? super.mossWashValue;
 
   /// The [honeyWash] role, set by the theme fields that alias it.
   @override
   String get honeyWashValue =>
-      colorSeed?.warningWeakColor?.value ?? super.honeyWashValue;
+      _roleSeed?.warningWeakColor?.value ?? super.honeyWashValue;
 
   /// The [shoal] role, set by the theme fields that alias it.
   @override
   String get shoalValue =>
-      colorSeed?.surfaceVariantColor?.value ?? super.shoalValue;
+      _roleSeed?.surfaceVariantColor?.value ?? super.shoalValue;
 
   /// The [hollow] role, set by the theme fields that alias it.
   @override
   String get hollowValue =>
-      colorSeed?.surfaceMutedColor?.value ?? super.hollowValue;
+      _roleSeed?.surfaceMutedColor?.value ?? super.hollowValue;
 
   /// The [beacon] role, set by the theme fields that alias it.
   @override
   String get beaconValue =>
-      colorSeed?.focusBorderColor?.value ?? super.beaconValue;
+      _roleSeed?.focusBorderColor?.value ?? super.beaconValue;
 
   /// The [dormantPlane] role, set by the theme fields that alias it.
   @override
   String get dormantPlaneValue =>
-      colorSeed?.disabledBackgroundColor?.value ?? super.dormantPlaneValue;
+      _roleSeed?.disabledBackgroundColor?.value ?? super.dormantPlaneValue;
 
   /// The [dormant] role, set by the theme fields that alias it.
   @override
   String get dormantValue =>
-      colorSeed?.disabledColor?.value ?? super.dormantValue;
+      _roleSeed?.disabledColor?.value ?? super.dormantValue;
+
+  // ===========================================================================
+  // Lift Values Overrides
+  // ===========================================================================
 
   /// The [liftLow] role, set by the theme fields that alias it.
   @override
@@ -182,15 +191,16 @@ class LightThemeData extends _LightModeTokens {
           : glowShadow('36px', largeShadowColor)) ??
       super.liftHighValue;
 
-  @override
-  String get colorScheme => 'light';
-
   // ===========================================================================
-  // Color Tokens Overrides (String Values)
+  // Color Palette Override
   // ===========================================================================
 
   @override
   NakiPalette get palette => colorSeed?.palette ?? super.palette;
+
+  // ===========================================================================
+  // Shadows Overrides
+  // ===========================================================================
 
   @override
   String get shadowColorValue =>
@@ -228,12 +238,8 @@ class LightThemeData extends _LightModeTokens {
   String get glassShadowValue =>
       elevation?.glassShadow ?? super.glassShadowValue;
 
-  @override
-  String get cardGlassHoverShadowValue =>
-      elevation?.cardGlassHoverShadow ?? super.cardGlassHoverShadowValue;
-
   // ===========================================================================
-  // Border Tokens Overrides
+  // Borders Overrides
   // ===========================================================================
 
   @override
@@ -244,15 +250,6 @@ class LightThemeData extends _LightModeTokens {
           name: super.border.name,
         )
       : super.border;
-
-  @override
-  Token get fieldHoverBorder => borderWidth?.fieldHoverBorderWidth != null
-      ? Token(
-          value:
-              '${borderWidth!.fieldHoverBorderWidth!.cssText} solid var($fieldHoverColor, ${fieldHoverColor.value})',
-          name: super.fieldHoverBorder.name,
-        )
-      : super.fieldHoverBorder;
 
   @override
   Token get focusBorder => borderWidth?.focusBorderWidth != null
@@ -273,7 +270,7 @@ class LightThemeData extends _LightModeTokens {
       : super.errorBorder;
 
   // ===========================================================================
-  // Typography Tokens Overrides
+  // Typography Overrides
   // ===========================================================================
 
   @override
@@ -359,7 +356,7 @@ class LightThemeData extends _LightModeTokens {
       : super.fontWeightSectionHeader;
 
   // ===========================================================================
-  // Border Radius Tokens Overrides
+  // Border Radius Overrides
   // ===========================================================================
 
   /// The [roundCrisp] role, set by [RadiusScheme.radiusXs].
@@ -431,10 +428,6 @@ class LightThemeData extends _LightModeTokens {
       component?.fieldBackgroundColor?.value ?? super.fieldBackgroundColorValue;
 
   @override
-  String get fieldHoverColorValue =>
-      component?.fieldHoverColor?.value ?? super.fieldHoverColorValue;
-
-  @override
   String get buttonBackgroundColorValue =>
       component?.buttonBackgroundColor?.value ??
       super.buttonBackgroundColorValue;
@@ -442,10 +435,6 @@ class LightThemeData extends _LightModeTokens {
   @override
   String get buttonForegroundColorValue =>
       component?.buttonColor?.value ?? super.buttonForegroundColorValue;
-
-  @override
-  String get buttonHoverBgColorValue =>
-      component?.buttonHoverBgColor?.value ?? super.buttonHoverBgColorValue;
 
   @override
   Token get buttonHeight => component?.buttonHeight != null
@@ -699,10 +688,6 @@ class LightThemeData extends _LightModeTokens {
   String get tableHeaderBorderColorValue =>
       component?.tableHeaderBorderColor?.value ??
       super.tableHeaderBorderColorValue;
-
-  @override
-  String get tableRowHoverBgValue =>
-      component?.tableRowHoverColor?.value ?? super.tableRowHoverBgValue;
 
   @override
   Token get gridGap => component?.gridGap != null
@@ -1153,30 +1138,4 @@ class LightThemeData extends _LightModeTokens {
           name: super.codeBlockHighlightedLineBorderColor.name,
         )
       : super.codeBlockHighlightedLineBorderColor;
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is LightThemeData &&
-        other.colorSeed == colorSeed &&
-        other.typography == typography &&
-        other.spacing == spacing &&
-        other.borderWidth == borderWidth &&
-        other.elevation == elevation &&
-        other.radius == radius &&
-        other.component == component &&
-        other.styles == styles;
-  }
-
-  @override
-  int get hashCode => Object.hashAll([
-    colorSeed,
-    typography,
-    spacing,
-    borderWidth,
-    elevation,
-    radius,
-    component,
-    styles,
-  ]);
 }

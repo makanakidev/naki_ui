@@ -66,9 +66,15 @@ class Tooltip extends StatefulComponent {
   /// and tooltip content.
   final String? id;
 
+  /// Theme token overrides for this Tooltip and its descendants.
+  ///
+  /// A property of this Tooltip that sets the same value takes precedence.
+  final TooltipStyle? style;
+
   /// {@macro Tooltip}
   const Tooltip({
     super.key,
+    this.style,
     required this.child,
     this.position = TooltipPosition.top,
     this.text,
@@ -354,6 +360,7 @@ class _TooltipState extends State<Tooltip>
     }
 
     final effectiveStyles = {
+      ...?component.style?.props,
       Tokens.current.tooltipBgColor.name: ?component.backgroundColor?.value,
       Tokens.current.tooltipTextColor.name: ?component.foregroundColor?.value,
       Tokens.current.tooltipBorderRadius.name: ?component.borderRadius?.value,

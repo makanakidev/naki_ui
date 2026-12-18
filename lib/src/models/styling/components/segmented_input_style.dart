@@ -1,7 +1,7 @@
-part of 'index.dart';
+part of '../index.dart';
 
 /// Styling configuration for SegmentedInput component.
-class SegmentedInputStyle {
+class SegmentedInputStyle implements NakiStylable {
   /// Width of each individual segment box.
   final Dim? segmentWidth;
 
@@ -98,6 +98,18 @@ class SegmentedInputStyle {
       padding: padding ?? this.padding,
     );
   }
+
+  /// The CSS variables this style overrides: the hover, focus and error
+  /// border colors. The other fields style each segment directly.
+  @override
+  Map<String, String> get props => {
+    Tokens.fieldHoverVariable: ?hoverBorderColor?.value,
+    Tokens.current.focusBorderColor.name: ?focusBorderColor?.value,
+    Tokens.current.errorColor.name: ?errorBorderColor?.value,
+  };
+
+  @override
+  String get cssText => props.cssText;
 
   @override
   bool operator ==(Object other) =>

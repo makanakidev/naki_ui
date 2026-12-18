@@ -18,14 +18,14 @@ part of 'index.dart';
 /// - [Spinner.glass] constructor for glassmorphism-style spinner.
 /// {@endtemplate}
 class Spinner extends StatelessComponent {
-  /// Size (diameter) of the spinner (default: Dim.px(24)).
-  final Dim size;
+  /// Size (diameter) of the spinner.
+  final Dim? size;
 
   /// Color of the spinner's track.
   final Color? trackColor;
 
   /// Width of the spinner's stroke in pixels.
-  final double thickness;
+  final double? thickness;
 
   /// Color of the spinner.
   final Color? color;
@@ -52,11 +52,18 @@ class Spinner extends StatelessComponent {
   /// NOTE: [surfaceColor] must be `null` to use this property.
   final bool ios;
 
+  /// Theme token overrides for this Spinner and its descendants.
+  ///
+  /// A property of this Spinner that sets the same value
+  /// takes precedence.
+  final SpinnerStyle? style;
+
   /// {@macro Spinner}
   const Spinner({
     super.key,
-    this.size = const Dim.px(24),
-    this.thickness = 4.0,
+    this.style,
+    this.size,
+    this.thickness,
     this.ios = false,
     this.color,
     this.trackColor,
@@ -68,7 +75,8 @@ class Spinner extends StatelessComponent {
   /// Creates an iOS-style spinner.
   const Spinner.ios({
     super.key,
-    this.size = const Dim.px(24),
+    this.style,
+    this.size,
     this.thickness = 2.0,
     this.color,
     this.classes,
@@ -80,12 +88,14 @@ class Spinner extends StatelessComponent {
 
   /// Creates a glassmorphism-style spinner.
   ///
-  /// [size] is the diameter of the arc. The glass disc adds 8px on each side.
+  /// [size] is the diameter of the arc. The glass disc adds
+  /// 8px on each side.
   const Spinner.glass({
     super.key,
+    this.style,
     this.surfaceColor,
-    this.size = const Dim.px(24),
-    this.thickness = 4.0,
+    this.size,
+    this.thickness,
     this.color,
     this.trackColor,
     this.classes,
@@ -104,8 +114,9 @@ class Spinner extends StatelessComponent {
     final effectiveClasses = joinClasses([?classes, baseClass]);
 
     final effectiveStyles = {
-      Tokens.current.spinnerSize.name: size.cssText,
-      Tokens.current.spinnerBorderWidth.name: thickness.toPx,
+      ...?style?.props,
+      Tokens.current.spinnerSize.name: ?size?.cssText,
+      Tokens.current.spinnerBorderWidth.name: ?thickness?.toPx,
       Tokens.current.spinnerColor.name: ?color?.value,
       Tokens.current.spinnerBladeColor.name: ?color?.value,
       Tokens.current.spinnerTrackColor.name: ?trackColor?.value,

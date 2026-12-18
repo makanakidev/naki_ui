@@ -72,6 +72,11 @@ class Banner extends StatelessComponent {
   /// Additional CSS classes applied to the banner.
   final String? classes;
 
+  /// Theme token overrides for this Banner and its descendants.
+  ///
+  /// A property of this Banner that sets the same value takes precedence.
+  final BannerStyle? style;
+
   /// {@macro Banner}
   const Banner({
     this.severity = BannerType.info,
@@ -86,6 +91,7 @@ class Banner extends StatelessComponent {
     this.padding,
     this.classes,
     super.key,
+    this.style,
     this.primary,
     this.secondary,
     this.closeIconColor,
@@ -95,6 +101,7 @@ class Banner extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     final effectiveStyles = {
+      ...?style?.props,
       Tokens.current.bannerBgColor.name: ?backgroundColor?.value,
       Tokens.current.bannerForegroundColor.name: ?foregroundColor?.value,
       Tokens.current.bannerPadding.name: ?padding?.value,

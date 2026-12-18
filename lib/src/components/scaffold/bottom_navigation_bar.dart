@@ -276,9 +276,17 @@ class BottomNavigationBar extends StatefulComponent {
   /// Called when one of the [items] is pressed with its index.
   final ValueChanged<int>? onTap;
 
+  /// Theme token overrides for this BottomNavigationBar
+  /// and its descendants.
+  ///
+  /// A property of this BottomNavigationBar that sets the
+  /// same value takes precedence.
+  final BottomNavigationBarStyle? style;
+
   /// {@macro BottomNavigationBar}
   const BottomNavigationBar({
     super.key,
+    this.style,
     required this.items,
     this.selectedIndex = 0,
     this.selectedIconSize = 24.0,
@@ -466,6 +474,7 @@ class _BottomNavigationBarState extends State<BottomNavigationBar> {
   @override
   Component build(BuildContext context) {
     final effectiveStyles = {
+      ...?component.style?.props,
       Tokens.current.bottomNavbarBgColor.name:
           ?component.backgroundColor?.value,
       Tokens.current.bottomNavbarHeight.name: ?component.height?.cssText,

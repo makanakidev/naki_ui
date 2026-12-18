@@ -148,12 +148,11 @@ class _FormsPageState extends State<FormsPage> {
                       helperText: 'Enter your full name',
                     ),
                   ),
-                  Button(
+                  Button.text(
+                    'Submit',
                     type: ButtonType.submit,
-                    foregroundColor: Colors.white,
                     height: const Dim.px(40),
-                    backgroundColor: context.primaryColor,
-                    child: const NakiText('Submit'),
+                    style: const ButtonStyle(width: Dim.px(200)),
                   ),
                 ],
               ),

@@ -37,9 +37,8 @@ class CarouselView extends StatefulComponent {
   /// Components in the carousel.
   final List<Component> children;
 
-  /// The size of each component along the scroll direction
-  /// (default: `Dim.px(280)`).
-  final Dim itemExtent;
+  /// The size of each component along the scroll direction.
+  final Dim? itemExtent;
 
   /// Relative flex weights assigned to components in the carousel.
   ///
@@ -88,11 +87,18 @@ class CarouselView extends StatefulComponent {
   /// Additional CSS classes applied to the carousel component.
   final String? classes;
 
+  /// Theme token overrides for this CarouselView and its descendants.
+  ///
+  /// A property of this CarouselView that sets the same value
+  /// takes precedence.
+  final CarouselViewStyle? style;
+
   /// {@macro CarouselView}
   const CarouselView({
     super.key,
+    this.style,
     required this.children,
-    this.itemExtent = const Dim.px(280),
+    this.itemExtent,
     this.direction = ScrollDirection.horizontal,
     this.reverse = false,
     this.itemSnapping = true,
@@ -220,7 +226,9 @@ class _CarouselViewState extends State<CarouselView> with NakiStatefulMixin {
     final isHoriz = component.direction == ScrollDirection.horizontal;
 
     final effectiveStyles = {
+      ...?component.style?.props,
       Tokens.current.carouselGap.name: ?component.mainAxisSpacing?.cssText,
+      Tokens.current.carouselItemExtent.name: ?component.itemExtent?.cssText,
       'overflow-x': isHoriz ? 'auto' : 'hidden',
       'overflow-y': !isHoriz ? 'auto' : 'hidden',
       if (component.itemSnapping)
@@ -232,6 +240,7 @@ class _CarouselViewState extends State<CarouselView> with NakiStatefulMixin {
     };
 
     final List<Component> items = [];
+    final extent = Tokens.current.carouselItemExtent.css;
     final weights = component.flexWeights ?? [];
     final hasWeights = weights.isNotEmpty;
 
@@ -240,8 +249,8 @@ class _CarouselViewState extends State<CarouselView> with NakiStatefulMixin {
       final weight = (hasWeights && i < weights.length) ? weights[i] : null;
 
       final itemExtentCss = weight != null
-          ? 'calc(${component.itemExtent.cssText} * ${weight.toCleanString})'
-          : component.itemExtent.cssText;
+          ? 'calc($extent * ${weight.toCleanString})'
+          : extent;
 
       items.add(
         div(

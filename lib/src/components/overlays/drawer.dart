@@ -78,9 +78,15 @@ class Drawer extends StatefulComponent {
   /// Accessible name announced for the drawer.
   final String semanticLabel;
 
+  /// Theme token overrides for this Drawer and its descendants.
+  ///
+  /// A property of this Drawer that sets the same value takes precedence.
+  final DrawerStyle? style;
+
   /// {@macro Drawer}
   const Drawer({
     super.key,
+    this.style,
     required this.child,
     this.position = DrawerPosition.left,
     this.barrierDismissible = true,
@@ -97,6 +103,7 @@ class Drawer extends StatefulComponent {
   /// Creates a [Drawer] suitable for side navigation on large screens.
   const Drawer._sidebar({
     super.key,
+    this.style,
     required this.child,
     this.semanticLabel = 'Navigation sidebar',
     this.width,
@@ -125,6 +132,7 @@ class Drawer extends StatefulComponent {
     Gradient? gradient,
     Color? barrierColor,
     String? classes,
+    DrawerStyle? style,
   }) {
     return modal ?? this.modal
         ? Drawer(
@@ -140,6 +148,7 @@ class Drawer extends StatefulComponent {
             gradient: gradient ?? this.gradient,
             barrierColor: barrierColor ?? this.barrierColor,
             classes: classes ?? this.classes,
+            style: style ?? this.style,
           )
         : Drawer._sidebar(
             key: key ?? this.key,
@@ -149,6 +158,7 @@ class Drawer extends StatefulComponent {
             backgroundColor: backgroundColor ?? this.backgroundColor,
             gradient: gradient ?? this.gradient,
             classes: classes ?? this.classes,
+            style: style ?? this.style,
           );
   }
 
@@ -214,6 +224,7 @@ class _DrawerState extends State<Drawer>
         component.modal && OverlayEntryScope.maybeOf(context) == null;
 
     final effectiveStyles = {
+      ...?component.style?.props,
       // a modal drawer stacks with dialogs and sheets in open order
       if (component.modal) ...stackStyles,
       Tokens.current.drawerBgColor.name: ?component.backgroundColor?.value,

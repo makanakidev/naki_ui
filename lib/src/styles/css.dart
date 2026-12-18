@@ -510,11 +510,11 @@ class Css {
       'cursor': 'pointer',
       '-webkit-appearance': 'none',
       'appearance': 'none',
-      'border-radius': _var(Tokens.current.radiusXs),
+      'border-radius': _var(Tokens.current.checkboxBorderRadius),
       'padding': '4px',
       'vertical-align': 'middle',
-      'width': '24px',
-      'height': '24px',
+      'width': _var(Tokens.current.checkboxSize),
+      'height': _var(Tokens.current.checkboxSize),
       'margin': '0',
     },
 
@@ -524,7 +524,7 @@ class Css {
       'width': '100%',
       'height': '100%',
       'rotate': '45deg',
-      'background-color': _var(Tokens.current.primaryColor),
+      'background-color': _var(Tokens.current.checkboxColor),
       'opacity': '0%',
       'transition': 'clip-path 0.3s, opacity 0.1s, rotate 0.3s, translate 0.3s',
       'transition-delay': '0.1s',
@@ -594,12 +594,12 @@ class Css {
       'margin': '0',
     },
 
-    'not-checked': {'color': _var(Tokens.current.secondaryColor)},
+    'not-checked': {'color': _var(Tokens.current.switchInactiveColor)},
 
     'before': {
       ..._switchThumbGeometry,
       'content': '""',
-      'background-color': 'currentcolor',
+      'background-color': _var(Tokens.current.switchThumbColor),
       'translate': '0',
       'transition':
           'background-color 0.1s, translate 0.2s, inset-inline-start 0.2s',
@@ -607,7 +607,7 @@ class Css {
 
     'checked': {
       'grid-template-columns': '1fr 1fr 0fr',
-      'color': _var(Tokens.current.switchThumbColor),
+      'color': _var(Tokens.current.switchActiveColor),
       'background-color': 'color-mix(in srgb, currentcolor 15%, transparent)',
       'border-color': 'currentcolor',
     },
@@ -619,6 +619,8 @@ class Css {
     },
 
     'checked-disabled': {'border-color': 'currentcolor'},
+
+    'disabled:before': {'background-color': 'currentcolor'},
 
     'checked-disabled:before': {
       'background-color': _var(Tokens.current.backgroundColor),
@@ -1778,7 +1780,7 @@ class Css {
     'glass': _glassSurface(
       color: _var(Tokens.current.dialogBgColor),
       tint: _var(Tokens.current.glassTint),
-      blur: _var(Tokens.current.glassBlur),
+      blur: _var(Tokens.current.dialogGlassBlur),
       rim: Tokens.current.glassRim,
       shadow: _var(Tokens.current.largeShadow),
     ),
@@ -2002,9 +2004,9 @@ class Css {
     'root': {
       'display': 'block',
       'box-sizing': 'border-box',
-      'background-color': _var(Tokens.current.pane),
+      'background-color': _var(Tokens.current.cardBgColor),
       'color': _var(Tokens.current.baseTextColor),
-      'border-radius': _var(Tokens.current.radiusMd),
+      'border-radius': _var(Tokens.current.cardBorderRadius),
       'transition':
           'box-shadow ${_var(Tokens.current.tempoQuick)} '
           '${_var(Tokens.current.glide)}, '
@@ -2024,7 +2026,7 @@ class Css {
     },
 
     'outlined': {
-      'border': '1px solid ${_var(Tokens.current.seam)}',
+      'border': '1px solid ${_var(Tokens.current.cardBorderColor)}',
       'box-shadow': 'none',
     },
 
@@ -2036,7 +2038,7 @@ class Css {
     'glass': _glassSurface(
       color: _cardGlassColor,
       tint: _var(Tokens.current.glassTint),
-      blur: _var(Tokens.current.glassBlur),
+      blur: _var(Tokens.current.cardGlassBlur),
       rim: Tokens.current.glassRim,
       shadow: _var(Tokens.current.glassShadow),
     ),

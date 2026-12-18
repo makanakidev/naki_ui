@@ -20,6 +20,10 @@ class Token {
   /// Creates a constant [Token] definition.
   const Token({required this.value, required this.name, this.color});
 
+  /// Returns this token as a css variable with the fallback [value],
+  /// e.g. `var(--naki-green, #15803d)`.
+  String get css => 'var($name, $value)';
+
   @override
   /// Returns the CSS variable name, allowing the token to
   /// be interpolated directly.
@@ -56,6 +60,13 @@ abstract class Tokens {
   /// The CSS variable holding a card's hover shadow.
   static const cardHoverShadowVariable = '--naki-card-hover-shadow';
 
+  /// The CSS variables holding a list's own item height and width. Every
+  /// list sets them, so a nested list never inherits an outer list's extent.
+  static const listViewHeightVariable = '--naki-listview-h';
+
+  /// See [listViewHeightVariable].
+  static const listViewWidthVariable = '--naki-listview-w';
+
   /// User-defined style properties applied on top of [current] theme
   /// tokens when [variables] is called.
   ///
@@ -78,7 +89,7 @@ abstract class Tokens {
   NakiPalette get palette => NakiPalette.standard;
 
   /// An alias of [role]: its variable, falling back to its value.
-  String _alias(Token role) => 'var(${role.name}, ${role.value})';
+  String _alias(Token role) => role.css;
 
   // ===========================================================================
   // Colour Roles
@@ -993,11 +1004,6 @@ abstract class Tokens {
   Token get fontSizeLabel =>
       Token(value: _alias(font(14)), name: '--naki-font-size-label');
 
-  /// Font size for dropdown option label
-  /// (default: `font-14`, CSS variable: `--naki-font-size-dropdown-option`).
-  Token get fontSizeDropdownOption =>
-      Token(value: _alias(font(14)), name: '--naki-font-size-dropdown-option');
-
   // ===========================================================================
   // Font Weight Tokens
   // ===========================================================================
@@ -1036,10 +1042,10 @@ abstract class Tokens {
   Token get spinnerSize =>
       const Token(value: '24px', name: '--naki-spinner-size');
 
-  /// Default spinner border width (default: `2px`,
+  /// Default spinner border width (default: `4px`,
   /// CSS variable: `--naki-spinner-border-width`).
   Token get spinnerBorderWidth =>
-      const Token(value: '2px', name: '--naki-spinner-border-width');
+      const Token(value: '4px', name: '--naki-spinner-border-width');
 
   /// Default value for [spinnerTrackColor].
   String get spinnerTrackColorValue => 'rgba(0, 0, 0, 0.15)';
@@ -1391,10 +1397,55 @@ abstract class Tokens {
   Token get sliderThumbSize =>
       const Token(value: '20px', name: '--naki-slider-thumb-size');
 
-  /// Default value for [switchThumbColor]: the [tide] role.
-  String get switchThumbColorValue => _alias(tide);
+  /// Default value for [checkboxColor]: the [tide] role.
+  String get checkboxColorValue => _alias(tide);
 
-  /// Switch thumb color (default: the [tide] role,
+  /// Checkbox tick color (default: the [tide] role,
+  /// CSS variable: `--naki-checkbox-color`).
+  Token get checkboxColor => Token(
+    value: checkboxColorValue,
+    name: '--naki-checkbox-color',
+    color: Color(checkboxColorValue),
+  );
+
+  /// Checkbox width and height
+  /// (default: `24px`, CSS variable: `--naki-checkbox-size`).
+  Token get checkboxSize =>
+      const Token(value: '24px', name: '--naki-checkbox-size');
+
+  /// Checkbox border radius (default: [radiusXs],
+  /// CSS variable: `--naki-checkbox-border-radius`).
+  Token get checkboxBorderRadius =>
+      Token(value: _alias(radiusXs), name: '--naki-checkbox-border-radius');
+
+  /// Default value for [switchActiveColor]: the [tide] role.
+  String get switchActiveColorValue => _alias(tide);
+
+  /// Color of an active switch's thumb, border and track tint
+  /// (default: the [tide] role, CSS variable: `--naki-switch-active-color`).
+  Token get switchActiveColor => Token(
+    value: switchActiveColorValue,
+    name: '--naki-switch-active-color',
+    color: Color(switchActiveColorValue),
+  );
+
+  /// Default value for [switchInactiveColor]: the [glyphQuiet] role.
+  String get switchInactiveColorValue => _alias(glyphQuiet);
+
+  /// Color of an inactive switch's thumb and border
+  /// (default: the [glyphQuiet] role,
+  /// CSS variable: `--naki-switch-inactive-color`).
+  Token get switchInactiveColor => Token(
+    value: switchInactiveColorValue,
+    name: '--naki-switch-inactive-color',
+    color: Color(switchInactiveColorValue),
+  );
+
+  /// Default value for [switchThumbColor]: the switch's current
+  /// [switchActiveColor] or [switchInactiveColor].
+  String get switchThumbColorValue => 'currentcolor';
+
+  /// Switch thumb color (default: the active or inactive color,
   /// CSS variable: `--naki-switch-thumb-color`).
   Token get switchThumbColor => Token(
     value: switchThumbColorValue,
@@ -1814,6 +1865,38 @@ abstract class Tokens {
   Token get popoverShadow =>
       Token(value: popoverShadowValue, name: '--naki-popover-shadow');
 
+  /// Default value for [cardBgColor]: the [pane] role.
+  String get cardBgColorValue => _alias(pane);
+
+  /// Card background color
+  /// (default: the [pane] role, CSS variable: `--naki-card-bg`).
+  Token get cardBgColor => Token(
+    value: cardBgColorValue,
+    name: '--naki-card-bg',
+    color: Color(cardBgColorValue),
+  );
+
+  /// Default value for [cardBorderColor]: the [seam] role.
+  String get cardBorderColorValue => _alias(seam);
+
+  /// Border color of an outlined card (default: the [seam] role,
+  /// CSS variable: `--naki-card-border-color`).
+  Token get cardBorderColor => Token(
+    value: cardBorderColorValue,
+    name: '--naki-card-border-color',
+    color: Color(cardBorderColorValue),
+  );
+
+  /// Card border radius
+  /// (default: [radiusMd], CSS variable: `--naki-card-border-radius`).
+  Token get cardBorderRadius =>
+      Token(value: _alias(radiusMd), name: '--naki-card-border-radius');
+
+  /// Backdrop blur of a glass card (default: [glassBlur],
+  /// CSS variable: `--naki-card-glass-blur`).
+  Token get cardGlassBlur =>
+      Token(value: _alias(glassBlur), name: '--naki-card-glass-blur');
+
   /// Default value for [dialogBgColor]: the [float] role.
   String get dialogBgColorValue => _alias(float);
 
@@ -1846,6 +1929,11 @@ abstract class Tokens {
     name: '--naki-dialog-barrier-bg',
     color: Color(dialogBarrierBgValue),
   );
+
+  /// Backdrop blur of a glass dialog (default: [glassBlur],
+  /// CSS variable: `--naki-dialog-glass-blur`).
+  Token get dialogGlassBlur =>
+      Token(value: _alias(glassBlur), name: '--naki-dialog-glass-blur');
 
   /// Default value for [drawerBgColor]: the [float] role.
   String get drawerBgColorValue => _alias(float);
@@ -2229,7 +2317,6 @@ abstract class Tokens {
     fontSizeError.name: fontSizeError.value,
     fontSizeHint.name: fontSizeHint.value,
     fontSizeLabel.name: fontSizeLabel.value,
-    fontSizeDropdownOption.name: fontSizeDropdownOption.value,
 
     // Font weight
     fontWeightNormal.name: fontWeightNormal.value,
@@ -2286,6 +2373,11 @@ abstract class Tokens {
     sliderThumbSize.name: sliderThumbSize.value,
 
     // Switch
+    checkboxColor.name: checkboxColor.value,
+    checkboxSize.name: checkboxSize.value,
+    checkboxBorderRadius.name: checkboxBorderRadius.value,
+    switchActiveColor.name: switchActiveColor.value,
+    switchInactiveColor.name: switchInactiveColor.value,
     switchThumbColor.name: switchThumbColor.value,
     radioBtnRadius.name: radioBtnRadius.value,
     radioBtnColor.name: radioBtnColor.value,
@@ -2347,10 +2439,15 @@ abstract class Tokens {
     popoverShadow.name: popoverShadow.value,
 
     // Dialog
+    cardBgColor.name: cardBgColor.value,
+    cardBorderColor.name: cardBorderColor.value,
+    cardBorderRadius.name: cardBorderRadius.value,
+    cardGlassBlur.name: cardGlassBlur.value,
     dialogBgColor.name: dialogBgColor.value,
     dialogBorderRadius.name: dialogBorderRadius.value,
     dialogPadding.name: dialogPadding.value,
     dialogBarrierBg.name: dialogBarrierBg.value,
+    dialogGlassBlur.name: dialogGlassBlur.value,
 
     // Drawer
     drawerBgColor.name: drawerBgColor.value,

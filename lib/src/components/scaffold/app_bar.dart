@@ -76,9 +76,15 @@ class AppBar extends StatelessComponent {
   /// Custom CSS classes applied to the app bar.
   final String? classes;
 
+  /// Theme token overrides for this AppBar and its descendants.
+  ///
+  /// A property of this AppBar that sets the same value takes precedence.
+  final AppBarStyle? style;
+
   /// {@macro AppBar}
   const AppBar({
     super.key,
+    this.style,
     this.removeShadow = false,
     this.blurBackground = true,
     this.fixed = true,
@@ -108,6 +114,7 @@ class AppBar extends StatelessComponent {
     final effectiveClasses = joinClasses([?classes, baseClass]);
 
     final effectiveStyles = {
+      ...?style?.props,
       Tokens.current.appbarBgColor.name: ?backgroundColor?.value,
       Tokens.current.appbarHeight.name: ?height?.cssText,
       'width': ?width?.cssText,

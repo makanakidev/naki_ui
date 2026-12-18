@@ -121,7 +121,7 @@ class NakiCalendarTimePicker extends StatelessComponent {
                   backgroundColor: Colors.transparent,
                   disabledBackgroundColor: Colors.transparent,
                   foregroundColor: context.primaryColor,
-                  style: const TextStyle(fontWeight: FontWeight.w600),
+                  textStyle: const TextStyle(fontWeight: FontWeight.w600),
                   onTap: onConfirm,
                 ),
               ],

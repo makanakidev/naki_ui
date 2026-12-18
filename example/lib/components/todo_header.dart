@@ -50,7 +50,7 @@ class TodoHeader extends StatelessComponent {
               // badge
               Container(
                 decoration: BoxDecoration(
-                  backgroundColor: context.primaryColor.withOpacity(0.12),
+                  color: context.primaryColor.withOpacity(0.12),
                   borderRadius: BorderRadiusData.all(const Dim.px(20)),
                 ),
                 child: Padding(
@@ -78,7 +78,7 @@ class TodoHeader extends StatelessComponent {
             height: const Dim.px(6),
             width: const Dim.percent(100),
             decoration: BoxDecoration(
-              backgroundColor: context.secondaryColor.withOpacity(0.2),
+              color: context.secondaryColor.withOpacity(0.2),
               borderRadius: BorderRadiusData.all(const Dim.px(3)),
               alignment: Alignment.centerLeft,
             ),
@@ -86,7 +86,7 @@ class TodoHeader extends StatelessComponent {
               height: const Dim.percent(100),
               width: Dim.percent(percentInt),
               decoration: BoxDecoration(
-                backgroundColor: context.primaryColor,
+                color: context.primaryColor,
                 borderRadius: BorderRadiusData.all(const Dim.px(3)),
               ),
             ),

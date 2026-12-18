@@ -72,9 +72,24 @@ class AutoCompleteField extends StatefulComponent {
   /// Additional CSS classes applied to the autocomplete field.
   final String? classes;
 
+  /// Theme token overrides for this field's text field.
+  ///
+  /// A property of this AutoCompleteField that sets the same value
+  /// takes precedence.
+  final TextFieldStyle? style;
+
+  /// Theme token overrides for the options menu, such as its height,
+  /// background color and option padding.
+  ///
+  /// A property of this AutoCompleteField that sets the same value
+  /// takes precedence.
+  final DropdownStyle? menuStyle;
+
   /// {@macro AutoCompleteField}
   AutoCompleteField({
     super.key,
+    this.style,
+    this.menuStyle,
     required this.options,
     required this.onSelected,
     this.disable = false,
@@ -279,6 +294,7 @@ class _AutoCompleteFieldState extends State<AutoCompleteField>
             height: component.height,
             width: component.width,
             backgroundColor: component.dropdownBackgroundColor,
+            style: component.style,
             attributes: {
               'role': 'combobox',
               'aria-autocomplete': 'list',
@@ -302,6 +318,7 @@ class _AutoCompleteFieldState extends State<AutoCompleteField>
               attributes: {'role': 'listbox', ..._lift.attributes},
               styles: Styles(
                 raw: {
+                  ...?component.menuStyle?.props,
                   Tokens.current.dropdownMenuHeight.name: ?dropdownHeight,
                   Tokens.current.dropdownMenuBgColor.name: ?dropdownBgColor,
                   Tokens.current.dropdownOptionPadding.name: ?optionPadding,

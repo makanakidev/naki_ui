@@ -200,6 +200,15 @@ extension ContextExtension on BuildContext {
   /// Slider track color.
   Color get sliderTrackColor => themeTokens.sliderTrackColor.color!;
 
+  /// Checkbox tick color.
+  Color get checkboxColor => themeTokens.checkboxColor.color!;
+
+  /// Color of an active switch.
+  Color get switchActiveColor => themeTokens.switchActiveColor.color!;
+
+  /// Color of an inactive switch.
+  Color get switchInactiveColor => themeTokens.switchInactiveColor.color!;
+
   /// Switch thumb color.
   Color get switchThumbColor => themeTokens.switchThumbColor.color!;
 

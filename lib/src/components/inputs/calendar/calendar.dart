@@ -142,9 +142,15 @@ class Calendar extends StatefulComponent {
   /// Additional CSS classes applied to the calendar component.
   final String? classes;
 
+  /// Theme token overrides for this Calendar and its descendants.
+  ///
+  /// A property of this Calendar that sets the same value takes precedence.
+  final CalendarStyle? style;
+
   /// {@macro Calendar}
   Calendar({
     super.key,
+    this.style,
     required this.id,
     required this.type,
     this.readOnly = false,
@@ -911,6 +917,7 @@ class _CalendarState extends State<Calendar>
         classes: 'naki-form-field',
         styles: Styles(
           raw: {
+            ...?component.style?.props,
             Tokens.current.errorColor.name: ?errorStyle?.color?.value,
             Tokens.current.fontSizeError.name: ?errorStyle?.fontSize?.cssText,
             Tokens.current.fontSizeHint.name: ?helperStyle?.fontSize?.cssText,
@@ -1161,7 +1168,7 @@ class _CalendarState extends State<Calendar>
                                       disabledBackgroundColor:
                                           Colors.transparent,
                                       foregroundColor: context.primaryColor,
-                                      style: const TextStyle(
+                                      textStyle: const TextStyle(
                                         fontWeight: FontWeight.w600,
                                       ),
                                       onTap: () => _updateValue(close: true),

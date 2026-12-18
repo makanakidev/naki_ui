@@ -83,9 +83,15 @@ class Snackbar extends StatefulComponent {
   /// Optional CSS classes applied to the snackbar.
   final String? classes;
 
+  /// Theme token overrides for this Snackbar and its descendants.
+  ///
+  /// A property of this Snackbar that sets the same value takes precedence.
+  final SnackbarStyle? style;
+
   /// {@macro Snackbar}
   const Snackbar({
     super.key,
+    this.style,
     required this.content,
     this.position = SnackbarPosition.bottom,
     this.showCloseIcon = false,
@@ -253,13 +259,15 @@ class _SnackbarState extends State<Snackbar>
     if (!isVisible) return const SizedBox();
 
     final effectiveStyles = {
+      ...?component.style?.props,
       Tokens.current.snackbarBgColor.name: ?component.backgroundColor?.value,
       Tokens.current.snackbarForegroundColor.name:
           ?component.foregroundColor?.value,
       Tokens.current.snackbarBorderRadius.name: ?component.borderRadius?.value,
       Tokens.current.snackbarPadding.name: ?component.padding?.value,
       ...?component.sizeConstraints?.props,
-      ...?_offsetProps,
+      // an offset set in the style replaces the one fitted to the scaffold
+      if (component.style?.offset == null) ...?_offsetProps,
       ...?component.gradient?.props,
     };
 

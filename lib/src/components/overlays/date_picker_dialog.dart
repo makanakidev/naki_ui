@@ -399,7 +399,7 @@ class _NakiDatePickerDialogState extends State<NakiDatePickerDialog>
                               backgroundColor: Colors.transparent,
                               disabledBackgroundColor: Colors.transparent,
                               foregroundColor: context.primaryColor,
-                              style: const TextStyle(
+                              textStyle: const TextStyle(
                                 fontWeight: FontWeight.w600,
                               ),
                               onTap: () => _confirm(context),

@@ -3,6 +3,10 @@ part of 'index.dart';
 /// Decoration attributes of a card or container.
 class BoxDecoration implements NakiStylable {
   /// Color applied to the box background.
+  final Color? color;
+
+  /// Color applied to the box background.
+  @Deprecated('Use color instead. Will be removed in 2.0.')
   final Color? backgroundColor;
 
   /// Image applied to the box background.
@@ -60,6 +64,8 @@ class BoxDecoration implements NakiStylable {
 
   /// Create a new box decoration.
   const BoxDecoration({
+    this.color,
+    @Deprecated('Use color instead. Will be removed in 2.0.')
     this.backgroundColor,
     this.backgroundImage,
     this.imageFit,
@@ -77,7 +83,14 @@ class BoxDecoration implements NakiStylable {
     this.shadow,
     this.opacity,
     this.flex,
-  });
+  }) : assert(
+         color == null || backgroundColor == null,
+         'Set color only; backgroundColor is deprecated.',
+       );
+
+  /// The background color, from [color] or the deprecated field.
+  // ignore: deprecated_member_use_from_same_package
+  Color? get _color => color ?? backgroundColor;
 
   /// Converts the ObjectFit enum to a CSS background-size value.
   String? get _backgroundImageSize => switch (imageFit) {
@@ -101,7 +114,7 @@ class BoxDecoration implements NakiStylable {
   /// Converts box decoration attributes to a CSS style map.
   Map<String, String> get props => {
     'display': ?display?.value,
-    'background-color': ?backgroundColor?.value,
+    'background-color': ?_color?.value,
     'background-image': ?_normalizedBackgroundImage,
     'background-size': ?_backgroundImageSize,
     'background-position': ?imagePosition?.css,
@@ -134,7 +147,7 @@ class BoxDecoration implements NakiStylable {
       identical(this, other) ||
       other is BoxDecoration &&
           runtimeType == other.runtimeType &&
-          backgroundColor == other.backgroundColor &&
+          _color == other._color &&
           backgroundImage == other.backgroundImage &&
           imageFit == other.imageFit &&
           imagePosition == other.imagePosition &&
@@ -153,7 +166,7 @@ class BoxDecoration implements NakiStylable {
 
   @override
   int get hashCode => Object.hashAll([
-    backgroundColor,
+    _color,
     backgroundImage,
     imageFit,
     imagePosition,

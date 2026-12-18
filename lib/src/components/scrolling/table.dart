@@ -131,9 +131,15 @@ class Table extends StatelessComponent with NakiStatelessMixin {
   /// Additional CSS classes applied to the table component.
   final String? classes;
 
+  /// Theme token overrides for this Table and its descendants.
+  ///
+  /// A property of this Table that sets the same value takes precedence.
+  final TableStyle? style;
+
   /// {@macro Table}
   const Table({
     super.key,
+    this.style,
     required this.headers,
     this.rows = const [],
     this.headerBorderColor = Colors.transparent,
@@ -184,6 +190,13 @@ class Table extends StatelessComponent with NakiStatelessMixin {
       controller.dispose();
     };
   }
+
+  /// Whether [headerBorderColor] was set to a visible color.
+  bool get _hasHeaderBorderColor => headerBorderColor.value != 'transparent';
+
+  /// Whether header cells draw borders, from [headerBorderColor] or [style].
+  bool get _showsHeaderBorder =>
+      _hasHeaderBorderColor || style?.headerBorderColor != null;
 
   @override
   Component build(BuildContext context) {
@@ -238,7 +251,7 @@ class Table extends StatelessComponent with NakiStatelessMixin {
             styles: Styles(
               raw: {
                 'text-align': ?alignment,
-                if (headerBorderColor.value != 'transparent') ...{
+                if (_showsHeaderBorder) ...{
                   if (i < headers.length - 1) 'border-right': border,
                   'border-bottom': border,
                 },
@@ -303,9 +316,12 @@ class Table extends StatelessComponent with NakiStatelessMixin {
     }
 
     final effectiveStyles = {
+      ...?style?.props,
       Tokens.current.tableHeaderBg.name: ?headerBackgroundColor?.value,
       Tokens.tableRowHoverVariable: ?rowHoverColor?.value,
-      Tokens.current.tableHeaderBorderColor.name: headerBorderColor.value,
+      Tokens.current.tableHeaderBorderColor.name: ?(_hasHeaderBorderColor
+          ? headerBorderColor.value
+          : null),
       ...?border?.props,
     };
 

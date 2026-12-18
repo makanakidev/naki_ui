@@ -27,8 +27,7 @@ class Card extends StatelessComponent {
   final Component child;
 
   /// Background color of the card.
-  /// This will override [BoxDecoration.backgroundColor] if
-  /// both are provided.
+  /// This will override [BoxDecoration.color] if both are provided.
   final Color? color;
 
   /// Decoration applied to the card.
@@ -89,9 +88,15 @@ class Card extends StatelessComponent {
   final CardVariant _variant;
   final BorderData? _border;
 
+  /// Theme token overrides for this Card and its descendants.
+  ///
+  /// A property of this Card that sets the same value takes precedence.
+  final CardStyle? style;
+
   /// {@macro Card}
   const Card({
     super.key,
+    this.style,
     required this.child,
     this.elevation = 1.0,
     this.clip = false,
@@ -114,6 +119,7 @@ class Card extends StatelessComponent {
   /// Outlined cards have a default border and zero elevation shadow.
   const Card.outlined({
     super.key,
+    this.style,
     BorderData? border,
     required this.child,
     this.clip = false,
@@ -138,6 +144,7 @@ class Card extends StatelessComponent {
   /// and zero elevation shadow.
   const Card.filled({
     super.key,
+    this.style,
     this.color,
     required this.child,
     this.clip = false,
@@ -165,6 +172,7 @@ class Card extends StatelessComponent {
   /// A glass surface inside this card only sees the card, not the page.
   const Card.glass({
     super.key,
+    this.style,
     this.color,
     required this.child,
     this.clip = false,
@@ -199,7 +207,7 @@ class Card extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     final isInteractive = onTap != null;
-    final canHover = hoverShadow != null;
+    final canHover = hoverShadow != null || style?.hoverShadow != null;
     final variantClass = 'naki-card--${_variant.name}';
     final interactiveClass = isInteractive ? 'naki-card--interactive' : '';
 
@@ -211,9 +219,13 @@ class Card extends StatelessComponent {
     ]);
 
     final shadow = decoration?.shadow;
-    final effectiveBgColor = color?.value ?? decoration?.backgroundColor?.value;
+    // ignore: deprecated_member_use_from_same_package
+    final effectiveBgColor =
+        color?.value ??
+        (decoration?.color ?? decoration?.backgroundColor)?.value;
 
     final effectiveStyles = {
+      ...?style?.props,
       ...?decoration?.props.without(['background-color']),
       ...?_border?.props,
       ...?constraints?.props,

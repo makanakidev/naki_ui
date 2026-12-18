@@ -46,7 +46,7 @@ class EmptyState extends StatelessComponent {
           children: [
             Container(
               decoration: BoxDecoration(
-                backgroundColor: context.surfaceMutedColor,
+                color: context.surfaceMutedColor,
                 borderRadius: BorderRadiusData.all(const Dim.px(28)),
                 margin: const EdgeInsets.only(bottom: Dim.px(4)),
                 padding: const EdgeInsets.all(Dim.px(16)),

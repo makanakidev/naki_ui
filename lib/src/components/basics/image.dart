@@ -172,7 +172,7 @@ class Image extends StatelessComponent with NakiStatelessMixin {
               child: content,
               decoration: BoxDecoration(
                 borderRadius: radius,
-                backgroundColor: backgroundColor,
+                color: backgroundColor,
                 gradient: gradient,
                 padding: padding,
                 alignment: Alignment.center,

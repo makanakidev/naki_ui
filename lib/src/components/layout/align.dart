@@ -12,7 +12,7 @@ part of 'index.dart';
 ///   widthFactor: 0.5,
 ///   heightFactor: 0.5,
 ///   child: Container(
-///     decoration: BoxDecoration(backgroundColor: Colors.red),
+///     decoration: BoxDecoration(color: Colors.red),
 ///     size: SizeConstraints(width: Dim.px(200), height: Dim.px(200)),
 ///     child: NakiText('Centered Content'),
 ///   ),

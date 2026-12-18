@@ -105,9 +105,15 @@ class Button extends StatefulComponent {
   /// Custom attributes applied to the button.
   final Map<String, String>? attributes;
 
+  /// Theme token overrides for this Button and its descendants.
+  ///
+  /// A property of this Button that sets the same value takes precedence.
+  final ButtonStyle? style;
+
   /// {@macro Button}
   const Button({
     super.key,
+    this.style,
     required this.child,
     this.onTap,
     this.disabled = false,
@@ -150,6 +156,7 @@ class Button extends StatefulComponent {
   Button.filled(
     Color color, {
     super.key,
+    this.style,
     required this.child,
     this.disabled = false,
     this.showLoadingIndicator = false,
@@ -196,6 +203,7 @@ class Button extends StatefulComponent {
   Button.outlined(
     BorderData outline, {
     super.key,
+    this.style,
     required this.child,
     this.disabled = false,
     this.showLoadingIndicator = false,
@@ -238,6 +246,7 @@ class Button extends StatefulComponent {
   Button.icon(
     IconData icon, {
     super.key,
+    this.style,
     double size = 24,
     this.disabled = false,
     this.showLoadingIndicator = false,
@@ -293,6 +302,7 @@ class Button extends StatefulComponent {
   /// ```
   Button.iconText({
     super.key,
+    this.style,
     required IconData icon,
     required String text,
     Position iconPosition = Position.right,
@@ -373,7 +383,8 @@ class Button extends StatefulComponent {
   Button.text(
     String text, {
     super.key,
-    TextStyle? style,
+    this.style,
+    TextStyle? textStyle,
     this.onTap,
     this.disabled = false,
     this.showLoadingIndicator = false,
@@ -398,7 +409,7 @@ class Button extends StatefulComponent {
     this.id,
   }) : child = NakiText(
          text,
-         style: const TextStyle(color: Color.inherit).combineWith(style),
+         style: const TextStyle(color: Color.inherit).combineWith(textStyle),
        ),
        assert(
          !(validateForm && resetForm),
@@ -447,6 +458,13 @@ class _ButtonState extends State<Button> {
     }
   }
 
+  /// Whether a disabled button keeps its clear background: it is
+  /// transparent, and no disabled background color is set.
+  bool get _keepsClearWhenDisabled =>
+      component.backgroundColor?.value == 'transparent' &&
+      component.disabledBackgroundColor == null &&
+      component.style?.disabledBackgroundColor == null;
+
   @override
   Component build(BuildContext context) {
     const String baseClass = 'naki-button';
@@ -456,6 +474,7 @@ class _ButtonState extends State<Button> {
     ]);
 
     final Map<String, String> effectiveStyles = {
+      ...?component.style?.props,
       Tokens.current.buttonBackgroundColor.name:
           ?component.backgroundColor?.value,
       Tokens.current.buttonForegroundColor.name:
@@ -466,6 +485,14 @@ class _ButtonState extends State<Button> {
       Tokens.current.buttonHeight.name: ?component.height?.cssText,
       Tokens.current.buttonWidth.name: ?component.width?.cssText,
       ...?component.border?.props,
+      if (component.disabled) ...{
+        // a clear button keeps a clear container when disabled
+        if (_keepsClearWhenDisabled) 'background-color': 'transparent',
+
+        // dims the outline of a disabled button with a border
+        if (component.border != null)
+          'border-color': Tokens.current.disabledBgColor.css,
+      },
       ...?component.padding?.pProps,
       ...?component.margin?.mProps,
       ...?component.gradient?.props,
@@ -492,7 +519,9 @@ class _ButtonState extends State<Button> {
         ? ButtonType.button
         : component.type;
 
-    final canHover = component.hoverColor != null && !component.disabled;
+    final canHover =
+        (component.hoverColor ?? component.style?.hoverColor) != null &&
+        !component.disabled;
     final canScale = component.animateOnTap && !component.disabled;
 
     return StyleScope(

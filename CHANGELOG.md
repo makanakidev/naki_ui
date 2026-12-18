@@ -19,6 +19,13 @@
 - Added `ColorSeed.borderColor`, `ElevationScheme.popoverShadow`, `CalendarScheme.pickerGap`, and `ComponentScheme` paddings, `snackbarOffset`, `bottomSheetBorderRadius`, `placeholderOpacity` and list item extents.
 - Added `NakiThemeData`, set with `NakiApp.theme` and `darkTheme` or `ThemeConfig.theme` and `darkTheme`; without `darkTheme`, dark mode reuses `theme`.
 - Added `Card.hoverShadow`, a shadow shown while the card is hovered.
+- Added `BoxDecoration.color`.
+- Added card tokens (`ComponentScheme.cardBackgroundColor`, `cardBorderColor`, `cardBorderRadius`, `cardGlassBlur`) and `CardStyle`.
+- Added checkbox tokens (`ComponentScheme.checkboxColor`, `checkboxSize`, `checkboxBorderRadius`) and `CheckboxStyle`.
+- Added `AutoCompleteField.style` and `menuStyle`, and `Sidebar.style`.
+- Added `ButtonStyle.hoverColor` and `disabledBackgroundColor`.
+- Added switch active and inactive color tokens (`ComponentScheme.switchActiveColor`, `switchInactiveColor`, and on `SwitchStyle`).
+- Added a `style` to each themed component, such as `ButtonStyle` and `DialogStyle`, that overrides its theme tokens.
 
 ### Fixed
 
@@ -37,12 +44,21 @@
 - Fixed the `Calendar` clear button leaving the cleared dates in the field.
 - Fixed a range `Calendar`'s end date missing from the form data in `onChange`.
 - Fixed `ThemeMode.system` starting light on devices that prefer dark.
+- Fixed the `carouselItemExtent` theme token having no effect; `CarouselView.itemExtent` now defaults to it.
+- Fixed `spinnerSize`, `spinnerBorderWidth` and `sliderThumbSize` theme tokens having no effect; `Spinner` and `Slider` sizes now default to them.
+- Fixed `ListViewStyle` and the list item extent tokens having no effect.
+- Fixed `Checkbox.color` not coloring the tick.
+- Fixed disabled buttons keeping their background color.
+- Fixed `SegmentedInputStyle.errorBorderColor` losing to the decoration's error color.
 - Fixed a `Slider`'s value label staying up on touch screens.
 - Fixed a `Scaffold`'s body and `FloatingActionButton` sitting under its `BottomNavigationBar` before hydration.
 - Fixed `ComponentScheme.spinnerColor`, `spinnerBladeColor`, `dropdownOptionFontSize`, `tableHeaderBorderColor` and `RadiusScheme.shapeRadius` having no effect.
 
 ### Changed
 
+- `switchThumbColor` and `Switch.thumbColor` now color only the thumb; use `switchActiveColor` for the active switch.
+- `Dropdown.style` is now a `DropdownStyle`; its text style moved to `DropdownStyle.textStyle`.
+- `Button.text`'s text style parameter is now `textStyle`.
 - Text buttons are now 35px tall with 16px side padding.
 - Colour tokens now follow the colour families, so default colours change.
 - Spacing, radius and shadow tokens now follow the new scales.
@@ -59,6 +75,7 @@
 
 - Deprecated `LightThemeData` and `DarkThemeData` (removal in 2.0.0). Use `NakiThemeData` instead.
 - Deprecated `NakiApp.lightTheme`, `ThemeConfig.lightThemeData` and `ThemeConfig.darkThemeData` (removal in 2.0.0). Use `theme` and `darkTheme` instead.
+- Deprecated `BoxDecoration.backgroundColor` (removal in 2.0.0). Use `BoxDecoration.color` instead.
 - Deprecated `ComponentScheme.buttonHoverBgColor`, `fieldHoverColor` and `tableRowHoverColor`, `BorderScheme.fieldHoverBorderWidth`, `ElevationScheme.cardGlassHoverShadow`, and `context.buttonHoverColor`, `hoverColor`, `fieldHoverColor` and `tableRowHoverBg` (removal in 2.0.0); hover is opt-in, so they had no effect. Set the component's own hover colour instead.
 
 ## 1.0.9

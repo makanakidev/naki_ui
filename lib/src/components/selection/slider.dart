@@ -30,8 +30,8 @@ class Slider extends StatelessComponent {
   /// Name used when the slider participates in a native form.
   final String? name;
 
-  /// The height of the slider.
-  final Dim height;
+  /// The height of the slider's thumb.
+  final Dim? height;
 
   /// Custom color applied to the slider track.
   final Color? color;
@@ -71,16 +71,22 @@ class Slider extends StatelessComponent {
   /// Accessible name announced by screen readers (e.g. `'Volume'`).
   final String? semanticLabel;
 
+  /// Theme token overrides for this Slider and its descendants.
+  ///
+  /// A property of this Slider that sets the same value takes precedence.
+  final SliderStyle? style;
+
   /// {@macro Slider}
   const Slider({
     super.key,
+    this.style,
     required this.id,
     this.value = 0,
     this.minValue = 0.0,
     this.maxValue = 100.0,
     this.enable = true,
     this.showValueIndicator = false,
-    this.height = const Dim.px(20),
+    this.height,
     this.width,
     this.name,
     this.onChange,
@@ -108,8 +114,7 @@ class Slider extends StatelessComponent {
     // Offset from the track position to the thumb center, which travels
     // half a thumb less than the track at each end.
     final double percent = (value - minValue) * 100 / (maxValue - minValue);
-    final String thumbSize =
-        'var(${Tokens.current.sliderThumbSize.name}, 24px)';
+    final String thumbSize = Tokens.current.sliderThumbSize.css;
     final String position =
         'calc($percent% + $thumbSize * ${0.5 - percent / 100})';
 
@@ -128,7 +133,8 @@ class Slider extends StatelessComponent {
         tag: 'naki-slider',
         styles: Styles(
           raw: {
-            Tokens.current.sliderThumbSize.name: height.cssText,
+            ...?style?.props,
+            Tokens.current.sliderThumbSize.name: ?height?.cssText,
             'width': ?width?.cssText,
           },
         ),

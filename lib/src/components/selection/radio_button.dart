@@ -56,9 +56,16 @@ class RadioButton extends StatelessComponent {
   /// evenly spaced across the available horizontal space.
   final bool expand;
 
+  /// Theme token overrides for this RadioButton and its descendants.
+  ///
+  /// A property of this RadioButton that sets the same value takes
+  /// precedence.
+  final RadioButtonStyle? style;
+
   /// {@macro RadioButton}
   const RadioButton({
     super.key,
+    this.style,
     required this.onChange,
     this.isSelected = false,
     this.disabled = false,
@@ -84,6 +91,7 @@ class RadioButton extends StatelessComponent {
     final String effectiveClasses = joinClasses([?classes, baseClass]);
 
     final styles = {
+      ...?style?.props,
       Tokens.current.radioBtnRadius.name: ?size?.toPx,
       Tokens.current.radioBtnColor.name: ?color?.value,
     };

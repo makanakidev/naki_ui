@@ -86,9 +86,15 @@ class Popover extends StatefulComponent {
   /// Accessible name for the popover surface.
   final String semanticLabel;
 
+  /// Theme token overrides for this Popover and its descendants.
+  ///
+  /// A property of this Popover that sets the same value takes precedence.
+  final PopoverStyle? style;
+
   /// {@macro Popover}
   const Popover({
     super.key,
+    this.style,
     required this.child,
     required this.content,
     this.position = PopoverPosition.bottomLeft,
@@ -251,6 +257,7 @@ class _PopoverState extends State<Popover> with NakiPlacementMixin {
   @override
   Component build(BuildContext context) {
     final effectiveStyles = {
+      ...?component.style?.props,
       Tokens.current.popoverBgColor.name: ?component.backgroundColor?.value,
       Tokens.current.popoverTextColor.name: ?component.foregroundColor?.value,
       Tokens.current.popoverBorderRadius.name: ?component.borderRadius?.value,

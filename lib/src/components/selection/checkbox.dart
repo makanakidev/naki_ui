@@ -62,9 +62,15 @@ class Checkbox extends StatelessComponent {
   /// space (the `label` and `checkbox` will be evenly spaced).
   final bool expand;
 
+  /// Theme token overrides for this Checkbox and its descendants.
+  ///
+  /// A property of this Checkbox that sets the same value takes precedence.
+  final CheckboxStyle? style;
+
   /// {@macro Checkbox}
   Checkbox({
     super.key,
+    this.style,
     required this.onChange,
     this.labelPosition = Position.left,
     this.rounded = false,
@@ -108,9 +114,9 @@ class Checkbox extends StatelessComponent {
         classes: effectiveClasses,
         styles: Styles(
           raw: {
-            'color': ?color?.value,
-            'height': ?size?.toPx,
-            'width': ?size?.toPx,
+            ...?style?.props,
+            Tokens.current.checkboxColor.name: ?color?.value,
+            Tokens.current.checkboxSize.name: ?size?.toPx,
           },
         ),
         checked: isChecked,

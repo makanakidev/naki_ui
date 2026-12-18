@@ -27,6 +27,7 @@ class Sidebar extends Drawer {
   /// {@macro Sidebar}
   const Sidebar({
     super.key,
+    super.style,
     required super.child,
     super.semanticLabel,
     super.width,

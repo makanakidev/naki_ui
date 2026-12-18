@@ -82,13 +82,14 @@ class Dropdown<T> extends StatefulComponent {
   final Dim? menuHeight;
 
   /// Decoration of the dropdown default trigger component
-  /// (**supported properties**: `backgroundColor`, `border`,
+  /// (**supported properties**: `color`, `border`,
   /// `padding`, `margin`).
   final BoxDecoration? decoration;
 
-  /// Style applied to the text in dropdown trigger component
-  /// (**supported properties**: `fontSize`, `color`).
-  final TextStyle? style;
+  /// Theme token overrides for this Dropdown, its menu and descendants.
+  ///
+  /// A property of this Dropdown that sets the same value takes precedence.
+  final DropdownStyle? style;
 
   /// Style applied to options in the dropdown menu
   /// (**supported properties**: `fontSize`, `padding`).
@@ -509,9 +510,11 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
   @override
   Component build(BuildContext context) {
     final decoration = component.decoration;
-    final triggerTextStyle = component.style;
+    final triggerTextStyle = component.style?.textStyle;
 
-    final triggerBgColor = decoration?.backgroundColor?.value;
+    // ignore: deprecated_member_use_from_same_package
+    final triggerBgColor =
+        (decoration?.color ?? decoration?.backgroundColor)?.value;
     final triggerWidth = component.size?.width?.cssText;
     final triggerHeight = component.size?.height?.cssText;
     final triggerColor = triggerTextStyle?.color?.value;
@@ -650,6 +653,7 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
       },
       styles: Styles(
         raw: {
+          ...?component.style?.props,
           Tokens.current.dropdownMenuHeight.name: ?menuHeight,
           Tokens.current.dropdownMenuBgColor.name: ?menuBgColor,
           Tokens.current.dropdownOptionPadding.name: ?optionPadding,
@@ -719,6 +723,7 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
         id: '${_id}__dropdown',
         styles: Styles(
           raw: {
+            ...?component.style?.props,
             Tokens.current.dropdownHeight.name: ?triggerHeight,
             Tokens.current.dropdownWidth.name: ?triggerWidth,
             Tokens.current.fieldBackgroundColor.name: ?triggerBgColor,

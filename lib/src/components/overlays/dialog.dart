@@ -116,9 +116,15 @@ class Dialog extends StatefulComponent {
   /// Optional CSS classes applied to the dialog.
   final String? classes;
 
+  /// Theme token overrides for this Dialog and its descendants.
+  ///
+  /// A property of this Dialog that sets the same value takes precedence.
+  final DialogStyle? style;
+
   /// {@macro Dialog}
   const Dialog({
     super.key,
+    this.style,
     this.position = DialogPosition.center,
     this.barrierDismissible = false,
     this.blurBarrier = true,
@@ -211,6 +217,7 @@ class _DialogState extends State<Dialog>
     if (!isVisible) return const SizedBox();
 
     final effectiveStyles = {
+      ...?component.style?.props,
       ...stackStyles,
       Tokens.current.dialogBarrierBg.name: ?component.barrierColor?.value,
       Tokens.current.dialogBgColor.name: ?component.backgroundColor?.value,

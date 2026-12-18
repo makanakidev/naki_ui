@@ -144,11 +144,17 @@ class TextField extends StatelessComponent with NakiStatelessMixin {
   /// Text field decoration configuration.
   final InputDecoration? decoration;
 
+  /// Theme token overrides for this TextField and its descendants.
+  ///
+  /// A property of this TextField that sets the same value takes precedence.
+  final TextFieldStyle? style;
+
   /// {@macro TextField}
   TextField({
     required this.id,
     required this.type,
     super.key,
+    this.style,
     this.disable = false,
     this.required = false,
     this.isMultiline = false,
@@ -468,7 +474,7 @@ class TextField extends StatelessComponent with NakiStatelessMixin {
           width: effectiveWidth,
           decoration: BoxDecoration(
             border: border,
-            backgroundColor: backgroundColor,
+            color: backgroundColor,
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -492,6 +498,7 @@ class TextField extends StatelessComponent with NakiStatelessMixin {
         classes: effectiveClasses,
         styles: Styles(
           raw: {
+            ...?style?.props,
             Tokens.current.inputHeight.name: ?height?.cssText,
             Tokens.current.inputTextColor.name: ?inputTextStyle?.color?.value,
             Tokens.current.fieldBackgroundColor.name: ?backgroundColor?.value,

@@ -134,6 +134,7 @@ Future<T?> showDialog<T>({
   BorderRadiusData? borderRadius,
   EdgeInsets? padding,
   String? classes,
+  DialogStyle? style,
   VoidCallback? onClose,
 }) => _showWithResult<T>(
   context,
@@ -155,6 +156,7 @@ Future<T?> showDialog<T>({
       borderRadius: borderRadius,
       padding: padding,
       classes: classes,
+      style: style,
       onClose: onClose,
     ),
   ),
@@ -232,6 +234,7 @@ Future<T?> showModalBottomSheet<T>({
   Gradient? gradient,
   BorderRadiusData? borderRadius,
   String? classes,
+  BottomSheetStyle? style,
   String semanticLabel = 'Bottom sheet',
 }) => _showWithResult<T>(
   context,
@@ -246,6 +249,7 @@ Future<T?> showModalBottomSheet<T>({
       gradient: gradient,
       borderRadius: borderRadius,
       classes: classes,
+      style: style,
       semanticLabel: semanticLabel,
       child: builder(context),
     ),

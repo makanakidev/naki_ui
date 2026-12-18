@@ -140,6 +140,11 @@ void main() {
               disabledOpacity: 0.45,
               barrierBlur: Dim.px(12),
               appbarGlassBlur: Dim.px(16),
+              dialogGlassBlur: Dim.px(24),
+              cardBorderRadius: Dim.px(20),
+              checkboxSize: Dim.px(20),
+              switchActiveColor: Color('#16a34a'),
+              switchInactiveColor: Color('#94a3b8'),
               spinnerGlassBlur: Dim.px(10),
               bottomSheetHandleColor: Color('#334155'),
             ),
@@ -158,6 +163,12 @@ void main() {
         expect(light.variables['--naki-disabled-opacity'], '0.45');
         expect(light.variables['--naki-barrier-blur'], '12px');
         expect(light.variables['--naki-appbar-glass-blur'], '16px');
+        expect(light.variables['--naki-dialog-glass-blur'], '24px');
+        expect(light.variables['--naki-card-border-radius'], '20px');
+        expect(light.variables['--naki-checkbox-size'], '20px');
+        expect(light.variables['--naki-switch-active-color'], '#16a34a');
+        expect(light.variables['--naki-switch-inactive-color'], '#94a3b8');
+        expect(light.variables['--naki-switch-thumb-color'], 'currentcolor');
         expect(light.variables['--naki-spinner-glass-blur'], '10px');
         expect(light.variables['--naki-bottom-sheet-handle-color'], '#334155');
       },

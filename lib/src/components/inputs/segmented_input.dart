@@ -433,11 +433,11 @@ class _SegmentedInputState extends State<SegmentedInput>
     final inputColor =
         style?.textStyle?.color?.value ?? decoration?.inputStyle?.color?.value;
 
-    final borderProps = component.style?.border?.props;
-    final radiusProps = component.style?.borderRadius?.props;
-    final paddingProps = component.style?.padding?.pProps;
+    final borderProps = style?.border?.props;
+    final radiusProps = style?.borderRadius?.props;
+    final paddingProps = style?.padding?.pProps;
     final marginProps =
-        component.style?.margin?.mProps ?? component.decoration?.margin?.mProps;
+        style?.margin?.mProps ?? component.decoration?.margin?.mProps;
 
     final allowHover =
         hoverColor != null && !component.disable && !component.readOnly;
@@ -458,7 +458,6 @@ class _SegmentedInputState extends State<SegmentedInput>
       Tokens.current.fontSizeHint.name: ?helperStyle?.fontSize?.cssText,
       Tokens.current.mutedColor.name: ?helperStyle?.color?.value,
       Tokens.current.fontSizeError.name: ?errorStyle?.fontSize?.cssText,
-      Tokens.current.errorColor.name: ?errorStyle?.color?.value,
       ...?marginProps,
     };
 
@@ -467,7 +466,7 @@ class _SegmentedInputState extends State<SegmentedInput>
       'height': ?height,
       'font-size': ?fontSize,
       'color': ?inputColor,
-      'font-weight': ?component.style?.textStyle?.fontWeight?.value,
+      'font-weight': ?style?.textStyle?.fontWeight?.value,
       ...?borderProps,
       ...?radiusProps,
       ...?paddingProps,
@@ -514,8 +513,8 @@ class _SegmentedInputState extends State<SegmentedInput>
               final isFilled = value.isNotEmpty;
 
               final bgColor = isFilled
-                  ? component.style?.filledBackgroundColor?.value
-                  : component.style?.backgroundColor?.value;
+                  ? style?.filledBackgroundColor?.value
+                  : style?.backgroundColor?.value;
 
               final obscure = effectiveType == InputType.password && isFilled;
               final displayedValue = obscure

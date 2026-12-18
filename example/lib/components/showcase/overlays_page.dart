@@ -9,8 +9,7 @@ import 'showcase.dart';
 
 enum _OverlaysTab {
   overlays('Overlays'),
-  navigator('Navigator')
-  ;
+  navigator('Navigator');
 
   const _OverlaysTab(this.label);
 
@@ -141,7 +140,7 @@ class _OverlaysPageState extends State<OverlaysPage> {
   Component _tabBar(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        backgroundColor: context.surfaceVariantColor,
+        color: context.surfaceVariantColor,
         borderRadius: BorderRadiusData.all(const Dim.px(10)),
         padding: const EdgeInsets.all(Dim.px(4)),
       ),

@@ -498,14 +498,6 @@ mixin _ThemeOverrides on Tokens implements ThemedTokens {
       : super.dropdownOptionPadding;
 
   @override
-  Token get fontSizeDropdownOption => component?.dropdownOptionFontSize != null
-      ? Token(
-          value: component!.dropdownOptionFontSize!.cssText,
-          name: super.fontSizeDropdownOption.name,
-        )
-      : super.fontSizeDropdownOption;
-
-  @override
   Token get spinnerSize => component?.spinnerSize != null
       ? Token(
           value: component!.spinnerSize!.cssText,
@@ -576,6 +568,34 @@ mixin _ThemeOverrides on Tokens implements ThemedTokens {
   @override
   String get switchThumbColorValue =>
       component?.switchThumbColor?.value ?? super.switchThumbColorValue;
+
+  @override
+  String get checkboxColorValue =>
+      component?.checkboxColor?.value ?? super.checkboxColorValue;
+
+  @override
+  Token get checkboxSize => component?.checkboxSize != null
+      ? Token(
+          value: component!.checkboxSize!.cssText,
+          name: super.checkboxSize.name,
+        )
+      : super.checkboxSize;
+
+  @override
+  Token get checkboxBorderRadius => component?.checkboxBorderRadius != null
+      ? Token(
+          value: component!.checkboxBorderRadius!.cssText,
+          name: super.checkboxBorderRadius.name,
+        )
+      : super.checkboxBorderRadius;
+
+  @override
+  String get switchActiveColorValue =>
+      component?.switchActiveColor?.value ?? super.switchActiveColorValue;
+
+  @override
+  String get switchInactiveColorValue =>
+      component?.switchInactiveColor?.value ?? super.switchInactiveColorValue;
 
   @override
   Token get radioBtnRadius => component?.radioButtonRadius != null
@@ -821,6 +841,30 @@ mixin _ThemeOverrides on Tokens implements ThemedTokens {
       : super.popoverPadding;
 
   @override
+  String get cardBgColorValue =>
+      component?.cardBackgroundColor?.value ?? super.cardBgColorValue;
+
+  @override
+  String get cardBorderColorValue =>
+      component?.cardBorderColor?.value ?? super.cardBorderColorValue;
+
+  @override
+  Token get cardBorderRadius => component?.cardBorderRadius != null
+      ? Token(
+          value: component!.cardBorderRadius!.cssText,
+          name: super.cardBorderRadius.name,
+        )
+      : super.cardBorderRadius;
+
+  @override
+  Token get cardGlassBlur => component?.cardGlassBlur != null
+      ? Token(
+          value: component!.cardGlassBlur!.cssText,
+          name: super.cardGlassBlur.name,
+        )
+      : super.cardGlassBlur;
+
+  @override
   String get dialogBgColorValue =>
       component?.dialogBackgroundColor?.value ?? super.dialogBgColorValue;
 
@@ -844,6 +888,14 @@ mixin _ThemeOverrides on Tokens implements ThemedTokens {
   String get dialogBarrierBgValue =>
       component?.dialogBarrierBackgroundColor?.value ??
       super.dialogBarrierBgValue;
+
+  @override
+  Token get dialogGlassBlur => component?.dialogGlassBlur != null
+      ? Token(
+          value: component!.dialogGlassBlur!.cssText,
+          name: super.dialogGlassBlur.name,
+        )
+      : super.dialogGlassBlur;
 
   @override
   String get drawerBgColorValue =>

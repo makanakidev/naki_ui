@@ -22,7 +22,7 @@ part of 'index.dart';
 ///       width: Dim.px(100),
 ///       height: Dim.px(100),
 ///     ),
-///     decoration: BoxDecoration(backgroundColor: Colors.red),
+///     decoration: BoxDecoration(color: Colors.red),
 ///     child: NakiText('I am behind the filter'),
 ///   ),
 /// )

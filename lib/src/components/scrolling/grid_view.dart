@@ -38,8 +38,13 @@ class GridView extends StatefulComponent {
   /// Grid delegate for determining column/row sizing.
   final SliverGridDelegate? gridDelegate;
 
-  /// Scroll direction.
-  final ScrollDirection direction;
+  /// Scroll direction (default: [style]'s direction, then
+  /// [ScrollDirection.vertical]).
+  final ScrollDirection? direction;
+
+  /// The scroll direction in effect: [direction], then [style]'s.
+  ScrollDirection get _direction =>
+      direction ?? style?.direction ?? ScrollDirection.vertical;
 
   /// Reverse scroll direction.
   final bool reverse;
@@ -49,6 +54,7 @@ class GridView extends StatefulComponent {
 
   /// Scroll physics for determining how the grid scrolls (e.g. [BouncingScrollPhysics],
   /// [ClampingScrollPhysics], [NeverScrollableScrollPhysics]).
+  /// When `null`, [style]'s physics applies.
   final ScrollPhysics? physics;
 
   /// Scroll bar configuration. When provided, renders styled scrollbars.
@@ -78,12 +84,18 @@ class GridView extends StatefulComponent {
   /// - 3 columns and 3 components: the last component will not expand.
   final bool expandLastItem;
 
+  /// Theme token overrides for this GridView and its descendants.
+  ///
+  /// A property of this GridView that sets the same value takes precedence.
+  final GridViewStyle? style;
+
   /// {@macro GridView}
   const GridView({
     super.key,
+    this.style,
     required this.children,
     this.gridDelegate,
-    this.direction = ScrollDirection.vertical,
+    this.direction,
     this.reverse = false,
     this.shrinkWrap = false,
     this.expandLastItem = false,
@@ -142,12 +154,13 @@ class GridView extends StatefulComponent {
   factory GridView.count(
     int crossAxisCount, {
     Key? key,
+    GridViewStyle? style,
     Dim mainAxisSpacing = const Dim.px(16),
     Dim crossAxisSpacing = const Dim.px(16),
     AspectRatioType? childAspectRatio,
     Dim? mainAxisExtent,
     List<Component> children = const [],
-    ScrollDirection direction = ScrollDirection.vertical,
+    ScrollDirection? direction,
     bool reverse = false,
     bool shrinkWrap = false,
     bool expandLastItem = false,
@@ -159,6 +172,7 @@ class GridView extends StatefulComponent {
   }) {
     return GridView(
       key: key,
+      style: style,
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: crossAxisCount,
         mainAxisSpacing: mainAxisSpacing,
@@ -225,12 +239,13 @@ class GridView extends StatefulComponent {
   factory GridView.extent(
     Dim maxCrossAxisExtent, {
     Key? key,
+    GridViewStyle? style,
     Dim mainAxisSpacing = const Dim.px(16),
     Dim crossAxisSpacing = const Dim.px(16),
     AspectRatioType? childAspectRatio,
     Dim? mainAxisExtent,
     List<Component> children = const [],
-    ScrollDirection direction = ScrollDirection.vertical,
+    ScrollDirection? direction,
     bool reverse = false,
     bool shrinkWrap = false,
     bool expandLastItem = false,
@@ -242,6 +257,7 @@ class GridView extends StatefulComponent {
   }) {
     return GridView(
       key: key,
+      style: style,
       gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
         maxCrossAxisExtent: maxCrossAxisExtent,
         mainAxisSpacing: mainAxisSpacing,
@@ -304,10 +320,11 @@ class GridView extends StatefulComponent {
   ///   triggering the next batch.
   factory GridView.builder({
     Key? key,
+    GridViewStyle? style,
     required int itemCount,
     required Component Function(BuildContext context, int index) itemBuilder,
     required SliverGridDelegate gridDelegate,
-    ScrollDirection direction = ScrollDirection.vertical,
+    ScrollDirection? direction,
     bool reverse = false,
     bool shrinkWrap = false,
     bool expandLastItem = false,
@@ -322,6 +339,7 @@ class GridView extends StatefulComponent {
   }) {
     return _GridViewBuilder(
       key: key,
+      style: style,
       itemCount: itemCount,
       itemBuilder: itemBuilder,
       gridDelegate: gridDelegate,
@@ -372,14 +390,14 @@ class _GridViewState extends State<GridView> with NakiStatefulMixin {
     super.didUpdateComponent(oldComponent);
 
     if (oldComponent.controller != component.controller ||
-        oldComponent.direction != component.direction) {
+        oldComponent._direction != component._direction) {
       refreshAfterRender();
     }
   }
 
   @override
   Component build(BuildContext context) {
-    final isHoriz = component.direction == ScrollDirection.horizontal;
+    final isHoriz = component._direction == ScrollDirection.horizontal;
     final overflowX = isHoriz ? 'auto' : 'hidden';
     final overflowY = !isHoriz ? 'auto' : 'hidden';
 
@@ -412,6 +430,7 @@ class _GridViewState extends State<GridView> with NakiStatefulMixin {
     }
 
     final effectiveStyles = <String, String>{
+      ...?component.style?.props,
       Tokens.current.gridGap.name: ?gapStyle,
       'overflow-x': overflowX,
       'overflow-y': overflowY,
@@ -428,7 +447,9 @@ class _GridViewState extends State<GridView> with NakiStatefulMixin {
       else
         (isHoriz ? 'width' : 'height'): '100%',
       ...Css.scrollPadding(component.padding, vertical: !isHoriz),
-      ...?component.physics?.props(component.direction),
+      ...?(component.physics ?? component.style?.physics)?.props(
+        component._direction,
+      ),
     };
 
     bool isRowPartiallyFilled = false;
@@ -533,6 +554,7 @@ class _GridViewBuilder extends GridView {
 
   const _GridViewBuilder({
     super.key,
+    super.style,
     required this.itemCount,
     required this.itemBuilder,
     required this.initialItemCount,
@@ -623,7 +645,7 @@ class _GridViewBuilderState extends State<_GridViewBuilder>
     super.didUpdateComponent(oldComponent);
 
     if (oldComponent.controller != component.controller ||
-        oldComponent.direction != component.direction ||
+        oldComponent._direction != component._direction ||
         oldComponent.initialItemCount != component.initialItemCount) {
       refreshAfterRender();
     }
@@ -655,7 +677,7 @@ class _GridViewBuilderState extends State<_GridViewBuilder>
       return;
     }
 
-    final isVert = component.direction == ScrollDirection.vertical;
+    final isVert = component._direction == ScrollDirection.vertical;
     final double remaining;
 
     if (component.reverse) {
@@ -715,7 +737,7 @@ class _GridViewBuilderState extends State<_GridViewBuilder>
 
   @override
   Component build(BuildContext context) {
-    final isHoriz = component.direction == ScrollDirection.horizontal;
+    final isHoriz = component._direction == ScrollDirection.horizontal;
     final overflowX = isHoriz ? 'auto' : 'hidden';
     final overflowY = !isHoriz ? 'auto' : 'hidden';
 
@@ -748,6 +770,7 @@ class _GridViewBuilderState extends State<_GridViewBuilder>
     }
 
     final effectiveStyles = <String, String>{
+      ...?component.style?.props,
       Tokens.current.gridGap.name: ?gapStyle,
       'overflow-x': overflowX,
       'overflow-y': overflowY,
@@ -764,7 +787,9 @@ class _GridViewBuilderState extends State<_GridViewBuilder>
       else
         (isHoriz ? 'width' : 'height'): '100%',
       ...Css.scrollPadding(component.padding, vertical: !isHoriz),
-      ...?component.physics?.props(component.direction),
+      ...?(component.physics ?? component.style?.physics)?.props(
+        component._direction,
+      ),
     };
 
     bool isRowPartiallyFilled = false;

@@ -16,6 +16,7 @@ class BasicsPage extends StatefulComponent {
 
 class _BasicsPageState extends State<BasicsPage> {
   bool _showBanner = true;
+  bool _btnDisabled = false;
 
   @override
   void setState(VoidCallback fn) {
@@ -32,45 +33,64 @@ class _BasicsPageState extends State<BasicsPage> {
           demos: [
             Demo(
               name: 'Button',
-              child: Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Button.filled(
-                    context.primaryColor,
-                    foregroundColor: Colors.white,
-                    child: const NakiText('Filled'),
-                  ),
-                  Button.outlined(
-                    BorderData(
-                      color: context.primaryColor,
-                      width: const Dim.px(2),
+              child: NakiFragment([
+                Button.text(
+                  _btnDisabled
+                      ? 'Restore buttons state'
+                      : 'Toggle buttons state',
+                  style: const ButtonStyle(width: Dim.fitContent),
+                  onTap: () => setState(() => _btnDisabled = !_btnDisabled),
+                ),
+
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Button.filled(
+                      context.primaryColor,
+                      foregroundColor: Colors.white,
+                      child: const NakiText('Filled'),
+                      disabled: _btnDisabled,
+                      animateOnTap: true,
                     ),
-                    backgroundColor: Colors.transparent,
-                    foregroundColor: context.primaryColor,
-                    child: const NakiText('Outlined'),
-                  ),
-                  Button.text(
-                    'Text',
-                    foregroundColor: context.primaryColor,
-                    backgroundColor: Colors.transparent,
-                  ),
-                  Button.iconText(
-                    icon: MaterialIcons.icon_round_add,
-                    text: 'With icon',
-                    iconSize: 18,
-                    iconPosition: Position.left,
-                  ),
-                  Button.icon(
-                    MaterialIcons.icon_round_favorite,
-                    border: const BorderData.only(
-                      radius: BorderRadiusData.circular,
+                    Button.outlined(
+                      BorderData(
+                        color: context.primaryColor,
+                        width: const Dim.px(2),
+                      ),
+                      backgroundColor: Colors.transparent,
+                      foregroundColor: context.primaryColor,
+                      child: const NakiText('Outlined'),
+                      disabled: _btnDisabled,
                     ),
-                    semanticLabel: 'Favorite',
-                  ),
-                ],
-              ),
+                    Button.text(
+                      'Text',
+                      foregroundColor: context.primaryColor,
+                      backgroundColor: Colors.transparent,
+                      disabled: _btnDisabled,
+                      animateOnTap: true,
+                      hoverColor: Color.currentColor.withOpacity(0.1),
+                    ),
+                    Button.iconText(
+                      icon: MaterialIcons.icon_round_add,
+                      text: 'With icon',
+                      iconSize: 18,
+                      iconPosition: Position.left,
+                      disabled: _btnDisabled,
+                    ),
+                    Button.icon(
+                      MaterialIcons.icon_round_favorite,
+                      border: const BorderData.only(
+                        radius: BorderRadiusData.circular,
+                      ),
+                      semanticLabel: 'Favorite',
+                      disabled: _btnDisabled,
+                      animateOnTap: true,
+                    ),
+                  ],
+                ),
+              ]),
             ),
             Demo(
               name: 'RichText',
@@ -239,7 +259,7 @@ class _BasicsPageState extends State<BasicsPage> {
                     )
                   : Button.text(
                       'Show banner',
-                      height: const Dim.px(40),
+                      style: const ButtonStyle(width: Dim.fitContent),
                       onTap: () => setState(() => _showBanner = true),
                     ),
             ),

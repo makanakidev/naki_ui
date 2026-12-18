@@ -31,8 +31,13 @@ part of 'index.dart';
 /// - [SingleChildScrollView] for basic scrollable component.
 /// {@endtemplate}
 class ListView extends StatefulComponent {
-  /// Scroll direction (horizontal or vertical).
-  final ScrollDirection direction;
+  /// Scroll direction (default: [style]'s direction, then
+  /// [ScrollDirection.vertical]).
+  final ScrollDirection? direction;
+
+  /// The scroll direction in effect: [direction], then [style]'s.
+  ScrollDirection get _direction =>
+      direction ?? style?.direction ?? ScrollDirection.vertical;
 
   /// Reverse scroll direction.
   final bool reverse;
@@ -45,6 +50,7 @@ class ListView extends StatefulComponent {
 
   /// Scroll physics to control scroll behavior (e.g. [BouncingScrollPhysics],
   /// [ClampingScrollPhysics], [NeverScrollableScrollPhysics]).
+  /// When `null`, [style]'s physics applies.
   final ScrollPhysics? physics;
 
   /// Scroll bar configuration. When provided, renders styled scrollbars.
@@ -77,11 +83,17 @@ class ListView extends StatefulComponent {
   /// Additional CSS classes applied to the list view component.
   final String? classes;
 
+  /// Theme token overrides for this ListView and its descendants.
+  ///
+  /// A property of this ListView that sets the same value takes precedence.
+  final ListViewStyle? style;
+
   /// {@macro ListView}
   const ListView({
     super.key,
+    this.style,
     required this.children,
-    this.direction = ScrollDirection.vertical,
+    this.direction,
     this.reverse = false,
     this.shrinkWrap = false,
     this.controller,
@@ -132,9 +144,10 @@ class ListView extends StatefulComponent {
   ///   edge triggering the next batch.
   factory ListView.builder({
     Key? key,
+    ListViewStyle? style,
     required int itemCount,
     required Component Function(BuildContext context, int index) itemBuilder,
-    ScrollDirection direction = ScrollDirection.vertical,
+    ScrollDirection? direction,
     bool reverse = false,
     bool shrinkWrap = false,
     Dim? itemExtent,
@@ -149,6 +162,7 @@ class ListView extends StatefulComponent {
   }) {
     return _ListViewBuilder(
       key: key,
+      style: style,
       itemCount: itemCount,
       itemBuilder: itemBuilder,
       direction: direction,
@@ -208,11 +222,12 @@ class ListView extends StatefulComponent {
   ///   triggering the next batch.
   factory ListView.separated({
     Key? key,
+    ListViewStyle? style,
     required int itemCount,
     required Component Function(BuildContext context, int index) itemBuilder,
     required Component Function(BuildContext context, int index)
     separatorBuilder,
-    ScrollDirection direction = ScrollDirection.vertical,
+    ScrollDirection? direction,
     bool reverse = false,
     bool shrinkWrap = false,
     EdgeInsets? padding,
@@ -226,6 +241,7 @@ class ListView extends StatefulComponent {
   }) {
     return _ListViewSeparated(
       key: key,
+      style: style,
       itemCount: itemCount,
       itemBuilder: itemBuilder,
       separatorBuilder: separatorBuilder,
@@ -275,19 +291,20 @@ class _ListViewState extends State<ListView> with NakiStatefulMixin {
     super.didUpdateComponent(oldComponent);
 
     if (oldComponent.controller != component.controller ||
-        oldComponent.direction != component.direction) {
+        oldComponent._direction != component._direction) {
       refreshAfterRender();
     }
   }
 
   @override
   Component build(BuildContext context) {
-    final isHoriz = component.direction == ScrollDirection.horizontal;
+    final isHoriz = component._direction == ScrollDirection.horizontal;
     final overflowX = isHoriz ? 'auto' : 'hidden';
     final overflowY = !isHoriz ? 'auto' : 'hidden';
     final extent = component.itemExtent;
 
     final effectiveStyles = {
+      ...?component.style?.props,
       'overflow-x': overflowX,
       'overflow-y': overflowY,
       'flex-direction': isHoriz
@@ -298,13 +315,16 @@ class _ListViewState extends State<ListView> with NakiStatefulMixin {
       else
         (isHoriz ? 'width' : 'height'): '100%',
       ...Css.scrollPadding(component.padding, vertical: !isHoriz),
-      ...?component.physics?.props(component.direction),
-      Tokens.current.listViewItemExtentHeight.name: !isHoriz && extent != null
+      ...?(component.physics ?? component.style?.physics)?.props(
+        component._direction,
+      ),
+      // the list's own extent, else the theme's or style's
+      Tokens.listViewHeightVariable: !isHoriz && extent != null
           ? extent.cssText
-          : Tokens.current.listViewItemExtentHeight.value,
-      Tokens.current.listViewItemExtentWidth.name: isHoriz && extent != null
+          : Tokens.current.listViewItemExtentHeight.css,
+      Tokens.listViewWidthVariable: isHoriz && extent != null
           ? extent.cssText
-          : Tokens.current.listViewItemExtentWidth.value,
+          : Tokens.current.listViewItemExtentWidth.css,
     };
 
     const baseClass = 'naki-listview';
@@ -363,6 +383,7 @@ class _ListViewBuilder extends ListView {
 
   const _ListViewBuilder({
     super.key,
+    super.style,
     required this.itemCount,
     required this.itemBuilder,
     required this.loadMoreItemCount,
@@ -452,7 +473,7 @@ class _ListViewBuilderState extends State<_ListViewBuilder>
     super.didUpdateComponent(oldComponent);
 
     if (oldComponent.controller != component.controller ||
-        oldComponent.direction != component.direction ||
+        oldComponent._direction != component._direction ||
         oldComponent.initialItemCount != component.initialItemCount) {
       refreshAfterRender();
     }
@@ -484,7 +505,7 @@ class _ListViewBuilderState extends State<_ListViewBuilder>
       return;
     }
 
-    final isVert = component.direction == ScrollDirection.vertical;
+    final isVert = component._direction == ScrollDirection.vertical;
     final double remaining;
 
     if (component.reverse) {
@@ -543,11 +564,12 @@ class _ListViewBuilderState extends State<_ListViewBuilder>
 
   @override
   Component build(BuildContext context) {
-    final isHoriz = component.direction == ScrollDirection.horizontal;
+    final isHoriz = component._direction == ScrollDirection.horizontal;
     final overflowX = isHoriz ? 'auto' : 'hidden';
     final overflowY = !isHoriz ? 'auto' : 'hidden';
 
     final effectiveStyles = {
+      ...?component.style?.props,
       'overflow-x': overflowX,
       'overflow-y': overflowY,
       'flex-direction': isHoriz
@@ -558,7 +580,9 @@ class _ListViewBuilderState extends State<_ListViewBuilder>
       else
         (isHoriz ? 'width' : 'height'): '100%',
       ...Css.scrollPadding(component.padding, vertical: !isHoriz),
-      ...?component.physics?.props(component.direction),
+      ...?(component.physics ?? component.style?.physics)?.props(
+        component._direction,
+      ),
     };
 
     final List<Component> items = [];
@@ -629,6 +653,7 @@ class _ListViewSeparated extends ListView {
 
   const _ListViewSeparated({
     super.key,
+    super.style,
     required this.itemCount,
     required this.itemBuilder,
     required this.separatorBuilder,
@@ -718,7 +743,7 @@ class _ListViewSeparatedState extends State<_ListViewSeparated>
     super.didUpdateComponent(oldComponent);
 
     if (oldComponent.controller != component.controller ||
-        oldComponent.direction != component.direction ||
+        oldComponent._direction != component._direction ||
         oldComponent.initialItemCount != component.initialItemCount) {
       refreshAfterRender();
     }
@@ -750,7 +775,7 @@ class _ListViewSeparatedState extends State<_ListViewSeparated>
       return;
     }
 
-    final isVert = component.direction == ScrollDirection.vertical;
+    final isVert = component._direction == ScrollDirection.vertical;
     final double remaining;
 
     if (component.reverse) {
@@ -810,7 +835,7 @@ class _ListViewSeparatedState extends State<_ListViewSeparated>
 
   @override
   Component build(BuildContext context) {
-    final isHoriz = component.direction == ScrollDirection.horizontal;
+    final isHoriz = component._direction == ScrollDirection.horizontal;
     final overflowX = isHoriz ? 'auto' : 'hidden';
     final overflowY = !isHoriz ? 'auto' : 'hidden';
     final List<Component> items = [];
@@ -826,7 +851,9 @@ class _ListViewSeparatedState extends State<_ListViewSeparated>
       else
         (isHoriz ? 'width' : 'height'): '100%',
       ...Css.scrollPadding(component.padding, vertical: !isHoriz),
-      ...?component.physics?.props(component.direction),
+      ...?(component.physics ?? component.style?.physics)?.props(
+        component._direction,
+      ),
     };
 
     const baseClass = 'naki-listview';

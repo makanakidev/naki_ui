@@ -87,9 +87,16 @@ class BottomSheet extends StatefulComponent {
   /// Accessible name announced for the bottom-sheet dialog.
   final String semanticLabel;
 
+  /// Theme token overrides for this BottomSheet and its descendants.
+  ///
+  /// A property of this BottomSheet that sets the same value
+  /// takes precedence.
+  final BottomSheetStyle? style;
+
   /// {@macro BottomSheet}
   const BottomSheet({
     super.key,
+    this.style,
     required this.child,
     this.showHandle = true,
     this.barrierDismissible = true,
@@ -385,6 +392,7 @@ class _BottomSheetState extends State<BottomSheet>
     if (!isVisible) return const SizedBox();
 
     final effectiveStyles = {
+      ...?component.style?.props,
       ...stackStyles,
       Tokens.current.bottomSheetBgColor.name: ?component.backgroundColor?.value,
       Tokens.current.bottomSheetMaxHeight.name: ?component.maxHeight?.cssText,

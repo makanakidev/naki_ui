@@ -30,9 +30,15 @@ class CodeBlock extends StatefulComponent {
   /// Maximum height of the code block before it becomes scrollable.
   final Dim? maxHeight;
 
+  /// Theme token overrides for this CodeBlock and its descendants.
+  ///
+  /// A property of this CodeBlock that sets the same value takes precedence.
+  final CodeBlockStyle? style;
+
   /// {@macro CodeBlock}
   CodeBlock({
     super.key,
+    this.style,
     required this.tabs,
     this.showLineNumbers = false,
     this.allowCopy = false,
@@ -57,6 +63,7 @@ class CodeBlock extends StatefulComponent {
   /// ```
   CodeBlock.single({
     super.key,
+    this.style,
     required String content,
     String? label,
     CodeLanguage? language,
@@ -263,6 +270,7 @@ class CodeBlockState extends State<CodeBlock>
 
         .element(
           tag: 'naki-codeblock',
+          styles: Styles(raw: component.style?.props),
           attributes: {if (kIsWeb) 'data-code-theme': ?brightness?.name},
           children: [
             _buildHeader(active, multiple),

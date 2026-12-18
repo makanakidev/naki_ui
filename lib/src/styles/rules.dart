@@ -948,6 +948,11 @@ class Rules {
       // track (when disabled)
       css('&:disabled').styles(raw: Css.nakiSwitchStyle['disabled']),
 
+      // thumb (when disabled)
+      css(
+        '&:disabled::before',
+      ).styles(raw: Css.nakiSwitchStyle['disabled:before']),
+
       // track (when checked and disabled)
       css(
         '&:checked:disabled',
@@ -1305,8 +1310,13 @@ class Rules {
       ':not([style*="${Tokens.current.buttonHeight.name}"])',
     ).styles(raw: {'min-height': '35px'}),
 
-    // disabled state
-    css('&:disabled').styles(raw: Css.nakiDisabledStyle),
+    // disabled state: dimmed content on the disabled container color
+    css('&:disabled').styles(
+      raw: {
+        ...Css.nakiDisabledStyle,
+        'background-color': _var(Tokens.current.disabledBgColor),
+      },
+    ),
 
     // hover state
     css('&[hvr]:hover').styles(
@@ -1875,8 +1885,8 @@ class Rules {
     _insetConsumedRule,
 
     ..._childRules({
-      'height': _var(Tokens.current.listViewItemExtentHeight),
-      'width': _var(Tokens.current.listViewItemExtentWidth),
+      'height': 'var(${Tokens.listViewHeightVariable}, auto)',
+      'width': 'var(${Tokens.listViewWidthVariable}, auto)',
       'flex-shrink': '0',
     }),
   ]);

@@ -93,7 +93,22 @@ class ComponentScheme {
   /// Slider thumb size.
   final Dim? sliderThumbSize;
 
-  /// Switch thumb color.
+  /// Checkbox tick color.
+  final Color? checkboxColor;
+
+  /// Checkbox width and height.
+  final Dim? checkboxSize;
+
+  /// Checkbox border radius.
+  final Dim? checkboxBorderRadius;
+
+  /// Color of an active switch's thumb, border and track tint.
+  final Color? switchActiveColor;
+
+  /// Color of an inactive switch's thumb and border.
+  final Color? switchInactiveColor;
+
+  /// Switch thumb color (default: the switch's active or inactive color).
   final Color? switchThumbColor;
 
   /// Radio button radius.
@@ -231,6 +246,18 @@ class ComponentScheme {
   /// Popover padding.
   final EdgeInsets? popoverPadding;
 
+  /// Card background color.
+  final Color? cardBackgroundColor;
+
+  /// Border color of an outlined card.
+  final Color? cardBorderColor;
+
+  /// Card border radius.
+  final Dim? cardBorderRadius;
+
+  /// Backdrop blur for glass cards.
+  final Dim? cardGlassBlur;
+
   /// Dialog background color.
   final Color? dialogBackgroundColor;
 
@@ -242,6 +269,9 @@ class ComponentScheme {
 
   /// Dialog barrier backdrop color.
   final Color? dialogBarrierBackgroundColor;
+
+  /// Backdrop blur for glass dialogs.
+  final Dim? dialogGlassBlur;
 
   /// Drawer background color.
   final Color? drawerBackgroundColor;
@@ -320,6 +350,11 @@ class ComponentScheme {
     this.sliderThumbColor,
     this.sliderTrackColor,
     this.sliderThumbSize,
+    this.checkboxColor,
+    this.checkboxSize,
+    this.checkboxBorderRadius,
+    this.switchActiveColor,
+    this.switchInactiveColor,
     this.switchThumbColor,
     this.radioButtonRadius,
     this.radioButtonColor,
@@ -367,10 +402,15 @@ class ComponentScheme {
     this.popoverBorderColor,
     this.popoverBorderRadius,
     this.popoverPadding,
+    this.cardBackgroundColor,
+    this.cardBorderColor,
+    this.cardBorderRadius,
+    this.cardGlassBlur,
     this.dialogBackgroundColor,
     this.dialogBorderRadius,
     this.dialogPadding,
     this.dialogBarrierBackgroundColor,
+    this.dialogGlassBlur,
     this.drawerBackgroundColor,
     this.drawerWidth,
     this.drawerBarrierBackgroundColor,
@@ -421,6 +461,11 @@ class ComponentScheme {
     Color? sliderThumbColor,
     Color? sliderTrackColor,
     Dim? sliderThumbSize,
+    Color? checkboxColor,
+    Dim? checkboxSize,
+    Dim? checkboxBorderRadius,
+    Color? switchActiveColor,
+    Color? switchInactiveColor,
     Color? switchThumbColor,
     Dim? radioButtonRadius,
     Color? radioButtonColor,
@@ -467,10 +512,15 @@ class ComponentScheme {
     Color? popoverBorderColor,
     Dim? popoverBorderRadius,
     EdgeInsets? popoverPadding,
+    Color? cardBackgroundColor,
+    Color? cardBorderColor,
+    Dim? cardBorderRadius,
+    Dim? cardGlassBlur,
     Color? dialogBackgroundColor,
     Dim? dialogBorderRadius,
     EdgeInsets? dialogPadding,
     Color? dialogBarrierBackgroundColor,
+    Dim? dialogGlassBlur,
     Color? drawerBackgroundColor,
     Dim? drawerWidth,
     Color? drawerBarrierBackgroundColor,
@@ -519,6 +569,11 @@ class ComponentScheme {
     sliderThumbColor: sliderThumbColor ?? this.sliderThumbColor,
     sliderTrackColor: sliderTrackColor ?? this.sliderTrackColor,
     sliderThumbSize: sliderThumbSize ?? this.sliderThumbSize,
+    checkboxColor: checkboxColor ?? this.checkboxColor,
+    checkboxSize: checkboxSize ?? this.checkboxSize,
+    checkboxBorderRadius: checkboxBorderRadius ?? this.checkboxBorderRadius,
+    switchActiveColor: switchActiveColor ?? this.switchActiveColor,
+    switchInactiveColor: switchInactiveColor ?? this.switchInactiveColor,
     switchThumbColor: switchThumbColor ?? this.switchThumbColor,
     radioButtonRadius: radioButtonRadius ?? this.radioButtonRadius,
     radioButtonColor: radioButtonColor ?? this.radioButtonColor,
@@ -574,11 +629,16 @@ class ComponentScheme {
     popoverBorderColor: popoverBorderColor ?? this.popoverBorderColor,
     popoverBorderRadius: popoverBorderRadius ?? this.popoverBorderRadius,
     popoverPadding: popoverPadding ?? this.popoverPadding,
+    cardBackgroundColor: cardBackgroundColor ?? this.cardBackgroundColor,
+    cardBorderColor: cardBorderColor ?? this.cardBorderColor,
+    cardBorderRadius: cardBorderRadius ?? this.cardBorderRadius,
+    cardGlassBlur: cardGlassBlur ?? this.cardGlassBlur,
     dialogBackgroundColor: dialogBackgroundColor ?? this.dialogBackgroundColor,
     dialogBorderRadius: dialogBorderRadius ?? this.dialogBorderRadius,
     dialogPadding: dialogPadding ?? this.dialogPadding,
     dialogBarrierBackgroundColor:
         dialogBarrierBackgroundColor ?? this.dialogBarrierBackgroundColor,
+    dialogGlassBlur: dialogGlassBlur ?? this.dialogGlassBlur,
     drawerBackgroundColor: drawerBackgroundColor ?? this.drawerBackgroundColor,
     drawerWidth: drawerWidth ?? this.drawerWidth,
     drawerBarrierBackgroundColor:
@@ -636,6 +696,11 @@ class ComponentScheme {
         other.sliderThumbColor == sliderThumbColor &&
         other.sliderTrackColor == sliderTrackColor &&
         other.sliderThumbSize == sliderThumbSize &&
+        other.checkboxColor == checkboxColor &&
+        other.checkboxSize == checkboxSize &&
+        other.checkboxBorderRadius == checkboxBorderRadius &&
+        other.switchActiveColor == switchActiveColor &&
+        other.switchInactiveColor == switchInactiveColor &&
         other.switchThumbColor == switchThumbColor &&
         other.radioButtonRadius == radioButtonRadius &&
         other.radioButtonColor == radioButtonColor &&
@@ -680,10 +745,15 @@ class ComponentScheme {
         other.popoverBorderColor == popoverBorderColor &&
         other.popoverBorderRadius == popoverBorderRadius &&
         other.popoverPadding == popoverPadding &&
+        other.cardBackgroundColor == cardBackgroundColor &&
+        other.cardBorderColor == cardBorderColor &&
+        other.cardBorderRadius == cardBorderRadius &&
+        other.cardGlassBlur == cardGlassBlur &&
         other.dialogBackgroundColor == dialogBackgroundColor &&
         other.dialogBorderRadius == dialogBorderRadius &&
         other.dialogPadding == dialogPadding &&
         other.dialogBarrierBackgroundColor == dialogBarrierBackgroundColor &&
+        other.dialogGlassBlur == dialogGlassBlur &&
         other.drawerBackgroundColor == drawerBackgroundColor &&
         other.drawerWidth == drawerWidth &&
         other.drawerBarrierBackgroundColor == drawerBarrierBackgroundColor &&
@@ -734,6 +804,11 @@ class ComponentScheme {
     sliderThumbColor,
     sliderTrackColor,
     sliderThumbSize,
+    checkboxColor,
+    checkboxSize,
+    checkboxBorderRadius,
+    switchActiveColor,
+    switchInactiveColor,
     switchThumbColor,
     radioButtonRadius,
     radioButtonColor,
@@ -778,10 +853,15 @@ class ComponentScheme {
     popoverBorderColor,
     popoverBorderRadius,
     popoverPadding,
+    cardBackgroundColor,
+    cardBorderColor,
+    cardBorderRadius,
+    cardGlassBlur,
     dialogBackgroundColor,
     dialogBorderRadius,
     dialogPadding,
     dialogBarrierBackgroundColor,
+    dialogGlassBlur,
     drawerBackgroundColor,
     drawerWidth,
     drawerBarrierBackgroundColor,

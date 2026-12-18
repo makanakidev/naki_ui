@@ -75,9 +75,15 @@ class Switch extends StatelessComponent {
   /// space (the `label` and `switch` will be evenly spaced).
   final bool expand;
 
+  /// Theme token overrides for this Switch and its descendants.
+  ///
+  /// A property of this Switch that sets the same value takes precedence.
+  final SwitchStyle? style;
+
   /// {@macro Switch}
   Switch({
     super.key,
+    this.style,
     required this.onChange,
     this.labelPosition = Position.left,
     this.disabled = false,
@@ -116,7 +122,10 @@ class Switch extends StatelessComponent {
       type: InputType.checkbox,
       classes: effectiveClasses,
       styles: Styles(
-        raw: {Tokens.current.switchThumbColor.name: ?thumbColor?.value},
+        raw: {
+          ...?style?.props,
+          Tokens.current.switchThumbColor.name: ?thumbColor?.value,
+        },
       ),
       attributes: {
         'role': 'switch',

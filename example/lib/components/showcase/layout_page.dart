@@ -47,7 +47,7 @@ class LayoutPage extends StatelessComponent {
       height: height,
       width: const Dim.percent(100),
       decoration: BoxDecoration(
-        backgroundColor: _tileColors[index % _tileColors.length],
+        color: _tileColors[index % _tileColors.length],
         borderRadius: BorderRadiusData.all(const Dim.px(8)),
         padding: const EdgeInsets.all(Dim.px(12)),
         clip: true,
@@ -420,7 +420,7 @@ class LayoutPage extends StatelessComponent {
                     width: Dim.fitContent,
                     padding: EdgeInsets.all(Dim.px(10)),
                     decoration: BoxDecoration(
-                      backgroundColor: Colors.darkGreen,
+                      color: Colors.darkGreen,
                       foregroundColor: Colors.white,
                     ),
                     child: NakiText('No extra box here'),

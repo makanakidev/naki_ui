@@ -14,9 +14,24 @@ homepage: https://docs.page/makanakidev/naki_ui
 
 topics:
   - jaspr
-  - jaspr-components
-  - naki-ui
-  - naki-components
+  - ui
+  - web
+  - components
+  - design-system
+
+screenshots:
+  - description: A task app built with Naki UI, in light mode.
+    path: screenshots/tasks-light.webp
+  - description: The same task app in dark mode.
+    path: screenshots/tasks-dark.webp
+  - description: Buttons, rich text, icons and spinners.
+    path: screenshots/basics-light.webp
+  - description: Text fields, a form and autocomplete in dark mode.
+    path: screenshots/forms-dark.webp
+  - description: The liquid glass navigation bar bending the content beneath it.
+    path: screenshots/liquid-glass-closeup.webp
+  - description: The liquid glass navigation bar over the components page in dark mode.
+    path: screenshots/liquid-glass-dark.webp
 
 environment:
   sdk: ">=3.10.0 <4.0.0"

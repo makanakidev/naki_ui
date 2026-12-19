@@ -6,7 +6,8 @@ part of 'index.dart';
 ///
 /// Choose a style with a constructor:
 /// - `NakiBadge()`: follows the active theme, light or dark.
-/// - `NakiBadge.light()`: light background with a dark mark and text.
+/// - `NakiBadge.light()`: light background with the full-colour logo and
+///   dark text.
 /// - `NakiBadge.dark()`: dark background with a light mark and text.
 /// - `NakiBadge.lightTwoTone()`: light background with the full-colour logo.
 /// - `NakiBadge.darkTwoTone()`: dark background with the full-colour logo.
@@ -23,14 +24,14 @@ class NakiBadge extends StatelessComponent {
   /// {@macro NakiBadge}
   ///
   /// Follows the active theme: light colours in light mode and dark ones
-  /// in dark mode, before hydration too. Set [twoTone] for the
-  /// full-colour logo.
+  /// in dark mode, before hydration too. The logo is in full colour in
+  /// light mode; set [twoTone] for the full-colour logo in dark mode too.
   const NakiBadge({
     super.key,
     this.twoTone = false,
   }) : _shade = 'auto';
 
-  /// A badge with a light background and a dark mark and text.
+  /// A badge with a light background, the full-colour logo and dark text.
   const NakiBadge.light({
     super.key,
   }) : twoTone = false,
@@ -76,13 +77,12 @@ class NakiBadge extends StatelessComponent {
     ]);
 
     final children = [
-      const img(
-        src: logoSrc,
+      const Image(
+        logoSrc,
         alt: '',
-        width: 22,
-        height: 22,
-        loading: MediaLoading.lazy,
+        lazyLoad: true,
         classes: 'naki-badge__logo',
+        cache: true,
         attributes: {'decoding': 'async'},
       ),
       const span(classes: 'naki-badge__text', [
@@ -94,7 +94,16 @@ class NakiBadge extends StatelessComponent {
     return StyleScope(
       id: 'naki.badge',
       rules: BasicsStyles.badge,
-      child: a(href: link, classes: effectiveClasses, children),
+      child: a(
+        href: link,
+        classes: effectiveClasses,
+        target: Target.blank,
+        attributes: const {
+          'rel': 'noopener',
+          'aria-label': 'Built with Naki UI',
+        },
+        children,
+      ),
     );
   }
 }

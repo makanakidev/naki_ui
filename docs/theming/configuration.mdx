@@ -1,53 +1,122 @@
 ---
 title: Theme Configuration
-description: Configuring LightThemeData, DarkThemeData, and ThemeConfig on NakiApp.
+description: Configuring NakiThemeData and ThemeConfig on NakiApp.
 ---
 
-Theme data encapsulates all styling tokens, color schemes, font families, and
-component defaults for a mode.
+A `NakiThemeData` holds a theme's colours, typography, spacing, borders,
+elevation, corner radii and component tokens. Give one to `NakiApp.theme`, and
+optionally a second to `NakiApp.darkTheme`.
 
 ---
 
-## `LightThemeData` & `DarkThemeData`
+## `NakiThemeData`
 
 ```dart
 import 'package:jaspr/dom.dart';
 import 'package:naki_ui/theme.dart';
 
-final lightTheme = LightThemeData(
-  colorSeed: const ColorSeed(
-    primary: Color('#0f766e'),
-    secondary: Color('#0284c7'),
-  ),
-  typography: const TypographyScheme(
+const theme = NakiThemeData(
+  colorSeed: ColorSeed(tide: Color('#0f766e')),
+  typography: TypographyScheme(
     fontFamily: ['Inter', 'system-ui', 'sans-serif'],
   ),
 );
 
-final darkTheme = DarkThemeData(
-  colorSeed: const ColorSeed(
-    primary: Color('#14b8a6'),
-    secondary: Color('#38bdf8'),
-  ),
-  typography: const TypographyScheme(
+const darkTheme = NakiThemeData(
+  colorSeed: ColorSeed(tide: Color('#14b8a6')),
+  typography: TypographyScheme(
     fontFamily: ['Inter', 'system-ui', 'sans-serif'],
   ),
 );
 ```
 
+| Field | Type | Sets |
+| --- | --- | --- |
+| `colorSeed` | `ColorSeed?` | Colour families and colour roles. See [Color Seeds](/theming/color-seeds). |
+| `typography` | `TypographyScheme?` | Font families, sizes, line heights and weights. |
+| `spacing` | `SpacingScheme?` | Padding and margin tokens. |
+| `borderWidth` | `BorderScheme?` | Border widths. |
+| `elevation` | `ElevationScheme?` | Shadows. |
+| `radius` | `RadiusScheme?` | Corner radii. |
+| `components` | `ComponentSchemes?` | Component-specific schemes (`button`, `card`, `dialog`, `input`, `switchBox`, …) and shared overrides (`textMaxLines`, `glassTint`, `glassRim`, `glassBlur`, `gridGap`, `barrierBlur`, `disabledOpacity`). |
+| `component` | `ComponentScheme?` | *Deprecated (removed in 2.0.0).* Use `components` instead. |
+| `styles` | `Map<String, String>?` | Extra CSS variables, emitted for the mode. |
+
+`NakiThemeData` is plain, `const`-constructible data with `copyWith`. To read the
+resolved values of the active theme, use `context.themeTokens`.
+
 ---
 
 ## Global `NakiApp` Integration
 
-Supply `lightTheme` and `darkTheme` directly to `NakiApp`:
+Supply `theme` and, optionally, `darkTheme` to `NakiApp`:
 
 ```dart
 NakiApp(
   themeMode: ThemeMode.system,
   cacheThemeMode: true, // Persists user preference across browser reloads
   fontFamily: const ['Inter', 'system-ui', 'sans-serif'],
-  lightTheme: lightTheme,
+  theme: theme,
   darkTheme: darkTheme,
   home: const MyHomeScreen(),
 )
 ```
+
+### Dark mode without `darkTheme`
+
+Without a `darkTheme`, dark mode reuses `theme`. Its `ColorSeed` still seeds the
+colour families, but dark mode takes its own tones from them (for example
+`--naki-tide-80`) instead of the seed colours themselves, so contrast holds in
+both modes. Every other field applies to both modes as given.
+
+Set `darkTheme` when dark mode should use exact seed colours of its own.
+
+### `ThemeConfig`
+
+`ThemeConfig` takes the same `theme` and `darkTheme`, for
+`NakiThemeProvider.fromConfig`:
+
+```dart
+final config = ThemeConfig(
+  initialMode: ThemeMode.system,
+  cacheThemeMode: true,
+  theme: const NakiThemeData(
+    colorSeed: ColorSeed(tide: Color('#10b981')),
+  ),
+);
+```
+
+---
+
+## How the theme is emitted
+
+Every token is a CSS variable. Values that are the same literal in light and
+dark mode are emitted once, on `:root`. Values that differ, and values that read
+another variable (such as `var(--naki-tide)`), are emitted per mode, so a nested
+`.naki-dark-mode` subtree still resolves them to its own mode.
+
+Only the steps of the spacing, font, line height and colour family scales that
+some token uses are emitted.
+
+---
+
+## Migrating from `LightThemeData` and `DarkThemeData`
+
+`LightThemeData` and `DarkThemeData` are deprecated aliases of `NakiThemeData`
+and will be removed in 2.0.0. Their fields are the same, so a rename is enough:
+
+| Before | After |
+| --- | --- |
+| `NakiApp(lightTheme: LightThemeData(...))` | `NakiApp(theme: NakiThemeData(...))` |
+| `NakiApp(darkTheme: DarkThemeData(...))` | `NakiApp(darkTheme: NakiThemeData(...))` |
+| `ThemeConfig(lightThemeData: ...)` | `ThemeConfig(theme: ...)` |
+| `ThemeConfig(darkThemeData: ...)` | `ThemeConfig(darkTheme: ...)` |
+
+<Warning>
+  `LightThemeData` and `DarkThemeData` used to be token objects too, with
+  members such as `.variables` and `.tideValue`. `NakiThemeData` is plain data
+  without them. Read the active tokens with `context.themeTokens` instead.
+</Warning>
+
+Before, a `lightTheme` with no `darkTheme` left dark mode on the defaults. Now
+dark mode reuses `theme`, seeded as described above.

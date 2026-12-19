@@ -90,7 +90,7 @@ Do not add a sibling `Label`. Use `InputDecoration.labelText` for `TextField`, `
 Container(
   constraints: const SizeConstraints(maxWidth: Dim.px(640)),
   decoration: BoxDecoration(
-    backgroundColor: context.surfaceColor,
+    color: context.surfaceColor,
     borderRadius: BorderRadiusData.all(Dim.px(12)),
     padding: const EdgeInsets.all(Dim.px(20)),
   ),

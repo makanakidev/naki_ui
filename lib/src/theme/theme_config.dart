@@ -30,23 +30,26 @@ part of 'theme_data.dart';
 /// ```
 /// {@endtemplate}
 final class ThemeConfig {
-  /// The theme, used in light mode and, without [darkTheme], in dark mode.
+  /// The theme, used in light mode and, without [darkTheme],
+  /// in dark mode.
   ///
   /// {@macro NakiThemeData}
   final NakiThemeData? theme;
 
   /// The theme used in dark mode.
   ///
-  /// When `null`, dark mode reuses [theme]: its seed colours only seed the
-  /// colour families, so dark mode keeps its own tones.
+  /// When `null`, dark mode reuses [theme]: its seed
+  /// colours only seed the colour families, so dark mode
+  /// keeps its own tones. Fields this theme leaves unset
+  /// also come from [theme].
   final NakiThemeData? darkTheme;
 
   /// Customise light mode properties.
-  @Deprecated('Use theme. lightThemeData will be removed in 2.0.')
+  @Deprecated('Use theme. lightThemeData will be removed in v2.0.0.')
   final NakiThemeData? lightThemeData;
 
   /// Customise dark mode properties.
-  @Deprecated('Use darkTheme. darkThemeData will be removed in 2.0.')
+  @Deprecated('Use darkTheme. darkThemeData will be removed in v2.0.0.')
   final NakiThemeData? darkThemeData;
 
   /// Enables theme mode caching and restoration across sessions.
@@ -67,9 +70,9 @@ final class ThemeConfig {
     this.cacheThemeMode = false,
     this.theme,
     this.darkTheme,
-    @Deprecated('Use theme. lightThemeData will be removed in 2.0.')
+    @Deprecated('Use theme. lightThemeData will be removed in v2.0.0.')
     this.lightThemeData,
-    @Deprecated('Use darkTheme. darkThemeData will be removed in 2.0.')
+    @Deprecated('Use darkTheme. darkThemeData will be removed in v2.0.0.')
     this.darkThemeData,
     this.scrollBarConfiguration,
     this.styles = const [],
@@ -110,39 +113,73 @@ extension ThemeConfigTokens on ThemeConfig? {
     null => _LightModeTokens(),
   };
 
-  /// The dark mode tokens: the dark theme's; else the light theme's, its
-  /// seed colours only seeding the colour families; else the defaults.
+  /// The dark mode tokens: the dark theme's, over the light
+  /// theme's; else the light theme's, its seed colours only
+  /// seeding the colour families; else the defaults.
+  ///
+  /// Fields the dark theme leaves unset come from the light
+  /// theme. Without its own [NakiThemeData.colorSeed], dark mode
+  /// uses the light theme's as it would with no dark theme.
   Tokens get darkTokens => switch ((_darkTheme, _lightTheme)) {
-    (final theme?, _) => _DarkThemeTokens(theme),
-    (null, final theme?) => _DarkThemeTokens(theme, useLightSeed: true),
+    (final dark?, final light?) => _DarkThemeTokens(
+      _over(dark, light),
+      useLightSeed: dark.colorSeed == null,
+    ),
+    (final dark?, null) => _DarkThemeTokens(dark),
+    (null, final light?) => _DarkThemeTokens(light, useLightSeed: true),
     (null, null) => _DarkModeTokens(),
   };
 }
 
+/// [dark] with the fields it leaves unset taken from [light].
+///
+/// [NakiThemeData.styles] are merged, [dark]'s winning
+/// for the same variable.
+NakiThemeData _over(NakiThemeData dark, NakiThemeData light) {
+  final styles = dark.styles == null || light.styles == null
+      ? null
+      : {...light.styles!, ...dark.styles!};
+
+  return light.copyWith(
+    colorSeed: dark.colorSeed,
+    typography: dark.typography,
+    spacing: dark.spacing,
+    borderWidth: dark.borderWidth,
+    elevation: dark.elevation,
+    radius: dark.radius,
+    // ignore: deprecated_member_use_from_same_package
+    component: dark.component,
+    components: dark.components,
+    styles: styles ?? dark.styles,
+  );
+}
+
 /// (Internal) The CSS variable rules of [light] and [dark] tokens.
 ///
-/// Variables with the same value in both modes are declared once on `:root`;
-/// the rest go to each mode's blocks. A value that reads other variables is
-/// shared only when they are all on `:root` too, since `var()` resolves where
-/// it is declared and would otherwise carry light values into nested dark
-/// subtrees.
+/// Variables with the same value in both modes are declared once
+/// on `:root`; the rest go to each mode's blocks. A value that
+/// reads other variables is shared only when they are all
+/// on `:root` too, since `var()` resolves where it is
+/// declared and would otherwise carry light values
+/// into nested dark subtrees.
 List<StyleRule> modeStyleRules(Tokens light, Tokens dark) {
   final lightVariables = light.variables;
   final darkVariables = dark.variables;
 
   // All variables that are the same in both modes
-  final candidates = {
+  final dedupedVariables = {
     for (final MapEntry(key: name, :value) in lightVariables.entries)
       if (darkVariables[name] == value) name: value,
   };
 
   final root = <String, String>{};
 
-  // Repeats until no more values move, as one may read another shared value
+  // Repeats until no more values move, as one may
+  // read another shared value
   for (var moved = true; moved;) {
     moved = false;
 
-    for (final MapEntry(key: name, :value) in candidates.entries) {
+    for (final MapEntry(key: name, :value) in dedupedVariables.entries) {
       if (root.containsKey(name)) continue;
 
       final reads = _variableReads.allMatches(value).map((m) => m[1]!);
@@ -153,7 +190,8 @@ List<StyleRule> modeStyleRules(Tokens light, Tokens dark) {
     }
   }
 
-  // In the light map's order, so the output doesn't depend on the passes
+  // In the light map's order, so the output doesn't
+  // depend on the passes
   final shared = {
     for (final name in lightVariables.keys) name: ?root[name],
   };

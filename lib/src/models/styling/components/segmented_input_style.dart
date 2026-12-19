@@ -17,13 +17,13 @@ class SegmentedInputStyle implements NakiStylable {
   /// Radius of segment corners.
   final BorderRadiusData? borderRadius;
 
-  /// Border color of segment when hovered.
+  /// Border color of a segment when hovered.
   final Color? hoverBorderColor;
 
-  /// Border color of segment when focused.
+  /// Border color of a segment when focused.
   final Color? focusBorderColor;
 
-  /// Border color of segment when validation fails.
+  /// Border color of a segment when validation fails.
   final Color? errorBorderColor;
 
   /// Background color of empty segments.

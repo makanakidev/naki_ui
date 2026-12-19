@@ -1,10 +1,11 @@
 part of '../index.dart';
 
-/// Overrides [BottomNavigationBar]'s theme tokens for one BottomNavigationBar and its descendants.
+/// Overrides [BottomNavigationBar]'s theme tokens for
+/// one BottomNavigationBar and its descendants.
 ///
-/// Each value replaces the matching `ComponentScheme` token, set as an
-/// inline CSS variable. A [BottomNavigationBar] property that sets the same value
-/// takes precedence.
+/// Each value replaces the matching `ComponentScheme` token,
+/// set as an inline CSS variable. A [BottomNavigationBar]
+/// property that sets the same value takes precedence.
 class BottomNavigationBarStyle implements NakiStylable {
   /// Bottom navbar background color.
   final Color? backgroundColor;
@@ -20,8 +21,8 @@ class BottomNavigationBarStyle implements NakiStylable {
   /// and its droplet `in percent`.
   final double? glassRim;
 
-  /// How strongly the droplet of a frosted glass bar darkens
-  /// and tints the content behind it `in percent`.
+  /// How strongly the droplet of a frosted glass bar
+  /// darkens and tints the content behind it `in percent`.
   final double? glassDroplet;
 
   /// Backdrop blur of a frosted glass bottom navbar,
@@ -38,7 +39,8 @@ class BottomNavigationBarStyle implements NakiStylable {
     this.glassBlur,
   });
 
-  /// Creates a copy of this [BottomNavigationBarStyle] with the given fields replaced.
+  /// Creates a copy of this [BottomNavigationBarStyle]
+  /// with the given fields replaced.
   BottomNavigationBarStyle copyWith({
     Color? backgroundColor,
     Dim? height,

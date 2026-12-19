@@ -3,29 +3,29 @@ title: Naki UI Component Catalog
 description: Index and architectural overview of all UI components exported from package:naki_ui/naki_ui.dart.
 ---
 
-Naki UI provides 80+ modular, accessible UI components. All components, and the
+Naki UI provides 90+ modular, accessible UI components. All components, and the
 `show*` overlay functions, are exported directly from
 `package:naki_ui/naki_ui.dart`.
 
 ---
 
 <Info>
-**New in 1.0.9:**
+**New in 1.1.0:**
 
-- **[`showDateAndTimePicker`](/components/overlays#date-time-pickers)**: A
-  modal date picker followed by a time step, completing with the selected date
-  at the selected time.
-- **[`InputDecoration.tooltip`](/components/inputs)**: An info icon beside a
-  field's `labelText` that shows extra help in a `Tooltip`.
-- **Top-layer overlays**: Open `Dropdown`, `AutoCompleteField`, `Popover`,
-  `Tooltip` and `Calendar` overlays move into the browser's top layer, so
-  `overflow: hidden` or `auto` parents no longer clip them.
-- **[Painting components](/components/painting)**: `Opacity`, `Transform`,
-  `ClipRect` and the other painting wrappers render no element of their own,
-  so they no longer change the child's layout.
-- **[`SizedBox.square`](/components/layout)**: Square boxes, replacing
-  `SizedBox.fromSize` (deprecated, to be removed in `v2.0.0`).
-  </Info>
+- **[Component styles](/theming/styling-models#component-styles)**: Each themed
+  component takes a `style`, such as `ButtonStyle` or `DialogStyle`, that
+  overrides its theme tokens.
+- **[`CodeBlock`](/components/basics#codeblock)**: Tabs, syntax highlighting,
+  line numbers, highlighted lines and a copy button.
+- **[`NakiWrapElement`](/components/layout#nakiwrapelement)**: Build wrapper
+  components that nest with Naki UI's wrappers.
+- **[`NakiThemeData`](/theming/configuration)**: One theme type for
+  `NakiApp.theme` and `darkTheme`.
+- **[Colour families and roles](/theming/color-seeds)**: One `ColorSeed.tide`
+  re-themes every component.
+- **[`NakiBadge`](/components/basics#nakibadge)**, `Image.darkSrc`,
+  `Switch.activeIcon` and `inactiveIcon`, and `Card.hoverShadow`.
+</Info>
 
 ## Component Categories
 
@@ -41,7 +41,8 @@ Naki UI provides 80+ modular, accessible UI components. All components, and the
   <Card title="Layout & Containers" icon="shapes" href="/components/layout">
     `Column`, `Row`, `Stack`, `Positioned`, `Container`, `Card`, `Card.glass`,
     `Padding`, `Margin`, `Align`, `SizedBox`, `Expanded`, `Flexible`, `Wrap`,
-    `SafeArea`, `ExpansionTile`, `ExpansionPanelList`, and `NakiFragment`.
+    `SafeArea`, `NakiWrapElement`, `ExpansionTile`, `ExpansionPanelList`, and
+    `NakiFragment`.
   </Card>
   <Card
     title="Scrolling Views"
@@ -66,7 +67,7 @@ Naki UI provides 80+ modular, accessible UI components. All components, and the
   <Card title="Basic & Content" icon="cube" href="/components/basics">
     `Button`, `NakiText`, `Bold`, `Italic`, `Underline`, `Strikethrough`,
     `Heading`, `SubHeading`, `RichText`, `TextSpan`, `Icon`, `Image`, `Spinner`,
-    `Banner`, and `GestureDetector`.
+    `Banner`, `CodeBlock`, `NakiBadge`, and `GestureDetector`.
   </Card>
   <Card
     title="Overlays & Feedback"
@@ -105,11 +106,11 @@ Naki UI provides 80+ modular, accessible UI components. All components, and the
 | :-------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :-------------------------------------------------------- |
 | **Application** | `NakiApp`, `SEO`, `ThemeMode`                                                                                                                                                                                                                                                                                 | [Getting Started](/getting-started)                       |
 | **Scaffolding** | `Scaffold`, `AppBar`, `Drawer`, `Sidebar`, `BottomNavigationBar`, `BottomNavigationBarItem`                                                                                                                                                                                                                   | [Scaffolding & Navigation](/components/scaffold)          |
-| **Layout**      | `Column`, `Row`, `Stack`, `Positioned`, `Container`, `Card`, `Card.glass`, `Padding`, `Margin`, `Align`, `AspectRatio`, `SizedBox`, `Expanded`, `Flexible`, `Wrap`, `SafeArea`, `ExpansionTile`, `ExpansionPanelList`, `NakiFragment`                                                                         | [Layout & Containers](/components/layout)                 |
+| **Layout**      | `Column`, `Row`, `Stack`, `Positioned`, `Container`, `Card`, `Card.glass`, `Padding`, `Margin`, `Align`, `AspectRatio`, `SizedBox`, `Expanded`, `Flexible`, `Wrap`, `SafeArea`, `NakiWrapElement`, `ExpansionTile`, `ExpansionPanelList`, `NakiFragment`                                                                         | [Layout & Containers](/components/layout)                 |
 | **Scrolling**   | `SingleChildScrollView`, `ListView`, `GridView`, `GridTile`, `PageView`, `CarouselView`, `Table`, `TableRow`, `StaggeredView`, `StaggeredTile`, `ScrollBarWrapper`                                                                                                                                            | [Scrolling Views](/components/scrolling)                  |
 | **Inputs**      | `TextField`, `FormBuilder`, `AutoCompleteField`, `SegmentedInput`, `Calendar`, `Label`                                                                                                                                                                                                                        | [Form & Inputs](/components/inputs)                       |
 | **Selection**   | `Checkbox`, `RadioButton`, `Switch`, `Slider`, `Dropdown`, `DropdownItem`                                                                                                                                                                                                                                     | [Selection Controls](/components/selection)               |
-| **Content**     | `Button`, `NakiText`, `Bold`, `Italic`, `Underline`, `Strikethrough`, `Heading`, `SubHeading`, `RichText`, `TextSpan`, `ComponentSpan`, `Icon`, `Image`, `Spinner`, `Banner`, `GestureDetector`                                                                                                               | [Basic & Content](/components/basics)                     |
+| **Content**     | `Button`, `NakiText`, `Bold`, `Italic`, `Underline`, `Strikethrough`, `Heading`, `SubHeading`, `RichText`, `TextSpan`, `ComponentSpan`, `Icon`, `Image`, `Spinner`, `Banner`, `CodeBlock`, `NakiBadge`, `GestureDetector`                                                                                                               | [Basic & Content](/components/basics)                     |
 | **Overlays**    | `Dialog`, `BottomSheet`, `Snackbar`, `Drawer`, `Popover`, `Tooltip`                                                                                                                                                                                                                                           | [Overlays & Feedback](/components/overlays)               |
 | **Functions**   | `showDialog`, `showCustomDialog`, `closeDialog`, `showDatePicker`, `closeDatePicker`, `showDateRangePicker`, `closeDateRangePicker`, `showTimePicker`, `closeTimePicker`, `showDateAndTimePicker`, `closeDateAndTimePicker`, `showModalBottomSheet`, `closeModalBottomSheet`, `showSnackbar`, `closeSnackbar` | [Overlays & Feedback](/components/overlays)               |
 | **Painting**    | `DecoratedBox`, `ColoredBox`, `Opacity`, `Visibility`, `ClipRect`, `ClipOval`, `RotatedBox`, `Transform`, `BackdropFilter`                                                                                                                                                                                    | [Painting & Visual Effects](/components/painting)         |

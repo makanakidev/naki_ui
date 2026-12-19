@@ -25,6 +25,12 @@ Checkbox(
 )
 ```
 
+`color` fills the checked box and `size` sets the box size, in pixels. Without them,
+the checkbox reads the theme's `checkboxColor` (`--naki-checkbox-color`,
+default `--naki-tide`), `checkboxSize` (`--naki-checkbox-size`, `24px`) and
+`checkboxBorderRadius` (`--naki-checkbox-border-radius`, default
+`--naki-radius-xs`). A `CheckboxStyle` overrides them for one checkbox.
+
 ---
 
 ## `RadioButton`
@@ -73,6 +79,28 @@ Switch(
 )
 ```
 
+`activeIcon` and `inactiveIcon` draw an icon on the thumb for each state, such as
+a sun and a moon for a theme toggle. A switch with icons uses a 52 × 32px track
+and a 24px thumb, so the 16px icon fits; a switch without icons keeps its size:
+
+```dart
+Switch(
+  isActive: isDark,
+  activeIcon: MaterialIcons.icon_round_dark_mode,
+  inactiveIcon: MaterialIcons.icon_round_light_mode,
+  onChange: (dark) => context.setTheme(dark ? ThemeMode.dark : ThemeMode.light),
+)
+```
+
+| `SwitchScheme` field (`switchBox`) | CSS variable | Default |
+| --- | --- | --- |
+| `activeColor` | `--naki-switch-active-color` | `--naki-tide` |
+| `inactiveColor` | `--naki-switch-inactive-color` | `--naki-glyph-quiet` |
+| `thumbColor` | `--naki-switch-thumb-color` | the switch's text colour |
+
+`thumbColor` and `SwitchScheme.thumbColor` colour only the thumb. A
+`SwitchStyle` sets all three for one switch.
+
 ---
 
 ## `Slider`
@@ -88,6 +116,11 @@ Slider(
   onChange: (val) => setState(() => brightnessLevel = val),
 )
 ```
+
+With `showValueIndicator`, the value label shows while the thumb is dragged or
+focused from the keyboard, and on hover only where the pointer can hover. On a
+touch screen it hides when the thumb is let go. `height` sets the thumb's size;
+without it, the slider reads the `sliderThumbSize` theme token (`20px`).
 
 ---
 
@@ -114,3 +147,33 @@ Dropdown<String>(
 menu and the trigger's label until an option is selected; without it, the menu
 has no placeholder row and the trigger reads "Select".
 
+### `DropdownStyle`
+
+`Dropdown.style` is a `DropdownStyle`, which overrides the dropdown's theme
+tokens. The text style it used to take is now `DropdownStyle.textStyle`:
+
+```dart
+// Before
+Dropdown<String>(
+  style: const TextStyle(fontSize: Dim.px(14)),
+  options: options,
+  onSelected: (item) => setState(() => plan = item.value),
+)
+
+// After
+Dropdown<String>(
+  style: const DropdownStyle(textStyle: TextStyle(fontSize: Dim.px(14))),
+  options: options,
+  onSelected: (item) => setState(() => plan = item.value),
+)
+```
+
+`DropdownStyle` also sets `height`, `width`, `menuHeight`,
+`menuBackgroundColor`, `optionFontSize` and `optionPadding`.
+
+### Disabled controls
+
+Disabled checkboxes, switches, radio buttons, sliders and dropdowns draw their
+content in `--naki-dormant` (the text colour at 38%) and their containers and
+outlines in `--naki-dormant-plane` (12%), instead of fading to 30% opacity. A
+checked switch keeps its track outline, dimmed to 38%, when disabled.

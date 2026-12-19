@@ -2,7 +2,7 @@
 name: naki-ui-fundamentals
 description: Use when building, editing, reviewing, or troubleshooting Jaspr interfaces with Naki UI components, including application setup, layout, text, inputs, selection, overlays, scrolling, painting, responsive behavior, and async rendering through package:naki_ui/naki_ui.dart.
 metadata:
-  version: "1.0.9"
+  version: "1.1.0"
   author: "makanakidev"
 ---
 
@@ -78,6 +78,9 @@ class MyComponent extends StatelessComponent {
 - Use builder collection constructors for large or incrementally loaded data sets.
 - Constrain nested scroll views explicitly and avoid competing same-axis scroll containers.
 - Read active theme values from `context.themeTokens` or context color shortcuts, not from global fallback tokens.
+- Retheme one component (and its children) with its `style` (`ButtonStyle`, `CardStyle`, `DialogStyle`…), not a theme change; the component's own properties win over its style.
+- Hover and focus states are opt-in: set `hoverColor`, `hoverShadow` or the style field to enable one.
+- Build custom wrapper components with `NakiWrapElement`, never `Component.wrapElement`, so they nest with Naki wrappers; register a custom component's CSS with `StyleScope`.
 - Prefer semantic labels, visible focus, keyboard behavior, unique IDs, and native form semantics.
 
 ## Understand the application boundary

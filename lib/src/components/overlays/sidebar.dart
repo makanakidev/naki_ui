@@ -11,7 +11,6 @@ part of 'index.dart';
 /// ### Example
 /// ```dart
 /// Sidebar(
-///   placement: SidebarPlacement.left,
 ///   width: Dim.px(260),
 ///   child: Column(
 ///     children: [
@@ -27,7 +26,6 @@ class Sidebar extends Drawer {
   /// {@macro Sidebar}
   const Sidebar({
     super.key,
-    super.style,
     required super.child,
     super.semanticLabel,
     super.width,

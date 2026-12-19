@@ -129,6 +129,21 @@ Dialog(
 )
 ```
 
+Tall content scrolls inside the dialog body, between a fixed title and fixed
+actions. A child with a fixed height, such as a `SizedBox`, keeps it and
+scrolls instead of shrinking.
+
+`style` takes a `DialogStyle`, and `showDialog` passes one through.
+`DialogStyle.barrierBlur` sets the barrier's blur for that dialog only, and
+`DialogScheme.glassBlur` (`--naki-dialog-glass-blur`, default
+`--naki-glass-blur`) sets the blur of glass dialogs.
+
+### Stacking order
+
+`Dialog`, `BottomSheet`, `Drawer` and the date and time picker dialogs stack in
+the order they open, with the last one on top, so a `BottomSheet` opened from a
+`Dialog` shows above it. Snackbars stay above them all.
+
 ---
 
 ## `BottomSheet`
@@ -173,6 +188,20 @@ final target = await showModalBottomSheet<String>(
   ),
 );
 ```
+
+### Heights and gestures
+
+The sheet opens at no more than half the screen, so its top content stays in
+reach. Taller content expands the sheet to `maxHeight` when the content is
+scrolled, when the handle is dragged up, or when the handle is selected; inside,
+the content scrolls. Dragging the handle down, or swiping down on the content
+while it is scrolled to the top, collapses an expanded sheet and closes a
+collapsed one (when `barrierDismissible` is `true`). Selecting the handle
+toggles between the two heights, or closes a sheet that has only one.
+
+A child with a fixed height keeps it and scrolls instead of shrinking.
+`BottomSheet` and `showModalBottomSheet` take a `BottomSheetStyle` as `style`,
+and `BottomSheetScheme.borderRadius` sets the top corners.
 
 ---
 
@@ -267,6 +296,10 @@ inside the safe areas and the Scaffold's bars: they flip to the opposite side
 when only that side fits, and slide along the trigger when they would cross an
 edge. A tooltip's arrow keeps pointing at the trigger. Once placed, they scroll
 with the trigger and are only placed again when the viewport's width changes.
+They open next to their child inside a stretching `Column` too.
+
+On a touch screen, a tap shows a tooltip, and a tap elsewhere or three seconds
+hides it. Scrolling doesn't show it.
 
 ---
 

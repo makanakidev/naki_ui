@@ -1,16 +1,16 @@
 part of '../theme_data.dart';
 
-/// Represents customizable global border color and width variables.
+/// Represents customizable border color and width variables.
 class BorderScheme {
-  /// Default border color.
+  /// Border color.
   final Color? borderColor;
 
-  /// Default border width.
+  /// Border width.
   final Dim? borderWidth;
 
   /// Has no effect: hover is opt-in.
   @Deprecated(
-    'Hover borders are 1px. Will be removed in 2.0.',
+    'Hover borders are 1px. Will be removed in v2.0.0.',
   )
   final Dim? fieldHoverBorderWidth;
 
@@ -24,7 +24,7 @@ class BorderScheme {
     this.borderColor,
     this.borderWidth,
     @Deprecated(
-      'Hover borders are 1px. Will be removed in 2.0.',
+      'Hover borders are 1px. Will be removed in v2.0.0.',
     )
     this.fieldHoverBorderWidth,
     this.focusBorderWidth,
@@ -35,7 +35,7 @@ class BorderScheme {
     Color? borderColor,
     Dim? borderWidth,
     @Deprecated(
-      'Hover borders are 1px. Will be removed in 2.0.',
+      'Hover borders are 1px. Will be removed in v2.0.0.',
     )
     Dim? fieldHoverBorderWidth,
     Dim? focusBorderWidth,

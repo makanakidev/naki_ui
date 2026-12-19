@@ -1,10 +1,11 @@
 part of '../index.dart';
 
-/// Overrides [Dropdown]'s theme tokens for one Dropdown and its descendants.
+/// Overrides [Dropdown]'s theme tokens for one Dropdown
+/// and its descendants.
 ///
-/// Each value replaces the matching `ComponentScheme` token, set as an
-/// inline CSS variable. A [Dropdown] property that sets the same value
-/// takes precedence.
+/// Each value replaces the matching `ComponentScheme` token,
+/// set as an inline CSS variable. A [Dropdown] property
+/// that sets the same value takes precedence.
 class DropdownStyle implements NakiStylable {
   /// Dropdown default trigger height.
   final Dim? height;
@@ -39,7 +40,8 @@ class DropdownStyle implements NakiStylable {
     this.textStyle,
   });
 
-  /// Creates a copy of this [DropdownStyle] with the given fields replaced.
+  /// Creates a copy of this [DropdownStyle] with
+  /// the given fields replaced.
   DropdownStyle copyWith({
     Dim? height,
     Dim? width,

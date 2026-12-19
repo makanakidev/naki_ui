@@ -17,24 +17,25 @@ layout, local setup, and quality checks expected on pull requests.
 
 ```text
 naki_ui/
-├── bin/             # Thin CLI entrypoints (`naki_ui`, `skills`)
-├── docs/            # docs.page MDX documentation
-├── example/         # Standalone Jaspr showcase application
+├── bin/               # Thin CLI entrypoints (`naki_ui`, `skills`)
+├── docs/              # docs.page MDX documentation (navigation in `docs.json`)
+├── example/           # Standalone Jaspr showcase application
+├── integration_test/  # VM tests that check a built site, with JS fixtures
 ├── lib/
 │   ├── naki_ui.dart     # Public UI components barrel
 │   ├── framework.dart   # Public framework, lifecycle, and model barrel
 │   ├── theme.dart       # Public theming and styling barrel
 │   └── src/
 │       ├── cli/         # CLI implementation and skill installer
-│       ├── components/  # UI components (`app/`, `async/`, `basics/`, `inputs/`, `layout/`, `overlays/`, `painting/`, `responsive/`, `scaffold/`, `scrolling/`, `selection/`, `styling/`) with `index.dart` library roots and one public component per file (except paired `State` / `InheritedComponent` classes)
-│       ├── framework/   # Lifecycle, `framework/index.dart`, `inherited/index.dart`, overlay stack
-│       ├── models/      # Animation, gesture, platform, `naki/index.dart`, `overlays/index.dart`, `scrolling/index.dart`, `styling/index.dart`
+│       ├── components/  # UI components (`app/`, `async/`, `basics/`, `inputs/`, `layout/`, `overlays/`, `painting/`, `responsive/`, `scaffold/`, `scrolling/`, `selection/`, `styling/`) with `index.dart` library roots and one public component per file (except paired `State` / `InheritedComponent` classes), plus `StyleScope` and `MediaQueryProvider`
+│       ├── framework/   # Lifecycle, `framework/index.dart`, `inherited/index.dart`, `navigator/` (`Navigator`, routes), overlay stack
+│       ├── models/      # Animation, gesture, platform, `naki/index.dart`, `overlays/index.dart`, `scrolling/index.dart`, `styles/index.dart` (style registry and head regions), `styling/index.dart`
 │       ├── stub/        # Platform conditional exports (client vs server)
-│       ├── styles/      # CSS rules, style registry, text styles, stylesheet helpers
-│       ├── theme/       # Theme provider, tokens, schemes (`schemes/`), light/dark theme data
-│       └── utilities/   # Constants, `enums/index.dart`, `extensions/index.dart`, `helpers/index.dart`, storage
-├── skills/          # Bundled AI agent skills installed by the CLI
-└── test/            # Tests mirroring `lib/src/`
+│       ├── styles/      # CSS rules, style registry, text styles, stylesheet helpers, and minified `code_block/` assets (highlight.js and its themes)
+│       ├── theme/       # Theme provider and config, `NakiThemeData`, tokens and per-mode tokens, palette and colour families, type roles, scale steps, schemes (`schemes/`)
+│       └── utilities/   # Constants, debounce, refraction, storage, `enums/index.dart`, `extensions/index.dart`, `helpers/index.dart`
+├── skills/            # Bundled AI agent skills installed by the CLI (`naki-ui-fundamentals`, `naki-ui-theming`, `naki-ui-framework`)
+└── test/              # Tests mirroring `lib/src/`
 ```
 
 ### Public API Boundaries

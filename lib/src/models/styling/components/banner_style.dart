@@ -1,10 +1,11 @@
 part of '../index.dart';
 
-/// Overrides [Banner]'s theme tokens for one Banner and its descendants.
+/// Overrides [Banner]'s theme tokens for one Banner
+/// and its descendants.
 ///
-/// Each value replaces the matching `ComponentScheme` token, set as an
-/// inline CSS variable. A [Banner] property that sets the same value
-/// takes precedence.
+/// Each value replaces the matching `ComponentScheme` token,
+/// set as an inline CSS variable. A [Banner] property that
+/// sets the same value takes precedence.
 class BannerStyle implements NakiStylable {
   /// Banner background color.
   final Color? backgroundColor;
@@ -13,7 +14,7 @@ class BannerStyle implements NakiStylable {
   final Color? foregroundColor;
 
   /// Banner border radius.
-  final Dim? borderRadius;
+  final BorderRadiusData? borderRadius;
 
   /// Banner border color.
   final Color? borderColor;
@@ -30,11 +31,12 @@ class BannerStyle implements NakiStylable {
     this.padding,
   });
 
-  /// Creates a copy of this [BannerStyle] with the given fields replaced.
+  /// Creates a copy of this [BannerStyle] with the
+  /// given fields replaced.
   BannerStyle copyWith({
     Color? backgroundColor,
     Color? foregroundColor,
-    Dim? borderRadius,
+    BorderRadiusData? borderRadius,
     Color? borderColor,
     EdgeInsets? padding,
   }) => BannerStyle(
@@ -50,7 +52,7 @@ class BannerStyle implements NakiStylable {
   Map<String, String> get props => {
     Tokens.current.bannerBgColor.name: ?backgroundColor?.value,
     Tokens.current.bannerForegroundColor.name: ?foregroundColor?.value,
-    Tokens.current.bannerBorderRadius.name: ?borderRadius?.cssText,
+    Tokens.current.bannerBorderRadius.name: ?borderRadius?.value,
     Tokens.current.bannerBorderColor.name: ?borderColor?.value,
     Tokens.current.bannerPadding.name: ?padding?.value,
   };

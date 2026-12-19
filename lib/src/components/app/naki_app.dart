@@ -198,7 +198,8 @@ class NakiApp extends StatefulComponent {
   /// The theme used in dark mode.
   ///
   /// When `null`, dark mode reuses [theme] (its seed colours only seeding the
-  /// colour families), or the default dark mode configuration.
+  /// colour families), or the default dark mode configuration. Fields this
+  /// theme leaves unset also come from [theme].
   final NakiThemeData? darkTheme;
 
   /// Light mode theme configuration.

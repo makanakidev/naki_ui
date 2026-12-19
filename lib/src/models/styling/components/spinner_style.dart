@@ -1,10 +1,11 @@
 part of '../index.dart';
 
-/// Overrides [Spinner]'s theme tokens for one Spinner and its descendants.
+/// Overrides [Spinner]'s theme tokens for one Spinner
+/// and its descendants.
 ///
-/// Each value replaces the matching `ComponentScheme` token, set as an
-/// inline CSS variable. A [Spinner] property that sets the same value
-/// takes precedence.
+/// Each value replaces the matching `ComponentScheme` token,
+/// set as an inline CSS variable. A [Spinner] property
+/// that sets the same value takes precedence.
 class SpinnerStyle implements NakiStylable {
   /// Spinner size.
   final Dim? size;
@@ -42,7 +43,8 @@ class SpinnerStyle implements NakiStylable {
     this.glassBlur,
   });
 
-  /// Creates a copy of this [SpinnerStyle] with the given fields replaced.
+  /// Creates a copy of this [SpinnerStyle] with
+  /// the given fields replaced.
   SpinnerStyle copyWith({
     Dim? size,
     Dim? borderWidth,

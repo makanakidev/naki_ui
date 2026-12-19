@@ -1,10 +1,11 @@
 part of '../index.dart';
 
-/// Overrides [Button]'s theme tokens for one Button and its descendants.
+/// Overrides [Button]'s theme tokens for one Button
+/// and its descendants.
 ///
-/// Each value replaces the matching `ComponentScheme` token, set as an
-/// inline CSS variable. A [Button] property that sets the same value
-/// takes precedence.
+/// Each value replaces the matching `ComponentScheme` token,
+/// set as an inline CSS variable. A [Button] property
+/// that sets the same value takes precedence.
 class ButtonStyle implements NakiStylable {
   /// Button background color.
   final Color? backgroundColor;
@@ -25,6 +26,12 @@ class ButtonStyle implements NakiStylable {
   /// Background color while the button is disabled.
   final Color? disabledBackgroundColor;
 
+  /// Border of the button.
+  final BorderData? border;
+
+  /// border radius of the button.
+  final BorderRadiusData? borderRadius;
+
   /// Creates a [ButtonStyle].
   const ButtonStyle({
     this.backgroundColor,
@@ -33,9 +40,12 @@ class ButtonStyle implements NakiStylable {
     this.width,
     this.hoverColor,
     this.disabledBackgroundColor,
+    this.border,
+    this.borderRadius,
   });
 
-  /// Creates a copy of this [ButtonStyle] with the given fields replaced.
+  /// Creates a copy of this [ButtonStyle] with
+  /// the given fields replaced.
   ButtonStyle copyWith({
     Color? backgroundColor,
     Color? foregroundColor,
@@ -43,6 +53,8 @@ class ButtonStyle implements NakiStylable {
     Dim? width,
     Color? hoverColor,
     Color? disabledBackgroundColor,
+    BorderData? border,
+    BorderRadiusData? borderRadius,
   }) => ButtonStyle(
     backgroundColor: backgroundColor ?? this.backgroundColor,
     foregroundColor: foregroundColor ?? this.foregroundColor,
@@ -51,6 +63,8 @@ class ButtonStyle implements NakiStylable {
     hoverColor: hoverColor ?? this.hoverColor,
     disabledBackgroundColor:
         disabledBackgroundColor ?? this.disabledBackgroundColor,
+    border: border ?? this.border,
+    borderRadius: borderRadius ?? this.borderRadius,
   );
 
   /// The CSS variables this style overrides.
@@ -62,6 +76,9 @@ class ButtonStyle implements NakiStylable {
     Tokens.current.buttonWidth.name: ?width?.cssText,
     Tokens.buttonHoverVariable: ?hoverColor?.value,
     Tokens.current.disabledBgColor.name: ?disabledBackgroundColor?.value,
+    Tokens.current.buttonBorder.name: ?border?.value,
+    Tokens.current.buttonBorderRadius.name:
+        ?borderRadius?.value ?? border?.radius?.value,
   };
 
   @override
@@ -76,7 +93,9 @@ class ButtonStyle implements NakiStylable {
           other.height == height &&
           other.width == width &&
           other.hoverColor == hoverColor &&
-          other.disabledBackgroundColor == disabledBackgroundColor;
+          other.disabledBackgroundColor == disabledBackgroundColor &&
+          other.border == border &&
+          other.borderRadius == borderRadius;
 
   @override
   int get hashCode => Object.hash(
@@ -86,5 +105,7 @@ class ButtonStyle implements NakiStylable {
     width,
     hoverColor,
     disabledBackgroundColor,
+    border,
+    borderRadius,
   );
 }

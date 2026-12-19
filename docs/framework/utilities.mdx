@@ -319,3 +319,47 @@ final picked = merged.only(['display', 'gap']);
 final cssString = merged.cssText;
 // 'display: flex; gap: 12px; align-items: center; color: red;'
 ```
+
+---
+
+## `StyleScope`
+
+Naki UI adds a component's CSS to the page only while that component is shown.
+Its components gather their rules in one `<style id="naki-styles">` element in
+the head, under `NakiApp` or a standalone `Scaffold`, instead of shipping the
+styles of every component.
+
+Wrap a custom component in `StyleScope` to add its CSS the same way. It renders
+no element of its own:
+
+```dart
+import 'package:jaspr/dom.dart';
+import 'package:jaspr/jaspr.dart';
+import 'package:naki_ui/naki_ui.dart';
+
+class PriceTag extends StatelessComponent {
+  const PriceTag(this.price);
+
+  final String price;
+
+  static final _rules = [
+    css('.price-tag').styles(
+      raw: {'padding': '2px 8px', 'border-radius': '999px'},
+    ),
+  ];
+
+  @override
+  Component build(BuildContext context) => StyleScope(
+    id: 'price-tag',
+    rules: _rules,
+    child: span(classes: 'price-tag', [Component.text(price)]),
+  );
+}
+```
+
+| Parameter | Purpose |
+| --- | --- |
+| `id` | A stable key, usually the component's name. Scopes with the same `id` share one copy of their rules until the last one is removed. |
+| `rules` | The `StyleRule`s to add. Keep per-instance values inline instead. |
+| `priority` | Cascade order: higher values come later. Defaults to `0`. |
+| `child` | The component, rendered in place. |

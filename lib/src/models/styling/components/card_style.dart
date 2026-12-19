@@ -1,10 +1,11 @@
 part of '../index.dart';
 
-/// Overrides [Card]'s theme tokens for one Card and its descendants.
+/// Overrides [Card]'s theme tokens for one Card and
+/// its descendants.
 ///
-/// Each value replaces the matching `ComponentScheme` token, set as an
-/// inline CSS variable. A [Card] property that sets the same value
-/// takes precedence.
+/// Each value replaces the matching `ComponentScheme` token,
+/// set as an inline CSS variable. A [Card] property that
+/// sets the same value takes precedence.
 class CardStyle implements NakiStylable {
   /// Card background color.
   final Color? backgroundColor;
@@ -13,7 +14,7 @@ class CardStyle implements NakiStylable {
   final Color? borderColor;
 
   /// Card border radius.
-  final Dim? borderRadius;
+  final BorderRadiusData? borderRadius;
 
   /// Shadow of an elevated card.
   final Shadow? shadow;
@@ -34,11 +35,12 @@ class CardStyle implements NakiStylable {
     this.glassBlur,
   });
 
-  /// Creates a copy of this [CardStyle] with the given fields replaced.
+  /// Creates a copy of this [CardStyle] with the
+  /// given fields replaced.
   CardStyle copyWith({
     Color? backgroundColor,
     Color? borderColor,
-    Dim? borderRadius,
+    BorderRadiusData? borderRadius,
     Shadow? shadow,
     Shadow? hoverShadow,
     Dim? glassBlur,
@@ -56,7 +58,7 @@ class CardStyle implements NakiStylable {
   Map<String, String> get props => {
     Tokens.current.cardBgColor.name: ?backgroundColor?.value,
     Tokens.current.cardBorderColor.name: ?borderColor?.value,
-    Tokens.current.cardBorderRadius.name: ?borderRadius?.cssText,
+    Tokens.current.cardBorderRadius.name: ?borderRadius?.value,
     Tokens.current.cardShadow.name: ?shadow?.value,
     Tokens.cardHoverShadowVariable: ?hoverShadow?.value,
     Tokens.current.cardGlassBlur.name: ?glassBlur?.cssText,

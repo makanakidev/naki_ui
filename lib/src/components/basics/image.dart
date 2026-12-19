@@ -97,6 +97,9 @@ class Image extends StatelessComponent with NakiStatelessMixin {
   /// [backgroundColor] or [gradient] is set.
   final EdgeInsets? padding;
 
+  /// Additional attributes applied to the image.
+  final Map<String, String>? attributes;
+
   /// {@macro Image}
   const Image(
     this.src, {
@@ -113,6 +116,7 @@ class Image extends StatelessComponent with NakiStatelessMixin {
     this.radius,
     this.padding,
     this.classes,
+    this.attributes,
   });
 
   @override
@@ -144,6 +148,7 @@ class Image extends StatelessComponent with NakiStatelessMixin {
         loading: lazyLoad || shadeClass != null
             ? MediaLoading.lazy
             : MediaLoading.eager,
+        attributes: attributes,
         styles: Styles(
           raw: {
             'object-fit': ?fit?.css,

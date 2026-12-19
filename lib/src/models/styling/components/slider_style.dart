@@ -1,10 +1,11 @@
 part of '../index.dart';
 
-/// Overrides [Slider]'s theme tokens for one Slider and its descendants.
+/// Overrides [Slider]'s theme tokens for one Slider
+/// and its descendants.
 ///
-/// Each value replaces the matching `ComponentScheme` token, set as an
-/// inline CSS variable. A [Slider] property that sets the same value
-/// takes precedence.
+/// Each value replaces the matching `ComponentScheme` token,
+/// set as an inline CSS variable. A [Slider] property
+/// that sets the same value takes precedence.
 class SliderStyle implements NakiStylable {
   /// Slider thumb color.
   final Color? thumbColor;
@@ -22,7 +23,8 @@ class SliderStyle implements NakiStylable {
     this.thumbSize,
   });
 
-  /// Creates a copy of this [SliderStyle] with the given fields replaced.
+  /// Creates a copy of this [SliderStyle] with
+  /// the given fields replaced.
   SliderStyle copyWith({
     Color? thumbColor,
     Color? trackColor,

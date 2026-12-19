@@ -152,7 +152,12 @@ class _FormsPageState extends State<FormsPage> {
                     'Submit',
                     type: ButtonType.submit,
                     height: const Dim.px(40),
-                    style: const ButtonStyle(width: Dim.px(200)),
+                    style: const ButtonStyle(width: Dim.px(150)),
+                    border: BorderData.only(
+                      radius: BorderRadiusData.all(
+                        Dim.raw(context.themeTokens.roundSoft.css),
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -231,7 +236,7 @@ class _FormsPageState extends State<FormsPage> {
                 isChecked: _newsletter,
                 label: 'Subscribe to the newsletter',
                 size: 22,
-                rounded: true,
+                shape: CheckboxShape.round,
                 onChange: (value) => setState(() => _newsletter = value),
               ),
             ),

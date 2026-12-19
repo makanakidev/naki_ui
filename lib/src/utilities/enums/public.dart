@@ -15,6 +15,7 @@ export 'index.dart'
         Brightness,
         CalendarType,
         CarouselAlignment,
+        CheckboxShape,
         CodeLanguage,
         ConicGradientPosition,
         CrossAxisAlignment,

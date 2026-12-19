@@ -13,6 +13,15 @@ enum SegmentedInputType {
   password,
 }
 
+/// Represents the shape of a `Checkbox` component.
+enum CheckboxShape {
+  /// Flat edge with sharp corners.
+  square,
+
+  /// Rounded edge with soft, curved corners.
+  round,
+}
+
 /// Represents the visual shape of individual segment
 /// fields in `SegmentedInput` component.
 enum SegmentedInputShape {

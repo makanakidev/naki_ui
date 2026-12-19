@@ -1,10 +1,11 @@
 part of '../index.dart';
 
-/// Overrides [CodeBlock]'s theme tokens for one CodeBlock and its descendants.
+/// Overrides [CodeBlock]'s theme tokens for one CodeBlock
+/// and its descendants.
 ///
-/// Each value replaces the matching `ComponentScheme` token, set as an
-/// inline CSS variable. A [CodeBlock] property that sets the same value
-/// takes precedence.
+/// Each value replaces the matching `ComponentScheme` token,
+/// set as an inline CSS variable. A [CodeBlock] property
+/// that sets the same value takes precedence.
 class CodeBlockStyle implements NakiStylable {
   /// Background color.
   final Color? backgroundColor;
@@ -15,7 +16,7 @@ class CodeBlockStyle implements NakiStylable {
   /// Tab group background color.
   final Color? tabGroupBackgroundColor;
 
-  /// Tab group top-left and top-right border radius.
+  /// Radius of the tab group's top corners.
   final Dim? tabGroupTopRadius;
 
   /// Selected tab background color.
@@ -42,7 +43,8 @@ class CodeBlockStyle implements NakiStylable {
     this.highlightedLineBorderColor,
   });
 
-  /// Creates a copy of this [CodeBlockStyle] with the given fields replaced.
+  /// Creates a copy of this [CodeBlockStyle] with
+  /// the given fields replaced.
   CodeBlockStyle copyWith({
     Color? backgroundColor,
     BorderRadiusData? borderRadius,

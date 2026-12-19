@@ -1,6 +1,6 @@
 part of '../theme_data.dart';
 
-/// Represents customizable global border radius variables.
+/// Represents customizable border radius variables.
 class RadiusScheme {
   /// Extra small border radius.
   final Dim? radiusXs;

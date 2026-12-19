@@ -39,6 +39,8 @@ IDs must be non-empty and unique. `autoValidate: true` requires a validator. Use
 
 `InputDecoration.tooltip` puts an info icon beside the label that shows the text in a bottom `Tooltip` on hover; it appears only when `labelText` is set, and `AutoCompleteField`, `SegmentedInput`, and `Calendar` support it the same way. Do not wrap the label in your own `Tooltip`. Keep essential guidance in `helperText`, since tooltip text is hidden until hover.
 
+Fields use 16px text (`prose-roomy`) and have no hover state by default (`fieldHoverColor` is deprecated). Disabled fields draw text in `--naki-dormant` and the outline in `--naki-dormant-plane`. `style: TextFieldStyle(height:, textColor:, labelColor:, fontSize:, backgroundColor:, placeholderOpacity:)` overrides one field's tokens.
+
 ## FormBuilder
 
 Group Naki fields and buttons in a `FormBuilder` and provide a `GlobalNodeKey<HTMLFormElement>`. Import `HTMLFormElement` from `package:universal_web/web.dart` in code shared by server and client builds.
@@ -92,7 +94,7 @@ AutoCompleteField(
 )
 ```
 
-Options must not be empty. The component renders a `TextField`, including the label from `InputDecoration`. Supply a validator when enabling `autoValidate`. Its suggestions support keyboard navigation; preserve that behavior when styling or wrapping it.
+Options must not be empty. The component renders a `TextField`, including the label from `InputDecoration`. Supply a validator when enabling `autoValidate`. Its suggestions support keyboard navigation; preserve that behavior when styling or wrapping it. `style` (`TextFieldStyle`) is forwarded to the inner field and `menuStyle` (`DropdownStyle`) styles the suggestion menu.
 
 ## SegmentedInput
 
@@ -113,7 +115,7 @@ SegmentedInput(
 )
 ```
 
-Use `initialValue` for the initial uncontrolled value and `value` for controlled updates. Set `obscureText` or `SegmentedInputType.password` for private entry. The component renders one internal label associated with the first segment; do not add another label.
+Use `initialValue` for the initial uncontrolled value and `value` for controlled updates. Set `obscureText` or `SegmentedInputType.password` for private entry. The component renders one internal label associated with the first segment; do not add another label. `style: SegmentedInputStyle(...)` sets segment size, gap, borders, state colours and text style; its `errorBorderColor` wins over the decoration's error colour.
 
 ## Calendar
 
@@ -158,4 +160,4 @@ Calendar(
 
 `onSelectedRange` and `rangeValidator` receive every day from start through end in ascending order; use `days.first` and `days.last` for the endpoints. `rangeValidator` receives `null` when nothing is selected. `initialRange` accepts dates in any order and ignores their time: the earliest and latest dates set the range, and a single date is a one-day range. Do not expand the range yourself with `Duration(days: 1)`, because that drifts across daylight saving changes; use `start.daysThrough(end)`.
 
-`Ok` stays disabled until the range has an end date, and every way of closing the picker other than `Ok` discards an unconfirmed selection. The picker closes only from `Ok`, `Cancel`, `Escape` or its trigger; a tap outside leaves it open. Native forms receive the start date under the calendar's `id` and the end date under `{id}_end`, both as `yyyy-MM-dd`.
+`Ok` stays disabled until the range has an end date, and every way of closing the picker other than `Ok` discards an unconfirmed selection. The picker closes only from `Ok`, `Cancel`, `Escape` or its trigger; a tap outside leaves it open. Native forms receive the start date under the calendar's `id` and the end date under `{id}_end`, both as `yyyy-MM-dd`; both are present in the form data read inside `onChange`. The clear button empties the field and shows the `required` error when applicable.

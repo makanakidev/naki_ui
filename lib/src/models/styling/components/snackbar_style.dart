@@ -1,10 +1,11 @@
 part of '../index.dart';
 
-/// Overrides [Snackbar]'s theme tokens for one Snackbar and its descendants.
+/// Overrides [Snackbar]'s theme tokens for one Snackbar
+/// and its descendants.
 ///
-/// Each value replaces the matching `ComponentScheme` token, set as an
-/// inline CSS variable. A [Snackbar] property that sets the same value
-/// takes precedence.
+/// Each value replaces the matching `ComponentScheme` token,
+/// set as anvinline CSS variable. A [Snackbar] property that
+/// sets the same value takes precedence.
 class SnackbarStyle implements NakiStylable {
   /// Snackbar background color.
   final Color? backgroundColor;
@@ -13,7 +14,7 @@ class SnackbarStyle implements NakiStylable {
   final Color? foregroundColor;
 
   /// Snackbar border radius.
-  final Dim? borderRadius;
+  final BorderRadiusData? borderRadius;
 
   /// Snackbar padding.
   final EdgeInsets? padding;
@@ -30,11 +31,12 @@ class SnackbarStyle implements NakiStylable {
     this.offset,
   });
 
-  /// Creates a copy of this [SnackbarStyle] with the given fields replaced.
+  /// Creates a copy of this [SnackbarStyle] with
+  /// the given fields replaced.
   SnackbarStyle copyWith({
     Color? backgroundColor,
     Color? foregroundColor,
-    Dim? borderRadius,
+    BorderRadiusData? borderRadius,
     EdgeInsets? padding,
     double? offset,
   }) => SnackbarStyle(
@@ -50,7 +52,7 @@ class SnackbarStyle implements NakiStylable {
   Map<String, String> get props => {
     Tokens.current.snackbarBgColor.name: ?backgroundColor?.value,
     Tokens.current.snackbarForegroundColor.name: ?foregroundColor?.value,
-    Tokens.current.snackbarBorderRadius.name: ?borderRadius?.cssText,
+    Tokens.current.snackbarBorderRadius.name: ?borderRadius?.value,
     Tokens.current.snackbarPadding.name: ?padding?.value,
     Tokens.current.snackbarOffset.name: ?offset?.toPx,
   };

@@ -486,10 +486,7 @@ class _ButtonState extends State<Button> {
       Tokens.current.buttonWidth.name: ?component.width?.cssText,
       ...?component.border?.props,
       if (component.disabled) ...{
-        // a clear button keeps a clear container when disabled
         if (_keepsClearWhenDisabled) 'background-color': 'transparent',
-
-        // dims the outline of a disabled button with a border
         if (component.border != null)
           'border-color': Tokens.current.disabledBgColor.css,
       },

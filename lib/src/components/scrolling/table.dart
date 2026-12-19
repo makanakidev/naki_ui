@@ -39,6 +39,7 @@ class Table extends StatelessComponent with NakiStatelessMixin {
   /// Border configuration defining both the outer boundaries
   /// and interior cell dividers of the table.
   ///
+  /// {@template Table.border}
   /// Controls:
   /// * Outer borders around the table container
   ///   ([TableBorder.top], [TableBorder.right], [TableBorder.bottom],
@@ -61,6 +62,7 @@ class Table extends StatelessComponent with NakiStatelessMixin {
   ///   ],
   /// )
   /// ```
+  /// {@endtemplate}
   final TableBorder? border;
 
   /// Column width behavior specifications per column index (0-indexed).
@@ -133,7 +135,8 @@ class Table extends StatelessComponent with NakiStatelessMixin {
 
   /// Theme token overrides for this Table and its descendants.
   ///
-  /// A property of this Table that sets the same value takes precedence.
+  /// A property of this Table that sets the same value
+  /// takes precedence.
   final TableStyle? style;
 
   /// {@macro Table}
@@ -198,9 +201,14 @@ class Table extends StatelessComponent with NakiStatelessMixin {
   bool get _showsHeaderBorder =>
       _hasHeaderBorderColor || style?.headerBorderColor != null;
 
+  /// Whether rows draw hover background.
+  bool get _showsRowHover =>
+      style?.rowHoverColor != null || rowHoverColor != null;
+
   @override
   Component build(BuildContext context) {
     final _id = nakiDomId(context, 'table');
+    final _border = style?.border ?? border;
 
     final List<th> headCells = [];
     final List<tr> bodyRows = [];
@@ -278,10 +286,10 @@ class Table extends StatelessComponent with NakiStatelessMixin {
                 raw: {
                   ...?row.textStyle?.props,
                   'text-align': ?alignment,
-                  if (border != null && i < row.children.length - 1)
-                    'border-right': border!.verticalInside.value,
-                  if (border != null && rowIndex < rows.length - 1)
-                    'border-bottom': border!.horizontalInside.value,
+                  if (_border != null && i < row.children.length - 1)
+                    'border-right': _border.verticalInside.value,
+                  if (_border != null && rowIndex < rows.length - 1)
+                    'border-bottom': _border.horizontalInside.value,
                 },
               ),
               [cell],
@@ -295,7 +303,7 @@ class Table extends StatelessComponent with NakiStatelessMixin {
             classes: row.classes,
             attributes: {
               if (row.onClick != null) ...{'role': 'button', 'tabindex': '0'},
-              if (rowHoverColor != null) 'hvr': '',
+              if (_showsRowHover) 'hvr': '',
             },
             events: row.onClick == null
                 ? null
@@ -322,14 +330,14 @@ class Table extends StatelessComponent with NakiStatelessMixin {
       Tokens.current.tableHeaderBorderColor.name: ?(_hasHeaderBorderColor
           ? headerBorderColor.value
           : null),
-      ...?border?.props,
+      ...?_border?.props,
     };
 
     final Component child = .element(
       key: key,
       id: _id,
       tag: 'naki-table',
-      styles: Styles(raw: border?.borderRadius?.props),
+      styles: Styles(raw: _border?.borderRadius?.props),
       children: [
         span(id: '$_id-wrapper', [
           table(

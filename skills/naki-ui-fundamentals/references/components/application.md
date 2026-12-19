@@ -18,8 +18,9 @@ class App extends StatelessComponent {
       locale: 'en',
       themeMode: ThemeMode.system,
       cacheThemeMode: true,
-      lightTheme: const LightThemeData(),
-      darkTheme: const DarkThemeData(),
+      theme: const NakiThemeData(
+        colorSeed: ColorSeed(tide: Color('#0f766e')),
+      ),
       seo: const SEO(
         title: 'Acme Portal',
         description: 'Manage your Acme account.',
@@ -89,11 +90,17 @@ When called inside an active overlay (`showDialog`, `showModalBottomSheet`, `sho
 Use the default fallback directly or customize its text.
 
 ```dart
-const PageNotFound(
+PageNotFound(
   errorTitle: 'Page unavailable',
   errorText: 'Check the address or return to the dashboard.',
+  action: Button.text(
+    'Back to dashboard',
+    onTap: () => Navigator.of(context).pushReplacementNamed('/'),
+  ),
 )
 ```
+
+`action` is shown centred below `errorText`, usually a button or link back into the app; nothing is shown when it is `null`.
 
 Pass it to `NakiApp.router.errorPage` when the standard route fallback needs product-specific copy.
 

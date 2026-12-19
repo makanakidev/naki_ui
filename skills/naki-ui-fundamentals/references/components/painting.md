@@ -4,6 +4,8 @@ Assume the public imports from `references/imports-and-conventions.md`.
 
 `Opacity`, `Visibility`, `ColoredBox`, `BackdropFilter`, `ClipRect`, `ClipOval`, `RotatedBox`, and `Transform` render no element of their own: they add a class (such as `naki-opacity`) and CSS custom properties (such as `--naki-opacity`) to the child's root element, so they don't change its layout. The custom properties are registered as non-inherited, so a nested wrapper never picks up an ancestor's value. A value the child sets in its own `styles` wins (a child's own `transform` or `border-radius`, for example).
 
+These wrappers, plus `Padding` and `Margin`, keep the classes and styles of an enclosing wrapper, so `Opacity(child: Transform.rotate(child: Card(...)))` applies both. Build custom wrappers with `NakiWrapElement` so they don't break the chain; see the comparison in [layout.md](layout.md#nakiwrapelement).
+
 ## DecoratedBox
 
 Apply background color, gradient, border, corner radius, and shadow around one child.
@@ -17,7 +19,7 @@ DecoratedBox(
     width: const Dim.px(1),
     style: BorderStyle.solid,
   ),
-  borderRadius: const BorderRadiusData.all(Dim.px(12)),
+  borderRadius: BorderRadiusData.all(const Dim.px(12)),
   shadow: Shadow.medium,
   child: const Padding(
     padding: EdgeInsets.all(Dim.px(16)),
@@ -28,13 +30,13 @@ DecoratedBox(
 
 ```dart
 // 2. Multi-color gradient decoration (or Gradient()..applyLinear(...))
-const DecoratedBox(
-  gradient: LinearGradient(
+DecoratedBox(
+  gradient: const LinearGradient(
     colors: [Color('#3b82f6'), Color('#8b5cf6')],
     direction: LinearGradientDirection.toBottomRight,
   ),
-  borderRadius: BorderRadiusData.all(Dim.px(12)),
-  child: Padding(
+  borderRadius: BorderRadiusData.all(const Dim.px(12)),
+  child: const Padding(
     padding: EdgeInsets.all(Dim.px(16)),
     child: NakiText(
       'Gradient card',
@@ -102,7 +104,7 @@ BackdropFilter(
   filter: Filter.frostedGlass,
   child: Container(
     decoration: BoxDecoration(
-      backgroundColor: const Color('rgba(255, 255, 255, 0.4)'),
+      color: const Color('rgba(255, 255, 255, 0.4)'),
     ),
     child: const NakiText('Frosted glass card'),
   ),
@@ -145,7 +147,7 @@ Clip a child to rectangular bounds, optionally with rounded corners.
 
 ```dart
 ClipRect(
-  borderRadius: const BorderRadiusData.all(Dim.px(12)),
+  borderRadius: BorderRadiusData.all(const Dim.px(12)),
   child: Image(
     'images/cover.webp',
     fit: ObjectFit.cover,

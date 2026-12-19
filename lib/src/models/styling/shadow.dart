@@ -96,7 +96,9 @@ class Shadow implements NakiStylable {
 
   /// Gets the CSS value of the `box-shadow` property.
   ///
-  /// Returns `null` if the properties are not set.
+  /// Unset [offsetX] and [offsetY] default to `'0px'`.
+  /// [blurRadius] defaults to `'0px'` only when [spreadRadius]
+  /// is set; otherwise both are omitted.
   ///
   /// Example:
   /// ```dart
@@ -106,7 +108,7 @@ class Shadow implements NakiStylable {
   ///   blurRadius: 8,
   ///   color: Colors.black,
   /// ).value;
-  /// // Returns '2px 4px 8px 0px #000000'
+  /// // Returns '2px 4px 8px #000000'
   /// ```
   String get value => props['box-shadow']!;
 

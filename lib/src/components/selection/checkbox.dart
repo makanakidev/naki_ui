@@ -1,8 +1,9 @@
 part of 'index.dart';
 
 /// {@template Checkbox}
-/// A component that displays a standard checkbox with an optional
-/// text label placed on either the left or right side.
+/// A component that displays a standard checkbox with
+/// an optional text label placed on either the left
+/// or right side.
 ///
 /// ### Example
 /// ```dart
@@ -23,7 +24,8 @@ class Checkbox extends StatelessComponent {
   /// Unique identifier of the checkbox.
   final String? id;
 
-  /// Name used when this checkbox participates in a native form.
+  /// Name used when this checkbox participates
+  /// in a native form.
   final String? name;
 
   /// Value submitted when this checkbox is checked.
@@ -36,12 +38,16 @@ class Checkbox extends StatelessComponent {
   /// (defaults to [Position.left]).
   final Position labelPosition;
 
-  /// Color of the checkbox tick.
+  /// Checkbox color when checked.
   final Color? color;
 
-  /// When `true`, the checkbox will use a fully rounded shape
-  /// instead of the default square shape.
+  /// When `true`, the checkbox will use a fully rounded
+  /// shape instead of the default square shape.
+  @Deprecated('This will be removed in v2.0.0. Use shape instead.')
   final bool rounded;
+
+  /// The shape of the checkbox.
+  final CheckboxShape shape;
 
   /// Custom size of the checkbox (in pixels).
   final double? size;
@@ -58,13 +64,14 @@ class Checkbox extends StatelessComponent {
   /// Additional CSS classes applied to the checkbox component.
   final String? classes;
 
-  /// Force this component to occupy the entire available horizontal
-  /// space (the `label` and `checkbox` will be evenly spaced).
+  /// Force this component to occupy the entire available
+  /// horizontal space (the `label` and `checkbox` will be
+  /// evenly spaced).
   final bool expand;
 
-  /// Theme token overrides for this Checkbox and its descendants.
-  ///
-  /// A property of this Checkbox that sets the same value takes precedence.
+  /// Theme token overrides for this Checkbox and its
+  /// descendants. A property of this Checkbox that sets
+  /// the same value takes precedence.
   final CheckboxStyle? style;
 
   /// {@macro Checkbox}
@@ -73,10 +80,12 @@ class Checkbox extends StatelessComponent {
     this.style,
     required this.onChange,
     this.labelPosition = Position.left,
+    @Deprecated('This will be removed in v2.0.0. Use shape instead.')
     this.rounded = false,
     this.disabled = false,
     this.isChecked = false,
     this.expand = false,
+    this.shape = CheckboxShape.square,
     this.id,
     this.name,
     this.value,
@@ -94,10 +103,12 @@ class Checkbox extends StatelessComponent {
   Component build(BuildContext context) {
     final String _id = nakiDomId(context, 'checkbox', id: id);
     final bool shouldExpand = label.isNotNullAndEmpty && expand;
-    final List<Component> children = [];
+    final bool showRounded = rounded || shape == CheckboxShape.round;
 
     const String baseClass = 'naki-checkbox';
     final String effectiveClasses = joinClasses([?classes, baseClass]);
+
+    final List<Component> children = [];
 
     // Input
     children.add(
@@ -107,10 +118,7 @@ class Checkbox extends StatelessComponent {
         name: name,
         value: value,
         type: InputType.checkbox,
-        attributes: {
-          'fcs': ?(!disabled ? '' : null),
-          'shape': rounded ? 'round' : 'square',
-        },
+        attributes: {'shape': showRounded ? 'round' : 'square'},
         classes: effectiveClasses,
         styles: Styles(
           raw: {

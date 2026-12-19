@@ -1,10 +1,63 @@
 ---
 title: Color Seeds & Modes
-description: Generating cohesive color palettes using ColorSeed and handling light, dark, and system theme modes.
+description: Colour families, colour roles, ColorSeed, and light, dark and system theme modes.
 ---
 
-`ColorSeed` generates cohesive Material-inspired color tiers (primary,
-secondary, error, accent, and background) from base brand colors.
+`ColorSeed` seeds Naki UI's colour families and sets its colour roles. One
+hex colour, `tide`, is enough to re-theme every component.
+
+---
+
+## Colour families
+
+Each family is a ladder of lightness steps, emitted as CSS variables such as
+`--naki-tide-40`. A step's number is its lightness, so any `40` reads about as
+strongly as any other `40` on the same background.
+
+| Family | Used for | Steps |
+| --- | --- | --- |
+| **tide** | The brand colour | 95, 90, 80, 70, 60, 50, 40, 30, 20, 10 |
+| **mist** | Neutrals, at tide's hue | 100, 98, 96, 92, 90, 80, 70, 60, 50, 40, 30, 20, 17, 12, 10, 6, 4, 0 |
+| **ember** | Danger | as tide |
+| **moss** | Success | as tide |
+| **honey** | Warning | as tide |
+
+Only the steps that a token uses are emitted.
+
+---
+
+## Colour roles
+
+Components never read a family step directly. They read a role, which picks a
+step for each mode:
+
+| Role | Purpose | Light | Dark |
+| --- | --- | --- | --- |
+| `--naki-ground` | Page | mist-98 | mist-6 |
+| `--naki-pane` | Cards, fields and sheets | mist-100 | mist-10 |
+| `--naki-float` | Menus, popovers and dialogs | mist-100 | mist-12 |
+| `--naki-hollow` | Recessed areas: code, tab strips, table headers | mist-96 | mist-4 |
+| `--naki-shoal` | Planes that stand out more than hollow | mist-92 | mist-17 |
+| `--naki-flip` | Opposite-mode plane under tooltips and snackbars | mist-17 | mist-90 |
+| `--naki-glyph` | Body text and headings | mist-12 | mist-90 |
+| `--naki-glyph-quiet` | Supporting text, labels and icons | mist-30 | mist-80 |
+| `--naki-glyph-faint` | Placeholders and line numbers | mist-40 | mist-70 |
+| `--naki-glyph-flip` | Text on `flip` | mist-96 | mist-17 |
+| `--naki-edge` | Outlines that must be seen: fields, checkboxes | mist-50 | mist-60 |
+| `--naki-seam` | Dividers, card borders and table lines | mist-80 | mist-30 |
+| `--naki-tide` | Filled buttons, links and selection | tide-40 | tide-80 |
+| `--naki-tide-glyph` | Text on `tide` | mist-100 | tide-20 |
+| `--naki-tide-wash` | Soft tint of tide | tide-90 | tide-30 |
+| `--naki-tide-wash-glyph` | Text on `tide-wash` | tide-20 | tide-90 |
+| `--naki-beacon` | Focus colour (focus stays opt-in) | `tide` | `tide` |
+| `--naki-veil` | Modal barrier | black at 50% | black at 70% |
+| `--naki-dormant` | Disabled text and icons | glyph at 38% | glyph at 38% |
+| `--naki-dormant-plane` | Disabled containers and outlines | glyph at 12% | glyph at 12% |
+
+`ember`, `moss` and `honey` have the same four roles as tide (for example
+`--naki-ember`, `--naki-ember-glyph`, `--naki-ember-wash` and
+`--naki-ember-wash-glyph`), on the same steps. Every text and background pair
+meets WCAG AA contrast in both modes.
 
 ---
 
@@ -14,18 +67,39 @@ secondary, error, accent, and background) from base brand colors.
 import 'package:jaspr/dom.dart';
 import 'package:naki_ui/theme.dart';
 
-// Minimal primary seed
-const seed = ColorSeed(primary: Color('#0f766e'));
+// One brand seed: generates tide and mist
+const seed = ColorSeed(tide: Color('#0f766e'));
 
-// Custom multi-tier color seed
-const customSeed = ColorSeed(
-  primary: Color('#0f766e'),
-  secondary: Color('#0284c7'),
-  accent: Color('#10b981'),
-  errorColor: Color('#ef4444'),
-  backgroundColor: Color('#ffffff'),
+// Seeds for every family
+const fullSeed = ColorSeed(
+  tide: Color('#0f766e'),
+  ember: Color('#dc2626'),
+  moss: Color('#16a34a'),
+  honey: Color('#d97706'),
 );
 ```
+
+Family seeds must be `#rgb` or `#rrggbb` colours. Without `tide`, a hex
+`primary` seeds tide and mist instead.
+
+### Pinning a role to an exact colour
+
+The other `ColorSeed` fields set a role to an exact colour instead of a family
+step. For example, `primary` sets `--naki-tide`, `red` or `errorColor` sets
+`--naki-ember`, `baseTextColor` sets `--naki-glyph` and `borderColor` sets
+`--naki-edge`:
+
+```dart
+const pinnedSeed = ColorSeed(
+  tide: Color('#0f766e'),
+  primary: Color('#0d9488'), // exact --naki-tide
+  borderColor: Color('#94a3b8'), // exact --naki-edge
+);
+```
+
+A theme used for dark mode without a `darkTheme` of its own seeds the families
+only; its pinned colours are not applied in dark mode. See
+[Theme Configuration](/theming/configuration#dark-mode-without-darktheme).
 
 ---
 
@@ -58,3 +132,10 @@ NakiThemeProvider.toggleMode(context);
 NakiThemeProvider.setMode(context, ThemeMode.light);
 ```
 
+
+Read the active brightness with `context.brightness`, which resolves
+`ThemeMode.system` to the device's preference:
+
+```dart
+final isDark = context.brightness == Brightness.dark;
+```

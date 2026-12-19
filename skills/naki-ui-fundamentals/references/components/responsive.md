@@ -31,11 +31,11 @@ Usage notes:
 
 - Either provide `breakpoint` and `child`, or provide at least one breakpoint-specific slot (`mobile`, `largerMobile`, `tablet`, `laptop`, `desktop`).
 - Breakpoints map directly to discrete CSS media query ranges:
-  - `mobile` / `BreakPoint.xs`: `<= 480px` (`.br-xs`)
-  - `largerMobile` / `BreakPoint.sm` / `BreakPoint.largerPhone`: `480.02px` to `576px` (`.br-sm`)
-  - `tablet` / `BreakPoint.md` / `BreakPoint.tablet`: `576.02px` to `768px` (`.br-md`)
-  - `laptop` / `BreakPoint.lg` / `BreakPoint.laptop`: `768.02px` to `1024px` (`.br-lg`)
-  - `desktop` / `BreakPoint.xl` / `BreakPoint.desktop`: `>= 1024.02px` (`.br-xl`)
+  - `mobile` / `BreakPoint.xs`: `<= 480px` (`.naki-br-xs`)
+  - `largerMobile` / `BreakPoint.sm` / `BreakPoint.largerPhone`: `480.02px` to `576px` (`.naki-br-sm`)
+  - `tablet` / `BreakPoint.md` / `BreakPoint.tablet`: `576.02px` to `768px` (`.naki-br-md`)
+  - `laptop` / `BreakPoint.lg` / `BreakPoint.laptop`: `768.02px` to `1024px` (`.naki-br-lg`)
+  - `desktop` / `BreakPoint.xl` / `BreakPoint.desktop`: `>= 1024.02px` (`.naki-br-xl`)
 - Styles are registered in the `head` of the document. No client-side JavaScript execution or hydration is required for visibility toggling.
 - `ResponsiveLayout` wraps elements directly with CSS classes using `span.naki-breakpoint`, keeping layout intact without an extra box (`display: contents`).
 
@@ -65,11 +65,11 @@ Enum representing standard screen dimension categories.
 
 | Value           | Getter Alias             | Pixels   | CSS Class |
 | :-------------- | :----------------------- | :------- | :-------- |
-| `BreakPoint.xs` | `BreakPoint.mobile`      | `480.0`  | `br-xs`   |
-| `BreakPoint.sm` | `BreakPoint.largerPhone` | `576.0`  | `br-sm`   |
-| `BreakPoint.md` | `BreakPoint.tablet`      | `768.0`  | `br-md`   |
-| `BreakPoint.lg` | `BreakPoint.laptop`      | `1024.0` | `br-lg`   |
-| `BreakPoint.xl` | `BreakPoint.desktop`     | `1200.0` | `br-xl`   |
+| `BreakPoint.xs` | `BreakPoint.mobile`      | `480.0`  | `naki-br-xs`   |
+| `BreakPoint.sm` | `BreakPoint.largerPhone` | `576.0`  | `naki-br-sm`   |
+| `BreakPoint.md` | `BreakPoint.tablet`      | `768.0`  | `naki-br-md`   |
+| `BreakPoint.lg` | `BreakPoint.laptop`      | `1024.0` | `naki-br-lg`   |
+| `BreakPoint.xl` | `BreakPoint.desktop`     | `1200.0` | `naki-br-xl`   |
 
 Use `BreakPoint.from(double width)` to programmatically resolve a width value in pixels to its corresponding `BreakPoint` enum instance.
 

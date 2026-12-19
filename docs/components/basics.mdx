@@ -1,6 +1,6 @@
 ---
 title: Basic & Content Components
-description: Buttons, typography, formatting components, rich text, icons, images, spinners, and banners in Naki UI.
+description: Buttons, typography, rich text, icons, images, spinners, banners, code blocks and the Naki UI badge.
 ---
 
 Core display and interaction primitives exported from
@@ -26,18 +26,19 @@ Button.filled(
   onTap: () => handleSave(),
 )
 
-// 2. Text-only button
+// 2. Text-only button (its text style is `textStyle`)
 Button.text(
   'Cancel',
+  textStyle: const TextStyle(fontWeight: FontWeight.w600),
   onTap: () => handleCancel(),
 )
 
 // 3. Outlined button with BorderData
 Button.outlined(
-  const BorderData(
-    color: Color('#0f766e'),
-    width: Dim.px(1),
-    radius: BorderRadiusData.all(Dim.px(8)),
+  BorderData(
+    color: const Color('#0f766e'),
+    width: const Dim.px(1),
+    radius: BorderRadiusData.all(const Dim.px(8)),
   ),
   child: const NakiText('Export Data'),
   onTap: () => handleExport(),
@@ -45,18 +46,53 @@ Button.outlined(
 
 // 4. Icon button (semanticLabel required when interactive)
 Button.icon(
-  MaterialIcons.favorite,
+  MaterialIcons.icon_round_favorite,
   semanticLabel: 'Add to Favorites',
   onTap: () => handleFavorite(),
 )
 
 // 5. Button with both icon and text
 Button.iconText(
-  icon: MaterialIcons.add,
+  icon: MaterialIcons.icon_round_add,
   text: 'Create Project',
-  iconPosition: Position.left,
+  iconPosition: Placement.left,
   onTap: () => handleCreate(),
 )
+```
+
+A button with a text label is 35px tall, with 16px of padding beside the label.
+A `padding` or `height` you pass wins, and icon-only buttons keep their size.
+
+Buttons have no hover state by default. Set `hoverColor` (or
+`ButtonStyle.hoverColor`) to give one. A disabled button draws its label in
+`--naki-dormant` and its container in `--naki-dormant-plane`; a transparent
+button stays transparent, and an outlined button's border dims to
+`--naki-dormant-plane`. Set `disabledBackgroundColor` to choose your own.
+
+### Extra event handlers
+
+`events` attaches more handlers to the button. Its `onClick` runs when `onTap`
+is `null`, after the same form validation; when both are set, `onTap` wins.
+Prefer `onTap` for async actions with `showLoadingIndicator`:
+
+```dart
+Button(
+  events: Events(onClick: (event) => trackClick(event)),
+  child: const NakiText('Track me'),
+)
+```
+
+### Migrating `Button.text(style:)`
+
+`Button.text`'s text style parameter is now `textStyle`, because `style` is the
+`ButtonStyle` every button takes:
+
+```dart
+// Before
+Button.text('Cancel', style: const TextStyle(fontWeight: FontWeight.w600))
+
+// After
+Button.text('Cancel', textStyle: const TextStyle(fontWeight: FontWeight.w600))
 ```
 
 ---
@@ -122,7 +158,7 @@ RichText(
 ```dart
 // Icon with size and color
 Icon(
-  MaterialIcons.check_circle,
+  MaterialIcons.icon_round_check_circle,
   size: 24,
   color: const Color('#10b981'),
 )
@@ -145,9 +181,27 @@ Image(
   ),
   fit: ObjectFit.cover,
   position: ObjectPosition.center,
-  radius: const BorderRadiusData.all(Dim.px(12)),
+  cache: true, // optional: caches image in local storage for better performance on repeat loads
+  radius: BorderRadiusData.all(const Dim.px(12)),
+)
+
+// Image with a dark-mode source
+Image(
+  '/images/logo-light.png',
+  darkSrc: '/images/logo-dark.png',
+  alt: 'Company logo',
 )
 ```
+
+`Image` renders as a block, as in Flutter, so it leaves no gap below it inside
+a frame. `Icon` renders as `inline-block`, so an icon sits on the line with the
+text around it.
+
+`Image.darkSrc` is shown instead of `src` while the dark theme is active. Both
+images render, and CSS hides the one that doesn't match the theme, so the
+server-rendered page shows the right one before hydration, with no swap, and
+theme changes need no rebuild. Both load lazily, so the hidden one isn't
+downloaded.
 
 With `onTap`, an `Icon` renders as a `<button>` with an invisible 48 × 48px
 touch target (the Material 3 minimum) centred on the glyph. The target takes no
@@ -158,7 +212,9 @@ tappable icons far enough apart that their targets don't overlap.
 
 ## `Spinner`
 
-Circular loading indicators with standard, iOS, and glassmorphic styles:
+Circular loading indicators with standard, iOS, and glassmorphic styles. `size`
+and `thickness` default to the `spinnerSize` (24px) and `spinnerBorderWidth`
+(4px) theme tokens:
 
 ```dart
 // Standard Material spinner
@@ -214,6 +270,101 @@ Banner(
   ],
 )
 ```
+
+---
+
+Actions sit at the trailing edge. On a banner 560px or wider they sit beside
+the text; on a narrower one they go below it.
+
+---
+
+## `CodeBlock`
+
+Shows code in one or more tabs, with syntax highlighting, optional line
+numbers, highlighted lines and a copy button:
+
+```dart
+CodeBlock(
+  showLineNumbers: true,
+  allowCopy: true,
+  maxHeight: const Dim.px(320),
+  tabs: [
+    const CodeTab(
+      label: 'main.dart',
+      content: "void main() => print('Hello');",
+      highlightLines: ['1'],
+    ),
+    const CodeTab(
+      label: 'pubspec.yaml',
+      content: 'name: my_app',
+    ),
+  ],
+)
+
+// One snippet
+CodeBlock.single(
+  content: 'npm install',
+  language: CodeLanguage.bash,
+  allowCopy: true,
+)
+```
+
+| Parameter         | Purpose                                                      |
+| ----------------- | ------------------------------------------------------------ |
+| `tabs`            | The `CodeTab`s; at least one, each with non-empty `content`. |
+| `showLineNumbers` | Adds a line-number gutter.                                   |
+| `allowCopy`       | Adds a copy button; the result shows in a snackbar.          |
+| `maxHeight`       | Height after which the code scrolls.                         |
+| `style`           | A `CodeBlockStyle` for this block.                           |
+
+The language comes from the tab label's file extension (`main.dart`), or from
+`CodeTab.language`, which wins when both are set. `CodeLanguage` has 32 values,
+and `CodeLanguage.fromAlias('ts')` finds one by alias. A tab without a label
+shows the language's alias, or `Code`.
+
+`highlightLines` takes one-based lines and inclusive ranges, such as
+`['4-8', '12']` or `['4,8,12']`. Invalid and reversed ranges are dropped, and
+ranges past the end are clipped.
+
+Highlighting uses a copy of highlight.js bundled with the package, with GitHub
+light and dark colours that follow the theme. No CDN is needed: the files load
+from `packages/naki_ui/src/styles/code_block/`, resolved against your app's
+`<base href>`. Server-rendered code blocks are highlighted, in the visitor's
+light or dark colours, before hydration.
+
+Tabs follow the ARIA tabs pattern: the arrow keys, Home and End move between
+them, and the selected tab's background slides to the tab you choose.
+
+Theme code blocks with `ComponentSchemes.codeBlock`, a `CodeBlockScheme`:
+
+| `CodeBlockScheme` field          | CSS Custom Property                              | Default              |
+| -------------------------------- | ------------------------------------------------ | -------------------- |
+| `backgroundColor`                | `--naki-codeblock-bg-color`                      | `--naki-hollow`      |
+| `borderRadius`                   | `--naki-codeblock-border-radius`                 | `--naki-round-soft`  |
+| `tabGroupBackgroundColor`        | `--naki-codeblock-tab-group-bg-color`            | `--naki-shoal`       |
+| `tabGroupTopRadius`              | `--naki-codeblock-tab-group-top-radius`          | `--naki-round-soft`  |
+| `selectedTabBackgroundColor`     | `--naki-codeblock-selected-tab-bg-color`         | `--naki-tide`        |
+| `selectedTabForegroundColor`     | `--naki-codeblock-selected-tab-fg-color`         | `--naki-tide-glyph`  |
+| `highlightedLineBackgroundColor` | `--naki-codeblock-highlighted-line-bg-color`     | `--naki-tide` at 12% |
+| `highlightedLineBorderColor`     | `--naki-codeblock-highlighted-line-border-color` | `--naki-tide`        |
+
+---
+
+## `NakiBadge`
+
+A "Built with Naki UI" badge for an app's footer. It renders the same on the
+server and in the browser:
+
+```dart
+footer([
+  const NakiText('© 2026 My App'),
+  const NakiBadge(),
+])
+```
+
+`NakiBadge()` follows the active theme. `NakiBadge.light()` and
+`NakiBadge.dark()` fix the background, and `NakiBadge.lightTwoTone()` and
+`NakiBadge.darkTwoTone()` show the full-colour logo.
 
 ---
 

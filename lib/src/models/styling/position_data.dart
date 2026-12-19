@@ -97,7 +97,7 @@ class PositionData implements NakiStylable {
     zIndex: zIndex ?? this.zIndex,
     visibility: visibility ?? this.visibility,
     overflow: overflow ?? this.overflow,
-    extra: (this.extra ?? {}).combine(extra ?? {}),
+    extra: extra == null ? this.extra : (this.extra ?? {}).combine(extra),
   );
 
   @override
@@ -139,6 +139,11 @@ class PositionData implements NakiStylable {
     zIndex,
     visibility,
     overflow,
-    extra == null ? null : Object.hashAll(extra!.entries),
+    extra == null
+        ? null
+        : Object.hashAllUnordered([
+            for (final MapEntry(:key, :value) in extra!.entries)
+              Object.hash(key, value),
+          ]),
   ]);
 }

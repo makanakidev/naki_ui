@@ -1,10 +1,11 @@
 part of '../index.dart';
 
-/// Overrides [AppBar]'s theme tokens for one AppBar and its descendants.
+/// Overrides [AppBar]'s theme tokens for one AppBar
+/// and its descendants.
 ///
-/// Each value replaces the matching `ComponentScheme` token, set as an
-/// inline CSS variable. A [AppBar] property that sets the same value
-/// takes precedence.
+/// Each value replaces the matching `ComponentScheme` token,
+/// set as an inline CSS variable. A [AppBar] property that
+/// sets the same value takes precedence.
 class AppBarStyle implements NakiStylable {
   /// Appbar background color.
   final Color? backgroundColor;
@@ -22,7 +23,8 @@ class AppBarStyle implements NakiStylable {
     this.glassBlur,
   });
 
-  /// Creates a copy of this [AppBarStyle] with the given fields replaced.
+  /// Creates a copy of this [AppBarStyle] with
+  /// the given fields replaced.
   AppBarStyle copyWith({
     Color? backgroundColor,
     Dim? height,

@@ -32,6 +32,7 @@ class AspectRatio extends StatelessComponent {
   const AspectRatio({
     super.key,
     required this.child,
+    @Deprecated('This will be removed in v2.0.0. Use ratio instead.')
     this.aspectRatio,
     this.ratio = Ratio.ratio1_1,
     this.classes,

@@ -59,10 +59,7 @@ void onComponentRendered(VoidCallback action) {
 
 /// Download image and save as DataURL to local storage for offline use
 Future<void> cacheImage(String src, [String? baseUrl]) async {
-  // use the complete URL to derive a stable cache key and avoid suffix
-  // collisions between unrelated image hosts and paths.
   final id = nakiStableKey('image', src);
-
   src = normaliseLink(src, baseUrl);
 
   if (kIsWeb && src.startsWith('http') && NakiStorage.get<String>(id) == null) {

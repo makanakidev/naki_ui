@@ -9,25 +9,34 @@ typedef LightThemeData = NakiThemeData;
 typedef DarkThemeData = NakiThemeData;
 
 /// {@template NakiThemeData}
-/// Customisation of the theme's colours, typography, spacing, borders,
-/// elevation, corner radii and component tokens.
+/// Customisation of the theme's colours, typography, spacing,
+/// borders, elevation, corner radii and component tokens.
 ///
-/// Set it as `NakiApp.theme` and, optionally, `NakiApp.darkTheme` (or
-/// [ThemeConfig.theme] and [ThemeConfig.darkTheme]). Without a dark theme,
-/// dark mode reuses [NakiApp.theme]: its [colorSeed] still seeds the colour
-/// families, but dark mode takes its own tones from them instead of the
-/// seed colours themselves, so contrast holds in both modes.
+/// Set it as `NakiApp.theme` and, optionally, `NakiApp.darkTheme`
+/// (or [ThemeConfig.theme] and [ThemeConfig.darkTheme]).
+///
+/// Without a dark theme, dark mode reuses `NakiApp.theme`: its
+/// [colorSeed] still seeds the colour families, but dark mode takes
+/// its own tones from them instead of the seed colours themselves,
+/// so contrast holds in both modes.
+///
+/// A dark theme takes the fields it leaves unset from
+/// `NakiApp.theme` the same way.
 ///
 /// #### Example
 /// ```dart
 /// NakiApp(
 ///   theme: NakiThemeData(
 ///     colorSeed: ColorSeed(primary: Color('#2563eb')),
-///     typography: TypographyScheme(fontFamily: ['Inter', 'sans-serif']),
+///     typography: TypographyScheme(
+///       fontFamily: ['Inter', 'sans-serif'],
+///     ),
 ///   ),
 ///   darkTheme: NakiThemeData(
 ///     colorSeed: ColorSeed(primary: Color('#60a5fa')),
-///     typography: TypographyScheme(fontFamily: ['Inter', 'sans-serif']),
+///     typography: TypographyScheme(
+///       fontFamily: ['Inter', 'sans-serif'],
+///     ),
 ///   ),
 ///   home: const HomePage(),
 /// );
@@ -40,7 +49,7 @@ class NakiThemeData {
   /// Seed for customizing font family, sizes, and weights.
   final TypographyScheme? typography;
 
-  /// Seed for customizing global padding and margin spacing tokens.
+  /// Seed for customizing padding and margin spacing tokens.
   final SpacingScheme? spacing;
 
   /// Seed for customizing border width tokens.
@@ -49,13 +58,18 @@ class NakiThemeData {
   /// Seed for customizing shadow and elevation color tokens.
   final ElevationScheme? elevation;
 
-  /// Seed for customizing radius tokens.
+  /// Seed for customizing border radius tokens.
   final RadiusScheme? radius;
 
-  /// Seed for customizing component-specific token overrides.
+  /// Seed for customizing component tokens.
+  @Deprecated('Use components instead. Will be removed in v2.0.0.')
   final ComponentScheme? component;
 
-  /// Custom CSS key-value variables to inject into this theme's styles.
+  /// Component-specific token overrides grouped by component.
+  final ComponentSchemes? components;
+
+  /// Custom CSS key-value variables to inject into this
+  /// theme's styles.
   final Map<String, String>? styles;
 
   /// {@macro NakiThemeData}
@@ -66,7 +80,9 @@ class NakiThemeData {
     this.borderWidth,
     this.elevation,
     this.radius,
+    @Deprecated('Use components instead. Will be removed in v2.0.0.')
     this.component,
+    this.components,
     this.styles,
   });
 
@@ -78,7 +94,9 @@ class NakiThemeData {
     BorderScheme? borderWidth,
     ElevationScheme? elevation,
     RadiusScheme? radius,
+    @Deprecated('Use components instead. Will be removed in v2.0.0.')
     ComponentScheme? component,
+    ComponentSchemes? components,
     Map<String, String>? styles,
   }) {
     return NakiThemeData(
@@ -88,7 +106,9 @@ class NakiThemeData {
       borderWidth: borderWidth ?? this.borderWidth,
       elevation: elevation ?? this.elevation,
       radius: radius ?? this.radius,
+      // ignore: deprecated_member_use_from_same_package
       component: component ?? this.component,
+      components: components ?? this.components,
       styles: styles ?? this.styles,
     );
   }
@@ -103,7 +123,9 @@ class NakiThemeData {
         other.borderWidth == borderWidth &&
         other.elevation == elevation &&
         other.radius == radius &&
+        // ignore: deprecated_member_use_from_same_package
         other.component == component &&
+        other.components == components &&
         mapEquals(other.styles, styles);
   }
 
@@ -115,7 +137,9 @@ class NakiThemeData {
     borderWidth,
     elevation,
     radius,
+    // ignore: deprecated_member_use_from_same_package
     component,
+    components,
     styles == null
         ? null
         : Object.hashAllUnordered([

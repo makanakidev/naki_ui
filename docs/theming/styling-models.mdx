@@ -10,16 +10,18 @@ Naki UI provides declarative, type-safe Dart styling models exported from
 
 ## `BoxDecoration`
 
-Defines background color, borders, corner radius, padding, and drop shadows:
+Defines background color, borders, corner radius, padding, and drop shadows.
+Set the background with `color`; `backgroundColor` is deprecated and will be
+removed in 2.0.0:
 
 ```dart
 import 'package:jaspr/dom.dart';
 import 'package:naki_ui/naki_ui.dart';
 
-const decoration = BoxDecoration(
-  backgroundColor: Color('#ffffff'),
-  borderRadius: BorderRadiusData.all(Dim.px(12)),
-  border: BorderData(
+final decoration = BoxDecoration(
+  color: const Color('#ffffff'),
+  borderRadius: BorderRadiusData.all(const Dim.px(12)),
+  border: const BorderData(
     color: Color('#cbd5e1'),
     width: Dim.px(1),
   ),
@@ -179,6 +181,84 @@ final frostedGlassFilter = Filter.frostedGlass;
 
 ---
 
+## Component styles
+
+Each themed component takes a `style`, such as a `ButtonStyle` or
+`DialogStyle`. A style sets the component's theme tokens as CSS variables on
+that component, so it changes that one component and the components inside it,
+without touching the theme:
+
+```dart
+Button(
+  style: const ButtonStyle(
+    backgroundColor: Color('#0f766e'),
+    hoverColor: Color('#115e59'),
+    height: Dim.px(44),
+  ),
+  onTap: save,
+  child: const NakiText('Save'),
+)
+```
+
+A component's own property wins over the matching style field. Here the button
+is red, not teal:
+
+```dart
+Button(
+  backgroundColor: Colors.red,
+  style: const ButtonStyle(backgroundColor: Color('#0f766e')),
+  onTap: delete,
+  child: const NakiText('Delete'),
+)
+```
+
+Unset fields keep the theme's value.
+
+| Style                      | Fields                                                                                                   |
+| :------------------------- | :------------------------------------------------------------------------------------------------------- |
+| `AppBarStyle`              | `backgroundColor`, `height`, `glassBlur`                                                                 |
+| `BannerStyle`              | `backgroundColor`, `foregroundColor`, `borderRadius`, `borderColor`, `padding`                           |
+| `BottomNavigationBarStyle` | `backgroundColor`, `height`, `glassTint`, `glassRim`, `glassDroplet`, `glassBlur`                        |
+| `BottomSheetStyle`         | `backgroundColor`, `maxHeight`, `borderRadius`, `barrierColor`, `handleColor`                            |
+| `ButtonStyle`              | `backgroundColor`, `foregroundColor`, `height`, `width`, `hoverColor`, `disabledBackgroundColor`         |
+| `CalendarStyle`            | cell, date, weekday, title and stepper sizes, their `compact*` variants, and `pickerGap`                 |
+| `CardStyle`                | `backgroundColor`, `borderColor`, `borderRadius`, `shadow`, `hoverShadow`, `glassBlur`                   |
+| `CarouselViewStyle`        | `itemExtent`, `gap`                                                                                      |
+| `CheckboxStyle`            | `color`, `size`, `borderRadius`, `shape`                                                                 |
+| `CodeBlockStyle`           | `backgroundColor`, `borderRadius`, tab group, selected tab and highlighted line colours                  |
+| `DialogStyle`              | `backgroundColor`, `borderRadius`, `padding`, `barrierColor`, `glassBlur`, `barrierBlur`                 |
+| `DrawerStyle`              | `backgroundColor`, `width`, `barrierColor`                                                               |
+| `DropdownStyle`            | `height`, `width`, `menuHeight`, `menuBackgroundColor`, `optionFontSize`, `optionPadding`, `textStyle`   |
+| `GridViewStyle`            | `gap`, `physics`, `direction`                                                                            |
+| `ListViewStyle`            | `itemExtentHeight`, `itemExtentWidth`, `physics`, `direction`                                            |
+| `PopoverStyle`             | `backgroundColor`, `textColor`, `borderColor`, `borderRadius`, `padding`                                 |
+| `RadioButtonStyle`         | `radius`, `color`                                                                                        |
+| `SegmentedInputStyle`      | segment size, gap, borders, state border colours, backgrounds, `textStyle`, `shape`, `margin`, `padding` |
+| `SliderStyle`              | `thumbColor`, `trackColor`, `thumbSize`                                                                  |
+| `SnackbarStyle`            | `backgroundColor`, `foregroundColor`, `borderRadius`, `padding`, `offset`                                |
+| `SpinnerStyle`             | `size`, `borderWidth`, `trackColor`, `color`, `bladeColor`, `surfaceColor`, `glassRim`, `glassBlur`      |
+| `SwitchStyle`              | `activeColor`, `inactiveColor`, `thumbColor`                                                             |
+| `TableStyle`               | `headerBackgroundColor`, `headerBorderColor`, 'rowHoverColor`, `border`                                  |
+| `TextFieldStyle`           | `height`, `textColor`, `labelColor`, `fontSize`, `backgroundColor`, `placeholderOpacity`                 |
+| `TooltipStyle`             | `backgroundColor`, `textColor`, `borderRadius`, `fontSize`, `padding`                                    |
+
+A few fields do more than set a token:
+
+- `ButtonStyle.hoverColor` and `CardStyle.hoverShadow` turn on the hover state,
+  which is otherwise off.
+- `TableStyle.headerBorderColor` turns on the header borders.
+- `SnackbarStyle.offset` replaces the offset fitted to the `Scaffold`'s bars.
+- `GridViewStyle` and `ListViewStyle` `physics` and `direction` apply when the
+  view doesn't set its own.
+- `DialogStyle.barrierBlur` blurs the barrier behind one dialog; it has no
+  dialog token of its own; it sets `--naki-barrier-blur` for that dialog.
+
+`showDialog` and `showModalBottomSheet` take a `style` too, and
+`AutoCompleteField` takes a `style` (`TextFieldStyle`) and a `menuStyle`
+(`DropdownStyle`).
+
+---
+
 ## Composing Models in a Component
 
 Here is a complete example composing `BoxDecoration`, `Gradient`, `Shadow`,
@@ -217,7 +297,7 @@ class GlassmorphicPromoCard extends StatelessComponent {
               ],
               direction: LinearGradientDirection.toBottomRight,
             ),
-          borderRadius: const BorderRadiusData.all(Dim.px(16)),
+          borderRadius: BorderRadiusData.all(const Dim.px(16)),
           border: BorderData(
             color: const Color('rgba(255, 255, 255, 0.25)'),
             width: const Dim.px(1),

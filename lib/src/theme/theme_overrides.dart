@@ -1,17 +1,19 @@
 part of 'theme_data.dart';
 
-/// The token overrides of a [NakiThemeData], shared by light and dark mode:
-/// each theme field sets the tokens it customises, on top of the mode's
-/// defaults.
+/// The token overrides of a [NakiThemeData], shared by light
+/// and dark mode: each theme field sets the tokens it customises
+/// on top of the mode's defaults.
 mixin _ThemeOverrides on Tokens implements ThemedTokens {
   /// The theme these tokens apply.
   @override
   NakiThemeData get theme;
 
-  /// Whether these are dark mode tokens reusing the light theme's seed.
+  /// Whether these are dark mode tokens reusing the
+  /// light theme's seed.
   ///
-  /// The seed then only seeds the colour families, and dark mode keeps its
-  /// own tones; otherwise [ColorSeed] colours set their roles exactly.
+  /// The seed then only seeds the colour families,
+  /// and dark mode keeps its own tones; otherwise [ColorSeed]
+  /// colours set their roles exactly.
   bool get _useLightSeed;
 
   /// The seed whose colours set the roles, unless [_useLightSeed].
@@ -23,7 +25,8 @@ mixin _ThemeOverrides on Tokens implements ThemedTokens {
   /// Seed for customizing font family, sizes, and weights.
   TypographyScheme? get typography => theme.typography;
 
-  /// Seed for customizing global padding and margin spacing tokens.
+  /// Seed for customizing global padding and
+  /// margin spacing tokens.
   SpacingScheme? get spacing => theme.spacing;
 
   /// Seed for customizing border width tokens.
@@ -37,6 +40,9 @@ mixin _ThemeOverrides on Tokens implements ThemedTokens {
 
   /// Seed for customizing component-specific token overrides.
   ComponentScheme? get component => theme.component;
+
+  /// Component-specific token overrides grouped by component.
+  ComponentSchemes? get components => theme.components;
 
   @override
   Map<String, String>? get customVariables => theme.styles;
@@ -391,803 +397,783 @@ mixin _ThemeOverrides on Tokens implements ThemedTokens {
   // Component Tokens Overrides
   // ===========================================================================
 
-  @override
-  Token get textMaxLines => component?.textMaxLines != null
-      ? Token(
-          value: component!.textMaxLines.toString(),
-          name: super.textMaxLines.name,
-        )
-      : super.textMaxLines;
+  Token _dimToken(Dim? value, Token fallback) => value != null
+      ? Token(value: value.cssText, name: fallback.name)
+      : fallback;
+
+  Token _stringToken(String? value, Token fallback) =>
+      value != null ? Token(value: value, name: fallback.name) : fallback;
 
   @override
-  Token get inputHeight => component?.inputHeight != null
-      ? Token(
-          value: component!.inputHeight!.cssText,
-          name: super.inputHeight.name,
-        )
-      : super.inputHeight;
+  Token get textMaxLines => _stringToken(
+    (components?.textMaxLines ?? component?.textMaxLines)?.toString(),
+    super.textMaxLines,
+  );
+
+  @override
+  Token get inputHeight => _dimToken(
+    components?.input?.height ?? component?.inputHeight,
+    super.inputHeight,
+  );
 
   @override
   String get inputTextColorValue =>
-      component?.inputTextColor?.value ?? super.inputTextColorValue;
+      components?.input?.textColor?.value ??
+      component?.inputTextColor?.value ??
+      super.inputTextColorValue;
+
+  @override
+  Token get inputBorderRadius => _stringToken(
+    components?.input?.borderRadius?.value ??
+        component?.inputBorderRadius?.value,
+    super.inputBorderRadius,
+  );
+
+  @override
+  Token get inputBorder => _stringToken(
+    components?.input?.border?.value ?? component?.inputBorder?.value,
+    super.inputBorder,
+  );
 
   @override
   String get labelColorValue =>
-      component?.labelColor?.value ?? super.labelColorValue;
+      components?.input?.labelColor?.value ??
+      component?.labelColor?.value ??
+      super.labelColorValue;
 
   @override
-  Token get fontSizeInput => component?.fontSizeInput != null
-      ? Token(
-          value: component!.fontSizeInput!.cssText,
-          name: super.fontSizeInput.name,
-        )
-      : super.fontSizeInput;
+  Token get fontSizeInput => _dimToken(
+    components?.input?.fontSize ?? component?.fontSizeInput,
+    super.fontSizeInput,
+  );
 
   @override
   String get fieldBackgroundColorValue =>
-      component?.fieldBackgroundColor?.value ?? super.fieldBackgroundColorValue;
+      components?.input?.backgroundColor?.value ??
+      component?.fieldBackgroundColor?.value ??
+      super.fieldBackgroundColorValue;
 
   @override
   String get buttonBackgroundColorValue =>
+      components?.button?.backgroundColor?.value ??
       component?.buttonBackgroundColor?.value ??
       super.buttonBackgroundColorValue;
 
   @override
   String get buttonForegroundColorValue =>
-      component?.buttonColor?.value ?? super.buttonForegroundColorValue;
+      components?.button?.foregroundColor?.value ??
+      component?.buttonColor?.value ??
+      super.buttonForegroundColorValue;
 
   @override
-  Token get buttonHeight => component?.buttonHeight != null
-      ? Token(
-          value: component!.buttonHeight!.cssText,
-          name: super.buttonHeight.name,
-        )
-      : super.buttonHeight;
+  Token get buttonHeight => _dimToken(
+    components?.button?.height ?? component?.buttonHeight,
+    super.buttonHeight,
+  );
 
   @override
-  Token get buttonWidth => component?.buttonWidth != null
-      ? Token(
-          value: component!.buttonWidth!.cssText,
-          name: super.buttonWidth.name,
-        )
-      : super.buttonWidth;
+  Token get buttonWidth => _dimToken(
+    components?.button?.width ?? component?.buttonWidth,
+    super.buttonWidth,
+  );
 
   @override
-  Token get dropdownHeight => component?.dropdownHeight != null
-      ? Token(
-          value: component!.dropdownHeight!.cssText,
-          name: super.dropdownHeight.name,
-        )
-      : super.dropdownHeight;
+  Token get buttonBorderRadius => _stringToken(
+    components?.button?.borderRadius?.value ??
+        component?.buttonBorderRadius?.value,
+    super.buttonBorderRadius,
+  );
 
   @override
-  Token get dropdownWidth => component?.dropdownWidth != null
-      ? Token(
-          value: component!.dropdownWidth!.cssText,
-          name: super.dropdownWidth.name,
-        )
-      : super.dropdownWidth;
+  Token get buttonBorder => _stringToken(
+    components?.button?.border?.value ?? component?.buttonBorder?.value,
+    super.buttonBorder,
+  );
 
   @override
-  Token get dropdownMenuHeight => component?.dropdownMenuHeight != null
-      ? Token(
-          value: component!.dropdownMenuHeight!.cssText,
-          name: super.dropdownMenuHeight.name,
-        )
-      : super.dropdownMenuHeight;
+  Token get dropdownHeight => _dimToken(
+    components?.dropdown?.height ?? component?.dropdownHeight,
+    super.dropdownHeight,
+  );
+
+  @override
+  Token get dropdownWidth => _dimToken(
+    components?.dropdown?.width ?? component?.dropdownWidth,
+    super.dropdownWidth,
+  );
+
+  @override
+  Token get dropdownMenuHeight => _dimToken(
+    components?.dropdown?.menuHeight ?? component?.dropdownMenuHeight,
+    super.dropdownMenuHeight,
+  );
 
   @override
   String get dropdownMenuBgColorValue =>
+      components?.dropdown?.menuBackgroundColor?.value ??
       component?.dropdownMenuBackgroundColor?.value ??
       super.dropdownMenuBgColorValue;
 
   @override
-  Token get dropdownOptionFontSize => component?.dropdownOptionFontSize != null
-      ? Token(
-          value: component!.dropdownOptionFontSize!.cssText,
-          name: super.dropdownOptionFontSize.name,
-        )
-      : super.dropdownOptionFontSize;
+  Token get dropdownOptionFontSize => _dimToken(
+    components?.dropdown?.optionFontSize ?? component?.dropdownOptionFontSize,
+    super.dropdownOptionFontSize,
+  );
 
   @override
-  Token get dropdownOptionPadding => component?.dropdownOptionPadding != null
-      ? Token(
-          value: component!.dropdownOptionPadding!.cssText,
-          name: super.dropdownOptionPadding.name,
-        )
-      : super.dropdownOptionPadding;
+  Token get dropdownOptionPadding => _dimToken(
+    components?.dropdown?.optionPadding ?? component?.dropdownOptionPadding,
+    super.dropdownOptionPadding,
+  );
 
   @override
-  Token get spinnerSize => component?.spinnerSize != null
-      ? Token(
-          value: component!.spinnerSize!.cssText,
-          name: super.spinnerSize.name,
-        )
-      : super.spinnerSize;
+  Token get spinnerSize => _dimToken(
+    components?.spinner?.size ?? component?.spinnerSize,
+    super.spinnerSize,
+  );
 
   @override
-  Token get spinnerColor => component?.spinnerColor != null
-      ? Token(
-          value: component!.spinnerColor!.value,
-          name: super.spinnerColor.name,
-        )
-      : super.spinnerColor;
+  Token get spinnerColor => _stringToken(
+    components?.spinner?.color?.value ?? component?.spinnerColor?.value,
+    super.spinnerColor,
+  );
 
   @override
-  Token get spinnerBladeColor => component?.spinnerBladeColor != null
-      ? Token(
-          value: component!.spinnerBladeColor!.value,
-          name: super.spinnerBladeColor.name,
-        )
-      : super.spinnerBladeColor;
+  Token get spinnerBladeColor => _stringToken(
+    components?.spinner?.bladeColor?.value ??
+        component?.spinnerBladeColor?.value,
+    super.spinnerBladeColor,
+  );
 
   @override
-  Token get spinnerBorderWidth => component?.spinnerBorderWidth != null
-      ? Token(
-          value: component!.spinnerBorderWidth!.cssText,
-          name: super.spinnerBorderWidth.name,
-        )
-      : super.spinnerBorderWidth;
+  Token get spinnerBorderWidth => _dimToken(
+    components?.spinner?.borderWidth ?? component?.spinnerBorderWidth,
+    super.spinnerBorderWidth,
+  );
 
   @override
   String get spinnerTrackColorValue =>
-      component?.spinnerTrackColor?.value ?? super.spinnerTrackColorValue;
+      components?.spinner?.trackColor?.value ??
+      component?.spinnerTrackColor?.value ??
+      super.spinnerTrackColorValue;
 
   @override
   String get spinnerSurfaceColorValue =>
-      component?.spinnerSurfaceColor?.value ?? super.spinnerSurfaceColorValue;
+      components?.spinner?.surfaceColor?.value ??
+      component?.spinnerSurfaceColor?.value ??
+      super.spinnerSurfaceColorValue;
 
   @override
   String get spinnerGlassRimValue =>
-      component?.spinnerGlassRim?.toPct ?? super.spinnerGlassRimValue;
+      components?.spinner?.glassRim?.toPct ??
+      component?.spinnerGlassRim?.toPct ??
+      super.spinnerGlassRimValue;
 
   @override
-  Token get spinnerGlassBlur => component?.spinnerGlassBlur != null
-      ? Token(
-          value: component!.spinnerGlassBlur!.cssText,
-          name: super.spinnerGlassBlur.name,
-        )
-      : super.spinnerGlassBlur;
+  Token get spinnerGlassBlur => _dimToken(
+    components?.spinner?.glassBlur ?? component?.spinnerGlassBlur,
+    super.spinnerGlassBlur,
+  );
 
   @override
   String get sliderThumbColorValue =>
-      component?.sliderThumbColor?.value ?? super.sliderThumbColorValue;
+      components?.slider?.thumbColor?.value ??
+      component?.sliderThumbColor?.value ??
+      super.sliderThumbColorValue;
 
   @override
   String get sliderTrackColorValue =>
-      component?.sliderTrackColor?.value ?? super.sliderTrackColorValue;
+      components?.slider?.trackColor?.value ??
+      component?.sliderTrackColor?.value ??
+      super.sliderTrackColorValue;
 
   @override
-  Token get sliderThumbSize => component?.sliderThumbSize != null
-      ? Token(
-          value: component!.sliderThumbSize!.cssText,
-          name: super.sliderThumbSize.name,
-        )
-      : super.sliderThumbSize;
+  Token get sliderThumbSize => _dimToken(
+    components?.slider?.thumbSize ?? component?.sliderThumbSize,
+    super.sliderThumbSize,
+  );
 
   @override
   String get switchThumbColorValue =>
-      component?.switchThumbColor?.value ?? super.switchThumbColorValue;
+      components?.switchBox?.thumbColor?.value ??
+      component?.switchThumbColor?.value ??
+      super.switchThumbColorValue;
 
   @override
   String get checkboxColorValue =>
-      component?.checkboxColor?.value ?? super.checkboxColorValue;
+      components?.checkbox?.color?.value ??
+      component?.checkboxColor?.value ??
+      super.checkboxColorValue;
 
   @override
-  Token get checkboxSize => component?.checkboxSize != null
-      ? Token(
-          value: component!.checkboxSize!.cssText,
-          name: super.checkboxSize.name,
-        )
-      : super.checkboxSize;
+  Token get checkboxSize => _dimToken(
+    components?.checkbox?.size ?? component?.checkboxSize,
+    super.checkboxSize,
+  );
 
   @override
-  Token get checkboxBorderRadius => component?.checkboxBorderRadius != null
-      ? Token(
-          value: component!.checkboxBorderRadius!.cssText,
-          name: super.checkboxBorderRadius.name,
-        )
-      : super.checkboxBorderRadius;
+  Token get checkboxBorderRadius => _stringToken(
+    components?.checkbox?.borderRadius?.value ??
+        component?.checkboxBorderRadius?.cssText,
+    super.checkboxBorderRadius,
+  );
 
   @override
   String get switchActiveColorValue =>
-      component?.switchActiveColor?.value ?? super.switchActiveColorValue;
+      components?.switchBox?.activeColor?.value ??
+      component?.switchActiveColor?.value ??
+      super.switchActiveColorValue;
 
   @override
   String get switchInactiveColorValue =>
-      component?.switchInactiveColor?.value ?? super.switchInactiveColorValue;
+      components?.switchBox?.inactiveColor?.value ??
+      component?.switchInactiveColor?.value ??
+      super.switchInactiveColorValue;
 
   @override
-  Token get radioBtnRadius => component?.radioButtonRadius != null
-      ? Token(
-          value: component!.radioButtonRadius!.cssText,
-          name: super.radioBtnRadius.name,
-        )
-      : super.radioBtnRadius;
+  Token get radioBtnRadius => _dimToken(
+    components?.radioButton?.radius ?? component?.radioButtonRadius,
+    super.radioBtnRadius,
+  );
 
   @override
   String get radioBtnColorValue =>
-      component?.radioButtonColor?.value ?? super.radioBtnColorValue;
+      components?.radioButton?.color?.value ??
+      component?.radioButtonColor?.value ??
+      super.radioBtnColorValue;
 
   @override
   String get appbarBgColorValue =>
-      component?.appbarBackgroundColor?.value ?? super.appbarBgColorValue;
+      components?.appBar?.backgroundColor?.value ??
+      component?.appbarBackgroundColor?.value ??
+      super.appbarBgColorValue;
 
   @override
-  Token get appbarHeight => component?.appbarHeight != null
-      ? Token(
-          value: component!.appbarHeight!.cssText,
-          name: super.appbarHeight.name,
-        )
-      : super.appbarHeight;
+  Token get appbarHeight => _dimToken(
+    components?.appBar?.height ?? component?.appbarHeight,
+    super.appbarHeight,
+  );
 
   @override
-  Token get appbarGlassBlur => component?.appbarGlassBlur != null
-      ? Token(
-          value: component!.appbarGlassBlur!.cssText,
-          name: super.appbarGlassBlur.name,
-        )
-      : super.appbarGlassBlur;
+  Token get appbarGlassBlur => _dimToken(
+    components?.appBar?.glassBlur ?? component?.appbarGlassBlur,
+    super.appbarGlassBlur,
+  );
 
   @override
   String get bottomNavbarBgColorValue =>
+      components?.bottomNavigationBar?.backgroundColor?.value ??
       component?.bottomNavbarBackgroundColor?.value ??
       super.bottomNavbarBgColorValue;
 
   @override
-  Token get bottomNavbarHeight => component?.bottomNavbarHeight != null
-      ? Token(
-          value: component!.bottomNavbarHeight!.cssText,
-          name: super.bottomNavbarHeight.name,
-        )
-      : super.bottomNavbarHeight;
+  Token get bottomNavbarHeight => _dimToken(
+    components?.bottomNavigationBar?.height ?? component?.bottomNavbarHeight,
+    super.bottomNavbarHeight,
+  );
 
   @override
   String get bottomNavbarGlassTintValue =>
+      components?.bottomNavigationBar?.glassTint?.toPct ??
       component?.bottomNavbarGlassTint?.toPct ??
       super.bottomNavbarGlassTintValue;
 
   @override
   String get bottomNavbarGlassRimValue =>
-      component?.bottomNavbarGlassRim?.toPct ?? super.bottomNavbarGlassRimValue;
+      components?.bottomNavigationBar?.glassRim?.toPct ??
+      component?.bottomNavbarGlassRim?.toPct ??
+      super.bottomNavbarGlassRimValue;
 
   @override
   String get bottomNavbarGlassDropletValue =>
+      components?.bottomNavigationBar?.glassDroplet?.toPct ??
       component?.bottomNavbarGlassDroplet?.toPct ??
       super.bottomNavbarGlassDropletValue;
 
   @override
-  Token get bottomNavbarGlassBlur => component?.bottomNavbarGlassBlur != null
-      ? Token(
-          value: component!.bottomNavbarGlassBlur!.cssText,
-          name: super.bottomNavbarGlassBlur.name,
-        )
-      : super.bottomNavbarGlassBlur;
+  Token get bottomNavbarGlassBlur => _dimToken(
+    components?.bottomNavigationBar?.glassBlur ??
+        component?.bottomNavbarGlassBlur,
+    super.bottomNavbarGlassBlur,
+  );
 
   @override
   double get bottomNavbarGlassRefractionValue =>
+      components?.bottomNavigationBar?.glassRefraction ??
       component?.bottomNavbarGlassRefraction ??
       super.bottomNavbarGlassRefractionValue;
 
   @override
   String get glassTintValue =>
-      component?.glassTint?.toPct ?? super.glassTintValue;
+      components?.glassTint?.toPct ??
+      component?.glassTint?.toPct ??
+      super.glassTintValue;
 
   @override
-  String get glassRimValue => component?.glassRim?.toPct ?? super.glassRimValue;
+  String get glassRimValue =>
+      components?.glassRim?.toPct ??
+      component?.glassRim?.toPct ??
+      super.glassRimValue;
 
   @override
-  Token get glassBlur => component?.glassBlur != null
-      ? Token(
-          value: component!.glassBlur!.cssText,
-          name: super.glassBlur.name,
-        )
-      : super.glassBlur;
+  Token get glassBlur => _dimToken(
+    components?.glassBlur ?? component?.glassBlur,
+    super.glassBlur,
+  );
 
   @override
-  Token get carouselItemExtent => component?.carouselItemExtent != null
-      ? Token(
-          value: component!.carouselItemExtent!.cssText,
-          name: super.carouselItemExtent.name,
-        )
-      : super.carouselItemExtent;
+  Token get carouselItemExtent => _dimToken(
+    components?.carouselView?.itemExtent ?? component?.carouselItemExtent,
+    super.carouselItemExtent,
+  );
 
   @override
-  Token get carouselGap => component?.carouselGap != null
-      ? Token(
-          value: component!.carouselGap!.cssText,
-          name: super.carouselGap.name,
-        )
-      : super.carouselGap;
+  Token get carouselGap => _dimToken(
+    components?.carouselView?.gap ?? component?.carouselGap,
+    super.carouselGap,
+  );
 
   @override
   String get tableHeaderBgValue =>
-      component?.tableHeaderBackgroundColor?.value ?? super.tableHeaderBgValue;
+      components?.table?.headerBackgroundColor?.value ??
+      component?.tableHeaderBackgroundColor?.value ??
+      super.tableHeaderBgValue;
 
   @override
   String get tableHeaderBorderColorValue =>
+      components?.table?.headerBorderColor?.value ??
       component?.tableHeaderBorderColor?.value ??
       super.tableHeaderBorderColorValue;
 
   @override
-  Token get gridGap => component?.gridGap != null
-      ? Token(value: component!.gridGap!.cssText, name: super.gridGap.name)
-      : super.gridGap;
+  Token get gridGap => _dimToken(
+    components?.gridGap ?? component?.gridGap,
+    super.gridGap,
+  );
 
   @override
   String get snackbarBgColorValue =>
-      component?.snackbarBackgroundColor?.value ?? super.snackbarBgColorValue;
+      components?.snackbar?.backgroundColor?.value ??
+      component?.snackbarBackgroundColor?.value ??
+      super.snackbarBgColorValue;
 
   @override
   String get snackbarForegroundColorValue =>
+      components?.snackbar?.foregroundColor?.value ??
       component?.snackbarForegroundColor?.value ??
       super.snackbarForegroundColorValue;
 
   @override
-  Token get snackbarBorderRadius => component?.snackbarBorderRadius != null
-      ? Token(
-          value: component!.snackbarBorderRadius!.cssText,
-          name: super.snackbarBorderRadius.name,
-        )
-      : super.snackbarBorderRadius;
+  Token get snackbarBorderRadius => _stringToken(
+    components?.snackbar?.borderRadius?.value ??
+        component?.snackbarBorderRadius?.cssText,
+    super.snackbarBorderRadius,
+  );
 
   @override
-  Token get snackbarPadding => component?.snackbarPadding?.value != null
-      ? Token(
-          value: component!.snackbarPadding!.value!,
-          name: super.snackbarPadding.name,
-        )
-      : super.snackbarPadding;
+  Token get snackbarPadding => _stringToken(
+    components?.snackbar?.padding?.value ?? component?.snackbarPadding?.value,
+    super.snackbarPadding,
+  );
 
   @override
-  Token get snackbarOffset => component?.snackbarOffset != null
-      ? Token(
-          value: component!.snackbarOffset!.cssText,
-          name: super.snackbarOffset.name,
-        )
-      : super.snackbarOffset;
+  Token get snackbarOffset => _stringToken(
+    components?.snackbar?.offset?.toPx ?? component?.snackbarOffset?.cssText,
+    super.snackbarOffset,
+  );
 
   @override
   String get bannerBgColorValue =>
-      component?.bannerBackgroundColor?.value ?? super.bannerBgColorValue;
+      components?.banner?.backgroundColor?.value ??
+      component?.bannerBackgroundColor?.value ??
+      super.bannerBgColorValue;
 
   @override
   String get bannerForegroundColorValue =>
+      components?.banner?.foregroundColor?.value ??
       component?.bannerForegroundColor?.value ??
       super.bannerForegroundColorValue;
 
   @override
-  Token get bannerBorderRadius => component?.bannerBorderRadius != null
-      ? Token(
-          value: component!.bannerBorderRadius!.cssText,
-          name: super.bannerBorderRadius.name,
-        )
-      : super.bannerBorderRadius;
+  Token get bannerBorderRadius => _stringToken(
+    components?.banner?.borderRadius?.value ??
+        component?.bannerBorderRadius?.cssText,
+    super.bannerBorderRadius,
+  );
 
   @override
-  Token get bannerPadding => component?.bannerPadding?.value != null
-      ? Token(
-          value: component!.bannerPadding!.value!,
-          name: super.bannerPadding.name,
-        )
-      : super.bannerPadding;
+  Token get bannerPadding => _stringToken(
+    components?.banner?.padding?.value ?? component?.bannerPadding?.value,
+    super.bannerPadding,
+  );
 
   @override
   String get bannerBorderColorValue =>
-      component?.bannerBorderColor?.value ?? super.bannerBorderColorValue;
+      components?.banner?.borderColor?.value ??
+      component?.bannerBorderColor?.value ??
+      super.bannerBorderColorValue;
 
   @override
   String get tooltipBgColorValue =>
-      component?.tooltipBackgroundColor?.value ?? super.tooltipBgColorValue;
+      components?.tooltip?.backgroundColor?.value ??
+      component?.tooltipBackgroundColor?.value ??
+      super.tooltipBgColorValue;
 
   @override
   String get tooltipTextColorValue =>
-      component?.tooltipTextColor?.value ?? super.tooltipTextColorValue;
+      components?.tooltip?.textColor?.value ??
+      component?.tooltipTextColor?.value ??
+      super.tooltipTextColorValue;
 
   @override
-  Token get tooltipBorderRadius => component?.tooltipBorderRadius != null
-      ? Token(
-          value: component!.tooltipBorderRadius!.cssText,
-          name: super.tooltipBorderRadius.name,
-        )
-      : super.tooltipBorderRadius;
+  Token get tooltipBorderRadius => _stringToken(
+    components?.tooltip?.borderRadius?.value ??
+        component?.tooltipBorderRadius?.cssText,
+    super.tooltipBorderRadius,
+  );
 
   @override
-  Token get tooltipPadding => component?.tooltipPadding?.value != null
-      ? Token(
-          value: component!.tooltipPadding!.value!,
-          name: super.tooltipPadding.name,
-        )
-      : super.tooltipPadding;
+  Token get tooltipPadding => _stringToken(
+    components?.tooltip?.padding?.value ?? component?.tooltipPadding?.value,
+    super.tooltipPadding,
+  );
 
   @override
-  Token get tooltipFontSize => component?.tooltipFontSize != null
-      ? Token(
-          value: component!.tooltipFontSize!.cssText,
-          name: super.tooltipFontSize.name,
-        )
-      : super.tooltipFontSize;
+  Token get tooltipFontSize => _dimToken(
+    components?.tooltip?.fontSize ?? component?.tooltipFontSize,
+    super.tooltipFontSize,
+  );
 
   @override
   String get popoverBgColorValue =>
-      component?.popoverBackgroundColor?.value ?? super.popoverBgColorValue;
+      components?.popover?.backgroundColor?.value ??
+      component?.popoverBackgroundColor?.value ??
+      super.popoverBgColorValue;
 
   @override
   String get popoverTextColorValue =>
-      component?.popoverTextColor?.value ?? super.popoverTextColorValue;
+      components?.popover?.textColor?.value ??
+      component?.popoverTextColor?.value ??
+      super.popoverTextColorValue;
 
   @override
   String get popoverBorderColorValue =>
-      component?.popoverBorderColor?.value ?? super.popoverBorderColorValue;
+      components?.popover?.borderColor?.value ??
+      component?.popoverBorderColor?.value ??
+      super.popoverBorderColorValue;
 
   @override
   String get popoverShadowValue =>
       elevation?.popoverShadow ?? super.popoverShadowValue;
 
   @override
-  Token get popoverBorderRadius => component?.popoverBorderRadius != null
-      ? Token(
-          value: component!.popoverBorderRadius!.cssText,
-          name: super.popoverBorderRadius.name,
-        )
-      : super.popoverBorderRadius;
+  Token get popoverBorderRadius => _stringToken(
+    components?.popover?.borderRadius?.value ??
+        component?.popoverBorderRadius?.cssText,
+    super.popoverBorderRadius,
+  );
 
   @override
-  Token get popoverPadding => component?.popoverPadding?.value != null
-      ? Token(
-          value: component!.popoverPadding!.value!,
-          name: super.popoverPadding.name,
-        )
-      : super.popoverPadding;
+  Token get popoverPadding => _stringToken(
+    components?.popover?.padding?.value ?? component?.popoverPadding?.value,
+    super.popoverPadding,
+  );
 
   @override
   String get cardBgColorValue =>
-      component?.cardBackgroundColor?.value ?? super.cardBgColorValue;
+      components?.card?.backgroundColor?.value ??
+      component?.cardBackgroundColor?.value ??
+      super.cardBgColorValue;
 
   @override
   String get cardBorderColorValue =>
-      component?.cardBorderColor?.value ?? super.cardBorderColorValue;
+      components?.card?.borderColor?.value ??
+      component?.cardBorderColor?.value ??
+      super.cardBorderColorValue;
 
   @override
-  Token get cardBorderRadius => component?.cardBorderRadius != null
-      ? Token(
-          value: component!.cardBorderRadius!.cssText,
-          name: super.cardBorderRadius.name,
-        )
-      : super.cardBorderRadius;
+  Token get cardBorderRadius => _stringToken(
+    components?.card?.borderRadius?.value ??
+        component?.cardBorderRadius?.cssText,
+    super.cardBorderRadius,
+  );
 
   @override
-  Token get cardGlassBlur => component?.cardGlassBlur != null
-      ? Token(
-          value: component!.cardGlassBlur!.cssText,
-          name: super.cardGlassBlur.name,
-        )
-      : super.cardGlassBlur;
+  Token get cardGlassBlur => _dimToken(
+    components?.card?.glassBlur ?? component?.cardGlassBlur,
+    super.cardGlassBlur,
+  );
 
   @override
   String get dialogBgColorValue =>
-      component?.dialogBackgroundColor?.value ?? super.dialogBgColorValue;
+      components?.dialog?.backgroundColor?.value ??
+      component?.dialogBackgroundColor?.value ??
+      super.dialogBgColorValue;
 
   @override
-  Token get dialogBorderRadius => component?.dialogBorderRadius != null
-      ? Token(
-          value: component!.dialogBorderRadius!.cssText,
-          name: super.dialogBorderRadius.name,
-        )
-      : super.dialogBorderRadius;
+  Token get dialogBorderRadius => _stringToken(
+    components?.dialog?.borderRadius?.value ??
+        component?.dialogBorderRadius?.cssText,
+    super.dialogBorderRadius,
+  );
 
   @override
-  Token get dialogPadding => component?.dialogPadding?.value != null
-      ? Token(
-          value: component!.dialogPadding!.value!,
-          name: super.dialogPadding.name,
-        )
-      : super.dialogPadding;
+  Token get dialogPadding => _stringToken(
+    components?.dialog?.padding?.value ?? component?.dialogPadding?.value,
+    super.dialogPadding,
+  );
 
   @override
   String get dialogBarrierBgValue =>
+      components?.dialog?.barrierColor?.value ??
       component?.dialogBarrierBackgroundColor?.value ??
       super.dialogBarrierBgValue;
 
   @override
-  Token get dialogGlassBlur => component?.dialogGlassBlur != null
-      ? Token(
-          value: component!.dialogGlassBlur!.cssText,
-          name: super.dialogGlassBlur.name,
-        )
-      : super.dialogGlassBlur;
+  Token get dialogGlassBlur => _dimToken(
+    components?.dialog?.glassBlur ?? component?.dialogGlassBlur,
+    super.dialogGlassBlur,
+  );
 
   @override
   String get drawerBgColorValue =>
-      component?.drawerBackgroundColor?.value ?? super.drawerBgColorValue;
+      components?.drawer?.backgroundColor?.value ??
+      component?.drawerBackgroundColor?.value ??
+      super.drawerBgColorValue;
 
   @override
-  Token get drawerWidth => component?.drawerWidth != null
-      ? Token(
-          value: component!.drawerWidth!.cssText,
-          name: super.drawerWidth.name,
-        )
-      : super.drawerWidth;
+  Token get drawerWidth => _dimToken(
+    components?.drawer?.width ?? component?.drawerWidth,
+    super.drawerWidth,
+  );
 
   @override
   String get drawerBarrierBgValue =>
+      components?.drawer?.barrierColor?.value ??
       component?.drawerBarrierBackgroundColor?.value ??
       super.drawerBarrierBgValue;
 
   @override
   String get bottomSheetBgColorValue =>
+      components?.bottomSheet?.backgroundColor?.value ??
       component?.bottomSheetBackgroundColor?.value ??
       super.bottomSheetBgColorValue;
 
   @override
-  Token get bottomSheetMaxHeight => component?.bottomSheetMaxHeight != null
-      ? Token(
-          value: component!.bottomSheetMaxHeight!.cssText,
-          name: super.bottomSheetMaxHeight.name,
-        )
-      : super.bottomSheetMaxHeight;
+  Token get bottomSheetMaxHeight => _dimToken(
+    components?.bottomSheet?.maxHeight ?? component?.bottomSheetMaxHeight,
+    super.bottomSheetMaxHeight,
+  );
 
   @override
-  Token get bottomSheetBorderRadius =>
-      component?.bottomSheetBorderRadius != null
-      ? Token(
-          value: component!.bottomSheetBorderRadius!.value,
-          name: super.bottomSheetBorderRadius.name,
-        )
-      : super.bottomSheetBorderRadius;
+  Token get bottomSheetBorderRadius => _stringToken(
+    components?.bottomSheet?.borderRadius?.value ??
+        component?.bottomSheetBorderRadius?.value,
+    super.bottomSheetBorderRadius,
+  );
 
   @override
-  Token get listViewItemExtentHeight =>
-      component?.listViewItemExtentHeight != null
-      ? Token(
-          value: component!.listViewItemExtentHeight!.cssText,
-          name: super.listViewItemExtentHeight.name,
-        )
-      : super.listViewItemExtentHeight;
+  Token get listViewItemExtentHeight => _dimToken(
+    components?.listView?.itemExtentHeight ??
+        component?.listViewItemExtentHeight,
+    super.listViewItemExtentHeight,
+  );
 
   @override
-  Token get listViewItemExtentWidth =>
-      component?.listViewItemExtentWidth != null
-      ? Token(
-          value: component!.listViewItemExtentWidth!.cssText,
-          name: super.listViewItemExtentWidth.name,
-        )
-      : super.listViewItemExtentWidth;
+  Token get listViewItemExtentWidth => _dimToken(
+    components?.listView?.itemExtentWidth ?? component?.listViewItemExtentWidth,
+    super.listViewItemExtentWidth,
+  );
 
   @override
   String get bottomSheetBarrierBgValue =>
+      components?.bottomSheet?.barrierColor?.value ??
       component?.bottomSheetBarrierBackgroundColor?.value ??
       super.bottomSheetBarrierBgValue;
 
   @override
   String get bottomSheetHandleColorValue =>
+      components?.bottomSheet?.handleColor?.value ??
       component?.bottomSheetHandleColor?.value ??
       super.bottomSheetHandleColorValue;
 
   @override
-  Token get barrierBlur => component?.barrierBlur != null
-      ? Token(
-          value: component!.barrierBlur!.cssText,
-          name: super.barrierBlur.name,
-        )
-      : super.barrierBlur;
+  Token get barrierBlur => _dimToken(
+    components?.barrierBlur ?? component?.barrierBlur,
+    super.barrierBlur,
+  );
 
   @override
   String get disabledOpacityValue =>
-      component?.disabledOpacity?.toCleanString ?? super.disabledOpacityValue;
+      components?.disabledOpacity?.toCleanString ??
+      component?.disabledOpacity?.toCleanString ??
+      super.disabledOpacityValue;
 
   @override
-  Token get calendarCellSize => component?.calendar?.cellSize != null
-      ? Token(
-          value: component!.calendar!.cellSize!.cssText,
-          name: super.calendarCellSize.name,
-        )
-      : super.calendarCellSize;
+  Token get calendarCellSize => _dimToken(
+    components?.calendar?.cellSize ?? component?.calendar?.cellSize,
+    super.calendarCellSize,
+  );
 
   @override
-  Token get calendarGap => component?.calendar?.pickerGap != null
-      ? Token(
-          value: component!.calendar!.pickerGap!.cssText,
-          name: super.calendarGap.name,
-        )
-      : super.calendarGap;
+  Token get calendarGap => _dimToken(
+    components?.calendar?.pickerGap ?? component?.calendar?.pickerGap,
+    super.calendarGap,
+  );
 
   @override
-  Token get placeholderOpacity => component?.placeholderOpacity != null
-      ? Token(
-          value: component!.placeholderOpacity!.toCleanString,
-          name: super.placeholderOpacity.name,
-        )
-      : super.placeholderOpacity;
+  Token get placeholderOpacity => _stringToken(
+    components?.input?.placeholderOpacity?.toCleanString ??
+        component?.placeholderOpacity?.toCleanString,
+    super.placeholderOpacity,
+  );
 
   @override
-  Token get calendarDateFontSize => component?.calendar?.dateFontSize != null
-      ? Token(
-          value: component!.calendar!.dateFontSize!.cssText,
-          name: super.calendarDateFontSize.name,
-        )
-      : super.calendarDateFontSize;
+  Token get calendarDateFontSize => _dimToken(
+    components?.calendar?.dateFontSize ?? component?.calendar?.dateFontSize,
+    super.calendarDateFontSize,
+  );
 
   @override
-  Token get calendarWeekdayFontSize =>
-      component?.calendar?.weekdayFontSize != null
-      ? Token(
-          value: component!.calendar!.weekdayFontSize!.cssText,
-          name: super.calendarWeekdayFontSize.name,
-        )
-      : super.calendarWeekdayFontSize;
+  Token get calendarWeekdayFontSize => _dimToken(
+    components?.calendar?.weekdayFontSize ??
+        component?.calendar?.weekdayFontSize,
+    super.calendarWeekdayFontSize,
+  );
 
   @override
-  Token get calendarWeekdayGap => component?.calendar?.weekdayGap != null
-      ? Token(
-          value: component!.calendar!.weekdayGap!.cssText,
-          name: super.calendarWeekdayGap.name,
-        )
-      : super.calendarWeekdayGap;
+  Token get calendarWeekdayGap => _dimToken(
+    components?.calendar?.weekdayGap ?? component?.calendar?.weekdayGap,
+    super.calendarWeekdayGap,
+  );
 
   @override
-  Token get calendarTitleFontSize => component?.calendar?.titleFontSize != null
-      ? Token(
-          value: component!.calendar!.titleFontSize!.cssText,
-          name: super.calendarTitleFontSize.name,
-        )
-      : super.calendarTitleFontSize;
+  Token get calendarTitleFontSize => _dimToken(
+    components?.calendar?.titleFontSize ?? component?.calendar?.titleFontSize,
+    super.calendarTitleFontSize,
+  );
 
   @override
-  Token get calendarStepperWidth => component?.calendar?.stepperWidth != null
-      ? Token(
-          value: component!.calendar!.stepperWidth!.cssText,
-          name: super.calendarStepperWidth.name,
-        )
-      : super.calendarStepperWidth;
+  Token get calendarStepperWidth => _dimToken(
+    components?.calendar?.stepperWidth ?? component?.calendar?.stepperWidth,
+    super.calendarStepperWidth,
+  );
 
   @override
-  Token get calendarStepperHeight => component?.calendar?.stepperHeight != null
-      ? Token(
-          value: component!.calendar!.stepperHeight!.cssText,
-          name: super.calendarStepperHeight.name,
-        )
-      : super.calendarStepperHeight;
+  Token get calendarStepperHeight => _dimToken(
+    components?.calendar?.stepperHeight ?? component?.calendar?.stepperHeight,
+    super.calendarStepperHeight,
+  );
 
   @override
-  Token get calendarStepperFontSize =>
-      component?.calendar?.stepperFontSize != null
-      ? Token(
-          value: component!.calendar!.stepperFontSize!.cssText,
-          name: super.calendarStepperFontSize.name,
-        )
-      : super.calendarStepperFontSize;
+  Token get calendarStepperFontSize => _dimToken(
+    components?.calendar?.stepperFontSize ??
+        component?.calendar?.stepperFontSize,
+    super.calendarStepperFontSize,
+  );
 
   @override
-  Token get calendarCompactCellSize =>
-      component?.calendar?.compactCellSize != null
-      ? Token(
-          value: component!.calendar!.compactCellSize!.cssText,
-          name: super.calendarCompactCellSize.name,
-        )
-      : super.calendarCompactCellSize;
+  Token get calendarCompactCellSize => _dimToken(
+    components?.calendar?.compactCellSize ??
+        component?.calendar?.compactCellSize,
+    super.calendarCompactCellSize,
+  );
 
   @override
-  Token get calendarCompactDateFontSize =>
-      component?.calendar?.compactDateFontSize != null
-      ? Token(
-          value: component!.calendar!.compactDateFontSize!.cssText,
-          name: super.calendarCompactDateFontSize.name,
-        )
-      : super.calendarCompactDateFontSize;
+  Token get calendarCompactDateFontSize => _dimToken(
+    components?.calendar?.compactDateFontSize ??
+        component?.calendar?.compactDateFontSize,
+    super.calendarCompactDateFontSize,
+  );
 
   @override
-  Token get calendarCompactWeekdayFontSize =>
-      component?.calendar?.compactWeekdayFontSize != null
-      ? Token(
-          value: component!.calendar!.compactWeekdayFontSize!.cssText,
-          name: super.calendarCompactWeekdayFontSize.name,
-        )
-      : super.calendarCompactWeekdayFontSize;
+  Token get calendarCompactWeekdayFontSize => _dimToken(
+    components?.calendar?.compactWeekdayFontSize ??
+        component?.calendar?.compactWeekdayFontSize,
+    super.calendarCompactWeekdayFontSize,
+  );
 
   @override
-  Token get calendarCompactWeekdayGap =>
-      component?.calendar?.compactWeekdayGap != null
-      ? Token(
-          value: component!.calendar!.compactWeekdayGap!.cssText,
-          name: super.calendarCompactWeekdayGap.name,
-        )
-      : super.calendarCompactWeekdayGap;
+  Token get calendarCompactWeekdayGap => _dimToken(
+    components?.calendar?.compactWeekdayGap ??
+        component?.calendar?.compactWeekdayGap,
+    super.calendarCompactWeekdayGap,
+  );
 
   @override
-  Token get calendarCompactTitleFontSize =>
-      component?.calendar?.compactTitleFontSize != null
-      ? Token(
-          value: component!.calendar!.compactTitleFontSize!.cssText,
-          name: super.calendarCompactTitleFontSize.name,
-        )
-      : super.calendarCompactTitleFontSize;
+  Token get calendarCompactTitleFontSize => _dimToken(
+    components?.calendar?.compactTitleFontSize ??
+        component?.calendar?.compactTitleFontSize,
+    super.calendarCompactTitleFontSize,
+  );
 
   @override
-  Token get calendarCompactStepperHeight =>
-      component?.calendar?.compactStepperHeight != null
-      ? Token(
-          value: component!.calendar!.compactStepperHeight!.cssText,
-          name: super.calendarCompactStepperHeight.name,
-        )
-      : super.calendarCompactStepperHeight;
+  Token get calendarCompactStepperHeight => _dimToken(
+    components?.calendar?.compactStepperHeight ??
+        component?.calendar?.compactStepperHeight,
+    super.calendarCompactStepperHeight,
+  );
 
   @override
-  Token get calendarCompactStepperFontSize =>
-      component?.calendar?.compactStepperFontSize != null
-      ? Token(
-          value: component!.calendar!.compactStepperFontSize!.cssText,
-          name: super.calendarCompactStepperFontSize.name,
-        )
-      : super.calendarCompactStepperFontSize;
+  Token get calendarCompactStepperFontSize => _dimToken(
+    components?.calendar?.compactStepperFontSize ??
+        component?.calendar?.compactStepperFontSize,
+    super.calendarCompactStepperFontSize,
+  );
 
   @override
-  Token get codeBlockBgColor => component?.codeBlock?.backgroundColor != null
-      ? Token(
-          value: component!.codeBlock!.backgroundColor!.value,
-          name: super.codeBlockBgColor.name,
-        )
-      : super.codeBlockBgColor;
+  Token get codeBlockBgColor => _stringToken(
+    components?.codeBlock?.backgroundColor?.value ??
+        component?.codeBlock?.backgroundColor?.value,
+    super.codeBlockBgColor,
+  );
 
   @override
-  Token get codeBlockBorderRadius => component?.codeBlock?.borderRadius != null
-      ? Token(
-          value: component!.codeBlock!.borderRadius!.value,
-          name: super.codeBlockBorderRadius.name,
-        )
-      : super.codeBlockBorderRadius;
+  Token get codeBlockBorderRadius => _stringToken(
+    components?.codeBlock?.borderRadius?.value ??
+        component?.codeBlock?.borderRadius?.value,
+    super.codeBlockBorderRadius,
+  );
 
   @override
-  Token get codeBlockTabGroupBackgroundColor =>
-      component?.codeBlock?.tabGroupBackgroundColor != null
-      ? Token(
-          value: component!.codeBlock!.tabGroupBackgroundColor!.value,
-          name: super.codeBlockTabGroupBackgroundColor.name,
-        )
-      : super.codeBlockTabGroupBackgroundColor;
+  Token get codeBlockTabGroupBackgroundColor => _stringToken(
+    components?.codeBlock?.tabGroupBackgroundColor?.value ??
+        component?.codeBlock?.tabGroupBackgroundColor?.value,
+    super.codeBlockTabGroupBackgroundColor,
+  );
 
   @override
-  Token get codeBlockTabGroupTopRadius =>
-      component?.codeBlock?.tabGroupTopRadius != null
-      ? Token(
-          value: component!.codeBlock!.tabGroupTopRadius!.cssText,
-          name: super.codeBlockTabGroupTopRadius.name,
-        )
-      : super.codeBlockTabGroupTopRadius;
+  Token get codeBlockTabGroupTopRadius => _dimToken(
+    components?.codeBlock?.tabGroupTopRadius ??
+        component?.codeBlock?.tabGroupTopRadius,
+    super.codeBlockTabGroupTopRadius,
+  );
 
   @override
-  Token get codeBlockSelectedTabForegroundColor =>
-      component?.codeBlock?.selectedTabForegroundColor != null
-      ? Token(
-          value: component!.codeBlock!.selectedTabForegroundColor!.value,
-          name: super.codeBlockSelectedTabForegroundColor.name,
-        )
-      : super.codeBlockSelectedTabForegroundColor;
+  Token get codeBlockSelectedTabForegroundColor => _stringToken(
+    components?.codeBlock?.selectedTabForegroundColor?.value ??
+        component?.codeBlock?.selectedTabForegroundColor?.value,
+    super.codeBlockSelectedTabForegroundColor,
+  );
 
   @override
-  Token get codeBlockSelectedTabBackgroundColor =>
-      component?.codeBlock?.selectedTabBackgroundColor != null
-      ? Token(
-          value: component!.codeBlock!.selectedTabBackgroundColor!.value,
-          name: super.codeBlockSelectedTabBackgroundColor.name,
-        )
-      : super.codeBlockSelectedTabBackgroundColor;
+  Token get codeBlockSelectedTabBackgroundColor => _stringToken(
+    components?.codeBlock?.selectedTabBackgroundColor?.value ??
+        component?.codeBlock?.selectedTabBackgroundColor?.value,
+    super.codeBlockSelectedTabBackgroundColor,
+  );
 
   @override
-  Token get codeBlockHighlightedLineBackgroundColor =>
-      component?.codeBlock?.highlightedLineBackgroundColor != null
-      ? Token(
-          value: component!.codeBlock!.highlightedLineBackgroundColor!.value,
-          name: super.codeBlockHighlightedLineBackgroundColor.name,
-        )
-      : super.codeBlockHighlightedLineBackgroundColor;
+  Token get codeBlockHighlightedLineBackgroundColor => _stringToken(
+    components?.codeBlock?.highlightedLineBackgroundColor?.value ??
+        component?.codeBlock?.highlightedLineBackgroundColor?.value,
+    super.codeBlockHighlightedLineBackgroundColor,
+  );
 
   @override
-  Token get codeBlockHighlightedLineBorderColor =>
-      component?.codeBlock?.highlightedLineBorderColor != null
-      ? Token(
-          value: component!.codeBlock!.highlightedLineBorderColor!.value,
-          name: super.codeBlockHighlightedLineBorderColor.name,
-        )
-      : super.codeBlockHighlightedLineBorderColor;
+  Token get codeBlockHighlightedLineBorderColor => _stringToken(
+    components?.codeBlock?.highlightedLineBorderColor?.value ??
+        component?.codeBlock?.highlightedLineBorderColor?.value,
+    super.codeBlockHighlightedLineBorderColor,
+  );
 }

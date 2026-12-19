@@ -8,7 +8,8 @@ class BorderSideData {
   /// Width of the border side.
   final Dim width;
 
-  /// Style of the border side (solid, dashed, dotted, none, etc.).
+  /// Style of the border side (solid, dashed, dotted,
+  /// none, etc.).
   final BorderStyle style;
 
   /// Creates a [BorderSideData] definition.
@@ -25,8 +26,7 @@ class BorderSideData {
   );
 
   /// Get the border side CSS value.
-  String get value =>
-      style == BorderStyle.none && width.value == 0 && color == null
+  String get value => style == BorderStyle.none && width.value == 0
       ? 'none'
       : '${width.cssText} ${style.value} ${color?.value ?? 'currentcolor'}';
 

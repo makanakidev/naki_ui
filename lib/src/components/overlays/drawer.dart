@@ -80,7 +80,8 @@ class Drawer extends StatefulComponent {
 
   /// Theme token overrides for this Drawer and its descendants.
   ///
-  /// A property of this Drawer that sets the same value takes precedence.
+  /// A property of this Drawer that sets the same value
+  /// takes precedence.
   final DrawerStyle? style;
 
   /// {@macro Drawer}
@@ -100,10 +101,10 @@ class Drawer extends StatefulComponent {
     this.classes,
   }) : modal = true;
 
-  /// Creates a [Drawer] suitable for side navigation on large screens.
+  /// Creates a [Drawer] suitable for side navigation
+  /// on large screens.
   const Drawer._sidebar({
     super.key,
-    this.style,
     required this.child,
     this.semanticLabel = 'Navigation sidebar',
     this.width,
@@ -115,7 +116,8 @@ class Drawer extends StatefulComponent {
        barrierDismissible = false,
        barrierColor = null,
        controller = null,
-       onClose = null;
+       onClose = null,
+       style = null;
 
   /// Creates a copy of this drawer with the given fields replaced.
   Drawer copyWith({
@@ -158,7 +160,6 @@ class Drawer extends StatefulComponent {
             backgroundColor: backgroundColor ?? this.backgroundColor,
             gradient: gradient ?? this.gradient,
             classes: classes ?? this.classes,
-            style: style ?? this.style,
           );
   }
 

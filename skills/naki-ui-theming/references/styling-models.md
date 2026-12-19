@@ -42,7 +42,7 @@ Container(
       horizontal: Dim.rem(1.25),
       vertical: Dim.rem(1),
     ),
-    backgroundColor: context.surfaceColor,
+    color: context.surfaceColor,
     border: BorderData(
       color: context.borderColor,
       width: const Dim.px(1),
@@ -58,7 +58,32 @@ Container(
 )
 ```
 
-Use `BorderSideData.none` for an absent side. Prefer semantic colors from context so decorations adapt with the active mode.
+`BorderRadiusData.value` is never null: an empty radius is `'0'`. Use `BorderSideData.none` for an absent side. Prefer semantic colors from context so decorations adapt with the active mode. Set the background with `BoxDecoration.color`; `backgroundColor` is deprecated (removed in 2.0.0).
+
+## Component styles
+
+Each themed component takes a `style`: a `NakiStylable` whose fields override the component's theme tokens. The style writes them as inline CSS variables on the component's root, so they apply to that component and its descendants; the global theme is untouched.
+
+```dart
+Button(
+  style: const ButtonStyle(
+    backgroundColor: Color('#0f766e'),
+    hoverColor: Color('#115e59'),
+    disabledBackgroundColor: Color('#ccfbf1'),
+  ),
+  onTap: save,
+  child: const NakiText('Save'),
+)
+```
+
+- A component's own property beats the matching style field (`Button.backgroundColor` over `ButtonStyle.backgroundColor`); unset fields keep the theme value.
+- Some fields switch behaviour on: `ButtonStyle.hoverColor` and `CardStyle.hoverShadow` enable the opt-in hover state; `TableStyle.headerBorderColor` enables header borders; `SnackbarStyle.offset` replaces the Scaffold-fitted offset.
+- `GridViewStyle` / `ListViewStyle` `physics` and `direction` apply only when the view doesn't set them.
+- `DialogStyle.barrierBlur` sets `--naki-barrier-blur` for one dialog; there is no dialog barrier-blur theme token.
+- `showDialog`, `showModalBottomSheet` and `Sidebar` take `style`; `AutoCompleteField` takes `style` (`TextFieldStyle`) and `menuStyle` (`DropdownStyle`).
+- Breaking in 1.1.0: `Dropdown.style` is a `DropdownStyle` (old text style → `DropdownStyle.textStyle`), and `Button.text(style:)` became `textStyle:`.
+
+Styles: `AppBarStyle`, `BannerStyle`, `BottomNavigationBarStyle`, `BottomSheetStyle`, `ButtonStyle`, `CalendarStyle`, `CardStyle`, `CarouselViewStyle`, `CheckboxStyle`, `CodeBlockStyle`, `DialogStyle`, `DrawerStyle`, `DropdownStyle`, `GridViewStyle`, `ListViewStyle`, `PopoverStyle`, `RadioButtonStyle`, `SegmentedInputStyle`, `SliderStyle`, `SnackbarStyle`, `SpinnerStyle`, `SwitchStyle`, `TableStyle`, `TextFieldStyle`, `TooltipStyle`. Each has `copyWith`, `props` and `cssText`.
 
 ## Gradients and filters
 
@@ -126,7 +151,7 @@ Use `DefaultTextStyle` for an inherited subtree default. Keep heading semantics 
 
 ## Runtime versus reusable styling
 
-Use typed inline models for values calculated from component state or theme context. For stable styles shared across many instances, define reusable CSS rules and use class names. This keeps output smaller and preserves hover, focus, media-query, and forced-colors behavior that cannot be expressed well as one-off inline values.
+Use a component's `style` to retheme one component, typed inline models for values calculated from component state or theme context. For stable styles shared across many instances, define reusable CSS rules and use class names. This keeps output smaller and preserves hover, focus, media-query, and forced-colors behavior that cannot be expressed well as one-off inline values.
 
 ## Composing styling models in a component
 
@@ -159,7 +184,7 @@ class GlassmorphicPromoCard extends StatelessComponent {
               ],
               direction: LinearGradientDirection.toBottomRight,
             ),
-          borderRadius: const BorderRadiusData.all(Dim.px(16)),
+          borderRadius: BorderRadiusData.all(const Dim.px(16)),
           border: BorderData(
             color: const Color('rgba(255, 255, 255, 0.25)'),
             width: const Dim.px(1),

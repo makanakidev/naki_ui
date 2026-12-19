@@ -125,10 +125,10 @@ Stack(
     Image('images/cover.webp', alt: 'Coastal landscape'),
     Positioned.badge(
       child: Container(
-        decoration: const BoxDecoration(
-          backgroundColor: Color('rgba(15, 23, 42, 0.8)'),
-          padding: EdgeInsets.symmetric(horizontal: Dim.px(8), vertical: Dim.px(4)),
-          borderRadius: BorderRadiusData.all(Dim.px(4)),
+        decoration: BoxDecoration(
+          color: const Color('rgba(15, 23, 42, 0.8)'),
+          padding: const EdgeInsets.symmetric(horizontal: Dim.px(8), vertical: Dim.px(4)),
+          borderRadius: BorderRadiusData.all(const Dim.px(4)),
         ),
         child: const NakiText('New', style: TextStyle(color: Colors.white)),
       ),
@@ -165,7 +165,7 @@ const Positioned(
 Positioned.fill(child: BackdropFilter(...))
 Positioned.center(child: Spinner())
 Positioned.centerHorizontal(top: Dim.px(16), child: NakiText('Centered Title'))
-Positioned.centerVertical(left: Dim.px(16), child: Icon(MaterialIcons.arrow_back))
+Positioned.centerVertical(left: Dim.px(16), child: Icon(MaterialIcons.icon_round_arrow_back))
 Positioned.badge(child: NotificationDot())
 Positioned.topLeft(child: Icon(MaterialIcons.menu))
 Positioned.topRight(child: Icon(MaterialIcons.close))
@@ -223,7 +223,7 @@ Container(
     maxWidth: Dim.px(720),
   ),
   decoration: BoxDecoration(
-    backgroundColor: context.surfaceColor,
+    color: context.surfaceColor,
     borderRadius: BorderRadiusData.all(Dim.px(12)),
     padding: const EdgeInsets.all(Dim.px(20)),
   ),
@@ -262,15 +262,17 @@ Card.glass(
 )
 ```
 
-A glass surface nested inside the card only sees the card, not the page. `Dialog(glass: true)` uses the same surface, and both read these `ComponentScheme` fields:
+A glass surface nested inside the card only sees the card, not the page. `Dialog(glass: true)` uses the same surface, and both read these `ComponentSchemes` fields:
 
-| `ComponentScheme` field | CSS variable        | Default                |
+| `ComponentSchemes` field | CSS variable        | Default                |
 | ----------------------- | ------------------- | ---------------------- |
 | `glassTint`             | `--naki-glass-tint` | `60%`                  |
 | `glassRim`              | `--naki-glass-rim`  | `100%` (`40%` in dark) |
 | `glassBlur`             | `--naki-glass-blur` | `16px`                 |
 
-Both turn opaque for `prefers-reduced-transparency` and `prefers-contrast: more`, and fall back to an outline for `forced-colors`.
+Both turn opaque for `prefers-reduced-transparency` and `prefers-contrast: more`, and fall back to an outline for `forced-colors`. `Card.glass` reads its blur from `cardGlassBlur` and `Dialog(glass: true)` from `dialogGlassBlur`; both default to `glassBlur`.
+
+Cards have no hover state unless `hoverShadow` (or `CardStyle.hoverShadow`) is set. Theme tokens: `cardBackgroundColor` (`--naki-card-bg`, default `--naki-pane`), `cardBorderColor` (`--naki-card-border-color`, outlined cards, default `--naki-seam`), `cardBorderRadius` (`--naki-card-border-radius`, default `--naki-radius-md`), `cardGlassBlur` (`--naki-card-glass-blur`). `style: CardStyle(...)` overrides them for one card; `Card` properties such as `color` and `borderRadius` win over both.
 
 ## ExpansionPanel
 
@@ -350,3 +352,43 @@ const NakiFragment(
 ```
 
 Pass the child list positionally (`NakiFragment([...])`). Use `const SizedBox()` when you need an empty placeholder. Children attach straight into the parent DOM node, so flex and grid layouts apply natively.
+
+## NakiWrapElement
+
+Use `NakiWrapElement` (not Jaspr's `Component.wrapElement`) to build custom wrapper components. Like `wrapElement` it adds `classes`, `styles`, `attributes`, `id` and `events` to the child's element without rendering one of its own; unlike it, it keeps the props of an enclosing wrapper, so it nests with `Opacity`, `Transform`, `Padding` and the other Naki wrappers.
+
+```dart
+class Highlight extends StatelessComponent {
+  const Highlight({required this.child});
+
+  final Component child;
+
+  @override
+  Component build(BuildContext context) =>
+      NakiWrapElement(classes: 'highlight', child: child);
+}
+```
+
+Verified server output for `Opacity(0.5) > Transform.rotate(-30) > Highlight > Padding(8px) > NakiText('All apply')`:
+
+| `Highlight` built with | Rendered `<naki-text>` | Outer `Opacity` / `Transform` |
+| --- | --- | --- |
+| `Component.wrapElement` | `class="highlight naki-text" style="padding: 8px"` | lost |
+| `NakiWrapElement` | `class="naki-opacity naki-transform highlight naki-text" style="--naki-opacity: 0.5; --naki-transform: rotate(-30deg); padding: 8px"` | kept |
+
+- Gains: every wrapper's props survive a chain; all `classes` are kept; listeners for the same event all run, outermost first.
+- Tradeoffs: for the same style, attribute or `id`, the inner wrapper wins (`Padding(8)` around `Padding(4)` gives 4px, not 12px); the child's own props and listeners win over all wrappers; one plain `Component.wrapElement` in the chain breaks it; the child must render exactly one element (a bare text node gets nothing, a fragment spreads the props to every element).
+
+## StyleScope
+
+Wrap a custom component in `StyleScope` to add its CSS rules to the page while it is shown, without a wrapper element. Naki components gather their rules this way into one `<style id="naki-styles">` in the head under `NakiApp` or a standalone `Scaffold`.
+
+```dart
+StyleScope(
+  id: 'price-tag',
+  rules: [css('.price-tag').styles(raw: {'padding': '2px 8px'})],
+  child: span(classes: 'price-tag', [Component.text(price)]),
+)
+```
+
+Scopes with the same `id` share one copy of their rules until the last one unmounts; `priority` orders the cascade (higher later, default 0). Keep per-instance values inline, not in `rules`.

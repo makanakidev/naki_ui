@@ -1,10 +1,11 @@
 part of '../index.dart';
 
-/// Overrides [CarouselView]'s theme tokens for one CarouselView and its descendants.
+/// Overrides [CarouselView]'s theme tokens for one
+/// CarouselView and its descendants.
 ///
-/// Each value replaces the matching `ComponentScheme` token, set as an
-/// inline CSS variable. A [CarouselView] property that sets the same value
-/// takes precedence.
+/// Each value replaces the matching `ComponentScheme` token,
+/// set as an inline CSS variable. A [CarouselView] property
+/// that sets the same value takes precedence.
 class CarouselViewStyle implements NakiStylable {
   /// Carousel item extent.
   final Dim? itemExtent;
@@ -18,7 +19,8 @@ class CarouselViewStyle implements NakiStylable {
     this.gap,
   });
 
-  /// Creates a copy of this [CarouselViewStyle] with the given fields replaced.
+  /// Creates a copy of this [CarouselViewStyle] with
+  /// the given fields replaced.
   CarouselViewStyle copyWith({
     Dim? itemExtent,
     Dim? gap,

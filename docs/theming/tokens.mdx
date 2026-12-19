@@ -5,47 +5,145 @@ description: Reference guide to Naki UI design tokens, color variables, and CSS 
 
 Naki UI design tokens are accessible in Dart via `context.themeTokens` /
 `context.primaryColor` and in CSS stylesheets via `--naki-*` custom properties.
+Colours are covered in [Color Seeds & Modes](/theming/color-seeds).
 
 ---
 
-## Token Reference
+## Scales
 
-### Brand & Accent Colors
+### Pace (spacing)
 
-| Dart Token | CSS Custom Property | Description |
+Spacing is named by its size in pixels, on a 4px rhythm: `--naki-pace-0`,
+`2`, `4`, `6`, `8`, `12`, `16`, `20`, `24`, `32`, `40`, `48`, `64`, `80` and
+`96`.
+
+### Round (corners)
+
+| CSS Custom Property | Default | Used for |
 | :--- | :--- | :--- |
-| `themeTokens.primaryColor` | `--naki-primary-color` | Primary brand color |
-| `themeTokens.secondaryColor` | `--naki-secondary-color` | Secondary brand color |
-| `themeTokens.accentColor` | `--naki-accent-color` | Highlight / accent color |
-| `themeTokens.green` | `--naki-green` | Green accent color |
-| `themeTokens.yellow` | `--naki-yellow` | Yellow accent color |
-| `themeTokens.red` | `--naki-red` | Red accent / danger color |
+| `--naki-round-square` | `0` | Sharp corners |
+| `--naki-round-crisp` | `4px` | Checkboxes and small chips |
+| `--naki-round-soft` | `8px` | Fields and menus |
+| `--naki-round-gentle` | `12px` | Cards |
+| `--naki-round-plush` | `16px` | Large cards, a drawer's trailing edge |
+| `--naki-round-cushion` | `24px` | Large panels |
+| `--naki-round-pebble` | `28px` | Dialogs, the top of bottom sheets |
+| `--naki-round-pill` | `9999px` | Buttons, switches and badges |
 
-### Surface & Status Colors
+### Lift (shadows)
 
-| Dart Token | CSS Custom Property | Description |
+`--naki-lift-rest` (none), `--naki-lift-low`, `--naki-lift-mid`,
+`--naki-lift-high` and `--naki-lift-peak`. Each is a tight shadow over a soft
+one, stronger in dark mode.
+
+### Motion
+
+| CSS Custom Property | Default | Used for |
 | :--- | :--- | :--- |
-| `themeTokens.backgroundColor` | `--naki-bg-color` | Page background color |
-| `themeTokens.borderColor` | `--naki-border-color` | Standard component border color |
-| `themeTokens.errorColor` | `--naki-error-color` | Error alert and validation color |
-| `themeTokens.successColor` | `--naki-success-color` | Success notification color |
-| `themeTokens.warningColor` | `--naki-warning-color` | Warning notification color |
-| `themeTokens.infoColor` | `--naki-info-color` | Information callout color |
+| `--naki-glide` | `cubic-bezier(0.2, 0, 0, 1)` | State changes and slides |
+| `--naki-arrive` | `cubic-bezier(0.05, 0.7, 0.1, 1)` | Sheets, drawers and menus coming in |
+| `--naki-depart` | `cubic-bezier(0.3, 0, 0.8, 0.15)` | Things leaving |
+| `--naki-tempo-blink` | `100ms` | Presses |
+| `--naki-tempo-quick` | `200ms` | Tooltips and hover fades |
+| `--naki-tempo-calm` | `300ms` | Menus and popovers |
+| `--naki-tempo-slow` | `500ms` | Sheets and dialogs |
+| `--naki-touch-hover` | glyph at 8% | Hover overlay, for components that opt in |
+| `--naki-touch-press` | glyph at 12% | Press overlay, for components that opt in |
 
-### Spacing, Radius, Elevation & Glass Tokens
+### Type
 
-| Dart Token | CSS Custom Property | Description |
+Font sizes are `--naki-font-12` to `--naki-font-48` (12, 14, 16, 18, 20, 24, 30,
+36, 48) and line heights `--naki-line-16` to `--naki-line-56`. Text uses
+`--naki-face-text`, the system font, and code `--naki-face-code`, the system
+monospace font.
+
+A type role pairs a size, line height, weight and letter spacing, as
+`--naki-type-<role>-size`, `-line`, `-weight` and `-tracking`:
+
+| Role | Size / line | Weight | Used for |
+| :--- | :--- | :--- | :--- |
+| `marquee` | 48 / 56 | 600 | Hero lines |
+| `chapter` | 30 / 36 | 600 | Page titles |
+| `section` | 24 / 32 | 600 | Section and dialog titles |
+| `clause` | 20 / 28 | 600 | Sub-sections and the app bar title |
+| `lead` | 16 / 24 | 600 | Card titles and list headers |
+| `prose` | 14 / 20 | 400 | Default text |
+| `prose-roomy` | 16 / 24 | 400 | Text fields and reading text |
+| `fine` | 12 / 16 | 400 | Helper and error text, captions |
+| `control` | 14 / 20 | 500 | Buttons, tabs and menu items |
+| `control-fine` | 12 / 16 | 500 | Navigation labels and badges |
+| `script` | 14 / 21 | 400 | Code (`--naki-type-script-face` is the code face) |
+
+Type tokens are the same in both modes, so they are emitted once on `:root`.
+
+---
+
+## Named Tokens
+
+The named tokens read the colour roles and scales. Their Dart names are
+unchanged, and each emits the variable of the role it follows:
+
+| Dart Token | CSS Custom Property |
+| :--- | :--- |
+| `themeTokens.primaryColor`, `accentColor`, `infoColor` | `--naki-tide` |
+| `themeTokens.secondaryColor` | `--naki-glyph-quiet` |
+| `themeTokens.red`, `errorColor` | `--naki-ember` |
+| `themeTokens.green`, `successColor` | `--naki-moss` |
+| `themeTokens.yellow`, `warningColor` | `--naki-honey` |
+| `themeTokens.backgroundColor` | `--naki-ground` |
+| `themeTokens.borderColor` | `--naki-edge` |
+| `themeTokens.disabledColor` / `disabledBgColor` | `--naki-dormant` / `--naki-dormant-plane` |
+| `themeTokens.paddingXs` … `paddingLg`, `marginXs` … `marginLg` | `--naki-pace-*` (8, 12, 20, 40) |
+| `themeTokens.radiusXs`, `radiusSm`, `radiusMd`, `radiusLg`, `radiusFull` | `--naki-round-crisp`, `soft`, `gentle`, `cushion`, `pill` |
+| `themeTokens.boxShadow` | `--naki-lift-low` |
+
+### Component tokens
+
+Component tokens have their own variables, whose defaults read a role, so you
+can change one component without changing a role that others depend on. Set
+them through `ComponentSchemes` on `NakiThemeData.components` (`ComponentScheme`
+on `NakiThemeData.component` is deprecated and removed in 2.0.0):
+
+| `ComponentSchemes` field | CSS Custom Property | Default |
 | :--- | :--- | :--- |
-| `themeTokens.paddingXs` / `paddingSm` / `paddingMd` / `paddingLg` | `--naki-padding-xs` .. `--naki-padding-lg` | Global padding spacing scale |
-| `themeTokens.marginXs` / `marginSm` / `marginMd` / `marginLg` | `--naki-margin-xs` .. `--naki-margin-lg` | Global margin spacing scale |
-| `themeTokens.radiusXs` .. `radiusLg`, `radiusFull` | `--naki-radius-xs` .. `--naki-radius-full` | Border radius scale (`4px` to `999px`) |
-| `themeTokens.cardShadow` | `--naki-card-shadow` | Elevated card box-shadow |
-| `themeTokens.appbarShadow` | `--naki-appbar-shadow` | App bar elevation shadow |
-| `themeTokens.bottomNavbarShadow` / `bottomNavbarFloatingShadow` | `--naki-bottom-navbar-shadow` / `-floating-shadow` | Fixed and floating navbar shadows |
-| `themeTokens.glassShadow` / `cardGlassHoverShadow` | `--naki-glass-shadow` / `--naki-card-glass-hover-shadow` | Glassmorphism and hover shadows |
-| `themeTokens.disabledOpacity` / `placeholderOpacity` | `--naki-disabled-opacity` / `--naki-placeholder-opacity` | Disabled and placeholder opacity |
-| `themeTokens.barrierBlur` / `appbarGlassBlur` / `spinnerGlassBlur` | `--naki-barrier-blur`, `--naki-appbar-glass-blur`, `--naki-spinner-glass-blur` | Backdrop blur strengths |
-| `themeTokens.bottomSheetHandleColor` | `--naki-bottom-sheet-handle-color` | Bottom sheet drag handle color |
+| `card.backgroundColor` | `--naki-card-bg` | `--naki-pane` |
+| `card.borderColor` | `--naki-card-border-color` | `--naki-seam` |
+| `card.borderRadius` | `--naki-card-border-radius` | `--naki-radius-md` |
+| `card.glassBlur` | `--naki-card-glass-blur` | `--naki-glass-blur` (16px) |
+| `dialog.glassBlur` | `--naki-dialog-glass-blur` | `--naki-glass-blur` (16px) |
+| `checkbox.color` | `--naki-checkbox-color` | `--naki-tide` |
+| `checkbox.size` | `--naki-checkbox-size` | `24px` |
+| `checkbox.borderRadius` | `--naki-checkbox-border-radius` | `--naki-radius-xs` |
+| `switchBox.activeColor` | `--naki-switch-active-color` | `--naki-tide` |
+| `switchBox.inactiveColor` | `--naki-switch-inactive-color` | `--naki-glyph-quiet` |
+| `switchBox.thumbColor` | `--naki-switch-thumb-color` | the switch's text colour |
+| `spinner.size` / `spinner.borderWidth` | `--naki-spinner-size` / `--naki-spinner-border-width` | `24px` / `4px` |
+| `slider.thumbSize` | `--naki-slider-thumb-size` | `20px` |
+| `carouselView.itemExtent` | `--naki-carousel-item-extent` | `280px` |
+| `listView.itemExtentHeight` / `listView.itemExtentWidth` | `--naki-listview-item-extent-h` / `-w` | `auto` |
+| `snackbar.offset` | `--naki-snackbar-offset-y` | `10px` |
+| `bottomSheet.borderRadius` | `--naki-bottom-sheet-border-radius` | |
+| `input.placeholderOpacity` | `--naki-placeholder-opacity` | `0.6` |
+| `codeBlock` | `CodeBlockScheme` | See [CodeBlock](/components/basics#codeblock) |
+
+`switchBox.thumbColor` colours only the thumb. Use `switchBox.activeColor` for
+the track of a switch that is on.
+
+### Disabled components
+
+Disabled components draw their content in `--naki-dormant` (the text colour at
+38%) and their containers and outlines in `--naki-dormant-plane` (at 12%).
+`--naki-disabled-opacity` defaults to `1`; set it lower to also fade content
+that sets its own colour.
+
+### Hover is opt-in
+
+Components have no hover state unless you give one, such as `Button.hoverColor`
+or `Card.hoverShadow`. `ComponentScheme.buttonHoverBgColor`, `fieldHoverColor`
+and `tableRowHoverColor`, `BorderScheme.fieldHoverBorderWidth`,
+`ElevationScheme.cardGlassHoverShadow`, and the `context.buttonHoverColor`,
+`hoverColor`, `fieldHoverColor` and `tableRowHoverBg` getters are deprecated
+and have no effect.
 
 ---
 
@@ -68,7 +166,7 @@ Component build(BuildContext context) {
 
   return Container(
     decoration: BoxDecoration(
-      backgroundColor: background,
+      color: background,
       padding: const EdgeInsets.all(Dim.px(16)),
       border: BorderData(
         color: tokens.borderColor.color!,

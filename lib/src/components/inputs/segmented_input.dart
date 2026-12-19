@@ -433,11 +433,10 @@ class _SegmentedInputState extends State<SegmentedInput>
     final inputColor =
         style?.textStyle?.color?.value ?? decoration?.inputStyle?.color?.value;
 
-    final borderProps = style?.border?.props;
+    final borderProps = style?.border?.props ?? decoration?.border?.props;
+    final paddingProps = style?.padding?.pProps ?? decoration?.padding?.pProps;
+    final marginProps = style?.margin?.mProps ?? decoration?.margin?.mProps;
     final radiusProps = style?.borderRadius?.props;
-    final paddingProps = style?.padding?.pProps;
-    final marginProps =
-        style?.margin?.mProps ?? component.decoration?.margin?.mProps;
 
     final allowHover =
         hoverColor != null && !component.disable && !component.readOnly;

@@ -1,6 +1,6 @@
 part of '../theme_data.dart';
 
-/// Represents customizable global padding and margin spacing variables.
+/// Represents customizable padding and margin spacing variables.
 class SpacingScheme {
   /// Extra small padding.
   final Dim? paddingXs;

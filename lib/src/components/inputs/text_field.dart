@@ -351,7 +351,7 @@ class TextField extends StatelessComponent with NakiStatelessMixin {
     final helperText = decoration?.helperText ?? '';
     final tooltipText = decoration?.tooltip ?? '';
 
-    final border = decoration?.border;
+    final border = style?.border ?? decoration?.border;
     final margin = decoration?.margin;
     final padding = decoration?.padding;
 

@@ -182,44 +182,18 @@ class _ContentState extends State<Content> {
                     alignment: Alignment.center,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: Dim.px(30)),
-                      child: Align(
-                        child: RichText(
-                          style: const TextStyle(fontSize: Dim.rem(0.9)),
-                          text: TextSpan(
-                            text: 'Built with ',
+                      child: Wrap(
+                        alignment: MainAxisAlignment.center,
+                        spacing: 12,
+                        runSpacing: 12,
+                        children: [
+                          const _JasprBadge(),
+                          NakiText(
+                            '&',
                             style: TextStyle(color: context.subtitleColor),
-                            children: [
-                              TextSpan(
-                                text: 'Jaspr',
-                                style: TextStyle(
-                                  color: context.primaryColor,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                                recognizer: GestureRecognizer(
-                                  onClick: (e) => window.open(
-                                    'https://pub.dev/packages/jaspr',
-                                  ),
-                                ),
-                              ),
-                              TextSpan(
-                                text: ' & ',
-                                style: TextStyle(color: context.subtitleColor),
-                              ),
-                              TextSpan(
-                                text: 'Naki UI',
-                                style: TextStyle(
-                                  color: context.primaryColor,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                                recognizer: GestureRecognizer(
-                                  onClick: (e) => window.open(
-                                    'https://pub.dev/packages/naki_ui',
-                                  ),
-                                ),
-                              ),
-                            ],
                           ),
-                        ),
+                          const NakiBadge(),
+                        ],
                       ),
                     ),
                   ),
@@ -240,6 +214,54 @@ class _ContentState extends State<Content> {
             );
           },
         ),
+      ),
+    );
+  }
+}
+
+/// A "Built with Jaspr" badge that follows the active theme.
+///
+/// [JasprBadge] only has fixed shades, so both are rendered and CSS hides
+/// the one that doesn't match: the root's mode class when the theme is set,
+/// otherwise the OS preference. This picks the right shade before
+/// hydration, where the server can't know the device's setting.
+class _JasprBadge extends StatelessComponent {
+  const _JasprBadge();
+
+  static const _light = 'jaspr-badge-light';
+  static const _dark = 'jaspr-badge-dark';
+  static const _system = 'html:not(.naki-light-mode):not(.naki-dark-mode)';
+  static const _hidden = {'display': 'none'};
+
+  static final _rules = [
+    css(
+      'html.naki-dark-mode .$_light, '
+      'html.naki-light-mode .$_dark',
+    ).styles(raw: _hidden),
+
+    css.media(const MediaQuery.all(prefersColorScheme: ColorScheme.dark), [
+      css('$_system .$_light').styles(raw: _hidden),
+    ]),
+
+    css.media(const MediaQuery.all(prefersColorScheme: ColorScheme.light), [
+      css('$_system .$_dark').styles(raw: _hidden),
+    ]),
+  ];
+
+  @override
+  Component build(BuildContext context) {
+    return StyleScope(
+      id: 'example.jaspr-badge',
+      rules: _rules,
+      child: const a(
+        href: 'https://jaspr.site',
+        target: Target.blank,
+        attributes: {'rel': 'noopener', 'aria-label': 'Built with Jaspr'},
+        styles: Styles(raw: {'display': 'inline-flex'}),
+        [
+          NakiWrapElement(classes: _light, child: JasprBadge.light()),
+          NakiWrapElement(classes: _dark, child: JasprBadge.dark()),
+        ],
       ),
     );
   }

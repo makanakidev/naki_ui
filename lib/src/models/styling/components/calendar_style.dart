@@ -1,10 +1,11 @@
 part of '../index.dart';
 
-/// Overrides [Calendar]'s theme tokens for one Calendar and its descendants.
+/// Overrides [Calendar]'s theme tokens for one Calendar
+/// and its descendants.
 ///
-/// Each value replaces the matching `ComponentScheme` token, set as an
-/// inline CSS variable. A [Calendar] property that sets the same value
-/// takes precedence.
+/// Each value replaces the matching `ComponentScheme` token,
+/// set as an inline CSS variable. A [Calendar] property
+/// that sets the same value takes precedence.
 class CalendarStyle implements NakiStylable {
   /// Day cell width and height.
   final Dim? cellSize;
@@ -74,7 +75,8 @@ class CalendarStyle implements NakiStylable {
     this.pickerGap,
   });
 
-  /// Creates a copy of this [CalendarStyle] with the given fields replaced.
+  /// Creates a copy of this [CalendarStyle] with
+  /// the given fields replaced.
   CalendarStyle copyWith({
     Dim? cellSize,
     Dim? dateFontSize,

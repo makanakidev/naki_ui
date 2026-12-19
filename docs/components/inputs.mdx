@@ -45,6 +45,11 @@ text in a `Tooltip` below it on hover. It is shown only when
 `SegmentedInput`, and `Calendar`. Keep essential instructions in
 `helperText`, which is always visible.
 
+Fields use 16px text (the `prose-roomy` type role). They have no hover state by
+default. A disabled field draws its text in `--naki-dormant` and its outline in
+`--naki-dormant-plane`. A `TextFieldStyle` sets the height, colours, font size
+and placeholder opacity of one field.
+
 ---
 
 ## `FormBuilder`
@@ -115,6 +120,9 @@ AutoCompleteField(
 )
 ```
 
+`style` takes a `TextFieldStyle` for the field, and `menuStyle` a
+`DropdownStyle` for the suggestion menu.
+
 ---
 
 ## `SegmentedInput` (OTP / PIN Verification)
@@ -132,6 +140,9 @@ SegmentedInput(
   },
 )
 ```
+
+A `SegmentedInputStyle` sets the segments' size, gap, borders and colours.
+Its `errorBorderColor` wins over the decoration's error colour.
 
 ---
 
@@ -197,3 +208,8 @@ Calendar(
 - **Confirming**: `Ok` stays disabled until the range has an end date. Pressing
   `Escape`, pressing `Cancel`, or clicking the trigger discards an unconfirmed
   selection. A tap outside the picker leaves it open.
+- **Form data**: inside `onChange`, the form data holds both the start and the
+  end date.
+
+The clear button empties the field and, on a `required` calendar, shows the
+required error.

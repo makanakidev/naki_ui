@@ -68,6 +68,11 @@
       "title": "Live Demo",
       "icon": "rocket",
       "href": "https://demo.nakiui.dev"
+    },
+    {
+      "title": "Author",
+      "icon": "user",
+      "href": "https://www.linkedin.com/in/samuel-cousin/"
     }
   ],
   "sidebar": [

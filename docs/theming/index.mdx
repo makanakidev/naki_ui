@@ -10,12 +10,16 @@ Naki UI provides a unified, token-based design system exported from
 
 ## Key Features
 
-- 🎨 **Dynamic Color Seeds**: Generate consistent Material-inspired palettes from
-  single brand hex colors.
+- 🎨 **Colour Families**: One `ColorSeed.tide` hex generates the brand and
+  neutral families; `ember`, `moss` and `honey` seed the status colours.
+- 🧭 **Colour Roles**: Components read roles such as `--naki-ground`,
+  `--naki-glyph` and `--naki-tide`, which switch steps between light and dark.
 - 🌓 **Mode Support**: First-class `light`, `dark`, and `system` theme modes with
   automatic local storage caching.
 - 🪙 **CSS Variable Bridge**: All tokens are compiled to native CSS custom
-  properties (e.g. `--naki-color-primary`, `--naki-spacing-md`).
+  properties (e.g. `--naki-tide`, `--naki-pace-16`, `--naki-round-soft`).
+- 🧩 **Component Styles**: Each themed component takes a `style`, such as
+  `ButtonStyle`, that overrides its tokens for that component and its children.
 - ⚡ **Zero FOUC**: Injects server-rendered `<style id="tokens">` tags for smooth
   static and SSR page loads.
 
@@ -25,7 +29,7 @@ Naki UI provides a unified, token-based design system exported from
 
 ```mermaid
 graph LR
-  Seed[ColorSeed / Config] --> Provider[NakiThemeProvider]
+  Seed[NakiThemeData / ColorSeed] --> Provider[NakiThemeProvider]
   Provider --> Tokens[DesignTokens CSS Vars]
   Tokens --> Components[Naki UI Components]
   Tokens --> Context[context.themeTokens]
@@ -40,13 +44,13 @@ graph LR
     ColorSeed, palette generation, and light/dark theme modes.
   </Card>
   <Card title="Theme Configuration" icon="gear" href="/theming/configuration">
-    Configure `LightThemeData`, `DarkThemeData`, and `ThemeConfig`.
+    Configure `NakiThemeData` and `ThemeConfig`.
   </Card>
   <Card title="Design Tokens" icon="coins" href="/theming/tokens">
-    Typography scales, spacing scales, radius, and shadows.
+    Colour families and roles, type, pace, round, lift and motion tokens.
   </Card>
   <Card title="Styling Models" icon="ruler-combined" href="/theming/styling-models">
     `BoxDecoration`, `BorderRadius`, `EdgeInsets`, `Filter`, `Gradient`,
-    `Shadow` and `TextStyle`.
+    `Shadow`, `TextStyle` and component styles such as `ButtonStyle`.
   </Card>
 </CardGroup>

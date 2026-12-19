@@ -57,11 +57,11 @@ constraints:
 // Custom Container styled via BoxDecoration
 Container(
   width: const Dim.px(340),
-  decoration: const BoxDecoration(
-    backgroundColor: Color('#f8fafc'),
-    padding: EdgeInsets.all(Dim.px(20)),
-    borderRadius: BorderRadiusData.all(Dim.px(12)),
-    border: BorderData(color: Color('#e2e8f0'), width: Dim.px(1)),
+  decoration: BoxDecoration(
+    color: const Color('#f8fafc'),
+    padding: const EdgeInsets.all(Dim.px(20)),
+    borderRadius: BorderRadiusData.all(const Dim.px(12)),
+    border: const BorderData(color: Color('#e2e8f0'), width: Dim.px(1)),
     shadow: Shadow.medium,
   ),
   child: const NakiText('Container Content with custom decoration'),
@@ -94,16 +94,44 @@ Card.glass(
 
 A glass surface nested inside the card only sees the card, not the page.
 `Dialog(glass: true)` uses the same surface, and both read these
-`ComponentScheme` fields:
+`ComponentSchemes` fields:
 
-| `ComponentScheme` field | CSS variable        | Default                |
-| ----------------------- | ------------------- | ---------------------- |
-| `glassTint`             | `--naki-glass-tint` | `60%`                  |
-| `glassRim`              | `--naki-glass-rim`  | `100%` (`40%` in dark) |
-| `glassBlur`             | `--naki-glass-blur` | `16px`                 |
+| `ComponentSchemes` field | CSS variable        | Default                |
+| ------------------------ | ------------------- | ---------------------- |
+| `glassTint`              | `--naki-glass-tint` | `60%`                  |
+| `glassRim`               | `--naki-glass-rim`  | `100%` (`40%` in dark) |
+| `glassBlur`              | `--naki-glass-blur` | `16px`                 |
 
 Both turn opaque for `prefers-reduced-transparency` and
 `prefers-contrast: more`, and fall back to an outline for `forced-colors`.
+`Card.glass` reads its blur from `card.glassBlur` and `Dialog(glass: true)`
+from `dialog.glassBlur`; both default to `glassBlur`.
+
+### Card hover and tokens
+
+A card has no hover state unless you give it one. `hoverShadow` (or
+`CardStyle.hoverShadow`) sets the shadow shown while the card is hovered:
+
+```dart
+Card(
+  hoverShadow: Shadow.medium,
+  onTap: openDetails,
+  child: const NakiText('Hover me'),
+)
+```
+
+Cards read these `CardScheme` fields (`ComponentSchemes.card`), which a
+`CardStyle` overrides for one card and its children:
+
+| `CardScheme` field | CSS variable | Default |
+| --- | --- | --- |
+| `backgroundColor` | `--naki-card-bg` | `--naki-pane` |
+| `borderColor` | `--naki-card-border-color` (outlined cards) | `--naki-seam` |
+| `borderRadius` | `--naki-card-border-radius` | `--naki-radius-md` |
+| `glassBlur` | `--naki-card-glass-blur` | `--naki-glass-blur` |
+
+A `Card` property, such as `color` or `borderRadius`, wins over its theme token
+and its style.
 
 ---
 
@@ -127,17 +155,17 @@ Stack(
         height: Dim.px(220),
       ),
       fit: ObjectFit.cover,
-      radius: const BorderRadiusData.all(Dim.px(12)),
+      radius: BorderRadiusData.all(const Dim.px(12)),
     ),
     Positioned.badge(
       child: Container(
-        decoration: const BoxDecoration(
-          backgroundColor: Color('rgba(15, 23, 42, 0.8)'),
-          padding: EdgeInsets.symmetric(
+        decoration: BoxDecoration(
+          color: const Color('rgba(15, 23, 42, 0.8)'),
+          padding: const EdgeInsets.symmetric(
             horizontal: Dim.px(12),
             vertical: Dim.px(6),
           ),
-          borderRadius: BorderRadiusData.all(Dim.px(6)),
+          borderRadius: BorderRadiusData.all(const Dim.px(6)),
         ),
         child: const NakiText(
           'Featured Post',
@@ -198,7 +226,7 @@ Standalone collapsible disclosure panel with leading/trailing components:
 ExpansionTile(
   title: const NakiText('Frequently Asked Questions'),
   subtitle: const NakiText('Learn more about SSR and client hydration'),
-  leading: const Icon(MaterialIcons.help_outline),
+  leading: const Icon(MaterialIcons.icon_outline_help),
   initiallyExpanded: false,
   onExpansionChanged: (isExpanded) {
     print('Tile expanded: $isExpanded');
@@ -319,6 +347,90 @@ NakiFragment(
 
 ---
 
+## `NakiWrapElement`
+
+Like Jaspr's `Component.wrapElement`, `NakiWrapElement` adds `classes`,
+`styles`, `attributes`, `id` and `events` to its child's element without
+rendering an element of its own. Unlike it, it also keeps the props of an
+enclosing wrapper. Use it to build your own wrapper components, so they nest
+with Naki UI's wrappers such as `Opacity`, `Transform` and `Padding`.
+
+```dart
+class Highlight extends StatelessComponent {
+  const Highlight({required this.child});
+
+  final Component child;
+
+  @override
+  Component build(BuildContext context) =>
+      NakiWrapElement(classes: 'highlight', child: child);
+}
+```
+
+### Compared with `Component.wrapElement`
+
+Put a custom wrapper in the middle of a chain of Naki UI wrappers:
+
+```dart
+Opacity(
+  opacity: 0.5,
+  child: Transform.rotate(
+    -30,
+    child: Highlight( // the custom wrapper
+      child: Padding(
+        padding: const EdgeInsets.all(Dim.px(8)),
+        child: const NakiText('All apply'),
+      ),
+    ),
+  ),
+)
+```
+
+When `Highlight` uses `Component.wrapElement`, the child reads only the nearest
+wrapper, so the wrappers outside `Highlight` are lost:
+
+```html
+<naki-text class="highlight naki-text" style="padding: 8px">All apply</naki-text>
+```
+
+When `Highlight` uses `NakiWrapElement`, every wrapper is kept, outermost
+first:
+
+```html
+<naki-text
+  class="naki-opacity naki-transform highlight naki-text"
+  style="--naki-opacity: 0.5; --naki-transform: rotate(-30deg); padding: 8px"
+>All apply</naki-text>
+```
+
+| Wrapper | With `Component.wrapElement` | With `NakiWrapElement` |
+| --- | --- | --- |
+| `Opacity` (outside) | lost | kept |
+| `Transform.rotate` (outside) | lost | kept |
+| `Highlight` | kept | kept |
+| `Padding` (inside) | kept | kept |
+
+### Gains and tradeoffs
+
+Gains:
+
+- A chain of wrappers keeps every wrapper's props.
+- All `classes` are kept.
+- Listeners for the same event all run, outermost first.
+
+Tradeoffs:
+
+- For the same style, attribute or `id`, the inner wrapper wins. For example,
+  `Padding(8px)` around `Padding(4px)` gives `4px`; the values don't add up.
+- The child's own props, including its event listeners, still win over every
+  wrapper.
+- A plain `Component.wrapElement` anywhere in the chain breaks it, as shown
+  above. Use `NakiWrapElement` for every custom wrapper.
+- The child must render exactly one element. A bare text node gets nothing,
+  and a fragment gives the props to every element in it.
+
+---
+
 ## Sizing & Layout Helpers
 
 - **`SizedBox`**: Fixed dimensions (`width: Dim.px(100)`, `height: Dim.px(40)`),
@@ -329,5 +441,7 @@ NakiFragment(
 - **`Wrap`**: Flowing row/column that wraps across lines when space is
   constrained.
 - **`SafeArea`**: Inset padding avoiding device notches and status bars.
+- **`NakiWrapElement`**: Adds props to the child's element, keeping an
+  enclosing wrapper's; see [above](#nakiwrapelement).
 - **`NakiFragment`**: Wrapperless component grouping supporting nesting,
   reordering, removal, and replacement (replaces deprecated `FragmentScope`).

@@ -1,12 +1,14 @@
 part of '../index.dart';
 
-/// Overrides [Switch]'s theme tokens for one Switch and its descendants.
+/// Overrides [Switch]'s theme tokens for one Switch
+/// and its descendants.
 ///
-/// Each value replaces the matching `ComponentScheme` token, set as an
-/// inline CSS variable. A [Switch] property that sets the same value
-/// takes precedence.
+/// Each value replaces the matching `ComponentScheme` token,
+/// set as an inline CSS variable. A [Switch] property
+/// that sets the same value takes precedence.
 class SwitchStyle implements NakiStylable {
-  /// Color of the switch's thumb, border and track tint while active.
+  /// Color of the switch's thumb, border and track
+  /// tint while active.
   final Color? activeColor;
 
   /// Color of the switch's thumb and border while inactive.
@@ -18,7 +20,8 @@ class SwitchStyle implements NakiStylable {
   /// Creates a [SwitchStyle].
   const SwitchStyle({this.activeColor, this.inactiveColor, this.thumbColor});
 
-  /// Creates a copy of this [SwitchStyle] with the given fields replaced.
+  /// Creates a copy of this [SwitchStyle] with
+  /// the given fields replaced.
   SwitchStyle copyWith({
     Color? activeColor,
     Color? inactiveColor,

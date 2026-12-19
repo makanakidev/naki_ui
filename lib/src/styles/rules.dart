@@ -898,12 +898,17 @@ class Rules {
 
       css('&::after').styles(raw: Css.hitbox),
 
+      css('&:checked:not(:disabled)').styles(
+        raw: {
+          'background-color': _var(Tokens.current.checkboxColor),
+          'border-color': _var(Tokens.current.checkboxColor),
+        },
+      ),
+
       // round shape
       css(
         '&[shape="round"]',
       ).styles(raw: {'border-radius': _var(Tokens.current.radiusFull)}),
-
-      css('&[fcs]:is(:focus)').styles(raw: Css.nakiFocusBorderStyle),
 
       // tick (when unchecked)
       css('&::before').styles(raw: Css.nakiCheckboxStyle['unchecked']),
@@ -1284,6 +1289,9 @@ class Rules {
     css(
       '.naki-navbar-tile .naki-gesture-detector:focus-visible',
     ).styles(raw: Css.nakiBottomNavBarStyle['tile-focus']),
+
+    // tile icon
+    css('.naki-navbar-icon').styles(raw: Css.nakiBottomNavBarStyle['icon']),
 
     // tile label
     css('.naki-navbar-label').styles(raw: Css.nakiBottomNavBarStyle['label']),
@@ -2224,13 +2232,14 @@ class Rules {
       '--naki-badge-bg': '#f5f5f5',
       '--naki-badge-fg': '#0e1117',
       '--naki-badge-accent': '#0b8f7a',
-      '--naki-badge-logo-filter': 'grayscale(1) brightness(0.3) contrast(1.6)',
+      '--naki-badge-logo-filter': 'none',
     };
     const dark = {
       '--naki-badge-bg': '#0e1117',
       '--naki-badge-fg': '#f5f5f5',
       '--naki-badge-accent': '#3ee6c1',
-      '--naki-badge-logo-filter': 'grayscale(1) brightness(1.9) contrast(1.1)',
+      '--naki-badge-logo-filter':
+          'grayscale(0.9) brightness(1.5) contrast(1.6)',
     };
 
     // same theme sources as Image.darkSrc: the pre-paint html attribute,
@@ -2274,8 +2283,8 @@ class Rules {
           raw: {
             'flex': 'none',
             'display': 'block',
-            'width': '22px',
-            'height': '22px',
+            'width': '20px',
+            'height': '20px',
             'object-fit': 'contain',
             'filter':
                 'var(--naki-badge-two-tone, var(--naki-badge-logo-filter))',

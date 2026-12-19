@@ -228,6 +228,34 @@ void main() {
       expect(dark.colorScheme, 'dark');
     });
 
+    test('a dark theme takes the fields it leaves unset from theme', () {
+      const theme = NakiThemeData(
+        colorSeed: ColorSeed(primary: Color('#2563eb')),
+        typography: TypographyScheme(fontFamily: ['Inter']),
+        styles: {'--brand-a': '1', '--brand-b': '1'},
+      );
+
+      final dark = const ThemeConfig(
+        theme: theme,
+        darkTheme: NakiThemeData(
+          radius: RadiusScheme(radiusSm: Dim.px(2)),
+          styles: {'--brand-b': '2'},
+        ),
+      ).darkTokens;
+
+      final reused = const ThemeConfig(theme: theme).darkTokens;
+
+      expect(dark.fontFamily.value, contains('Inter'));
+      expect(dark.fontFamily.value, reused.fontFamily.value);
+
+      // The light seed only seeds the palette, as with no dark theme
+      expect(dark.tideValue, reused.tideValue);
+      expect(dark.tideValue, isNot('#2563eb'));
+
+      expect(dark.variables['--brand-a'], '1');
+      expect(dark.variables['--brand-b'], '2');
+    });
+
     test('deprecated theme fields still theme the app', () {
       const config = ThemeConfig(
         // ignore: deprecated_member_use_from_same_package

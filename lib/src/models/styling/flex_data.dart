@@ -5,12 +5,12 @@ class FlexData implements NakiStylable {
   /// Initial main size before free space is shared out.
   final Dim? basis;
 
-  /// How much of the container's free space this component takes,
-  /// relative to its siblings.
+  /// How much of the container's free space this component
+  /// takes, relative to its siblings.
   final double? grow;
 
-  /// How much this component shrinks when the container is too small,
-  /// relative to its siblings.
+  /// How much this component shrinks when the container
+  /// is too small, relative to its siblings.
   final double? shrink;
 
   final String _keyword;
@@ -32,7 +32,8 @@ class FlexData implements NakiStylable {
          'Either grow, shrink, or basis must be provided.',
        );
 
-  /// Neither grows nor shrinks, keeping its content size (`flex: none`).
+  /// Neither grows nor shrinks, keeping its content
+  /// size (`flex: none`).
   static FlexData get none => const FlexData._(keyword: 'none');
 
   /// Grows and shrinks from its content size (`flex: auto`).
@@ -59,4 +60,17 @@ class FlexData implements NakiStylable {
 
   @override
   String get cssText => props.cssText;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is FlexData &&
+          runtimeType == other.runtimeType &&
+          _keyword == other._keyword &&
+          grow == other.grow &&
+          shrink == other.shrink &&
+          basis == other.basis;
+
+  @override
+  int get hashCode => Object.hash(_keyword, grow, shrink, basis);
 }

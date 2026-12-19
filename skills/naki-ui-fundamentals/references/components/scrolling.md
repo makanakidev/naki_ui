@@ -62,6 +62,8 @@ ListView.separated(
 
 Provide stable keys within item components when identity must survive incremental rendering.
 
+Without `itemExtent`, items use the `listViewItemExtentHeight` (vertical) or `listViewItemExtentWidth` (horizontal) token, `auto` by default. `direction` is optional (default vertical). `style: ListViewStyle(itemExtentHeight:, itemExtentWidth:, physics:, direction:)` overrides them; the list's own `physics`/`direction` win. Factories (`builder`, `separated`) forward `style`.
+
 ## GridView
 
 Render a regular scrolling grid.
@@ -91,7 +93,7 @@ GridView.builder(
 )
 ```
 
-Use `expandLastItem` only when a partially filled final row should span remaining columns.
+Use `expandLastItem` only when a partially filled final row should span remaining columns. `style: GridViewStyle(gap:, physics:, direction:)` overrides the grid's tokens; the grid's own `physics`/`direction` win, and `direction` defaults to vertical.
 
 ## GridTile
 
@@ -163,7 +165,7 @@ CarouselView.weighted(
 )
 ```
 
-Keep weights positive and aligned with the intended child pattern. Use `PageView` when each item represents a full logical page.
+Keep weights positive and aligned with the intended child pattern. Use `PageView` when each item represents a full logical page. `itemExtent` is optional and defaults to the `carouselItemExtent` token (`--naki-carousel-item-extent`, 280px); `CarouselViewStyle(itemExtent:, gap:)` overrides it.
 
 ## Table
 
@@ -197,7 +199,7 @@ Table(
 
 Use `FixedColumnWidth`, `FlexColumnWidth`, `IntrinsicColumnWidth`, or `FractionColumnWidth` per column. Provide `emptyStateContent` for a custom empty state, or set the empty title and subtitle; the default empty state carries the `naki-table__empty` class. Keep headers meaningful and row cell counts consistent.
 
-Cells don't wrap their text, so a wide table scrolls horizontally inside the `naki-table` element (which keeps the corner radius) and shows a fade on the side with more columns to scroll to. The `<table>` element gets `classes` but no `naki-table` class; target the `naki-table` element to style the whole table.
+Cells don't wrap their text, so a wide table scrolls horizontally inside the `naki-table` element (which keeps the corner radius) and shows a fade on the side with more columns to scroll to. The `<table>` element gets `classes` but no `naki-table` class; target the `naki-table` element to style the whole table. A table with `TableBorder.borderRadius` clips to its own radius, so it keeps rounded corners inside a rounder `Card`. Rows have opt-in hover state by setting the `rowHoverColor` property (`tableRowHoverColor` token is deprecated). `style: TableStyle(headerBackgroundColor:, headerBorderColor:)`; a header border colour also turns the header borders on.
 
 ## StaggeredView
 

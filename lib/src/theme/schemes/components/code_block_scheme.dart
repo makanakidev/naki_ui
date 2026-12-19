@@ -1,4 +1,4 @@
-part of '../theme_data.dart';
+part of '../../theme_data.dart';
 
 /// Represents customizable code block colors and styles.
 class CodeBlockScheme {
@@ -11,7 +11,7 @@ class CodeBlockScheme {
   /// Tab group background color.
   final Color? tabGroupBackgroundColor;
 
-  /// Tab group top-left and top-right border radius.
+  /// Radius of the tab group's top corners.
   final Dim? tabGroupTopRadius;
 
   /// Selected tab background color.

@@ -1,10 +1,11 @@
 part of '../index.dart';
 
-/// Overrides [Popover]'s theme tokens for one Popover and its descendants.
+/// Overrides [Popover]'s theme tokens for one Popover
+/// and its descendants.
 ///
-/// Each value replaces the matching `ComponentScheme` token, set as an
-/// inline CSS variable. A [Popover] property that sets the same value
-/// takes precedence.
+/// Each value replaces the matching `ComponentScheme` token,
+/// set as an inline CSS variable. A [Popover] property
+/// that sets the same value takes precedence.
 class PopoverStyle implements NakiStylable {
   /// Popover background color.
   final Color? backgroundColor;
@@ -16,7 +17,7 @@ class PopoverStyle implements NakiStylable {
   final Color? borderColor;
 
   /// Popover border radius.
-  final Dim? borderRadius;
+  final BorderRadiusData? borderRadius;
 
   /// Popover padding.
   final EdgeInsets? padding;
@@ -30,12 +31,13 @@ class PopoverStyle implements NakiStylable {
     this.padding,
   });
 
-  /// Creates a copy of this [PopoverStyle] with the given fields replaced.
+  /// Creates a copy of this [PopoverStyle] with the
+  /// given fields replaced.
   PopoverStyle copyWith({
     Color? backgroundColor,
     Color? textColor,
     Color? borderColor,
-    Dim? borderRadius,
+    BorderRadiusData? borderRadius,
     EdgeInsets? padding,
   }) => PopoverStyle(
     backgroundColor: backgroundColor ?? this.backgroundColor,
@@ -51,7 +53,7 @@ class PopoverStyle implements NakiStylable {
     Tokens.current.popoverBgColor.name: ?backgroundColor?.value,
     Tokens.current.popoverTextColor.name: ?textColor?.value,
     Tokens.current.popoverBorderColor.name: ?borderColor?.value,
-    Tokens.current.popoverBorderRadius.name: ?borderRadius?.cssText,
+    Tokens.current.popoverBorderRadius.name: ?borderRadius?.value,
     Tokens.current.popoverPadding.name: ?padding?.value,
   };
 

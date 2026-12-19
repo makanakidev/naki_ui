@@ -14,9 +14,9 @@ String _normaliseFontFamily(List<String> fonts) {
 
 /// Represents customizable base and semantic color variables.
 class ColorSeed {
-  /// Seed of the tide family, the brand colour, and of mist, the neutrals
-  /// at its hue. Every colour role follows it, so one seed re-themes
-  /// the whole UI.
+  /// Seed of the tide family, the brand colour, and of mist,
+  /// the neutrals at its hue. Every colour role follows it,
+  /// so one seed re-themes the whole UI.
   ///
   /// **Must be a `#rgb` or `#rrggbb` colour**.
   final Color? tide;
@@ -34,6 +34,7 @@ class ColorSeed {
   final Color? honey;
 
   /// Primary color.
+  /// **Must be a `#rgb` or `#rrggbb` colour**.
   final Color? primary;
 
   /// Secondary color.
@@ -160,10 +161,12 @@ class ColorSeed {
     this.disabledColor,
   });
 
-  /// The colour families built from [tide], [ember], [moss] and [honey].
+  /// The colour families built from [tide], [ember],
+  /// [moss] and [honey].
   ///
-  /// Without [tide], a hex [primary] seeds tide and mist instead, so themes
-  /// that only set [primary] keep their brand hue across the components.
+  /// Without [tide], a hex [primary] seeds tide and
+  /// mist instead, so themes that only set [primary]
+  /// keep their brand hue across the components.
   NakiPalette get palette => NakiPalette.seeded(
     tide: tide ?? _hexOrNull(primary),
     ember: ember,
@@ -171,7 +174,8 @@ class ColorSeed {
     honey: honey,
   );
 
-  /// [color] when it is a `#rgb` or `#rrggbb` colour, otherwise `null`.
+  /// [color] when it is a `#rgb` or `#rrggbb` colour,
+  /// otherwise `null`.
   static Color? _hexOrNull(Color? color) =>
       color != null &&
           RegExp(r'^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$').hasMatch(color.value)

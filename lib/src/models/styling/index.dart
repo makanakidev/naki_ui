@@ -8,7 +8,7 @@ import '../../utilities/helpers/collection_helpers.dart';
 
 import '../naki/naki_align_props.dart';
 import '../naki/naki_stylable.dart';
-import '../scrolling/index.dart' show ScrollPhysics;
+import '../scrolling/index.dart' show ScrollPhysics, TableBorder;
 
 part 'border_data.dart';
 part 'border_radius_data.dart';

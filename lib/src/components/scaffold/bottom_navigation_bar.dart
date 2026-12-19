@@ -36,6 +36,35 @@ class _BottomNavBarTile extends StatelessComponent {
     this.unselectedIconColor,
   });
 
+  /// Tile width, in pixels, at which a label reaches its typed size.
+  static const _labelFullWidth = 80.0;
+
+  /// Tile width, in pixels, at which an icon reaches its typed size.
+  static const _iconFullWidth = 56.0;
+
+  /// Smallest fluid size, as a share of the typed size.
+  static const _minScale = 5 / 6;
+
+  /// Pixels per unit, used to work out how fast a size grows with the tile.
+  static const _pxPerUnit = {'px': 1.0, 'rem': 16.0, 'em': 16.0, 'pt': 4 / 3};
+
+  /// Returns a size that follows the tile's width without exceeding [max].
+  ///
+  /// Tiles are inline-size containers, so `cqi` reads the width of the
+  /// tile that holds the label or icon. The size grows with the tile from
+  /// [_minScale] of [max] and reaches [max] at [fullWidth] pixels. Sizes
+  /// without a numeric value (raw or variable) are returned as they are.
+  static Dim _fluid(Dim max, double fullWidth) {
+    final value = max.value;
+    final pxPerUnit = _pxPerUnit[max.unit];
+    if (value == null || pxPerUnit == null || max.isImportant) return max;
+
+    final floor = Dim(value * _minScale, unit: max.unit).cssText;
+    final slope = Dim.cqi(value * pxPerUnit * 100 / fullWidth).cssText;
+
+    return Dim.raw('clamp($floor, $slope, ${max.cssText})');
+  }
+
   @override
   Component build(BuildContext context) {
     final isLandscape =
@@ -53,7 +82,10 @@ class _BottomNavBarTile extends StatelessComponent {
       color: defaultUnselectedColor,
     ).combineWith(unselectedLabelStyle);
 
-    final selectedFontSize = effectiveSelectedLabelStyle.fontSize?.value ?? 12;
+    final selectedFontSize = _fluid(
+      effectiveSelectedLabelStyle.fontSize ?? const Dim.px(12),
+      _labelFullWidth,
+    );
     final selectedFontColor =
         effectiveSelectedLabelStyle.color ?? context.primaryColor;
     final unselectedFontColor =
@@ -64,31 +96,32 @@ class _BottomNavBarTile extends StatelessComponent {
     final _selectedIconColor = selectedIconColor ?? selectedFontColor;
     final _unselectedIconColor = unselectedIconColor ?? unselectedFontColor;
 
-    final double fontHalf = selectedFontSize / 2.0;
-    final double iconDiffHalf =
-        max(_selectedIconSize - _unselectedIconSize, 0.0) / 2.0;
+    final selectedIconFluid = _fluid(
+      Dim.px(_selectedIconSize),
+      _iconFullWidth,
+    ).cssText;
 
-    double topPadding;
-    double bottomPadding;
+    final unselectedIconFluid = _fluid(
+      Dim.px(_unselectedIconSize),
+      _iconFullWidth,
+    ).cssText;
 
-    if (!showSelectedLabel && !showUnselectedLabel) {
-      // icon-only: symmetric vertical padding
-      topPadding = fontHalf;
-      bottomPadding = fontHalf;
-    } else if (showSelectedLabel && !showUnselectedLabel) {
-      // shifting mode: adjust based on item selection
-      if (selected) {
-        topPadding = fontHalf - iconDiffHalf;
-        bottomPadding = fontHalf - iconDiffHalf;
-      } else {
-        topPadding = fontHalf + iconDiffHalf;
-        bottomPadding = fontHalf + iconDiffHalf;
-      }
-    } else {
-      // fixed mode (both label and icon enabled)
-      topPadding = fontHalf;
-      bottomPadding = fontHalf;
-    }
+    // Fluid sizes are only known in the browser, so the padding is CSS too.
+    final fontHalf = '${selectedFontSize.cssText} / 2';
+    final iconDiffHalf = _selectedIconSize > _unselectedIconSize
+        ? 'max(($selectedIconFluid - $unselectedIconFluid) / 2, 0px)'
+        : null;
+
+    // Shifting mode (only the selected label shows) evens out the larger
+    // selected icon; otherwise the padding is half the label's size.
+    final shifts =
+        iconDiffHalf != null && showSelectedLabel && !showUnselectedLabel;
+
+    final verticalPadding = Dim.raw(
+      shifts
+          ? 'calc($fontHalf ${selected ? '-' : '+'} $iconDiffHalf)'
+          : 'calc($fontHalf)',
+    );
 
     Component? label = item.label.isNotNullAndEmpty
         ? NakiText(item.label!)
@@ -106,20 +139,30 @@ class _BottomNavBarTile extends StatelessComponent {
     }
 
     if (label != null) {
+      final labelStyle = selected
+          ? effectiveSelectedLabelStyle
+          : effectiveUnselectedLabelStyle;
+
       label = DefaultTextStyle(
         child: label,
-        style: selected
-            ? effectiveSelectedLabelStyle
-            : effectiveUnselectedLabelStyle,
+        style: labelStyle.copyWith(
+          fontSize: _fluid(
+            labelStyle.fontSize ?? const Dim.px(12),
+            _labelFullWidth,
+          ),
+        ),
       );
 
       label = span(classes: 'naki-navbar-label', [label]);
     }
 
+    // The icon is laid out at its smallest size; CSS grows it through
+    // --naki-navbar-icon-size, set on the tile, up to the typed size.
+    final typedIconSize = selected ? _selectedIconSize : _unselectedIconSize;
     final Component icon = Icon(
       classes: 'naki-navbar-icon',
       item.icon,
-      size: selected ? _selectedIconSize : _unselectedIconSize,
+      size: typedIconSize * _minScale,
       color: selected ? _selectedIconColor : _unselectedIconColor,
     );
 
@@ -141,10 +184,7 @@ class _BottomNavBarTile extends StatelessComponent {
       attributes: {'aria-current': ?(selected ? 'page' : null)},
       child: Padding(
         child: tile,
-        padding: EdgeInsets.only(
-          top: Dim.px(topPadding),
-          bottom: Dim.px(bottomPadding),
-        ),
+        padding: EdgeInsets.symmetric(vertical: verticalPadding),
       ),
       gestures: Events(
         onClick: (_) {
@@ -164,6 +204,13 @@ class _BottomNavBarTile extends StatelessComponent {
     return .element(
       tag: 'naki-navbartile',
       classes: 'naki-navbar-tile',
+      styles: Styles(
+        raw: {
+          Tokens.navbarIconSizeVariable: selected
+              ? selectedIconFluid
+              : unselectedIconFluid,
+        },
+      ),
       children: [result],
     );
   }

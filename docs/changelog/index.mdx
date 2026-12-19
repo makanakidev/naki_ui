@@ -7,38 +7,125 @@ All notable changes to Naki UI are documented here.
 
 ---
 
-## 1.0.9 — 2026-12-07
+## 1.1.0 — 2026-12-19
+
+<Warning>1.1.0 has breaking changes. Read them before you upgrade.</Warning>
+
+### Breaking changes
+
+- Theme-wide colour, spacing, radius, shadow and font size tokens no longer emit their own CSS variables, such as `--naki-primary-color`, `--naki-bg-color` and `--naki-border-color`. Their Dart getters still work and return the [roles](/theming/tokens) they now resolve to; custom CSS should use the role variables, such as `--naki-tide`, `--naki-ground` and `--naki-edge`.
+- `Dropdown.style` is now a `DropdownStyle`; its text style moved to `DropdownStyle.textStyle`. See [the migration](/components/selection#dropdownstyle).
+- `Button.text`'s text style parameter is now `textStyle`. See [the migration](/components/basics#button).
+- `switchThumbColor` and `Switch.thumbColor` now colour only the thumb; use `switchActiveColor` for the active switch.
+- Breakpoint classes are now prefixed: `.naki-br-xs` … `.naki-br-xl`.
+- Default colours, spacing, corners, shadows and type change with the new tokens; see Changed below.
 
 ### Added
 
-- Added `showDateAndTimePicker` and `closeDateAndTimePicker`: a modal date picker followed by a time step, like `Calendar` with `CalendarType.both`, completing with the selected date at the selected time.
-- Added `SizedBox.square(size: ...)` for a square box, and `CrossAxisAlignment.normal` (`align-items: normal`).
-- Added `NavigatorState.currentRoute` to inspect the active top-most route on a `Navigator`.
-- Added `builder` to the default `NakiApp` constructor and updated `NakiApp.router(builder: ...)` to wrap the root `Navigator`, so inherited components returned from `builder` are accessible across routes, pushed `NakiRoute`s, and overlays (e.g. `Dialog`, `BottomSheet`).
-- Added `InputDecoration.tooltip` and `Label.tooltip`: an info icon beside the label that shows the text in a `Tooltip` on hover. `TextField`, `AutoCompleteField`, `SegmentedInput` and `Calendar` show it next to their `labelText`.
-- Added scroll shadows to `Table`: a soft fade appears on the side that has more columns to scroll to, and hides at either end.
+- Added [component styles](/theming/styling-models#component-styles): each themed component takes a `style`, such as `ButtonStyle`, `CardStyle` or `DialogStyle`, that overrides its theme tokens for that component and its children. A component's own property wins over the matching style field. `showDialog`, `showModalBottomSheet` and `Sidebar` take a `style`, and `AutoCompleteField` takes `style` and `menuStyle`.
+- Added [`NakiThemeData`](/theming/configuration), set with `NakiApp.theme` and `darkTheme` or `ThemeConfig.theme` and `darkTheme`. Without `darkTheme`, dark mode reuses `theme`: its `ColorSeed` seeds the colour families, and dark mode takes its own tones from them.
+- Added [colour families](/theming/color-seeds): tide (brand), mist (neutrals at tide's hue), ember (danger), moss (success) and honey (warning), each a ladder of lightness steps such as `--naki-tide-40`. `ColorSeed.tide`, `ember`, `moss` and `honey` generate them; without `tide`, a hex `primary` seeds tide and mist.
+- Added colour roles drawn from the families, which switch steps between light and dark: planes (`--naki-ground`, `pane`, `float`, `hollow`, `shoal`, `flip`), text (`--naki-glyph`, `glyph-quiet`, `glyph-faint`, `glyph-flip`), edges (`--naki-edge`, `seam`), each status colour with its text, tint and tint text, and `--naki-beacon`, `--naki-veil`, `--naki-dormant` and `--naki-dormant-plane`. Every text and background pair meets WCAG AA contrast in both modes.
+- Added [spacing, corner, shadow, motion and type tokens](/theming/tokens): `--naki-pace-*` on a 4px rhythm, `--naki-round-*` from `square` to `pill`, `--naki-lift-*` from `rest` to `peak`, the `--naki-glide`, `arrive` and `depart` curves with `--naki-tempo-*` durations, and type faces, sizes, line heights and roles (`--naki-type-*`).
+- Added [`CodeBlock`](/components/basics#codeblock) and `CodeBlock.single`: tabs, syntax highlighting from a bundled copy of highlight.js, line numbers, highlighted lines, a copy button and `maxHeight`. `CodeBlockScheme` (`ComponentScheme.codeBlock`) themes it.
+- Added [`NakiWrapElement`](/components/layout#nakiwrapelement), for wrapper components that nest with Naki UI's wrappers.
+- Added [`StyleScope`](/framework/utilities#stylescope), which adds a custom component's CSS to the page while it shows.
+- Added [`NakiBadge`](/components/basics#nakibadge), a "Built with Naki UI" footer badge.
+- Added `Image.darkSrc`, an image shown in dark theme mode, chosen before hydration with no swap.
+- Added `PageNotFound.action`, a button or link below the 404 text.
+- Added `Button.events` for extra event handlers, and `context.brightness`.
+- Added `Switch.activeIcon` and `Switch.inactiveIcon`, an icon on the thumb for each state.
+- Added `NakiThemeData.components` (`ComponentSchemes`), grouping component theme overrides into per-component schemes (`AppBarScheme`, `BannerScheme`, `BottomNavigationBarScheme`, `BottomSheetScheme`, `ButtonScheme`, `CalendarScheme`, `CardScheme`, `CarouselViewScheme`, `CheckboxScheme`, `CodeBlockScheme`, `DialogScheme`, `DrawerScheme`, `DropdownScheme`, `InputScheme`, `ListViewScheme`, `PopoverScheme`, `RadioButtonScheme`, `SliderScheme`, `SnackbarScheme`, `SpinnerScheme`, `SwitchScheme`, `TableScheme`, `TooltipScheme`), with `switchBox`, `barrierColor`, and `SnackbarScheme.offset` as `double?`.
+- Added `Card.hoverShadow`, and card tokens: `ComponentScheme.cardBackgroundColor`, `cardBorderColor`, `cardBorderRadius` and `cardGlassBlur`.
+- Added checkbox tokens (`ComponentScheme.checkboxColor`, `checkboxSize`, `checkboxBorderRadius`), switch tokens (`switchActiveColor`, `switchInactiveColor`) and `ComponentScheme.dialogGlassBlur`.
+- Added `ButtonStyle.hoverColor` and `disabledBackgroundColor`, `DialogStyle.barrierBlur`, and `physics` and `direction` on `GridViewStyle` and `ListViewStyle`.
+- Added `BoxDecoration.color`.
+- Added `ColorSeed.borderColor`, `ElevationScheme.popoverShadow`, `CalendarScheme.pickerGap`, and `ComponentScheme` paddings, `snackbarOffset`, `bottomSheetBorderRadius`, `placeholderOpacity` and list item extents.
 
 ### Changed
 
-- `Opacity`, `Transform`, `RotatedBox`, `BackdropFilter`, `ColoredBox`, `ClipRect`, `ClipOval`, and `Visibility` now render no element of their own: they add a class and CSS custom properties to the child instead of wrapping it, so they no longer change the child's layout. The custom properties are registered as non-inherited, so a nested wrapper never picks up an ancestor's value. A value the child sets in its own `styles` wins (for example, a child's own `transform` replaces a `Transform`'s).
-- `Table` now scrolls inside an inner wrapper that keeps the table's corner radius.
-- `Tooltip` renders only its child when neither `text` nor `content` is set, and `BreakPointWrapper` renders only its child when it has no `minWidth` or `maxWidth`, or when `maxWidth` is not above `minWidth` (debug builds still assert).
+- Colour tokens now follow the colour families, so default colours change. Existing `ColorSeed` fields and token overrides still take precedence.
+- Spacing, radius and shadow tokens now follow the new scales. `--naki-radius-sm` grows from 6px to 8px, and cards, dialogs, drawers, sheets and snackbars cast layered shadows.
+- Font tokens now follow the type scale; text uses the system font and fields use 16px text.
+- Components use the new tokens: pill buttons, softer fields, a 64px app bar, rounder dialogs, sheets and drawers, and new code block colours.
+- Text buttons are now 35px tall with 16px side padding.
+- Disabled components draw their content in the text colour at 38% and their containers and outlines at 12%, instead of fading to 30%. `disabledOpacity` defaults to `1`.
+- `spinnerBorderWidth` defaults to `4px`.
+- `Banner` actions sit at the trailing edge, beside the text when the banner is wide.
+- `BottomSheet` opens at no more than half the screen and expands to `maxHeight` on scroll or a handle drag.
+- `BottomNavigationBar` labels and icons now size to the tab's width: they shrink on narrow tabs, down to five-sixths of their set sizes, and never grow past those sizes.
+- Component styles are now added only for the components on the page, in one `<style>` element in the head.
+- Theme values that are the same in light and dark mode are emitted once, and only the scale steps in use are emitted.
+- `Icon` now renders as `inline-block`, and `Image` as a block.
 
 ### Deprecated
 
-- Deprecated `NakiApp.pageBuilder` (to be removed in `v2.0.0`). Use `NakiApp.builder` instead.
-- Deprecated `SizedBox.fromSize` (to be removed in `v2.0.0`). Use `SizedBox.square` instead.
+- Deprecated `NakiThemeData.component` (`ComponentScheme`) (to be removed in `v2.0.0`). Use `NakiThemeData.components` (`ComponentSchemes`) instead.
+- Deprecated `LightThemeData` and `DarkThemeData` (to be removed in `v2.0.0`). Use `NakiThemeData` instead.
+- Deprecated `NakiApp.lightTheme`, `ThemeConfig.lightThemeData` and `ThemeConfig.darkThemeData` (to be removed in `v2.0.0`). Use `theme` and `darkTheme` instead.
+- Deprecated `BoxDecoration.backgroundColor` (to be removed in `v2.0.0`). Use `BoxDecoration.color` instead.
+- Deprecated `Checkbox.rounded` (to be removed in `v2.0.0`). Use `Checkbox.shape` instead.
+- Deprecated `ComponentScheme.buttonHoverBgColor`, `fieldHoverColor` and `tableRowHoverColor`, `BorderScheme.fieldHoverBorderWidth`, `ElevationScheme.cardGlassHoverShadow`, and `context.buttonHoverColor`, `hoverColor`, `fieldHoverColor` and `tableRowHoverBg` (to be removed in `v2.0.0`). Hover is opt-in, so they had no effect; set the component's own hover colour instead.
 
 ### Fixed
 
-- Fixed `Dropdown`, `AutoCompleteField`, `Popover`, `Tooltip` and `Calendar` overlays being clipped inside containers with `overflow: hidden` or `auto`, such as a scrolling `Dialog` body. An open overlay now moves into the browser's top layer, above every `z-index`, and follows its anchor as the page or container scrolls. Browsers without the Popover API keep the previous behavior.
-- Fixed `showSnackbar` missing the active `ScaffoldState` (and `AppBar` / `BottomNavigationBar` offsets) when called with a scoped `Navigator` / `NakiPageRoute` context or any `BuildContext` positioned above `Scaffold`.
+- Fixed `ExpansionPanelList` and `ExpansionTile` never showing a panel's body.
+- Fixed a `BottomNavigationBar` outside a `Scaffold` covering its surroundings.
+- Fixed `showTimePicker` opening behind the `Dialog` it was called from.
+- Fixed `Popover` and `Tooltip` opening away from their child inside a stretching `Column`.
+- Fixed `Tooltip` on touch screens: a tap shows it, and a tap elsewhere or three seconds hides it; scrolling doesn't show it.
+- Fixed a `Table` losing its rounded corners inside a rounder parent.
+- Fixed nested wrappers such as `Opacity` and `Transform` dropping an outer wrapper's styles.
+- Fixed tall `Dialog` content spilling past the dialog: the body now scrolls between a fixed title and actions.
+- Fixed overlays stacking by kind instead of by opening order.
+- Fixed fixed-height children shrinking inside a `BottomSheet` or `Dialog`.
+- Fixed a `scrollable` `Column` or `Row` in a flex parent growing instead of scrolling.
+- Fixed a stack overflow on key presses in a `GestureDetector` with `onClick`.
+- Fixed the `Calendar` clear button leaving the cleared dates in the field.
+- Fixed a range `Calendar`'s end date missing from the form data in `onChange`.
+- Fixed `ThemeMode.system` starting light on devices that prefer dark.
+- Fixed the `carouselItemExtent`, `spinnerSize`, `spinnerBorderWidth` and `sliderThumbSize` theme tokens having no effect; `CarouselView`, `Spinner` and `Slider` sizes now default to them.
+- Fixed `ListViewStyle` and the list item extent tokens having no effect.
+- Fixed `Checkbox.color` now colours the checked box.
+- Fixed disabled buttons keeping their background colour.
+- Fixed `SegmentedInputStyle.errorBorderColor` losing to the decoration's error colour.
+- Fixed a `Slider`'s value label staying up on touch screens.
+- Fixed a `Scaffold`'s body and `FloatingActionButton` sitting under its `BottomNavigationBar` before hydration.
+- Fixed `ComponentScheme.spinnerColor`, `spinnerBladeColor`, `dropdownOptionFontSize`, `tableHeaderBorderColor` and `RadiusScheme.shapeRadius` having no effect.
 
 ---
 
 ## Previous Releases
 
 <AccordionGroup>
+  <Accordion title="1.0.9 — 2026-12-07">
+    ### Added
+
+    - Added `showDateAndTimePicker` and `closeDateAndTimePicker`: a modal date picker followed by a time step, like `Calendar` with `CalendarType.both`, completing with the selected date at the selected time.
+    - Added `SizedBox.square(size: ...)` for a square box, and `CrossAxisAlignment.normal` (`align-items: normal`).
+    - Added `NavigatorState.currentRoute` to inspect the active top-most route on a `Navigator`.
+    - Added `builder` to the default `NakiApp` constructor and updated `NakiApp.router(builder: ...)` to wrap the root `Navigator`, so inherited components returned from `builder` are accessible across routes, pushed `NakiRoute`s, and overlays (e.g. `Dialog`, `BottomSheet`).
+    - Added `InputDecoration.tooltip` and `Label.tooltip`: an info icon beside the label that shows the text in a `Tooltip` on hover. `TextField`, `AutoCompleteField`, `SegmentedInput` and `Calendar` show it next to their `labelText`.
+    - Added scroll shadows to `Table`: a soft fade appears on the side that has more columns to scroll to, and hides at either end.
+
+    ### Changed
+
+    - `Opacity`, `Transform`, `RotatedBox`, `BackdropFilter`, `ColoredBox`, `ClipRect`, `ClipOval`, and `Visibility` now render no element of their own: they add a class and CSS custom properties to the child instead of wrapping it, so they no longer change the child's layout. The custom properties are registered as non-inherited, so a nested wrapper never picks up an ancestor's value. A value the child sets in its own `styles` wins (for example, a child's own `transform` replaces a `Transform`'s).
+    - `Table` now scrolls inside an inner wrapper that keeps the table's corner radius.
+    - `Tooltip` renders only its child when neither `text` nor `content` is set, and `BreakPointWrapper` renders only its child when it has no `minWidth` or `maxWidth`, or when `maxWidth` is not above `minWidth` (debug builds still assert).
+
+    ### Deprecated
+
+    - Deprecated `NakiApp.pageBuilder` (to be removed in `v2.0.0`). Use `NakiApp.builder` instead.
+    - Deprecated `SizedBox.fromSize` (to be removed in `v2.0.0`). Use `SizedBox.square` instead.
+
+    ### Fixed
+
+    - Fixed `Dropdown`, `AutoCompleteField`, `Popover`, `Tooltip` and `Calendar` overlays being clipped inside containers with `overflow: hidden` or `auto`, such as a scrolling `Dialog` body. An open overlay now moves into the browser's top layer, above every `z-index`, and follows its anchor as the page or container scrolls. Browsers without the Popover API keep the previous behavior.
+    - Fixed `showSnackbar` missing the active `ScaffoldState` (and `AppBar` / `BottomNavigationBar` offsets) when called with a scoped `Navigator` / `NakiPageRoute` context or any `BuildContext` positioned above `Scaffold`.
+
+  </Accordion>
+
   <Accordion title="1.0.8 — 2026-11-23">
     ### Added
 

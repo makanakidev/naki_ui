@@ -16,6 +16,8 @@ Use this index to load the smallest relevant reference file. Every component exp
 | `Spinner`                                                           | Loading progress                                            | [basics.md](components/basics.md)           |
 | `GestureDetector`                                                   | Typed gestures around a child                               | [basics.md](components/basics.md)           |
 | `Banner`                                                            | Persistent status or alert message                          | [basics.md](components/basics.md)           |
+| `CodeBlock`, `CodeTab`                                              | Tabbed, highlighted code with copy                          | [basics.md](components/basics.md)           |
+| `NakiBadge`                                                         | "Built with Naki UI" footer badge                           | [basics.md](components/basics.md)           |
 | `RichText`, `TextSpan`, `ComponentSpan`                             | Mixed inline text and components                            | [rich-text.md](components/rich-text.md)     |
 | `Bold`, `Italic`, `Underline`, `Strikethrough`                      | Inline typography helpers                                   | [rich-text.md](components/rich-text.md)     |
 | `Heading`, `SubHeading`                                             | Heading text                                                | [rich-text.md](components/rich-text.md)     |
@@ -36,6 +38,8 @@ Use this index to load the smallest relevant reference file. Every component exp
 | `ResponsiveLayout`, `BreakPointWrapper`                             | Declarative CSS responsive breakpoints (`ResponsiveBuilder` deprecated) | [responsive.md](components/responsive.md)   |
 | `ExpansionPanel`, `ExpansionPanelList`, `ExpansionTile`             | Disclosure and accordion UI                                 | [layout.md](components/layout.md)           |
 | `NakiFragment` (`FragmentScope` deprecated)                         | Wrapperless multi-child fragment                            | [layout.md](components/layout.md)           |
+| `NakiWrapElement`                                                   | Custom wrapper that keeps enclosing wrappers' props         | [layout.md](components/layout.md)           |
+| `StyleScope`                                                        | Adds a custom component's CSS while it is shown             | [layout.md](components/layout.md)           |
 | `Snackbar`, `Tooltip`, `Dialog`, `Drawer`, `BottomSheet`, `Popover` | Overlay UI (`showDialog`, `showDatePicker`, `showTimePicker`, etc.) | [overlays.md](components/overlays.md)       |
 | `Opacity`, `Visibility`, `ClipRect`, `DecoratedBox`, `ClipOval`     | Paint and clipping                                          | [painting.md](components/painting.md)       |
 | `BackdropFilter`, `ColoredBox`, `RotatedBox`, `Transform`           | Filters, color, rotation, and transforms                    | [painting.md](components/painting.md)       |

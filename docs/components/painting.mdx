@@ -15,6 +15,12 @@ registered as non-inherited, so a nested wrapper never picks up an ancestor's
 value. A value the child sets in its own `styles` wins (a child's own `transform`
 or `border-radius`, for example).
 
+These wrappers, and `Padding` and `Margin`, also keep the classes and styles of
+an enclosing wrapper, so `Opacity(child: Transform.rotate(child: Card(...)))`
+applies both. To write a wrapper of your own that nests with them, use
+[`NakiWrapElement`](/components/layout#nakiwrapelement), not
+`Component.wrapElement`, which drops the wrappers around it.
+
 ---
 
 ## `DecoratedBox`
@@ -30,7 +36,7 @@ import 'package:naki_ui/naki_ui.dart';
 // 1. Solid color with border, radius, and elevation shadow
 DecoratedBox(
   color: const Color('#ffffff'),
-  borderRadius: const BorderRadiusData.all(Dim.px(16)),
+  borderRadius: BorderRadiusData.all(const Dim.px(16)),
   border: BorderData(
     color: const Color('#e2e8f0'),
     width: const Dim.px(1),
@@ -48,7 +54,7 @@ DecoratedBox(
     colors: [Color('#6366f1'), Color('#a855f7')],
     direction: LinearGradientDirection.toBottomRight,
   ),
-  borderRadius: const BorderRadiusData.all(Dim.px(12)),
+  borderRadius: BorderRadiusData.all(const Dim.px(12)),
   shadow: Shadow.large,
   child: const Padding(
     padding: EdgeInsets.all(Dim.px(20)),
@@ -117,8 +123,8 @@ BackdropFilter(
       .and(const BrightnessFilter(95)),
   child: Container(
     decoration: BoxDecoration(
-      backgroundColor: const Color('rgba(255, 255, 255, 0.6)'),
-      borderRadius: const BorderRadiusData.all(Dim.px(16)),
+      color: const Color('rgba(255, 255, 255, 0.6)'),
+      borderRadius: BorderRadiusData.all(const Dim.px(16)),
       border: BorderData(
         color: const Color('rgba(255, 255, 255, 0.3)'),
         width: const Dim.px(1),
@@ -178,7 +184,7 @@ Clips child content to rectangular or oval silhouettes:
 ```dart
 // Rectangular clipping with optional corner radii
 ClipRect(
-  borderRadius: const BorderRadiusData.all(Dim.px(12)),
+  borderRadius: BorderRadiusData.all(const Dim.px(12)),
   child: Image(
     'images/banner.webp',
     fit: ObjectFit.cover,

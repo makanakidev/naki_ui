@@ -88,6 +88,11 @@ ListView.builder(
 )
 ```
 
+Without an `itemExtent`, items read the `listViewItemExtentHeight` (vertical) or
+`listViewItemExtentWidth` (horizontal) theme token, `auto` by default. A
+`ListViewStyle` sets the extents, `physics` and `direction` for one list; the
+list's own `physics` and `direction` win, and `direction` defaults to vertical.
+
 ---
 
 ## `GridView` & `GridTile`
@@ -119,6 +124,9 @@ GridView.count(
   ),
 )
 ```
+
+A `GridViewStyle` sets the `gap`, `physics` and `direction` for one grid. The
+grid's own `physics` and `direction` win, and `direction` defaults to vertical.
 
 ---
 
@@ -165,6 +173,10 @@ CarouselView(
 )
 ```
 
+Without an `itemExtent`, carousel items read the `carouselItemExtent` theme
+token (`--naki-carousel-item-extent`, `280px`), which a `CarouselViewStyle`
+can override.
+
 ---
 
 ## `Table` & `TableRow`
@@ -203,6 +215,11 @@ Table(
   ],
 )
 ```
+
+A table with `TableBorder.borderRadius` clips to its own radius, so it keeps
+its rounded corners inside a rounder parent such as a `Card`. Rows have no
+hover state by default. A `TableStyle` sets the header background and, with
+`headerBorderColor`, turns on the header borders.
 
 ---
 

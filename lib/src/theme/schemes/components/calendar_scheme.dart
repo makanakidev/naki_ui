@@ -1,16 +1,19 @@
-part of '../theme_data.dart';
+part of '../../theme_data.dart';
 
 /// Represents customizable sizes for the `Calendar` picker.
 ///
 /// On small screens (≤ 420px) each size is capped by its `compact*`
-/// counterpart so the seven-day grid always fits the viewport; smaller themed
-/// values are kept.
+/// counterpart so the seven-day grid always fits the viewport;
+/// smaller themed values are kept.
 ///
 /// ### Example
 /// ```dart
-/// LightThemeData(
-///   component: ComponentScheme(
-///     calendar: CalendarScheme(cellSize: Dim.px(36), dateFontSize: Dim.px(13)),
+/// NakiThemeData(
+///   components: ComponentSchemes(
+///     calendar: CalendarScheme(
+///       cellSize: Dim.px(36),
+///       dateFontSize: Dim.px(13),
+///     ),
 ///   ),
 /// )
 /// ```

@@ -211,7 +211,7 @@ class _BasicsPageState extends State<BasicsPage> {
                           decoration: const BoxDecoration(
                             flex: FlexData(
                               grow: 1,
-                              shrink: 0,
+                              shrink: 1,
                               basis: Dim.px(247),
                             ),
                           ),

@@ -26,10 +26,10 @@ GestureDetector(
     onMouseLeave: (e) => print('Pointer left'),
   ),
   child: Container(
-    decoration: const BoxDecoration(
-      backgroundColor: Color('#f1f5f9'),
-      padding: EdgeInsets.all(Dim.px(16)),
-      borderRadius: BorderRadiusData.all(Dim.px(8)),
+    decoration: BoxDecoration(
+      color: const Color('#f1f5f9'),
+      padding: const EdgeInsets.all(Dim.px(16)),
+      borderRadius: BorderRadiusData.all(const Dim.px(8)),
     ),
     child: const NakiText('Interactive Gesture Target'),
   ),

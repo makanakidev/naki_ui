@@ -197,12 +197,13 @@ class _OverlaysPageState extends State<OverlaysPage> {
       demos: [
         Demo(
           name: 'Dialog',
-          child: Row(
+          child: Wrap(
             spacing: 8,
+            runSpacing: 8,
             children: [
               Button.text('Open', onTap: _dialog.open),
               Button.text('Open glass', onTap: _glassDialog.open),
-              Button.text('showDialog', onTap: _askToDelete),
+              Button.text('Show modal', onTap: _askToDelete),
               _dialogFor(_dialog),
               _dialogFor(_glassDialog, glass: true),
             ],
@@ -210,11 +211,12 @@ class _OverlaysPageState extends State<OverlaysPage> {
         ),
         Demo(
           name: 'BottomSheet',
-          child: Row(
+          child: Wrap(
             spacing: 8,
+            runSpacing: 8,
             children: [
               Button.text('Open', onTap: _sheet.open),
-              Button.text('showModalBottomSheet', onTap: _pickShareTarget),
+              Button.text('Show modal', onTap: _pickShareTarget),
               BottomSheet(
                 controller: _sheet,
                 child: Padding(
@@ -298,8 +300,10 @@ class _OverlaysPageState extends State<OverlaysPage> {
         ),
         Demo(
           name: 'Popover',
-          child: Row(
-            mainAxisAlignment: .spaceBetween,
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            alignment: MainAxisAlignment.spaceBetween,
             children: [
               Popover(
                 position: PopoverPosition.left,
@@ -335,8 +339,10 @@ class _OverlaysPageState extends State<OverlaysPage> {
         ),
         Demo(
           name: 'Tooltip',
-          child: Row(
-            mainAxisAlignment: .spaceBetween,
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            alignment: MainAxisAlignment.spaceBetween,
             children: [
               Tooltip(
                 text: 'Flips to stay on screen',

@@ -1,6 +1,6 @@
 part of 'index.dart';
 
-/// Border attributes of a component.
+/// Border (with border radius) properties of a component.
 class BorderData implements NakiStylable {
   /// Border color.
   final Color color;
@@ -8,7 +8,8 @@ class BorderData implements NakiStylable {
   /// Border radius.
   final BorderRadiusData? radius;
 
-  /// Border style (e.g. solid, dashed, dotted, double, groove, ridge).
+  /// Border style (e.g. solid, dashed, dotted, double,
+  /// groove, ridge).
   final BorderStyle style;
 
   /// Border width.
@@ -110,6 +111,24 @@ class BorderData implements NakiStylable {
     ...?radius?.props,
   };
 
+  /// Returns a shorthand CSS border property value
+  /// excluding border radius.
+  ///
+  /// When directional sides are set without a uniform `border`
+  /// shorthand, returns the first non-null side in top, right,
+  /// bottom, left order.
+  String get value {
+    final p = props;
+    if (p.containsKey('border')) return p['border']!;
+
+    final top = p['border-top'],
+        right = p['border-right'],
+        bottom = p['border-bottom'],
+        left = p['border-left'];
+
+    return top ?? right ?? bottom ?? left ?? 'none';
+  }
+
   @override
   String get cssText => props.cssText;
 
@@ -118,6 +137,8 @@ class BorderData implements NakiStylable {
       identical(this, other) ||
       other is BorderData &&
           runtimeType == other.runtimeType &&
+          _isNone == other._isNone &&
+          _isOnly == other._isOnly &&
           color == other.color &&
           top == other.top &&
           right == other.right &&
@@ -128,6 +149,16 @@ class BorderData implements NakiStylable {
           width == other.width;
 
   @override
-  int get hashCode =>
-      Object.hash(color, radius, style, width, top, right, bottom, left);
+  int get hashCode => Object.hash(
+    _isNone,
+    _isOnly,
+    color,
+    radius,
+    style,
+    width,
+    top,
+    right,
+    bottom,
+    left,
+  );
 }

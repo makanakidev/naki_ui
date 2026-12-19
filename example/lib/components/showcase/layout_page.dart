@@ -228,7 +228,7 @@ class LayoutPage extends StatelessComponent {
             Demo(
               name: 'AspectRatio',
               child: AspectRatio(
-                aspectRatio: AspectRatioType.youtubeVideo,
+                ratio: AspectRatioType.youtubeVideo,
                 child: Container(
                   height: const Dim.percent(100),
                   decoration: BoxDecoration(

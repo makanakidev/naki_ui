@@ -24,7 +24,7 @@ AppBar(
 
 Use either `titleText` with `titleStyle` or a custom `title` component. Keep icon actions labeled. Set `removeShadow` for a flat header.
 
-Inside `Scaffold.appBar`, `fixed` (default `true`) pins the bar to the top and starts the body below it; `fixed: false` lets it scroll away with the page. `blurBackground` (default `true`) gives a pinned bar a translucent, frosted background and is ignored when `fixed` is `false`. Both are ignored outside `Scaffold.appBar`.
+Inside `Scaffold.appBar`, `fixed` (default `true`) pins the bar to the top and starts the body below it; `fixed: false` lets it scroll away with the page. `blurBackground` (default `true`) gives a pinned bar a translucent, frosted background and is ignored when `fixed` is `false`. Both are ignored outside `Scaffold.appBar`. The bar is 64px tall by default (`appbarHeight`); `style: AppBarStyle(backgroundColor:, height:, glassBlur:)` overrides one bar.
 
 ```dart
 Scaffold(
@@ -108,20 +108,20 @@ Use `Drawer` for modal navigation and `Sidebar` for persistent navigation. Desce
 
 The body ends above the bottom navigation bar by default. Set `extendBody: true` to scroll content behind a floating or frosted-glass bar.
 
-A vertical scroll view that is the body's direct child, or a page of a `PageView` body, adds the app bar and bottom bar heights to its own `padding`, so its content scrolls behind the bars and still ends clear of them. Any other body keeps the bars' heights as body padding, so nothing is hidden behind them.
+A vertical scroll view that is the body's direct child, or a page of a `PageView` body, adds the app bar and bottom bar heights to its own `padding`, so its content scrolls behind the bars and still ends clear of them. Any other body keeps the bars' heights as body padding, so nothing is hidden behind them. The server-rendered page already reserves the bottom bar's room from its type and height, so the body and `FloatingActionButton` sit above it from the first paint; measured values take over after hydration. A `BottomNavigationBar` outside a `Scaffold` stays in its own space. `Drawer` and `Sidebar` take `style: DrawerStyle(...)`, and `BottomNavigationBar` takes `style: BottomNavigationBarStyle(...)`.
 
 ### Frosted glass
 
 `BottomNavigationBarType.frostedGlass` blurs the content behind a pill-shaped bar, adds a light rim and depth, and slides a glass droplet between its equally wide tiles. Scroll content behind it with `extendBody: true` to see the effect.
 
-Tune the material with these `ComponentScheme` fields or their CSS variables:
+Tune the material with these `BottomNavigationBarScheme` fields (`ComponentSchemes.bottomNavigationBar`) or their CSS variables:
 
-| `ComponentScheme` field    | CSS variable                         | Default                |
-| -------------------------- | ------------------------------------ | ---------------------- |
-| `bottomNavbarGlassTint`    | `--naki-bottom-navbar-glass-tint`    | `15%` (`30%` in dark)  |
-| `bottomNavbarGlassRim`     | `--naki-bottom-navbar-glass-rim`     | `100%` (`40%` in dark) |
-| `bottomNavbarGlassDroplet` | `--naki-bottom-navbar-glass-droplet` | `0%` (`50%` in dark)   |
-| `bottomNavbarGlassBlur`    | `--naki-bottom-navbar-glass-blur`    | `5px`                  |
+| `BottomNavigationBarScheme` field | CSS variable                         | Default                |
+| --------------------------------- | ------------------------------------ | ---------------------- |
+| `glassTint`                       | `--naki-bottom-navbar-glass-tint`    | `15%` (`30%` in dark)  |
+| `glassRim`                        | `--naki-bottom-navbar-glass-rim`     | `100%` (`40%` in dark) |
+| `glassDroplet`                    | `--naki-bottom-navbar-glass-droplet` | `0%` (`50%` in dark)   |
+| `glassBlur`                       | `--naki-bottom-navbar-glass-blur`    | `5px`                  |
 
 The bar falls back to a solid or near-opaque surface for `prefers-reduced-transparency`, `prefers-contrast: more` and `forced-colors`.
 
@@ -136,7 +136,7 @@ BottomNavigationBar(
 )
 ```
 
-`bottomNavbarGlassRefraction` on `ComponentScheme` scales the displacement in percent. The default is `100`, and `0` leaves the bar frosted. It is a theme value rather than a CSS variable because an SVG filter cannot read one.
+`glassRefraction` on `BottomNavigationBarScheme` scales the displacement in percent. The default is `100`, and `0` leaves the bar frosted. It is a theme value rather than a CSS variable because an SVG filter cannot read one.
 
 Refraction needs a Chromium browser. Other browsers, server-rendered markup and the accessibility fallbacks above show the frosted glass bar. While refraction runs, the filter replaces `bottomNavbarGlassBlur`. Prefer it for a single bar: the filter redraws on every scroll frame.
 

@@ -16,7 +16,7 @@ Import every API in this reference from `package:naki_ui/framework.dart`.
 | Shared models | `DropdownItem<T>`, `InlineSpan`, `SEO`, `CalendarDay`, `CalendarMonth`, `BottomNavigationBarItem`                                                                                                                                                                    |
 | Utilities     | `NakiDebounce`                                                                                                                                                                                                                                                       |
 | Extensions    | `BuildContext`, `String`, `num`, `DateTime`, `ValueListenable`, and `Map<String, String>` styling utilities                                                                                                                                                          |
-| Enums         | Placement, aspect ratio, type style, direction, orientation, decoration, flex, fit, alignment, autofill, baseline, scrolling, carousel, table, theme, feedback, overlay position, segmented input, validation, calendar, brightness, navigation, and file type enums |
+| Enums         | Placement, aspect ratio, type style, direction, orientation, decoration, flex, fit, alignment, autofill, baseline, scrolling, carousel, table, theme, feedback, overlay position, segmented input, validation, calendar, brightness, navigation, code language (`CodeLanguage`), and file type enums |
 
 The public barrel intentionally hides internal layout mixins, text scopes, snackbar registries, and selected internal enums. Do not bypass that boundary with a `src` import.
 

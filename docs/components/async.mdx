@@ -69,8 +69,8 @@ NakiStreamBuilder<int>(
     final count = data ?? 0;
     return Container(
       decoration: BoxDecoration(
-        backgroundColor: count > 0 ? const Color('#ef4444') : const Color('#64748b'),
-        borderRadius: const BorderRadiusData.all(Dim.px(12)),
+        color: count > 0 ? const Color('#ef4444') : const Color('#64748b'),
+        borderRadius: BorderRadiusData.all(const Dim.px(12)),
         padding: const EdgeInsets.symmetric(
           horizontal: Dim.px(8),
           vertical: Dim.px(4),

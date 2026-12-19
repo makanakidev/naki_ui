@@ -26,7 +26,7 @@ Ensure your environment meets the minimum version requirements:
     ```yaml
     dependencies:
       jaspr: ^0.23.5
-      naki_ui: ^1.0.9
+      naki_ui: ^1.1.0
     ```
 
     Install the packages:
@@ -71,11 +71,11 @@ Ensure your environment meets the minimum version requirements:
         return NakiApp(
           themeMode: ThemeMode.system,
           cacheThemeMode: true,
-          lightTheme: const LightThemeData(
-            colorSeed: ColorSeed(primary: Color('#0f766e')),
+          theme: const NakiThemeData(
+            colorSeed: ColorSeed(tide: Color('#0f766e')),
           ),
-          darkTheme: const DarkThemeData(
-            colorSeed: ColorSeed(primary: Color('#14b8a6')),
+          darkTheme: const NakiThemeData(
+            colorSeed: ColorSeed(tide: Color('#14b8a6')),
           ),
           seo: const SEO(
             title: 'My Jaspr Application',
@@ -111,8 +111,8 @@ Ensure your environment meets the minimum version requirements:
             actions: [
               Button.icon(
                 context.themeMode == ThemeMode.dark
-                    ? MaterialIcons.light_mode
-                    : MaterialIcons.dark_mode,
+                    ? MaterialIcons.icon_round_light_mode
+                    : MaterialIcons.icon_round_dark_mode,
                 onTap: context.toggleTheme,
               ),
             ],
@@ -175,6 +175,6 @@ Ensure your environment meets the minimum version requirements:
     Understand Jaspr rendering modes and client boundary rules.
   </Card>
   <Card title="Component Catalog" icon="cubes" href="/components">
-    Explore the full library of 80+ UI components.
+    Explore the full library of 90+ UI components.
   </Card>
 </CardGroup>

@@ -1,10 +1,11 @@
 part of '../index.dart';
 
-/// Overrides [RadioButton]'s theme tokens for one RadioButton and its descendants.
+/// Overrides [RadioButton]'s theme tokens for one
+/// RadioButton and its descendants.
 ///
-/// Each value replaces the matching `ComponentScheme` token, set as an
-/// inline CSS variable. A [RadioButton] property that sets the same value
-/// takes precedence.
+/// Each value replaces the matching `ComponentScheme` token,
+/// set as an inline CSS variable. A [RadioButton] property
+/// that sets the same value takes precedence.
 class RadioButtonStyle implements NakiStylable {
   /// Radio button radius.
   final Dim? radius;
@@ -18,7 +19,8 @@ class RadioButtonStyle implements NakiStylable {
     this.color,
   });
 
-  /// Creates a copy of this [RadioButtonStyle] with the given fields replaced.
+  /// Creates a copy of this [RadioButtonStyle] with
+  /// the given fields replaced.
   RadioButtonStyle copyWith({
     Dim? radius,
     Color? color,

@@ -6,7 +6,7 @@ class BoxDecoration implements NakiStylable {
   final Color? color;
 
   /// Color applied to the box background.
-  @Deprecated('Use color instead. Will be removed in 2.0.')
+  @Deprecated('Use color instead. Will be removed in v2.0.0.')
   final Color? backgroundColor;
 
   /// Image applied to the box background.
@@ -15,7 +15,8 @@ class BoxDecoration implements NakiStylable {
   /// How the background image should be sized to fit the box.
   final ObjectFit? imageFit;
 
-  /// How the background image should be positioned within the box.
+  /// How the background image should be positioned
+  /// within the box.
   final ObjectPosition? imagePosition;
 
   /// Gradient painted on the box.
@@ -36,9 +37,11 @@ class BoxDecoration implements NakiStylable {
 
   /// Whether to clip content that overflows the box.
   ///
-  /// `null` keeps the component default (content may overflow, as with
-  /// Flutter's `Clip.none`), `true` clips and `false` forces overflow to be
-  /// visible. Use `true` to clip children to a rounded border.
+  /// `null` keeps the component default (content may
+  /// overflow, as with Flutter's `Clip.none`), `true`
+  /// clips and `false` forces overflow to be visible.
+  ///
+  /// Use `true` to clip children to a rounded border.
   final bool? clip;
 
   /// Border radius of the box.
@@ -65,7 +68,7 @@ class BoxDecoration implements NakiStylable {
   /// Create a new box decoration.
   const BoxDecoration({
     this.color,
-    @Deprecated('Use color instead. Will be removed in 2.0.')
+    @Deprecated('Use color instead. Will be removed in v2.0.0.')
     this.backgroundColor,
     this.backgroundImage,
     this.imageFit,
@@ -155,6 +158,7 @@ class BoxDecoration implements NakiStylable {
           foregroundColor == other.foregroundColor &&
           display == other.display &&
           border == other.border &&
+          flex == other.flex &&
           clip == other.clip &&
           borderRadius == other.borderRadius &&
           padding == other.padding &&
@@ -174,6 +178,7 @@ class BoxDecoration implements NakiStylable {
     foregroundColor,
     display,
     border,
+    flex,
     clip,
     borderRadius,
     padding,

@@ -1,6 +1,6 @@
 # Naki UI
 
-Naki UI is a Material-inspired library of 80+ components for building fast,
+Naki UI is a Material-inspired library of 90+ components for building fast,
 responsive web apps with [Jaspr](https://jaspr.site). If you know Flutter, you
 already know most of it: `Scaffold`, `Column`, `ListView`, `showDialog` and
 friends work the way you expect, rendered as plain HTML and CSS.
@@ -15,13 +15,19 @@ friends work the way you expect, rendered as plain HTML and CSS.
 
 <p align="center">
   <a href="https://docs.page/makanakidev/naki_ui"><strong>Documentation</strong></a> &nbsp;&bull;&nbsp;
-  <a href="https://demo.nakiui.dev"><strong>Live Demo</strong></a>
+  <a href="https://demo.nakiui.dev"><strong>Live Demo</strong></a> &nbsp;&bull;&nbsp;
+  <a href="https://github.com/makanakidev/naki_ui/blob/main/CONTRIBUTING.md"><strong>Contributing</strong></a> &nbsp;&bull;&nbsp;
+  <a href="https://github.com/makanakidev/naki_ui/pulls"><strong>Pull Requests</strong></a>
 </p>
+
+> **⚠️ 1.1.0 has breaking changes.** Read the
+> [breaking changes](https://docs.page/makanakidev/naki_ui/changelog#110-2026-12-19)
+> before you upgrade.
 
 ## Features
 
 - 🧱 **Flutter-style API:** Compose `Scaffold`, `Column`, `Row`, `Stack`,
-  `ListView`, `Card` and 80+ more components with the names and arguments you
+  `ListView`, `Card` and 90+ more components with the names and arguments you
   already know.
 - 💬 **Overlays without boilerplate:** `showDialog`, `showCustomDialog`,
   `showDatePicker`, `showDateRangePicker`, `showTimePicker`,
@@ -46,7 +52,7 @@ friends work the way you expect, rendered as plain HTML and CSS.
 ```yaml
 dependencies:
   jaspr: ^0.23.5
-  naki_ui: ^1.0.9
+  naki_ui: ^1.1.0
 ```
 
 ```shell
@@ -84,8 +90,8 @@ class App extends StatelessComponent {
   Component build(BuildContext context) {
     return NakiApp(
       themeMode: ThemeMode.system,
-      lightTheme: const LightThemeData(
-        colorSeed: ColorSeed(primary: Color('#0f766e')),
+      theme: const NakiThemeData(
+        colorSeed: ColorSeed(tide: Color('#0f766e')),
       ),
       seo: const SEO(title: 'My App'),
       home: Scaffold(
@@ -239,8 +245,8 @@ Pick colors with a seed, then switch modes from anywhere:
 NakiApp(
   themeMode: ThemeMode.system,
   cacheThemeMode: true, // remembers the user's choice
-  lightTheme: const LightThemeData(colorSeed: ColorSeed(primary: Color('#0f766e'))),
-  darkTheme: const DarkThemeData(colorSeed: ColorSeed(primary: Color('#14b8a6'))),
+  theme: const NakiThemeData(colorSeed: ColorSeed(tide: Color('#0f766e'))),
+  darkTheme: const NakiThemeData(colorSeed: ColorSeed(tide: Color('#14b8a6'))),
   home: const HomePage(),
 )
 
@@ -393,6 +399,14 @@ plus the companion Jaspr skills (skip them with `--no-jaspr`).
 - [Live demo](https://demo.nakiui.dev): the showcase app from
   `example/`.
 - [Changelog](CHANGELOG.md)
+
+## Contributing
+
+Contributions are welcome, and so are pull requests. Bug reports, fixes, new
+components, docs and examples all help. Open an
+[issue](https://github.com/makanakidev/naki_ui/issues) to report a bug or
+discuss a larger change, and read [CONTRIBUTING.md](CONTRIBUTING.md) for the
+local setup and the checks a pull request should pass.
 
 ## License
 

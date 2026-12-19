@@ -28,7 +28,7 @@ class InputDecoration {
   /// Color of the placeholder text.
   final Color? placeholderColor;
 
-  /// Border decoration of the component.
+  /// Border (with border radius) properties.
   final BorderData? border;
 
   /// Color of the border when hovered.

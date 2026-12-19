@@ -10,13 +10,14 @@ Checkbox(
   name: 'acceptTerms',
   value: 'yes',
   label: 'I accept the terms and conditions',
-  labelPosition: Position.right,
+  labelPosition: Placement.right,
   isChecked: accepted,
+  shape: CheckboxShape.round,
   onChange: (value) => setState(() => accepted = value),
 )
 ```
 
-Set `label` directly; the component renders and associates its internal `Label`. Use `disabled` for unavailable choices and `expand` when the label and control should fill the row.
+Set `label` directly; the component renders and associates its internal `Label`. Use `disabled` for unavailable choices and `expand` when the label and control should fill the row. `color` fills the checked box and `size` sets the box in pixels; otherwise the theme's `checkboxColor` (tide), `checkboxSize` (24px) and `checkboxBorderRadius` (radius-xs) apply, overridable per checkbox with `style: CheckboxStyle(...)`. Deprecated `rounded` parameter, use `shape` instead.
 
 ## Switch
 
@@ -26,7 +27,7 @@ Use a switch for an immediately applied on/off setting.
 Switch(
   id: 'email-notifications',
   label: 'Email notifications',
-  labelPosition: Position.left,
+  labelPosition: Placement.left,
   isActive: notificationsEnabled,
   onChange: (value) {
     setState(() => notificationsEnabled = value);
@@ -36,6 +37,8 @@ Switch(
 ```
 
 Use a checkbox instead when the choice belongs to a form submitted later. Do not add a standalone label.
+
+`activeIcon` / `inactiveIcon` (`IconData`) draw an icon on the thumb per state (e.g. `MaterialIcons.icon_round_dark_mode` / `icon_round_light_mode` for a theme toggle); a switch with icons uses a 52×32 track and 24px thumb. Colours: `switchActiveColor` (on, default tide), `switchInactiveColor` (off, default glyph-quiet) and `switchThumbColor` (thumb only, default currentcolor); `thumbColor` and `SwitchStyle(activeColor:, inactiveColor:, thumbColor:)` override them. `thumbColor` no longer colours the active track.
 
 ## Slider
 
@@ -61,7 +64,7 @@ Column(
 )
 ```
 
-The minimum must be lower than the maximum, the current value must remain in range, and divisions must be at least one. Set `allowInteraction: false` for a read-only presentation. Provide nearby visible text that explains the value because the component does not expose the same built-in label property as other selection controls.
+The minimum must be lower than the maximum, the current value must remain in range, and divisions must be at least one. Set `allowInteraction: false` for a read-only presentation. Provide nearby visible text that explains the value because the component does not expose the same built-in label property as other selection controls. The value indicator shows while dragging or keyboard-focused, and on hover only where the pointer can hover, so it no longer sticks on touch screens. `height` (the thumb size) is optional and defaults to the `sliderThumbSize` token (20px).
 
 ## RadioButton
 
@@ -113,4 +116,6 @@ Dropdown<String>(
 )
 ```
 
-`placeholder` is optional: when set it becomes the menu's first, non-selectable row and the trigger label until a selection; without it there is no placeholder row and the trigger reads "Select". Options must not be empty and at most one item can start with `selected: true`. Use `section: true` for a non-selectable grouping row. When supplying a custom `child` trigger, do not attach its own click handler because the dropdown manages trigger state. Use `statesColor`, `decoration`, and text-style properties for supported customization.
+`placeholder` is optional: when set it becomes the menu's first, non-selectable row and the trigger label until a selection; without it there is no placeholder row and the trigger reads "Select". Options must not be empty and at most one item can start with `selected: true`. Use `section: true` for a non-selectable grouping row. When supplying a custom `child` trigger, do not attach its own click handler because the dropdown manages trigger state. Use `statesColor`, `decoration`, and `style: DropdownStyle(...)` for supported customization. Since 1.1.0, `Dropdown.style` is a `DropdownStyle` (`height`, `width`, `menuHeight`, `menuBackgroundColor`, `optionFontSize`, `optionPadding`, `textStyle`); the old `style: TextStyle(...)` becomes `style: DropdownStyle(textStyle: TextStyle(...))`.
+
+Disabled selection controls draw content in `--naki-dormant` (text at 38%) and containers/outlines in `--naki-dormant-plane` (12%) instead of fading to 30% opacity.

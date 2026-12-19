@@ -1,10 +1,11 @@
 part of '../index.dart';
 
-/// Overrides [Tooltip]'s theme tokens for one Tooltip and its descendants.
+/// Overrides [Tooltip]'s theme tokens for one Tooltip
+/// and its descendants.
 ///
-/// Each value replaces the matching `ComponentScheme` token, set as an
-/// inline CSS variable. A [Tooltip] property that sets the same value
-/// takes precedence.
+/// Each value replaces the matching `ComponentScheme`
+/// token, set as an inline CSS variable. A [Tooltip]
+/// property that sets the same value takes precedence.
 class TooltipStyle implements NakiStylable {
   /// Tooltip background color.
   final Color? backgroundColor;
@@ -13,7 +14,7 @@ class TooltipStyle implements NakiStylable {
   final Color? textColor;
 
   /// Tooltip border radius.
-  final Dim? borderRadius;
+  final BorderRadiusData? borderRadius;
 
   /// Tooltip font size.
   final Dim? fontSize;
@@ -30,11 +31,12 @@ class TooltipStyle implements NakiStylable {
     this.padding,
   });
 
-  /// Creates a copy of this [TooltipStyle] with the given fields replaced.
+  /// Creates a copy of this [TooltipStyle] with
+  /// the given fields replaced.
   TooltipStyle copyWith({
     Color? backgroundColor,
     Color? textColor,
-    Dim? borderRadius,
+    BorderRadiusData? borderRadius,
     Dim? fontSize,
     EdgeInsets? padding,
   }) => TooltipStyle(
@@ -50,7 +52,7 @@ class TooltipStyle implements NakiStylable {
   Map<String, String> get props => {
     Tokens.current.tooltipBgColor.name: ?backgroundColor?.value,
     Tokens.current.tooltipTextColor.name: ?textColor?.value,
-    Tokens.current.tooltipBorderRadius.name: ?borderRadius?.cssText,
+    Tokens.current.tooltipBorderRadius.name: ?borderRadius?.value,
     Tokens.current.tooltipFontSize.name: ?fontSize?.cssText,
     Tokens.current.tooltipPadding.name: ?padding?.value,
   };

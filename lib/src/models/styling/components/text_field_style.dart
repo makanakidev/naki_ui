@@ -1,12 +1,13 @@
 part of '../index.dart';
 
-/// Overrides [TextField]'s theme tokens for one TextField and its descendants.
+/// Overrides [TextField]'s theme tokens for one
+/// TextField and its descendants.
 ///
-/// Each value replaces the matching `ComponentScheme` token, set as an
-/// inline CSS variable. A [TextField] property that sets the same value
-/// takes precedence.
+/// Each value replaces the matching `ComponentScheme`
+/// token, set as an inline CSS variable. A [TextField]
+/// property that sets the same value takes precedence.
 class TextFieldStyle implements NakiStylable {
-  /// Input height for `TextField`, `Dropdown`, etc.
+  /// Input height.
   final Dim? height;
 
   /// Input text color.
@@ -24,6 +25,9 @@ class TextFieldStyle implements NakiStylable {
   /// Opacity of input placeholder text, from 0 to 1.
   final double? placeholderOpacity;
 
+  /// Border configuration.
+  final BorderData? border;
+
   /// Creates a [TextFieldStyle].
   const TextFieldStyle({
     this.height,
@@ -32,9 +36,11 @@ class TextFieldStyle implements NakiStylable {
     this.fontSize,
     this.backgroundColor,
     this.placeholderOpacity,
+    this.border,
   });
 
-  /// Creates a copy of this [TextFieldStyle] with the given fields replaced.
+  /// Creates a copy of this [TextFieldStyle] with
+  /// the given fields replaced.
   TextFieldStyle copyWith({
     Dim? height,
     Color? textColor,
@@ -42,6 +48,7 @@ class TextFieldStyle implements NakiStylable {
     Dim? fontSize,
     Color? backgroundColor,
     double? placeholderOpacity,
+    BorderData? border,
   }) => TextFieldStyle(
     height: height ?? this.height,
     textColor: textColor ?? this.textColor,
@@ -49,6 +56,7 @@ class TextFieldStyle implements NakiStylable {
     fontSize: fontSize ?? this.fontSize,
     backgroundColor: backgroundColor ?? this.backgroundColor,
     placeholderOpacity: placeholderOpacity ?? this.placeholderOpacity,
+    border: border ?? this.border,
   );
 
   /// The CSS variables this style overrides.
@@ -74,7 +82,8 @@ class TextFieldStyle implements NakiStylable {
           other.labelColor == labelColor &&
           other.fontSize == fontSize &&
           other.backgroundColor == backgroundColor &&
-          other.placeholderOpacity == placeholderOpacity;
+          other.placeholderOpacity == placeholderOpacity &&
+          other.border == border;
 
   @override
   int get hashCode => Object.hash(
@@ -84,5 +93,6 @@ class TextFieldStyle implements NakiStylable {
     fontSize,
     backgroundColor,
     placeholderOpacity,
+    border,
   );
 }

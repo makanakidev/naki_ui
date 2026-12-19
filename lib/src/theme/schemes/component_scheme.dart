@@ -5,24 +5,31 @@ class ComponentScheme {
   /// Text max lines.
   final int? textMaxLines;
 
-  /// Input height for `TextField`, `Dropdown`, etc.
+  /// Height of input components.
   final Dim? inputHeight;
 
-  /// Input text color.
+  /// Color of text in input components.
   final Color? inputTextColor;
+
+  /// Border radius of input components and `Dropdown`.
+  final BorderRadiusData? inputBorderRadius;
+
+  /// Border of input components and `Dropdown`.
+  final BorderData? inputBorder;
 
   /// Label color.
   final Color? labelColor;
 
-  /// Input font size.
+  /// Font size of input components and `Dropdown`.
   final Dim? fontSizeInput;
 
-  /// Input background color.
+  /// Background color of input components and `Dropdown`.
   final Color? fieldBackgroundColor;
 
   /// Has no effect: hover is opt-in.
   @Deprecated(
-    'Set InputDecoration.hoverBorderColor instead. Will be removed in 2.0.',
+    'Set InputDecoration.hoverBorderColor instead. '
+    'Will be removed in v2.0.0.',
   )
   final Color? fieldHoverColor;
 
@@ -34,8 +41,7 @@ class ComponentScheme {
 
   /// Has no effect: buttons have no theme hover color.
   @Deprecated(
-    'Buttons have no theme hover color. Set Button.hoverColor instead. '
-    'Will be removed in 2.0.',
+    'Set Button.hoverColor instead. Will be removed in v2.0.0.',
   )
   final Color? buttonHoverBgColor;
 
@@ -44,6 +50,12 @@ class ComponentScheme {
 
   /// Button width.
   final Dim? buttonWidth;
+
+  /// Button border radius.
+  final BorderRadiusData? buttonBorderRadius;
+
+  /// Button border.
+  final BorderData? buttonBorder;
 
   /// Dropdown default trigger height.
   final Dim? dropdownHeight;
@@ -57,10 +69,10 @@ class ComponentScheme {
   /// Dropdown menu background color.
   final Color? dropdownMenuBackgroundColor;
 
-  /// Dropdown option font size.
+  /// Dropdown menu option font size.
   final Dim? dropdownOptionFontSize;
 
-  /// Dropdown option padding.
+  /// Dropdown menu option padding.
   final Dim? dropdownOptionPadding;
 
   /// Spinner size.
@@ -108,7 +120,8 @@ class ComponentScheme {
   /// Color of an inactive switch's thumb and border.
   final Color? switchInactiveColor;
 
-  /// Switch thumb color (default: the switch's active or inactive color).
+  /// Switch thumb color (default: the switch's active
+  /// or inactive color).
   final Color? switchThumbColor;
 
   /// Radio button radius.
@@ -145,11 +158,12 @@ class ComponentScheme {
   /// where `0` leaves the bar frosted.
   final double? bottomNavbarGlassRefraction;
 
-  /// How much of its background color a glass card or dialog
-  /// keeps `in percent`.
+  /// How much of its background color a glass card
+  /// or dialog keeps `in percent`.
   final double? glassTint;
 
-  /// Strength of the light rim on a glass card or dialog `in percent`.
+  /// Strength of the light rim on a glass card
+  /// or dialog `in percent`.
   final double? glassRim;
 
   /// Backdrop blur of a glass card or dialog.
@@ -170,7 +184,7 @@ class ComponentScheme {
 
   /// Has no effect: hover is opt-in.
   @Deprecated(
-    'Set Table.rowHoverColor instead. Will be removed in 2.0.',
+    'Set Table.rowHoverColor instead. Will be removed in v2.0.0.',
   )
   final Color? tableRowHoverColor;
 
@@ -322,17 +336,22 @@ class ComponentScheme {
     this.textMaxLines,
     this.inputHeight,
     this.inputTextColor,
+    this.inputBorderRadius,
+    this.inputBorder,
     this.labelColor,
     this.fontSizeInput,
     this.fieldBackgroundColor,
     @Deprecated(
-      'Set InputDecoration.hoverBorderColor instead. Will be removed in 2.0.',
+      'Set InputDecoration.hoverBorderColor instead. '
+      'Will be removed in v2.0.0.',
     )
     this.fieldHoverColor,
     this.buttonBackgroundColor,
     this.buttonColor,
     this.buttonHeight,
     this.buttonWidth,
+    this.buttonBorder,
+    this.buttonBorderRadius,
     this.dropdownHeight,
     this.dropdownWidth,
     this.dropdownMenuHeight,
@@ -378,7 +397,7 @@ class ComponentScheme {
     this.listViewItemExtentHeight,
     this.listViewItemExtentWidth,
     @Deprecated(
-      'Set Table.rowHoverColor instead. Will be removed in 2.0.',
+      'Set Table.rowHoverColor instead. Will be removed in v2.0.0.',
     )
     this.tableRowHoverColor,
     this.gridGap,
@@ -422,7 +441,10 @@ class ComponentScheme {
     this.barrierBlur,
     this.disabledOpacity,
     this.placeholderOpacity,
-    @Deprecated('Set Button.hoverColor instead. Will be removed in 2.0.')
+    @Deprecated(
+      'Set Button.hoverColor instead. '
+      'Will be removed in v2.0.0.',
+    )
     this.buttonHoverBgColor,
     this.calendar,
     this.codeBlock,
@@ -432,19 +454,27 @@ class ComponentScheme {
     int? textMaxLines,
     Dim? inputHeight,
     Color? inputTextColor,
+    BorderRadiusData? inputBorderRadius,
+    BorderData? inputBorder,
     Color? labelColor,
     Dim? fontSizeInput,
     Color? fieldBackgroundColor,
     @Deprecated(
-      'Set InputDecoration.hoverBorderColor instead. Will be removed in 2.0.',
+      'Set InputDecoration.hoverBorderColor instead. '
+      'Will be removed in v2.0.0.',
     )
     Color? fieldHoverColor,
     Color? buttonBackgroundColor,
     Color? buttonColor,
-    @Deprecated('Set Button.hoverColor instead. Will be removed in 2.0.')
+    @Deprecated(
+      'Set Button.hoverColor instead. '
+      'Will be removed in v2.0.0.',
+    )
     Color? buttonHoverBgColor,
     Dim? buttonHeight,
     Dim? buttonWidth,
+    BorderRadiusData? buttonBorderRadius,
+    BorderData? buttonBorder,
     Dim? dropdownHeight,
     Dim? dropdownWidth,
     Dim? dropdownMenuHeight,
@@ -488,7 +518,8 @@ class ComponentScheme {
     Dim? listViewItemExtentHeight,
     Dim? listViewItemExtentWidth,
     @Deprecated(
-      'Set Table.rowHoverColor instead. Will be removed in 2.0.',
+      'Set Table.rowHoverColor instead. '
+      'Will be removed in v2.0.0.',
     )
     Color? tableRowHoverColor,
     Dim? gridGap,
@@ -540,6 +571,8 @@ class ComponentScheme {
     textMaxLines: textMaxLines ?? this.textMaxLines,
     inputHeight: inputHeight ?? this.inputHeight,
     inputTextColor: inputTextColor ?? this.inputTextColor,
+    inputBorderRadius: inputBorderRadius ?? this.inputBorderRadius,
+    inputBorder: inputBorder ?? this.inputBorder,
     labelColor: labelColor ?? this.labelColor,
     fontSizeInput: fontSizeInput ?? this.fontSizeInput,
     fieldBackgroundColor: fieldBackgroundColor ?? this.fieldBackgroundColor,
@@ -551,6 +584,8 @@ class ComponentScheme {
     buttonHoverBgColor: buttonHoverBgColor ?? this.buttonHoverBgColor,
     buttonHeight: buttonHeight ?? this.buttonHeight,
     buttonWidth: buttonWidth ?? this.buttonWidth,
+    buttonBorderRadius: buttonBorderRadius ?? this.buttonBorderRadius,
+    buttonBorder: buttonBorder ?? this.buttonBorder,
     dropdownHeight: dropdownHeight ?? this.dropdownHeight,
     dropdownWidth: dropdownWidth ?? this.dropdownWidth,
     dropdownMenuHeight: dropdownMenuHeight ?? this.dropdownMenuHeight,
@@ -669,6 +704,8 @@ class ComponentScheme {
         other.textMaxLines == textMaxLines &&
         other.inputHeight == inputHeight &&
         other.inputTextColor == inputTextColor &&
+        other.inputBorderRadius == inputBorderRadius &&
+        other.inputBorder == inputBorder &&
         other.labelColor == labelColor &&
         other.fontSizeInput == fontSizeInput &&
         other.fieldBackgroundColor == fieldBackgroundColor &&
@@ -680,6 +717,8 @@ class ComponentScheme {
         other.buttonHoverBgColor == buttonHoverBgColor &&
         other.buttonHeight == buttonHeight &&
         other.buttonWidth == buttonWidth &&
+        other.buttonBorderRadius == buttonBorderRadius &&
+        other.buttonBorder == buttonBorder &&
         other.dropdownHeight == dropdownHeight &&
         other.dropdownWidth == dropdownWidth &&
         other.dropdownMenuHeight == dropdownMenuHeight &&
@@ -777,6 +816,8 @@ class ComponentScheme {
     textMaxLines,
     inputHeight,
     inputTextColor,
+    inputBorderRadius,
+    inputBorder,
     labelColor,
     fontSizeInput,
     fieldBackgroundColor,
@@ -788,6 +829,8 @@ class ComponentScheme {
     buttonHoverBgColor,
     buttonHeight,
     buttonWidth,
+    buttonBorderRadius,
+    buttonBorder,
     dropdownHeight,
     dropdownWidth,
     dropdownMenuHeight,

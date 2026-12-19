@@ -70,9 +70,10 @@ class BorderRadiusData implements NakiStylable {
 
   /// Returns the CSS value of the border radius.
   ///
-  /// If no corner is set, it returns null. Otherwise, it returns
+  /// If no corner is set, it returns `'0'`. Otherwise, it returns
   /// a space-separated string of the corner values in the order:
-  /// top-left, top-right, bottom-right, bottom-left.
+  /// top-left, top-right, bottom-right, bottom-left (collapsing
+  /// to one or two values when symmetric).
   ///
   /// Example:
   /// ```dart
@@ -86,21 +87,26 @@ class BorderRadiusData implements NakiStylable {
   /// // Output: '10px 20px 40px 30px'
   /// ```
   String get value {
-    if (props.isEmpty) return '0';
-    if (props.containsKey('border-radius')) return props['border-radius']!;
+    final p = props;
+    if (p.isEmpty) return '0';
+    if (p.containsKey('border-radius')) return p['border-radius']!;
 
-    String value = '';
-    final topLeft = props['border-top-left-radius'];
-    final topRight = props['border-top-right-radius'];
-    final bottomRight = props['border-bottom-right-radius'];
-    final bottomLeft = props['border-bottom-left-radius'];
+    final topLeft = p['border-top-left-radius'] ?? '0',
+        topRight = p['border-top-right-radius'] ?? '0',
+        bottomRight = p['border-bottom-right-radius'] ?? '0',
+        bottomLeft = p['border-bottom-left-radius'] ?? '0';
 
-    if (topLeft != null) value += '$topLeft ';
-    if (topRight != null) value += '$topRight ';
-    if (bottomRight != null) value += '$bottomRight ';
-    if (bottomLeft != null) value += '$bottomLeft ';
+    if (topLeft == topRight &&
+        bottomLeft == bottomRight &&
+        topLeft == bottomLeft) {
+      return topLeft;
+    }
 
-    return value.trim();
+    if (topLeft == bottomRight && topRight == bottomLeft) {
+      return '$topLeft $topRight';
+    }
+
+    return '$topLeft $topRight $bottomRight $bottomLeft';
   }
 
   @override
@@ -108,8 +114,7 @@ class BorderRadiusData implements NakiStylable {
   Map<String, String> get props => {
     if (topLeft == topRight &&
         bottomLeft == bottomRight &&
-        topLeft == bottomLeft &&
-        topRight == bottomRight) ...{
+        topLeft == bottomLeft) ...{
       'border-radius': ?topLeft?.cssText,
     } else if (topLeft != null &&
         topRight != null &&

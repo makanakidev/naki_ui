@@ -1,8 +1,8 @@
 part of '../theme_data.dart';
 
-/// Represents customizable global shadow and elevation variables.
+/// Represents customizable shadow and elevation variables.
 class ElevationScheme {
-  /// Default shadow color.
+  /// Shadow color.
   final Color? shadowColor;
 
   /// Small shadow color.
@@ -14,28 +14,26 @@ class ElevationScheme {
   /// Large shadow color.
   final Color? largeShadowColor;
 
-  /// Elevated card box-shadow value.
+  /// Elevated card shadow.
   final String? cardShadow;
 
   /// Popover shadow.
   final String? popoverShadow;
 
-  /// AppBar box-shadow value.
+  /// AppBar shadow.
   final String? appbarShadow;
 
-  /// Bottom navigation bar box-shadow value.
+  /// Bottom navigation bar shadow.
   final String? bottomNavbarShadow;
 
-  /// Floating bottom navigation bar box-shadow value.
+  /// Floating bottom navigation bar shadow.
   final String? bottomNavbarFloatingShadow;
 
-  /// Glassmorphism surface box-shadow value.
+  /// Glassmorphism surface shadow.
   final String? glassShadow;
 
   /// Has no effect: card hover is opt-in.
-  @Deprecated(
-    'Set Card.hoverShadow instead. Will be removed in 2.0.',
-  )
+  @Deprecated('Set Card.hoverShadow instead. Will be removed in v2.0.0.')
   final String? cardGlassHoverShadow;
 
   const ElevationScheme({
@@ -49,7 +47,7 @@ class ElevationScheme {
     this.bottomNavbarShadow,
     this.bottomNavbarFloatingShadow,
     this.glassShadow,
-    @Deprecated('Set Card.hoverShadow instead. Will be removed in 2.0.')
+    @Deprecated('Set Card.hoverShadow instead. Will be removed in v2.0.0.')
     this.cardGlassHoverShadow,
   });
 
@@ -64,7 +62,7 @@ class ElevationScheme {
     String? bottomNavbarShadow,
     String? bottomNavbarFloatingShadow,
     String? glassShadow,
-    @Deprecated('Set Card.hoverShadow instead. Will be removed in 2.0.')
+    @Deprecated('Set Card.hoverShadow instead. Will be removed in v2.0.0.')
     String? cardGlassHoverShadow,
   }) {
     return ElevationScheme(

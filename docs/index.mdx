@@ -9,12 +9,16 @@ system purpose-built for [Jaspr](https://jaspr.site) — bringing Flutter-like
 declarative UI paradigms to Dart on the modern web with full SSR support and
 type-safe CSS-in-Dart.
 
+Created and maintained by
+[Samuel Cousin](https://www.linkedin.com/in/samuel-cousin/). First released
+on 14 September 2026.
+
 ---
 
 ## Core Pillars
 
 <CardGroup cols={2}>
-  <Card title="80+ Reusable Components" icon="cubes" href="/components">
+  <Card title="90+ Reusable Components" icon="cubes" href="/components">
     From foundational layouts (`Scaffold`, `AppBar`, `GridView`) to interactive
     forms (`FormBuilder`, `AutoCompleteField`) and overlays (`Dialog`,
     `BottomSheet`, `Snackbar`).
@@ -73,11 +77,11 @@ class App extends StatelessComponent {
     return NakiApp(
       themeMode: ThemeMode.system,
       cacheThemeMode: true,
-      lightTheme: const LightThemeData(
-        colorSeed: ColorSeed(primary: Color('#0f766e')),
+      theme: const NakiThemeData(
+        colorSeed: ColorSeed(tide: Color('#0f766e')),
       ),
-      darkTheme: const DarkThemeData(
-        colorSeed: ColorSeed(primary: Color('#14b8a6')),
+      darkTheme: const NakiThemeData(
+        colorSeed: ColorSeed(tide: Color('#14b8a6')),
       ),
       home: Builder(
         builder: (context) {
@@ -87,8 +91,8 @@ class App extends StatelessComponent {
               actions: [
                 Button.icon(
                   context.themeMode == ThemeMode.dark
-                      ? MaterialIcons.light_mode
-                      : MaterialIcons.dark_mode,
+                      ? MaterialIcons.icon_round_light_mode
+                      : MaterialIcons.icon_round_dark_mode,
                   semanticLabel: 'Toggle theme',
                   onTap: context.toggleTheme,
                 ),
@@ -128,7 +132,7 @@ class App extends StatelessComponent {
     Installation, project setup, and dependency configuration.
   </Card>
   <Card title="Component Catalog" icon="cubes" href="/components">
-    Browse all 80+ UI components with real-world examples.
+    Browse all 90+ UI components with real-world examples.
   </Card>
   <Card title="Theming Guide" icon="wand-magic-sparkles" href="/theming">
     Customize tokens, palettes, and dynamic switching.

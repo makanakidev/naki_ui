@@ -4,6 +4,8 @@ Create each `OverlayController` once in state, pass it to the overlay, and dispo
 
 For a one-off snackbar, dialog, sheet, or date/time picker, use `showSnackbar`, `showDialog`, `showCustomDialog`, `showModalBottomSheet`, `showDatePicker`, `showDateRangePicker`, `showTimePicker`, or `showDateAndTimePicker` instead. They need no controller, only a `NakiApp`, `Navigator`, or `Scaffold` above `context`.
 
+`Dialog`, `BottomSheet`, `Drawer` and the date/time picker dialogs stack in opening order (last on top, so a sheet opened from a dialog shows above it); snackbars stay above all. `showTimePicker` joins that stack, so it opens above the dialog that called it.
+
 ```dart
 class _OverlayPageState extends State<OverlayPage> {
   final dialogController = OverlayController();
@@ -66,7 +68,7 @@ Tooltip(
 )
 ```
 
-Provide either `text` or `content`; with neither, the `Tooltip` renders only its child. Content grows up to 380px wide and wrapped lines fill that width. Like `Popover`, a tooltip flips and slides to stay inside the safe areas and the Scaffold's bars, and its arrow keeps pointing at the child. While open, popovers and tooltips sit in the browser's top layer, so a parent with `overflow: hidden` or `auto` never clips them; they follow the child as it scrolls. Tooltips must not contain essential information unavailable through another interaction, and the wrapped control still needs its own accessible name.
+Provide either `text` or `content`; with neither, the `Tooltip` renders only its child. Content grows up to 380px wide and wrapped lines fill that width. Like `Popover`, a tooltip flips and slides to stay inside the safe areas and the Scaffold's bars, and its arrow keeps pointing at the child. While open, popovers and tooltips sit in the browser's top layer, so a parent with `overflow: hidden` or `auto` never clips them; they follow the child as it scrolls. On touch screens a tap shows the tooltip and a tap elsewhere or three seconds hides it; scrolling never shows it. Popovers and tooltips open next to their child even inside a stretching `Column`. Tooltips must not contain essential information unavailable through another interaction, and the wrapped control still needs its own accessible name.
 
 ## Dialog
 
@@ -110,7 +112,9 @@ final confirmed = await showDialog<bool>(
 
 Use `content` to replace the title/subtitle presentation and provide `semanticLabel` when custom content has no suitable textual name. Test focus entry, trapping, Escape, close callbacks, and focus restoration.
 
-Set `glass: true` for a translucent dialog. `backgroundColor` sets the tint, and the barrier stops blurring so the glass can see the page. See `Card.glass` for the `glassTint`, `glassRim` and `glassBlur` theme values and the accessibility fallbacks. Set `blurBarrier: false` (defaults to `true`) to disable backdrop barrier blur on a standard dialog.
+Set `glass: true` for a translucent dialog. `backgroundColor` sets the tint, and the barrier stops blurring so the glass can see the page. See `Card.glass` for the `glassTint`, `glassRim` and `glassBlur` theme values and the accessibility fallbacks. Set `blurBarrier: false` (defaults to `true`) to disable backdrop barrier blur on a standard dialog. Glass dialogs read `dialogGlassBlur` (default `glassBlur`).
+
+Tall content scrolls in the body between a fixed title and fixed actions, and fixed-height children (a `SizedBox`, a `Container` with `height`) keep their height instead of shrinking. `style: DialogStyle(...)` (also on `showDialog`) sets background, radius, padding, barrier colour, `glassBlur`, and `barrierBlur`, which blurs that one dialog's barrier (it has no theme token).
 
 ## Drawer
 
@@ -178,6 +182,8 @@ final target = await showModalBottomSheet<String>(
   ),
 );
 ```
+
+The sheet opens at no more than half the screen; taller content expands it to `maxHeight` when scrolled, when the handle is dragged up, or when the handle is selected. Dragging the handle down (or swiping down on content scrolled to the top) collapses an expanded sheet and closes a collapsed one when `barrierDismissible`. Fixed-height children scroll instead of shrinking. `style: BottomSheetStyle(...)` works on `BottomSheet` and `showModalBottomSheet`.
 
 Prefer `Navigator.pop(context, result)` over `closeDialog`, `closeModalBottomSheet`, `closeDatePicker`, `closeDateRangePicker`, `closeTimePicker`, and `closeDateAndTimePicker`, using the builder's `context`, not the page's.
 

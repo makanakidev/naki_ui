@@ -59,6 +59,10 @@ class Dim {
   /// Dimension in Points.
   const Dim.pt(double value) : this(value, unit: 'pt');
 
+  /// Dimension in container query inline-size units
+  /// (1% of the nearest size container's inline size).
+  const Dim.cqi(double value) : this(value, unit: 'cqi');
+
   /// Dimension in Percentage.
   const Dim.percent(double value) : this(value, unit: '%');
 
@@ -161,7 +165,7 @@ class Dim {
   /// print(dim.cssText); // Output: '12px !important'
   /// ```
   String get cssText {
-    final formattedValue = value == null ? '' : value!.toCleanString;
+    final formattedValue = value == null ? '' : value!.roundTo(2).toCleanString;
     final suffix = isImportant ? ' !important' : '';
     return '$formattedValue${unit.trim()}$suffix';
   }

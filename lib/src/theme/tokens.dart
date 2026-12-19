@@ -60,6 +60,9 @@ abstract class Tokens {
   /// The CSS variable holding a card's hover shadow.
   static const cardHoverShadowVariable = '--naki-card-hover-shadow';
 
+  /// The CSS variable holding the size of an icon in a bottom navbar tile.
+  static const navbarIconSizeVariable = '--naki-navbar-icon-size';
+
   /// The CSS variables holding a list's own item height and width. Every
   /// list sets them, so a nested list never inherits an outer list's extent.
   static const listViewHeightVariable = '--naki-listview-h';
@@ -1260,6 +1263,16 @@ abstract class Tokens {
   Token get inputHeight =>
       const Token(value: '45px', name: '--naki-input-height');
 
+  /// Default form field / input element border radius
+  /// (default: `roundCrisp`, CSS variable: `--naki-input-border-radius`).
+  Token get inputBorderRadius => roundCrisp;
+
+  /// Default form field / input element field border
+  /// (default: `1px solid var(--naki-border-color)`,
+  /// CSS variable: `--naki-input-border`)
+  Token get inputBorder =>
+      Token(value: border.value, name: '--naki-input-border');
+
   /// Default dropdown trigger container height
   /// (default: `45px`, CSS variable: `--naki-dropdown-height`).
   Token get dropdownHeight =>
@@ -1357,6 +1370,14 @@ abstract class Tokens {
   Token get buttonWidth =>
       const Token(value: 'auto', name: '--naki-button-width');
 
+  /// Button border (default: `none`, CSS variable: `--naki-button-border`).
+  Token get buttonBorder =>
+      const Token(value: 'none', name: '--naki-button-border');
+
+  /// Button border radius (default: the [roundSoft] role,
+  /// CSS variable: `--naki-button-border-radius`).
+  Token get buttonBorderRadius => roundSoft;
+
   /// Default value for [fieldBackgroundColor]: the [pane] role.
   String get fieldBackgroundColorValue => _alias(pane);
 
@@ -1400,7 +1421,7 @@ abstract class Tokens {
   /// Default value for [checkboxColor]: the [tide] role.
   String get checkboxColorValue => _alias(tide);
 
-  /// Checkbox tick color (default: the [tide] role,
+  /// Checkbox color when checked (default: the [tide] role,
   /// CSS variable: `--naki-checkbox-color`).
   Token get checkboxColor => Token(
     value: checkboxColorValue,
@@ -2345,6 +2366,8 @@ abstract class Tokens {
     // Input
     inputHeight.name: inputHeight.value,
     inputTextColor.name: inputTextColor.value,
+    inputBorder.name: inputBorder.value,
+    inputBorderRadius.name: inputBorderRadius.value,
 
     // Dropdown
     dropdownHeight.name: dropdownHeight.value,
@@ -2363,6 +2386,8 @@ abstract class Tokens {
     buttonForegroundColor.name: buttonForegroundColor.value,
     buttonHeight.name: buttonHeight.value,
     buttonWidth.name: buttonWidth.value,
+    buttonBorder.name: buttonBorder.value,
+    buttonBorderRadius.name: buttonBorderRadius.value,
 
     // Field
     fieldBackgroundColor.name: fieldBackgroundColor.value,

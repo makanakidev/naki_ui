@@ -21,7 +21,7 @@ Component build(BuildContext context) {
     decoration: BoxDecorationData(
       color: surface,
       border: BorderData.all(BorderSideData(color: borderColor)),
-      borderRadius: const BorderRadiusData.all(Dim.px(8)),
+      borderRadius: BorderRadiusData.all(const Dim.px(8)),
     ),
     child: Row(
       children: [
@@ -40,6 +40,7 @@ Component build(BuildContext context) {
 ### Theme mode & token operations
 
 - `context.themeMode`: Returns the active `ThemeMode` (`ThemeMode.light`, `dark`, or `system`).
+- `context.brightness`: The active `Brightness`, resolving `ThemeMode.system` to the device preference.
 - `context.themeTokens`: Access all raw `Tokens` configured in `NakiThemeProvider`.
 - `context.toggleTheme()`: Toggles between dark and light modes.
 - `context.setTheme(ThemeMode mode)`: Sets a specific theme mode.
@@ -53,7 +54,10 @@ Component build(BuildContext context) {
 - **Status & Borders**: `borderColor`, `errorColor`, `successColor`, `warningColor`, `infoColor`.
 - **Weak Callouts**: `errorWeakColor`, `successWeakColor`, `warningWeakColor`, `infoWeakColor`.
 - **Shadows**: `shadowColor`, `smallShadowColor`, `mediumShadowColor`, `largeShadowColor`.
-- **Component Specific**: `buttonHoverColor`, `fieldHoverColor`, `focusBorderColor`, `disabledBgColor`, `inputTextColor`, `labelColor`, `tableHeaderBg`, `dialogBgColor`, `drawerBgColor`, `snackbarBgColor`, `tooltipBgColor`, `popoverBgColor`, `bottomSheetBgColor`.
+- **Component Specific**: `focusBorderColor`, `disabledBgColor`, `inputTextColor`, `labelColor`, `tableHeaderBg`, `dialogBgColor`, `drawerBgColor`, `snackbarBgColor`, `tooltipBgColor`, `popoverBgColor`, `bottomSheetBgColor`, `switchActiveColor`, `switchInactiveColor`, `checkboxColor`.
+- **Deprecated** (removed in 2.0.0; hover is opt-in, so they have no effect): `buttonHoverColor`, `hoverColor`, `fieldHoverColor`, `tableRowHoverBg`. Set the component's own hover colour instead.
+
+The colour getters follow the colour roles, e.g. `primaryColor` reads `--naki-tide`, `backgroundColor` `--naki-ground`, `borderColor` `--naki-edge`, `textColor` `--naki-glyph`.
 
 ---
 

@@ -42,11 +42,10 @@ class Slider extends StatelessComponent {
   /// The current value of the slider.
   final double value;
 
-  /// This is useful for showing the user the current value
-  /// while they are interacting with the slider.
+  /// Whether to display a floating value indicator tooltip
+  /// when the user interacts with the slider.
   ///
-  /// This is only available when [enable] is true
-  /// and [onChange] is not null.
+  /// This is only available when [enable] is true.
   final bool showValueIndicator;
 
   /// The minimum selectable value for the slider.
@@ -61,6 +60,10 @@ class Slider extends StatelessComponent {
   /// When `null`, the slider is continuous otherwise it
   /// snaps to the nearest division.
   final int? divisions;
+
+  /// Whether to draw a dot on the track at each of
+  /// the [divisions]. Only drawn when [divisions] is set.
+  final bool showSteps;
 
   /// Callback invoked when the slider value changes after
   /// the parent rebuilds using [value] as the new value.
@@ -90,6 +93,7 @@ class Slider extends StatelessComponent {
     this.maxValue = 100.0,
     this.enable = true,
     this.showValueIndicator = false,
+    this.showSteps = false,
     this.height,
     this.width,
     this.name,
@@ -113,14 +117,9 @@ class Slider extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     final _id = 'nsl_$id';
-    final showTooltip = enable && showValueIndicator && onChange != null;
+    final showTooltip = enable && showValueIndicator;
 
-    // Offset from the track position to the thumb center, which travels
-    // half a thumb less than the track at each end.
-    final percent = (value - minValue) * 100 / (maxValue - minValue);
-    final thumbSize = Tokens.current.sliderThumbSize.css;
-    final position = 'calc($percent% + $thumbSize * ${0.5 - percent / 100})';
-
+    final position = _positionOf(value);
     final effectiveClasses = joinClasses([?classes, 'naki-slider']);
 
     return StyleScope(
@@ -138,7 +137,7 @@ class Slider extends StatelessComponent {
           },
         ),
         children: [
-          // Input
+          // Thumb
           input<double>(
             id: _id,
             key: key,
@@ -158,13 +157,16 @@ class Slider extends StatelessComponent {
             onInput: enable ? (v) => onChange?.call(v) : null,
           ),
 
-          // active track
-          if (onChange != null)
-            .element(
-              tag: 'span',
-              classes: 'naki-slider-active-track',
-              styles: Styles(raw: {'width': position}),
-            ),
+          // Active track
+          span(
+            id: '$_id-track',
+            classes: 'naki-slider-active-track',
+            styles: Styles(raw: {'width': position}),
+            const [],
+          ),
+
+          // Step dots
+          if (showSteps && divisions != null) _steps(divisions!),
 
           // Tooltip
           if (showTooltip)
@@ -179,5 +181,24 @@ class Slider extends StatelessComponent {
         ],
       ),
     );
+  }
+
+  /// A dot at each of the [count] divisions and at both ends, spread from
+  /// the thumb's centre at [minValue] to its centre at [maxValue].
+  Component _steps(int count) => span(
+    classes: 'naki-slider-steps',
+    attributes: const {'aria-hidden': 'true'},
+    [
+      for (var i = 0; i <= count; i++)
+        const span(classes: 'naki-slider-step', []),
+    ],
+  );
+
+  /// The offset from the start of the track to the thumb's centre at [v];
+  /// the thumb travels half its size less than the track at each end.
+  String _positionOf(double v) {
+    final percent = (v - minValue) * 100 / (maxValue - minValue);
+    final thumbSize = Tokens.current.sliderThumbSize.css;
+    return 'calc($percent% + $thumbSize * ${0.5 - percent / 100})';
   }
 }

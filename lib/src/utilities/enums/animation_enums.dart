@@ -1,3 +1,5 @@
+part of 'index.dart';
+
 /// Ease-in-out animation curve.
 ///
 /// Starts slowly, accelerates through the middle, and

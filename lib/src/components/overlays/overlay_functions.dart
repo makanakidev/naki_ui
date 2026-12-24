@@ -10,7 +10,10 @@ void _onBarrierClick(Event event, VoidCallback close) {
 /// Gets the [OverlayHost] from the [context].
 OverlayHostState _hostOf(BuildContext context, String caller) {
   final host = OverlayHost.maybeOf(context);
-  assert(host != null, '$caller needs a NakiApp or Scaffold above context');
+  assert(
+    host != null,
+    '$caller needs a NakiApp, Navigator or NakiThemeProvider above context',
+  );
   return host!;
 }
 

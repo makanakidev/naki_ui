@@ -8,6 +8,7 @@ import 'package:jaspr_router/jaspr_router.dart' show Route;
 import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/framework.dart';
 import 'package:naki_ui/naki_ui.dart';
+import 'package:naki_ui/theme.dart';
 import 'package:universal_web/web.dart' as web;
 
 Future<void> _settle([int ms = 80]) =>
@@ -896,5 +897,51 @@ void main() {
         await _settle(400);
       },
     );
+  });
+
+  group('without a Navigator', () {
+    testClient('a theme provider hosts snackbars and dialogs', (tester) async {
+      late BuildContext inner;
+      tester.pumpComponent(
+        NakiThemeProvider(
+          mode: ThemeMode.dark,
+          builder: (_) => Column(
+            children: [
+              Builder(
+                builder: (context) {
+                  inner = context;
+                  return const NakiText('island');
+                },
+              ),
+            ],
+          ),
+        ),
+      );
+      await _settle();
+
+      showSnackbar(inner, const Snackbar(content: NakiText('Saved')));
+      await _settle();
+      expect(_query('naki-snackbar'), isNotNull);
+
+      late BuildContext dialog;
+      final result = showDialog<String>(
+        context: inner,
+        title: 'Hi',
+        actions: (context) {
+          dialog = context;
+          return const [];
+        },
+      );
+      await _settle();
+
+      // the dialog keeps the provider's own mode
+      final host = _query('naki-overlayhost');
+      expect(host, isNotNull);
+      expect(host!.classList.contains('naki-dark-mode'), isTrue);
+      expect(host.querySelector('naki-dialog'), isNotNull);
+
+      Navigator.pop(dialog, 'ok');
+      expect(await result, 'ok');
+    });
   });
 }

@@ -9,8 +9,15 @@ class OverlayHost extends StatefulComponent {
   /// The content the overlays are shown next to.
   final Component child;
 
+  /// Whether this host also renders the page's [OverlayRegion].
+  ///
+  /// The region draws every `OverlayScope` on the page, so only one host
+  /// may render it; a fallback host, such as a theme provider's, leaves it
+  /// to a `Navigator`'s.
+  final bool region;
+
   /// Creates an [OverlayHost] around [child].
-  const OverlayHost({super.key, required this.child});
+  const OverlayHost({super.key, required this.child, this.region = true});
 
   /// The closest [OverlayHostState] above [context], if any.
   static OverlayHostState? maybeOf(BuildContext context) =>
@@ -67,7 +74,7 @@ class OverlayHostState extends State<OverlayHost> {
           component.child,
 
           // portal for overlays injected via OverlayScope
-          const OverlayRegion(),
+          if (component.region) const OverlayRegion(),
 
           // portal for overlays injected via show* functions
           if (_entries.isNotEmpty)

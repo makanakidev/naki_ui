@@ -51,6 +51,11 @@ class ResponsiveLayout extends StatelessComponent {
   /// `width >= 1024px`.
   final Component? desktop;
 
+  /// What the breakpoints measure (default: the viewport).
+  ///
+  /// [BreakPointSource.parent] measures the box this layout sits in.
+  final BreakPointSource source;
+
   /// {@macro ResponsiveLayout}
   const ResponsiveLayout({
     super.key,
@@ -61,6 +66,7 @@ class ResponsiveLayout extends StatelessComponent {
     this.laptop,
     this.desktop,
     this.child,
+    this.source = BreakPointSource.viewport,
   }) : assert(
          (breakpoint != null && child != null) ||
              mobile != null ||
@@ -74,50 +80,57 @@ class ResponsiveLayout extends StatelessComponent {
 
   static List<StyleRule> get styles => ResponsiveStyles.responsiveLayout;
 
+  /// Wraps [child] in the class that shows it at [breakpoint].
+  Component _at(BreakPoint breakpoint, Component child) => span(
+    classes: source == BreakPointSource.parent
+        ? '${breakpoint.className}-area'
+        : breakpoint.className,
+    [child],
+  );
+
   @override
   Component build(BuildContext context) {
     final responsiveComponents = <Component>[];
 
     if (breakpoint != null && child != null) {
-      responsiveComponents.add(
-        span(classes: breakpoint!.className, [child!]),
-      );
+      responsiveComponents.add(_at(breakpoint!, child!));
     }
 
     if (mobile != null) {
-      responsiveComponents.add(
-        span(classes: BreakPoint.mobile.className, [mobile!]),
-      );
+      responsiveComponents.add(_at(BreakPoint.mobile, mobile!));
     }
 
     if (largerMobile != null) {
-      responsiveComponents.add(
-        span(classes: BreakPoint.largerPhone.className, [largerMobile!]),
-      );
+      responsiveComponents.add(_at(BreakPoint.largerPhone, largerMobile!));
     }
 
     if (tablet != null) {
-      responsiveComponents.add(
-        span(classes: BreakPoint.tablet.className, [tablet!]),
-      );
+      responsiveComponents.add(_at(BreakPoint.tablet, tablet!));
     }
 
     if (laptop != null) {
-      responsiveComponents.add(
-        span(classes: BreakPoint.laptop.className, [laptop!]),
-      );
+      responsiveComponents.add(_at(BreakPoint.laptop, laptop!));
     }
 
     if (desktop != null) {
-      responsiveComponents.add(
-        span(classes: BreakPoint.desktop.className, [desktop!]),
-      );
+      responsiveComponents.add(_at(BreakPoint.desktop, desktop!));
     }
 
-    return responsiveComponents.isEmpty
-        ? const SizedBox()
-        : responsiveComponents.length == 1
+    if (responsiveComponents.isEmpty) return const SizedBox();
+
+    final content = responsiveComponents.length == 1
         ? responsiveComponents.first
         : NakiFragment(responsiveComponents);
+
+    // the parent-measured area scopes its own rules
+    if (source == BreakPointSource.parent) {
+      return _BreakPointArea(child: content);
+    }
+
+    return StyleScope(
+      id: 'naki.responsiveLayout',
+      rules: ResponsiveStyles.responsiveLayout,
+      child: content,
+    );
   }
 }

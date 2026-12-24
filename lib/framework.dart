@@ -9,7 +9,6 @@ export 'package:universal_web/web.dart' hide Navigator, Table;
 export 'src/framework/framework/public.dart';
 export 'src/framework/lifecycle.dart';
 export 'src/framework/navigator/index.dart';
-export 'src/models/animation.dart';
 export 'src/models/gesture.dart';
 export 'src/models/naki/public.dart';
 export 'src/models/overlays/public.dart';

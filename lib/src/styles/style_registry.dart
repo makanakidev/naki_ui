@@ -34,7 +34,7 @@ class ContainerStyleRule implements StyleRule {
   /// The name is followed by a space, since a name touching `(` would read
   /// as a function.
   String get prelude =>
-      '@container ${name == null ? '' : '$name '}$type($query)';
+      '@container ${name.isNullOrEmpty ? '' : '$name '}$type($query)';
 
   @override
   String toCss([String indent = '']) {

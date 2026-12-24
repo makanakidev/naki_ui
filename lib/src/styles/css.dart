@@ -690,6 +690,10 @@ class Css {
     'icon-disabled': {'color': _var(Tokens.current.disabledColor)},
   };
 
+  /// [factor] times the slider's thumb size, but never less than [floor].
+  static String _sliderScaled(double factor, String floor) =>
+      'max($floor, calc(${_var(Tokens.current.sliderThumbSize)} * $factor))';
+
   /// Default CSS styles map for styling range sliders
   /// (track, thumb, progress, tooltips).
   static final nakiSliderStyle = {
@@ -697,17 +701,17 @@ class Css {
 
     'tooltip': {
       'position': 'absolute',
-      'bottom': 'calc(100% + 5px)',
+      'bottom': 'calc(100% + ${_sliderScaled(0.25, '5px')})',
       'opacity': '0',
       'transform': 'translateX(-50%)',
       'background-color': _var(Tokens.current.baseTextColor),
       'color': _var(Tokens.current.backgroundColor),
-      'padding': '7px',
+      'padding': _sliderScaled(0.35, '7px'),
       'pointer-events': 'none',
       'border-radius': _var(Tokens.current.radiusFull),
-      'font-size': _var(Tokens.current.fontSizeSm),
-      'min-width': '29px',
-      'min-height': '29px',
+      'font-size': _sliderScaled(0.6, _var(Tokens.current.fontSizeSm)),
+      'min-width': _sliderScaled(1.45, '29px'),
+      'min-height': _sliderScaled(1.45, '29px'),
       'text-align': 'center',
       'line-height': 'normal',
     },
@@ -735,6 +739,27 @@ class Css {
       'background': _var(Tokens.current.sliderFill),
     },
 
+    'steps': {
+      'position': 'absolute',
+      'top': '50%',
+      'left': 'calc(${_var(Tokens.current.sliderThumbSize)} * 0.4)',
+      'right': 'calc(${_var(Tokens.current.sliderThumbSize)} * 0.4)',
+      'translate': '0 -50%',
+      'display': 'flex',
+      'justify-content': 'space-between',
+      'pointer-events': 'none',
+    },
+
+    'step': {
+      'width': 'calc(${_var(Tokens.current.sliderThumbSize)} * 0.2)',
+      'height': 'calc(${_var(Tokens.current.sliderThumbSize)} * 0.2)',
+      'border-radius': _var(Tokens.current.radiusFull),
+      'background-color': applyOpacity(
+        Tokens.current.backgroundColor,
+        70,
+      ).value,
+    },
+
     'webkit-track': {
       'background-color': applyOpacity(
         Tokens.current.sliderTrackColor,
@@ -755,6 +780,7 @@ class Css {
       'appearance': 'none',
       'bottom': '50%',
       'box-shadow': '0 0 0 2px ${_var(Tokens.current.sliderThumbColor)}',
+      'z-index': '1',
     },
 
     'moz-track': {
@@ -776,6 +802,7 @@ class Css {
       'width': _var(Tokens.current.sliderThumbSize),
       'top': '50%',
       'box-shadow': '0 0 0 2px ${_var(Tokens.current.sliderThumbColor)}',
+      'z-index': '1',
     },
 
     'disabled': nakiDisabledStyle,
@@ -1074,8 +1101,8 @@ class Css {
       'display': 'flex',
       'flex-direction': 'column',
       'width': '100%',
-      'height': '100dvh',
-      'max-height': '100dvh',
+      'height': _var(Tokens.current.scaffoldHeight),
+      'max-height': _var(Tokens.current.scaffoldHeight),
       'overflow': 'hidden',
       'position': 'relative',
       'padding-top': safeAreaTop,

@@ -1,6 +1,7 @@
 import '../../models/styling/index.dart';
 import '../constants.dart';
 
+part 'animation_enums.dart';
 part 'component_enums.dart';
 part 'gradient_and_shape_enums.dart';
 part 'input_and_text_enums.dart';

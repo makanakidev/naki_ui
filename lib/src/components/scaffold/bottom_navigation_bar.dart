@@ -559,78 +559,82 @@ class _BottomNavigationBarState extends State<BottomNavigationBar> {
       baseClass,
     ]);
 
-    return .element(
+    return StyleScope(
+      id: 'naki.bottomNavigationBar',
       key: component.key,
-      tag: 'naki-bottombar',
-      classes: effectiveClasses,
-      attributes: {
-        'role': 'navigation',
-        'aria-label': 'Bottom navigation',
-        'data-refracted': ?(refracted != null ? '' : null),
-      },
-      styles: Styles(
-        raw: {
-          ...effectiveStyles,
-          if (isGlass) ...{
-            kNavbarIndexVar: '$_currentIndex',
-            kNavbarCountVar: '${component.items.length}',
-          },
-          if (refracted != null) ...{
-            kNavbarRefractionVar: 'url(#$_refractionId)',
-            kNavbarDropletRefractionVar: 'url(#$_dropletRefractionId)',
-          },
+      rules: ScaffoldStyles.bottomNavigationBar,
+      child: .element(
+        tag: 'naki-bottombar',
+        classes: effectiveClasses,
+        attributes: {
+          'role': 'navigation',
+          'aria-label': 'Bottom navigation',
+          'data-refracted': ?(refracted != null ? '' : null),
         },
+        styles: Styles(
+          raw: {
+            ...effectiveStyles,
+            if (isGlass) ...{
+              kNavbarIndexVar: '$_currentIndex',
+              kNavbarCountVar: '${component.items.length}',
+            },
+            if (refracted != null) ...{
+              kNavbarRefractionVar: 'url(#$_refractionId)',
+              kNavbarDropletRefractionVar: 'url(#$_dropletRefractionId)',
+            },
+          },
+        ),
+        children: [
+          if (refracted != null)
+            .element(
+              tag: 'svg',
+              classes: 'naki-navbar-refraction',
+              attributes: const {'aria-hidden': 'true'},
+              children: [
+                RefractionFilter(
+                  id: _refractionId,
+                  baked: refracted.bar,
+                  strength: refraction,
+                  blur: 1,
+                ),
+                RefractionFilter(
+                  id: _dropletRefractionId,
+                  baked: refracted.droplet,
+                  strength: refraction,
+                  blur: 1,
+                ),
+              ],
+            ),
+
+          if (isGlass)
+            .element(
+              key: _indicatorKey,
+              tag: 'naki-navbar-indicator',
+              classes: 'naki-navbar-indicator',
+              attributes: const {'aria-hidden': 'true'},
+            ),
+
+          for (int i = 0; i < component.items.length; i++)
+            _BottomNavBarTile(
+              key: component.items[i].key,
+              item: component.items[i],
+              type: effectiveType,
+              layout: effectiveLayout,
+              iconSize: component.selectedIconSize,
+              selected: _currentIndex == i,
+              showSelectedLabel: component.showSelectedLabels,
+              showUnselectedLabel: component.showUnSelectedLabels,
+              enableFeedback: component.enableFeedback,
+              selectedLabelStyle: selectedLabelStyle,
+              unselectedLabelStyle: unselectedLabelStyle,
+              selectedIconSize: component.selectedIconSize,
+              selectedIconColor: component.selectedIconColor,
+              unselectedIconSize: component.unSelectedIconSize,
+              unselectedIconColor: component.unSelectedIconColor,
+              onTap: () => _handleTap(i),
+            ),
+        ],
       ),
-      children: [
-        if (refracted != null)
-          .element(
-            tag: 'svg',
-            classes: 'naki-navbar-refraction',
-            attributes: const {'aria-hidden': 'true'},
-            children: [
-              RefractionFilter(
-                id: _refractionId,
-                baked: refracted.bar,
-                strength: refraction,
-                blur: 1,
-              ),
-              RefractionFilter(
-                id: _dropletRefractionId,
-                baked: refracted.droplet,
-                strength: refraction,
-                blur: 1,
-              ),
-            ],
-          ),
-
-        if (isGlass)
-          .element(
-            key: _indicatorKey,
-            tag: 'naki-navbar-indicator',
-            classes: 'naki-navbar-indicator',
-            attributes: const {'aria-hidden': 'true'},
-          ),
-
-        for (int i = 0; i < component.items.length; i++)
-          _BottomNavBarTile(
-            key: component.items[i].key,
-            item: component.items[i],
-            type: effectiveType,
-            layout: effectiveLayout,
-            iconSize: component.selectedIconSize,
-            selected: _currentIndex == i,
-            showSelectedLabel: component.showSelectedLabels,
-            showUnselectedLabel: component.showUnSelectedLabels,
-            enableFeedback: component.enableFeedback,
-            selectedLabelStyle: selectedLabelStyle,
-            unselectedLabelStyle: unselectedLabelStyle,
-            selectedIconSize: component.selectedIconSize,
-            selectedIconColor: component.selectedIconColor,
-            unselectedIconSize: component.unSelectedIconSize,
-            unselectedIconColor: component.unSelectedIconColor,
-            onTap: () => _handleTap(i),
-          ),
-      ],
     );
   }
 }

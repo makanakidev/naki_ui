@@ -122,17 +122,21 @@ class AppBar extends StatelessComponent {
       ...?gradient?.props,
     };
 
-    return .element(
+    return StyleScope(
+      id: 'naki.appBar',
       key: key,
-      tag: 'naki-appbar',
-      classes: effectiveClasses,
-      attributes: {
-        'role': 'banner',
-        'fixed': '$fixed',
-        'blur': '${blurBackground && fixed ? true : false}',
-      },
-      styles: Styles(raw: effectiveStyles),
-      children: [?leading, ?effectiveTitle, ?effectiveActions],
+      rules: ScaffoldStyles.appBar,
+      child: .element(
+        tag: 'naki-appbar',
+        classes: effectiveClasses,
+        attributes: {
+          'role': 'banner',
+          'fixed': '$fixed',
+          'blur': '${blurBackground && fixed ? true : false}',
+        },
+        styles: Styles(raw: effectiveStyles),
+        children: [?leading, ?effectiveTitle, ?effectiveActions],
+      ),
     );
   }
 

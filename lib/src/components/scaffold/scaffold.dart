@@ -88,6 +88,13 @@ class Scaffold extends StatefulComponent {
   /// frosted-glass bar).
   final bool extendBody;
 
+  /// Height of the scaffold (default: `100dvh`).
+  ///
+  /// `Dim.percent(100)` fills the box the scaffold sits in. A scaffold
+  /// with a height of its own leaves the page free to scroll; one that
+  /// fills the viewport keeps the page still and scrolls its own body.
+  final Dim? height;
+
   /// {@macro Scaffold}
   const Scaffold({
     super.key,
@@ -101,6 +108,7 @@ class Scaffold extends StatefulComponent {
     this.seo,
     this.head = const [],
     this.extendBody = false,
+    this.height,
   });
 
   /// Finds the [ScaffoldState] from the closest [Scaffold] ancestor,
@@ -332,19 +340,21 @@ class ScaffoldState extends State<Scaffold> with NakiStatefulMixin {
     body?.style.setProperty(Tokens.current.bottomNavbarInset.name, bottomInset);
   }
 
-  /// Lifts a custom [BottomNavigationBar.height] onto the scaffold, so the
-  /// CSS estimates of the bar's offsets, read by the body and the floating
-  /// action button, use it before the bar is measured.
-  Styles? get _barHeightStyles {
-    if (component.bottomNavigationBar case BottomNavigationBar(
-      height: final height?,
-    )) {
-      return Styles(
-        raw: {Tokens.current.bottomNavbarHeight.name: height.cssText},
-      );
-    }
+  /// The scaffold's [Scaffold.height], plus a custom
+  /// [BottomNavigationBar.height] lifted onto the scaffold,
+  /// so the CSS estimates of the bar's offsets, read by the
+  /// body and the floating action button, use it before the
+  /// bar is measured.
+  Styles? get _hostStyles {
+    final raw = {
+      Tokens.current.scaffoldHeight.name: ?component.height?.cssText,
+      if (component.bottomNavigationBar case BottomNavigationBar(
+        height: final height?,
+      ))
+        Tokens.current.bottomNavbarHeight.name: height.cssText,
+    };
 
-    return null;
+    return raw.isEmpty ? null : Styles(raw: raw);
   }
 
   /// Returns SEO meta tags for the scaffold
@@ -436,7 +446,8 @@ class ScaffoldState extends State<Scaffold> with NakiStatefulMixin {
           tag: 'naki-scaffold',
           id: _scaffoldId,
           classes: effectiveClasses,
-          styles: _barHeightStyles,
+          attributes: {if (component.height != null) 'sized': ''},
+          styles: _hostStyles,
           children: [
             // Head component
             ?headComponent,
@@ -470,11 +481,15 @@ class ScaffoldState extends State<Scaffold> with NakiStatefulMixin {
       },
     );
 
+    final scoped = StyleScope(
+      id: 'naki.scaffold',
+      rules: ScaffoldStyles.scaffold,
+      child: scaffoldComponent,
+    );
+
     return ScaffoldScope(
       state: this,
-      child: isStandalone
-          ? StyleHost(child: Navigator(home: scaffoldComponent))
-          : scaffoldComponent,
+      child: isStandalone ? StyleHost(child: Navigator(home: scoped)) : scoped,
     );
   }
 }

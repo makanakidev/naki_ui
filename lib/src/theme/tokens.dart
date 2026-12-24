@@ -1525,6 +1525,11 @@ abstract class Tokens {
   Token get appbarGlassBlur =>
       const Token(value: '10px', name: '--naki-appbar-glass-blur');
 
+  /// Scaffold height; `100%` fills the box it sits in
+  /// (default: `100dvh`, CSS variable: `--naki-scaffold-height`).
+  Token get scaffoldHeight =>
+      const Token(value: '100dvh', name: '--naki-scaffold-height');
+
   /// Default value for [bottomNavbarBgColor]: the [hollow] role.
   String get bottomNavbarBgColorValue => _alias(hollow);
 
@@ -2449,6 +2454,9 @@ abstract class Tokens {
     appbarBgColor.name: appbarBgColor.value,
     appbarHeight.name: appbarHeight.value,
     appbarGlassBlur.name: appbarGlassBlur.value,
+
+    // Scaffold
+    scaffoldHeight.name: scaffoldHeight.value,
 
     // Bottom navbar
     bottomNavbarBgColor.name: bottomNavbarBgColor.value,

@@ -651,6 +651,9 @@ class _NakiAppState extends State<NakiApp> {
               // theme caching script
               script(content: themeScript),
 
+              // keeps slider tracks and value indicators on their thumbs
+              const script(src: _sliderScript, defer: true),
+
               // highlights server-rendered code blocks
               const script(src: _cbScript, defer: true),
 

@@ -18,6 +18,7 @@ class ResponsiveBuilder extends ResponsiveLayout {
     super.laptop,
     super.desktop,
     super.child,
+    super.source,
   });
 
   static List<StyleRule> get styles => ResponsiveLayout.styles;

@@ -91,11 +91,11 @@ class CodeBlockState extends State<CodeBlock>
   late final String _codeElementId = nakiDomId(context, 'codeblock');
 
   static const _darkThemePath =
-      'packages/naki_ui/src/styles/code_block/github-dark.min.css';
+      'packages/naki_ui/src/utilities/scripts/code_block/github-dark.min.css';
   static const _lightThemePath =
-      'packages/naki_ui/src/styles/code_block/github-light.min.css';
+      'packages/naki_ui/src/utilities/scripts/code_block/github-light.min.css';
   static const _highlightScriptPath =
-      'packages/naki_ui/src/styles/code_block/hljs.min.js';
+      'packages/naki_ui/src/utilities/scripts/code_block/hljs.min.js';
 
   int _selectedIndex = 0;
 

@@ -8,7 +8,6 @@ import '../../utilities/constants.dart';
 import '../../utilities/enums/index.dart';
 import '../../utilities/helpers/index.dart' show onComponentRendered;
 
-import '../animation.dart';
 import '../styling/index.dart';
 
 part 'page_controller.dart';

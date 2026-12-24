@@ -29,6 +29,7 @@ import '../basics/index.dart'
 import '../layout/index.dart' show Padding, SizedBox;
 import '../media_query.dart' show MediaQueryProvider;
 import '../overlays/index.dart' show Drawer, Sidebar, Tooltip;
+import '../style_scope.dart';
 
 import 'styles.dart';
 

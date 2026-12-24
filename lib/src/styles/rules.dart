@@ -199,9 +199,14 @@ class Rules {
     ]),
 
     // override default margin and padding on body element
+    css('body').styles(raw: {'margin': '0', 'padding': '0'}),
+
+    // a Scaffold that fills the viewport scrolls its own body, so the page
+    // under it stays still; a page without one, or with only scaffolds in
+    // boxes of their own, scrolls as a document
     css(
-      'body',
-    ).styles(raw: {'margin': '0', 'padding': '0', 'overflow': 'hidden'}),
+      'body:has(.naki-scaffold:not([sized]))',
+    ).styles(raw: {'overflow': 'hidden'}),
 
     // an overlay lifted into the top layer keeps its own look: these only
     // replace the browser's popover defaults where its styles set nothing
@@ -219,10 +224,13 @@ class Rules {
       },
     ),
 
-    // ensure section elements are not hidden by the appbar when
-    // scrolling to them via anchor links
+    // keep a section's top clear of a fixed app bar when a hash link or
+    // scrollIntoView brings it into view; only the bar of a scaffold that
+    // fills the viewport covers the page, so a bar in a boxed scaffold, or
+    // none, leaves nothing to clear
     css(
-      'section',
+      ':where(body:has(.naki-scaffold:not([sized]) '
+      'naki-appbar[fixed="true"])) section',
     ).styles(raw: {'scroll-margin-top': _var(Tokens.current.appbarHeight)}),
 
     // override browser's focus outline on buttons, links, and inputs
@@ -318,6 +326,55 @@ class Rules {
         css('.naki-br-xl').styles(raw: {'display': 'contents'}),
       ],
     ),
+  ];
+
+  /// Name of the container a parent-measured breakpoint layout sets up.
+  static const breakpointAreaName = 'naki-breakpoint-area';
+
+  /// The box a `BreakPointSource.parent` layout measures: as wide as its
+  /// parent, and the container its breakpoint elements answer to.
+  static final nakiBreakpointAreaRules = [
+    css('naki-breakpoint-area').styles(
+      raw: {
+        'display': 'block',
+        'container-type': 'inline-size',
+        'container-name': breakpointAreaName,
+      },
+    ),
+
+    // hide all by default
+    css(
+      '.naki-br-xs-area, .naki-br-sm-area, .naki-br-md-area, '
+      '.naki-br-lg-area, .naki-br-xl-area',
+    ).styles(raw: {'display': 'none'}),
+
+    // the same ranges as [nakiBreakpointRules], measured on the area
+    for (final (className, query) in [
+      ('naki-br-xs-area', 'width <= ${kBreakpointXSmall.toPx}'),
+      (
+        'naki-br-sm-area',
+        '${kBreakpointXSmall.toPx} <= width <= '
+            '${kBreakpointSmall.toPx}',
+      ),
+      (
+        'naki-br-md-area',
+        '${kBreakpointSmall.toPx} <= width <= '
+            '${kBreakpointMedium.toPx}',
+      ),
+      (
+        'naki-br-lg-area',
+        '${kBreakpointMedium.toPx} <= width <= '
+            '${kBreakpointLarge.toPx}',
+      ),
+      ('naki-br-xl-area', 'width >= ${kBreakpointLarge.toPx}'),
+    ])
+      ContainerStyleRule(
+        name: breakpointAreaName,
+        query: query,
+        styles: [
+          css('.$className').styles(raw: {'display': 'contents'}),
+        ],
+      ),
   ];
 
   /// Input field rules
@@ -1035,6 +1092,10 @@ class Rules {
     css(
       '.naki-slider-active-track',
     ).styles(raw: Css.nakiSliderStyle['active-track']),
+
+    // steps
+    css('.naki-slider-steps').styles(raw: Css.nakiSliderStyle['steps']),
+    css('.naki-slider-step').styles(raw: Css.nakiSliderStyle['step']),
 
     // input element
     css('.naki-slider', [

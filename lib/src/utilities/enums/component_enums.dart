@@ -335,6 +335,19 @@ enum FileType {
   const FileType(this.mime, this.value);
 }
 
+/// What a `ResponsiveLayout` or `BreakPointWrapper` measures
+/// to pick its breakpoint.
+enum BreakPointSource {
+  /// The browser's viewport.
+  viewport,
+
+  /// The box the layout sits in, such as a panel, card or preview frame.
+  ///
+  /// The layout then renders a block as wide as that box; its width comes
+  /// from the layout around it, never from its own content.
+  parent,
+}
+
 /// Defines BreakPoint sizes for responsive design.
 enum BreakPoint {
   /// Extra small screens (less than 480px) e.g. mobile phones.

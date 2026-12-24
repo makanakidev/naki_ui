@@ -23,12 +23,18 @@ class BreakPointWrapper extends StatelessComponent {
   /// Maximum width (in px) that [child] will be displayed at.
   final double? maxWidth;
 
+  /// What [minWidth] and [maxWidth] measure (default: the viewport).
+  ///
+  /// [BreakPointSource.parent] measures the box this wrapper sits in.
+  final BreakPointSource source;
+
   /// {@macro BreakPointWrapper}
   const BreakPointWrapper({
     super.key,
     required this.child,
     this.minWidth,
     this.maxWidth,
+    this.source = BreakPointSource.viewport,
   }) : assert(
          minWidth != null || maxWidth != null,
          'Either provide a minWidth or maxWidth',
@@ -45,31 +51,47 @@ class BreakPointWrapper extends StatelessComponent {
       return child;
     }
 
+    final area = source == BreakPointSource.parent;
+
     final String id;
     final MediaQuery query;
 
     if (minWidth != null && maxWidth != null) {
-      id = 'mn${minWidth!.roundDown}mx${maxWidth!.roundDown}';
+      id = '${area ? 'a' : ''}mn${minWidth!.roundDown}mx${maxWidth!.roundDown}';
       query = MediaQuery.screen(minWidth: minWidth!.px, maxWidth: maxWidth!.px);
     } else if (minWidth != null) {
-      id = 'mn${minWidth!.roundDown}';
+      id = '${area ? 'a' : ''}mn${minWidth!.roundDown}';
       query = MediaQuery.screen(minWidth: minWidth!.px);
     } else {
-      id = 'mx${maxWidth!.roundDown}';
+      id = '${area ? 'a' : ''}mx${maxWidth!.roundDown}';
       query = MediaQuery.screen(maxWidth: maxWidth!.px);
     }
 
+    final shown = [
+      css('.naki-br-$id').styles(raw: {'display': 'contents'}),
+    ];
+
     final styles = [
       css('.naki-br-$id').styles(raw: {'display': 'none'}),
-      css.media(query, [
-        css('.naki-br-$id').styles(raw: {'display': 'contents'}),
-      ]),
+      if (area)
+        ContainerStyleRule(
+          name: Rules.breakpointAreaName,
+          query: [
+            if (minWidth != null) 'width >= ${minWidth!.toPx}',
+            if (maxWidth != null) 'width <= ${maxWidth!.toPx}',
+          ].join(') and ('),
+          styles: shown,
+        )
+      else
+        css.media(query, shown),
     ];
 
     return StyleScope(
       id: 'naki.breakpoint.$id',
       rules: styles,
-      child: span(classes: 'naki-br-$id', [child]),
+      child: area
+          ? _BreakPointArea(child: span(classes: 'naki-br-$id', [child]))
+          : span(classes: 'naki-br-$id', [child]),
     );
   }
 }

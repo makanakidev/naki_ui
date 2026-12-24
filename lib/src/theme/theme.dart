@@ -10,6 +10,7 @@ import '../framework/framework/index.dart' show NakiStatefulMixin;
 import '../framework/inherited/index.dart'
     show AppScope, NakiDomIdRegistry, NakiDomIdScope, isNakiIsland;
 import '../framework/lifecycle.dart' show BrowserLifecycleListeners;
+import '../models/overlays/index.dart' show OverlayHost;
 import '../models/styles/index.dart' show StyleHost;
 import '../styles/rules.dart';
 import '../utilities/enums/index.dart' show Brightness, ThemeMode;

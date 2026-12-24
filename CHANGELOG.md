@@ -5,6 +5,9 @@ Full release notes for every version are on the [Naki UI changelog](https://docs
 - Added `NakiThemeProvider.colorSeed`, so a nested provider can have its own colours.
 - Added `fillColor` and `fillGradient` to `SliderStyle` and `SliderScheme` for the filled part of the track.
 - `Slider.thumbColor` colours the filled part of the track too.
+- A `Slider`'s filled track and value indicator follow its thumb without `onChange`, and on server-rendered pages.
+- A `Slider`'s value indicator grows with its thumb.
+- Added `Slider.showSteps` to draw a dot on the track at each division.
 - Added `height` to `SwitchStyle` and `SwitchScheme`; the track, thumb and icons scale with it.
 - Added `fontSize` to `CodeBlockStyle` and `CodeBlockScheme`.
 - `CodeBlock.maxHeight` now caps the whole block, header included.
@@ -12,6 +15,10 @@ Full release notes for every version are on the [Naki UI changelog](https://docs
 - Added `Tooltip.expand`, so the tooltip can fill its parent's width.
 - Added `glassTint` to `CardStyle` and `CardScheme`.
 - Added `TypographyScheme.codeFontFamily` for the code font.
+- Added `Scaffold.height`, so a `Scaffold` can fill a box.
+- A page scrolls unless a `Scaffold` fills the viewport.
+- Added `BreakPointSource.parent`, so `ResponsiveLayout` and `BreakPointWrapper` can answer to the box they sit in.
+- `showSnackbar` and `showDialog` work under a `NakiThemeProvider` without a `Navigator`.
 - Fixed a nested `NakiThemeProvider` changing the whole page's theme mode.
 - Fixed `@client` islands replacing the page's theme and styles, including a `NakiApp` in an island.
 - Fixed generated ids repeating across `@client` islands.

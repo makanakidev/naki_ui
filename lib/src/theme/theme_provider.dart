@@ -524,6 +524,20 @@ class InheritedTheme extends InheritedComponent {
   }
 }
 
+/// Gives [child] an [OverlayHost] when nothing above it hosts overlays,
+/// so `showSnackbar` and `showDialog` work in a `@client` island without a
+/// `Navigator`.
+///
+/// The host renders inside the provider's own element, or beside it under
+/// the same mode and seed classes, so overlays keep this provider's theme.
+/// It leaves out the page's `OverlayRegion`, which a `Navigator` owns.
+Component _withOverlayHost(BuildContext context, Component child) {
+  final hasHost =
+      OverlayHost.maybeOf(context) != null || AppScope.of(context) != null;
+
+  return hasHost ? child : OverlayHost(region: false, child: child);
+}
+
 class _LocalThemeBuilder extends StatelessComponent {
   final ComponentBuilder builder;
   final ThemeMode mode;
@@ -573,9 +587,9 @@ class _ThemeBuilder extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     final child = hasConfig
-        ? builder(context)
+        ? _withOverlayHost(context, builder(context))
         : _LocalThemeBuilder(
-            builder: builder,
+            builder: (context) => _withOverlayHost(context, builder(context)),
             mode: mode,
             seedStyles: seedStyles,
           );

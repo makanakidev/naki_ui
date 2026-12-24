@@ -29,7 +29,12 @@ const String _defaultViewport =
 const String _defaultCharset = 'utf-8';
 const String _defaultLocale = 'en';
 const String _defaultBasePath = '/';
-const String _cbScript = 'packages/naki_ui/src/styles/code_block/init.min.js';
+
+const String _cbScript =
+    'packages/naki_ui/src/utilities/scripts/code_block/init.min.js';
+
+const String _sliderScript =
+    'packages/naki_ui/src/utilities/scripts/slider.min.js';
 
 /// A builder that builds a component given a child.
 /// The child should typically be part of the returned

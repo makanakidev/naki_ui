@@ -1,5 +1,15 @@
 Full release notes for every version are on the [Naki UI changelog](https://docs.page/makanakidev/naki_ui/changelog).
 
+## Unreleased
+
+- Added `NakiThemeProvider.colorSeed`, so a nested provider can have its own colours.
+- Fixed a nested `NakiThemeProvider` changing the whole page's theme mode.
+- Fixed `@client` islands replacing the page's theme and styles, including a `NakiApp` in an island.
+- Fixed generated ids repeating across `@client` islands.
+- Fixed glass `BottomNavigationBar` layers escaping the bar outside a `Scaffold`.
+- Fixed `Button.border` overriding the button's style with an inline border.
+- Fixed header text layout in `ExpansionTile` and `ExpansionPanelList`.
+
 ## 1.1.0
 
 ### Breaking changes

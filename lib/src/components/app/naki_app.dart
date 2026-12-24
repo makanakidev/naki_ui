@@ -12,6 +12,11 @@ part of 'index.dart';
 /// > component to access Web APIs and call [NakiThemeProvider.of],
 /// > [DefaultTextStyle.of], [RouterState.push], etc.
 ///
+/// On a page whose own [NakiApp] was rendered by the server, a
+/// [NakiApp] in a `@client` island renders its body only. The
+/// page's app keeps the `<head>`, theme and styles, so the island
+/// app's head options, such as [title] and [fontFamily], are unused.
+///
 /// ### Application Without Routing:
 /// ```dart
 /// class MyApp extends StatelessComponent {
@@ -389,6 +394,10 @@ class NakiApp extends StatefulComponent {
 class _NakiAppState extends State<NakiApp> {
   late ThemeConfig _themeConfig;
 
+  /// Whether this app is hydrated in an island, under a page
+  /// whose own [NakiApp] was rendered by the server.
+  bool _isIsland = false;
+
   bool get _useRouter => component._isRouter;
 
   @override
@@ -406,6 +415,12 @@ class _NakiAppState extends State<NakiApp> {
       initialMode: component.themeMode,
       scrollBarConfiguration: component.scrollBarConfiguration,
     );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _isIsland = isNakiIsland(context);
   }
 
   @override
@@ -582,6 +597,10 @@ class _NakiAppState extends State<NakiApp> {
 
   @override
   Component build(BuildContext context) {
+    // the server's app owns the page's head, theme and styles,
+    // so an island app adds its body only
+    if (_isIsland) return AppScope(isIsland: true, child: _appBody);
+
     final fontFamilyVar = Tokens.current.fontFamily.name;
     final fontFamilyCSS = css('body').styles(raw: {fontFamilyVar: ?fontFamily});
     final effectiveTitle = component.seo?.title ?? component.title ?? '';
@@ -591,8 +610,8 @@ class _NakiAppState extends State<NakiApp> {
       component.cacheThemeMode,
     );
 
-    return StyleHost(
-      child: AppScope(
+    return AppScope(
+      child: StyleHost(
         child: NakiFragment([
           Document.head(
             children: [
@@ -617,7 +636,10 @@ class _NakiAppState extends State<NakiApp> {
             children: [
               // html lang
               Document.html(
-                attributes: {'lang': component.locale ?? _defaultLocale},
+                attributes: {
+                  'lang': component.locale ?? _defaultLocale,
+                  if (!kIsWeb) nakiAppAttribute: '',
+                },
               ),
 
               // base path

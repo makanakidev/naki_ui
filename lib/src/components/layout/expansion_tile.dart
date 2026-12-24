@@ -63,7 +63,7 @@ class ExpansionTile extends StatefulComponent {
   /// Background gradient of the tile when collapsed.
   final Gradient? collapsedGradient;
 
-  /// Color of the title and leading icon when hovered.
+  /// Color of the tile header when hovered.
   final Color? hoverColor;
 
   /// Shape of the tile.
@@ -199,13 +199,15 @@ class _ExpansionTileState extends State<ExpansionTile> {
                 Expanded(
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     spacing: 10,
                     children: [
                       ?component.leading,
 
                       DefaultTextStyle(
-                        style: const TextStyle(truncate: true),
+                        style: const TextStyle(
+                          truncate: true,
+                          lineHeight: Dim.normal,
+                        ),
                         child: Column(
                           spacing: 2,
                           mainAxisSize: MainAxisSize.min,

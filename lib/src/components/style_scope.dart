@@ -9,8 +9,8 @@ import 'layout/index.dart' show NakiFragment;
 import 'scaffold/index.dart' show Scaffold;
 
 /// {@template StyleScope}
-/// A component that registers CSS style rules while its [child] is mounted,
-/// without a DOM wrapper.
+/// A component that registers CSS style rules while its [child]
+/// is mounted, without a DOM wrapper.
 ///
 /// Multiple scopes with the same [id] share rules until the last instance
 /// is unmounted.
@@ -90,7 +90,7 @@ class _StyleScopeState extends State<StyleScope> {
 
   @override
   Component build(BuildContext context) {
-    if (_registry != null) return component.child;
+    if (_registry != null || component.rules.isEmpty) return component.child;
 
     return NakiFragment([
       Document.head(

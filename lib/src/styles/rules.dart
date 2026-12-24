@@ -1126,6 +1126,11 @@ class Rules {
     // wrapper
     css('&').styles(raw: Css.nakiBottomNavBarStyle['wrapper']),
 
+    // outside a Scaffold, holds the layers positioned inside the bar
+    css(
+      '&:not(.naki-navbar-wrapper *)',
+    ).styles(raw: {'position': 'relative'}),
+
     css(
       '& .naki-gesture-detector',
     ).styles(raw: Css.nakiBottomNavBarStyle['tile-action']),
@@ -1139,10 +1144,6 @@ class Rules {
       css('&').styles(raw: Css.nakiBottomNavBarStyle['fixed']),
 
       css('&::after').styles(raw: Css.nakiBottomNavBarStyle['fixed-safe-area']),
-
-      css(
-        '&:not(.naki-navbar-wrapper *)',
-      ).styles(raw: {'position': 'relative'}),
 
       css('& > .naki-navbar-tile', [
         css('&').styles(raw: {'width': '100%'}),

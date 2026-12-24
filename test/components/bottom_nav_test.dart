@@ -8,6 +8,7 @@ import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/framework.dart';
 import 'package:naki_ui/naki_ui.dart';
+import 'package:naki_ui/src/styles/rules.dart' show Rules;
 import 'package:naki_ui/theme.dart';
 import 'package:universal_web/web.dart' as web;
 
@@ -190,5 +191,19 @@ void main() {
       expect(_indicator, isNull);
       expect(_index(), isEmpty);
     });
+  });
+
+  testClient('holds its glass layers outside a Scaffold', (tester) async {
+    final styles = web.document.createElement('style')
+      ..textContent = Rules.nakiBottomNavBarRules.toCss();
+    web.document.head!.append(styles);
+    addTearDown(() => styles.remove());
+
+    pumpBar(tester);
+
+    final indicator = _indicator! as web.HTMLElement;
+
+    expect(web.window.getComputedStyle(_bar).position, 'relative');
+    expect(indicator.offsetParent, same(_bar));
   });
 }

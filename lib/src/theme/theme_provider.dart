@@ -29,10 +29,39 @@ part of 'theme.dart';
 ///   );
 /// }
 /// ```
+///
+/// ### Nested themes
+///
+/// Inside another [NakiThemeProvider] (or [NakiApp]), a
+/// provider themes only its own subtree: it keeps the
+/// surrounding theme, and takes its own [mode] and
+/// [colorSeed]. The page around it doesn't change.
+///
+/// ```dart
+/// NakiThemeProvider(
+///   mode: ThemeMode.dark,
+///   colorSeed: const ColorSeed(tide: Color('#0f766e')),
+///   builder: (context) => const Card(child: NakiText('Teal and dark')),
+/// );
+/// ```
+///
+/// In a `@client` component on a page rendered by a server-side [NakiApp],
+/// the provider can't read the app's [NakiThemeData] in Dart, but its CSS
+/// still applies. [setMode] and [toggleMode] switch the whole page there,
+/// while changing [mode] switches only this subtree.
 /// {@endtemplate}
 class NakiThemeProvider extends StatefulComponent {
   /// Initial theme mode (default is [ThemeMode.system]).
   final ThemeMode mode;
+
+  /// Seed colours for this subtree, in place of the surrounding theme's.
+  ///
+  /// Colours it leaves unset use the defaults; to keep the app's, pass a
+  /// [ColorSeed.copyWith] of its seed. Dark mode takes its own tones from
+  /// the seed, as it does when [NakiApp] has no dark theme.
+  ///
+  /// When `null`, the subtree keeps the surrounding theme's colours.
+  final ColorSeed? colorSeed;
 
   /// Allow theme mode caching and restoration on page loads.
   ///
@@ -58,6 +87,7 @@ class NakiThemeProvider extends StatefulComponent {
   const NakiThemeProvider({
     required this.builder,
     this.mode = ThemeMode.system,
+    this.colorSeed,
     this.onModeChanged,
     super.key,
   }) : enableCache = false,
@@ -76,6 +106,7 @@ class NakiThemeProvider extends StatefulComponent {
     required this.builder,
     super.key,
   }) : onModeChanged = null,
+       colorSeed = null,
        mode = configuration?.initialMode ?? ThemeMode.system,
        enableCache = configuration?.cacheThemeMode ?? false;
 
@@ -153,7 +184,18 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
   Brightness? _systemBrightness;
   ThemeConfig? _config;
 
+  /// The theme around this provider, or null at the top of the tree.
+  InheritedTheme? _parent;
+
+  /// The colour seed in effect, this provider's or the nearest one's.
+  ColorSeed? _seed;
+
+  /// Class name and rules of [_seed].
+  ({String className, List<StyleRule> rules})? _seedStyles;
+
   bool _isRoot = false;
+  bool _isIsland = false;
+  bool _initialized = false;
   bool _allowCache = false;
 
   final BrowserLifecycleListeners _lifecycle = BrowserLifecycleListeners();
@@ -165,9 +207,20 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
   }
 
   @override
-  void initState() {
-    super.initState();
-    _initializeTheme();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    _parent = NakiThemeProvider.of(context);
+    _isIsland = isNakiIsland(context);
+
+    if (!_initialized) {
+      _initialized = true;
+      _initializeTheme();
+    } else if (!_isRoot) {
+      // the surrounding theme changed; the mode is this provider's own
+      _syncConfig();
+      _syncTokens();
+    }
   }
 
   @override
@@ -202,6 +255,9 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
     if (oldComponent.mode != component.mode ||
         oldComponent.configuration != component.configuration) {
       _initializeTheme(true);
+    } else if (oldComponent.colorSeed != component.colorSeed) {
+      _syncConfig();
+      _syncTokens();
     }
   }
 
@@ -226,11 +282,11 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
     // set theme mode
     _mode = component.mode;
 
-    // set configuration
-    _config = component.configuration;
-
     // determine if this is the root theme component
-    _isRoot = _config != null;
+    _isRoot = component.configuration != null;
+
+    // set configuration
+    _syncConfig();
 
     // set cache flag
     _allowCache = component.enableCache;
@@ -244,6 +300,30 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
 
     // sync tokens
     _syncTokens(refresh: refresh);
+
+    // an island's own mode leaves the page around it alone
+    if (refresh && !_isIsland) _updateRootTheme();
+  }
+
+  /// The configuration around this provider, before any [_seed].
+  ThemeConfig? get _baseConfig =>
+      component.configuration ?? _parent?.configuration;
+
+  /// Sync the configuration and colour seed with the component
+  /// and the surrounding theme.
+  void _syncConfig() {
+    final seed = _isRoot ? null : component.colorSeed ?? _parent?.colorSeed;
+    final config = _baseConfig;
+
+    _seed = seed;
+    _config = seed == null ? config : config.withColorSeed(seed);
+    _seedStyles = seed == null ? null : seedStyleRules(seed, config);
+  }
+
+  /// Applies the mode to the page, unless this provider
+  /// only themes a part of it.
+  void _updateRootTheme() {
+    if (_isRoot || _parent == null) updateRootTheme(_mode.name);
   }
 
   /// Set new theme mode.
@@ -252,6 +332,7 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
 
     _mode = newMode;
     _syncTokens(refresh: true);
+    _updateRootTheme();
 
     component.onModeChanged?.call(_mode);
     setState(() {});
@@ -292,8 +373,6 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
       ThemeMode.light => lmTokens,
       ThemeMode.system => _brightness == Brightness.dark ? dmTokens : lmTokens,
     };
-
-    if (refresh) updateRootTheme(_mode.name);
   }
 
   /// Get cached theme from local storage. If not found,
@@ -312,15 +391,19 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
   @override
   Component build(BuildContext context) {
     final scrollBarConfig = _config?.scrollBarConfiguration;
-    final hasCustomTokens = _config.hasTheme;
+    final hasCustomTokens = _isRoot && _config.hasTheme;
 
     final styles = <StyleRule>[];
     final baseStyles = ThemeConfig.defaultStyles;
     final hasNakiApp = AppScope.of(context) != null;
 
+    // a provider inside another theme, or in an island,
+    // uses the styles already on the page
+    final isTopLevel = _isRoot || (_parent == null && !_isIsland);
+
     // Set default styles if NakiApp is not in the component tree and this
     // provider is the top-level theme component without custom tokens
-    if (!hasNakiApp && !hasCustomTokens) {
+    if (!hasNakiApp && !hasCustomTokens && isTopLevel) {
       // scroll bar styles
       if (scrollBarConfig != null) {
         styles.addAll(Rules.buildScrollbarRules(':root', scrollBarConfig));
@@ -352,7 +435,8 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
       tokens: _tokens,
       brightness: _brightness,
       systemBrightness: _systemBrightness,
-      configuration: _config,
+      configuration: _baseConfig,
+      colorSeed: _seed,
       onSetMode: setMode,
       onToggleMode: toggleMode,
       child: _ThemeBuilder(
@@ -360,14 +444,23 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
         styles: styles,
         builder: component.builder,
         hasConfig: _isRoot,
+        seedStyles: _seedStyles,
       ),
     );
 
     if (NakiDomIdScope.maybeOf(context) != null) return themedContent;
 
-    return NakiDomIdScope(registry: _domIdRegistry, child: themedContent);
+    return NakiDomIdScope(
+      registry: _isIsland ? NakiDomIdRegistry.island : _domIdRegistry,
+      child: _isIsland ? StyleHost(child: themedContent) : themedContent,
+    );
   }
 }
+
+/// Whether [a] and [b] set the same themes.
+bool _sameThemes(ThemeConfig? a, ThemeConfig? b) =>
+    identical(a, b) ||
+    (a.lightTheme == b.lightTheme && a.darkTheme == b.darkTheme);
 
 /// Inherited theme component propagated down the component tree.
 class InheritedTheme extends InheritedComponent {
@@ -378,7 +471,13 @@ class InheritedTheme extends InheritedComponent {
   final Tokens tokens;
 
   /// Theme configuration used to create this theme.
+  ///
+  /// A nested theme has the configuration of the theme around it.
   final ThemeConfig? configuration;
+
+  /// The [NakiThemeProvider.colorSeed] in effect, set by the nearest
+  /// provider that has one. It replaces the [configuration]'s.
+  final ColorSeed? colorSeed;
 
   /// Brightness preference of the browser.
   /// Returns `null` in server mode.
@@ -402,6 +501,7 @@ class InheritedTheme extends InheritedComponent {
     required this.brightness,
     this.systemBrightness,
     this.configuration,
+    this.colorSeed,
     required ValueChanged<ThemeMode> onSetMode,
     required VoidCallback onToggleMode,
   }) : _onSetMode = onSetMode,
@@ -418,25 +518,41 @@ class InheritedTheme extends InheritedComponent {
     return oldComponent.mode != mode ||
         oldComponent.tokens != tokens ||
         oldComponent.brightness != brightness ||
-        oldComponent.systemBrightness != systemBrightness;
+        oldComponent.systemBrightness != systemBrightness ||
+        oldComponent.colorSeed != colorSeed ||
+        !_sameThemes(oldComponent.configuration, configuration);
   }
 }
 
 class _LocalThemeBuilder extends StatelessComponent {
   final ComponentBuilder builder;
   final ThemeMode mode;
+  final ({String className, List<StyleRule> rules})? seedStyles;
 
-  const _LocalThemeBuilder({required this.builder, required this.mode});
+  const _LocalThemeBuilder({
+    required this.builder,
+    required this.mode,
+    this.seedStyles,
+  });
 
   @override
-  Component build(BuildContext context) => NakiWrapElement(
-    child: builder(context),
-    classes: switch (mode) {
+  Component build(BuildContext context) {
+    final modeClass = switch (mode) {
       ThemeMode.light => 'naki-light-mode',
       ThemeMode.dark => 'naki-dark-mode',
       _ => 'naki-system-mode',
-    },
-  );
+    };
+
+    // Kept without a seed too, so setting one doesn't remount the child
+    return StyleScope(
+      id: seedStyles?.className ?? 'naki-seed',
+      rules: seedStyles?.rules ?? const [],
+      child: NakiWrapElement(
+        child: builder(context),
+        classes: joinClasses([modeClass, ?seedStyles?.className]),
+      ),
+    );
+  }
 }
 
 class _ThemeBuilder extends StatelessComponent {
@@ -444,19 +560,25 @@ class _ThemeBuilder extends StatelessComponent {
   final ComponentBuilder builder;
   final ThemeMode mode;
   final bool hasConfig;
+  final ({String className, List<StyleRule> rules})? seedStyles;
 
   _ThemeBuilder({
     required this.styles,
     required this.builder,
     required this.mode,
     this.hasConfig = false,
+    this.seedStyles,
   });
 
   @override
   Component build(BuildContext context) {
     final child = hasConfig
         ? builder(context)
-        : _LocalThemeBuilder(builder: builder, mode: mode);
+        : _LocalThemeBuilder(
+            builder: builder,
+            mode: mode,
+            seedStyles: seedStyles,
+          );
 
     return styles.isEmpty
         ? child

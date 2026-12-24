@@ -2,12 +2,16 @@ part of 'index.dart';
 
 /// Renders the nearest [StyleRegistry] into one reactive style element.
 ///
-/// Mount inside [Document.head], normally through [StyleHost]. On the server,
-/// CSS is read during final serialization, after asynchronous descendants have
-/// registered. In the browser, batched registry notifications update the text.
-/// Structured rules use compact CSS while preserving selectors and values.
+/// Mount inside [Document.head], normally through [StyleHost].
+/// On the server, CSS is read during final serialization,
+/// after asynchronous descendants have registered.
+///
+/// In the browser, batched registry notifications update
+/// the text. Structured rules use compact CSS while
+/// preserving selectors and values.
 class StyleRegion extends StatefulComponent {
-  /// Stable style element ID used to reconcile the server-rendered element.
+  /// Stable style element ID used to reconcile
+  /// the server-rendered element.
   final String id;
 
   /// Optional CSP nonce for this inline stylesheet.
@@ -37,7 +41,8 @@ class _StyleRegionState extends State<StyleRegion> {
     _registry?.removeListener(_changed);
     _registry = registry;
 
-    // SSR cannot schedule frames. Its lazy render text reads the final CSS.
+    // SSR cannot schedule frames.
+    // Its lazy render text reads the final CSS.
     if (kIsWeb) registry?.addListener(_changed);
   }
 

@@ -484,7 +484,8 @@ class _ButtonState extends State<Button> {
       Tokens.buttonHoverVariable: ?component.hoverColor?.value,
       Tokens.current.buttonHeight.name: ?component.height?.cssText,
       Tokens.current.buttonWidth.name: ?component.width?.cssText,
-      ...?component.border?.props,
+      Tokens.current.buttonBorder.name: ?component.border?.value,
+      Tokens.current.buttonBorderRadius.name: ?component.border?.radius?.value,
       if (component.disabled) ...{
         if (_keepsClearWhenDisabled) 'background-color': 'transparent',
         if (component.border != null)

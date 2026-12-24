@@ -2,7 +2,8 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_router/jaspr_router.dart';
 
-import '../../framework/inherited/index.dart' show AppScope;
+import '../../framework/inherited/index.dart'
+    show AppScope, isNakiIsland, nakiAppAttribute;
 import '../../framework/navigator/index.dart';
 import '../../models/naki/index.dart';
 import '../../models/styles/index.dart';

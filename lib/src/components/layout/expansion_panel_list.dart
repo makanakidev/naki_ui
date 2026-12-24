@@ -55,7 +55,7 @@ class ExpansionPanelList extends StatefulComponent {
   /// Divider color between panels.
   final Color? dividerColor;
 
-  /// Color of the text and icon in the panels' header when hovered.
+  /// Color of the panel header when hovered.
   final Color? hoverColor;
 
   /// Background color of the expansion panel list.
@@ -225,6 +225,15 @@ class _ExpansionPanelListState extends State<ExpansionPanelList> {
               id: headerId,
               classes: 'naki-expansion-panel__header',
               padding: panel.headerPadding,
+              hoverColor: component.hoverColor,
+              disabled: panel.disabled,
+              attributes: {
+                'aria-expanded': '$isExpanded',
+                'aria-controls': bodyId,
+              },
+              onTap: panel.canTapOnHeader && !panel.disabled
+                  ? () => _handleToggle(i)
+                  : null,
               child: Row(
                 classes: 'naki-expansion-panel__header-content',
                 spacing: 12,
@@ -235,9 +244,13 @@ class _ExpansionPanelListState extends State<ExpansionPanelList> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         ?panel.leading,
+
                         DefaultTextStyle(
                           child: header,
-                          style: const TextStyle(truncate: true),
+                          style: const TextStyle(
+                            truncate: true,
+                            lineHeight: Dim.normal,
+                          ),
                         ),
                       ],
                     ),
@@ -246,15 +259,6 @@ class _ExpansionPanelListState extends State<ExpansionPanelList> {
                   trailing,
                 ],
               ),
-              hoverColor: component.hoverColor,
-              disabled: panel.disabled,
-              attributes: {
-                'aria-expanded': '$isExpanded',
-                'aria-controls': bodyId,
-              },
-              onTap: panel.canTapOnHeader && !panel.disabled
-                  ? () => _handleToggle(i)
-                  : null,
             ),
 
             // Collapsible body

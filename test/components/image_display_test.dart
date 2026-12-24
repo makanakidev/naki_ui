@@ -4,6 +4,7 @@ library;
 
 import 'package:jaspr/dom.dart' show StyleRule, div;
 import 'package:jaspr_test/client_test.dart';
+import 'package:naki_ui/framework.dart' show ThemeMode;
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/src/styles/rules.dart';
 import 'package:naki_ui/theme.dart';
@@ -18,6 +19,19 @@ web.HTMLElement _image(String selector) =>
 String _display(String selector) =>
     web.window.getComputedStyle(_image(selector)).display;
 
+/// Puts the page in [mode], as a root `NakiThemeProvider` does.
+void _setMode(String mode) => web.document.documentElement!.classList
+  ..remove('naki-light-mode')
+  ..remove('naki-dark-mode')
+  ..add('naki-$mode-mode');
+
+/// An image with both sources, in a 100 by 50 box.
+const _shot = Image(
+  'light.png',
+  darkSrc: 'dark.png',
+  size: SizeConstraints(width: Dim.px(100), height: Dim.px(50)),
+);
+
 void main() {
   setUpAll(() {
     final style = web.document.createElement('style')
@@ -28,7 +42,9 @@ void main() {
   });
 
   tearDown(
-    () => web.document.documentElement!.removeAttribute('data-naki-theme'),
+    () => web.document.documentElement!.classList
+      ..remove('naki-light-mode')
+      ..remove('naki-dark-mode'),
   );
 
   testClient('fills its container with no baseline gap below', (tester) async {
@@ -49,19 +65,30 @@ void main() {
   testClient('still hides the source that does not match the theme', (
     tester,
   ) async {
-    web.document.documentElement!.setAttribute('data-naki-theme', 'dark');
-    tester.pumpComponent(
-      const div(classes: 'host', [
-        Image(
-          'light.png',
-          darkSrc: 'dark.png',
-          size: SizeConstraints(width: Dim.px(100), height: Dim.px(50)),
-        ),
-      ]),
-    );
+    _setMode('dark');
+    tester.pumpComponent(const div(classes: 'host', [_shot]));
 
     expect(_display('.naki-image-light'), 'none');
     expect(_display('.naki-image-dark'), 'block');
     expect(_host.getBoundingClientRect().height, 50);
   });
+
+  for (final (page, local) in [('dark', 'light'), ('light', 'dark')]) {
+    testClient(
+      'a nested $local provider shows its own source on a $page page',
+      (tester) async {
+        _setMode(page);
+        tester.pumpComponent(
+          NakiThemeProvider(
+            mode: local == 'light' ? ThemeMode.light : ThemeMode.dark,
+            builder: (_) => const div(classes: 'host', [_shot]),
+          ),
+        );
+
+        expect(_display('.naki-image-$local'), 'block');
+        expect(_display('.naki-image-$page'), 'none');
+        expect(_host.getBoundingClientRect().height, 50);
+      },
+    );
+  }
 }

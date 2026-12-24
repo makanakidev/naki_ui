@@ -27,12 +27,18 @@ void _injectRules() {
   web.document.head!.append(style);
 }
 
+/// Puts the page in [mode], as a root `NakiThemeProvider` does.
+void _setMode(String mode) => web.document.documentElement!.classList
+  ..remove('naki-light-mode')
+  ..remove('naki-dark-mode')
+  ..add('naki-$mode-mode');
+
 void main() {
   setUpAll(_injectRules);
   tearDown(
-    () => web.document.documentElement!.removeAttribute(
-      'data-naki-theme',
-    ),
+    () => web.document.documentElement!.classList
+      ..remove('naki-light-mode')
+      ..remove('naki-dark-mode'),
   );
 
   void pump(ClientTester tester, Component badge) =>
@@ -54,12 +60,13 @@ void main() {
       expect(_bg, _dark);
     });
 
-    testClient('shows the hosted logo, toned unless two-tone', (
+    testClient('shows the inlined logo, toned unless two-tone', (
       tester,
     ) async {
       pump(tester, const NakiBadge.dark());
       final logo = _badge.querySelector('img')! as web.HTMLImageElement;
       expect(logo.getAttribute('src'), NakiBadge.logoSrc);
+      expect(NakiBadge.logoSrc, startsWith('data:image/png;base64,'));
       expect(logo.getAttribute('alt'), '');
       expect(web.window.getComputedStyle(logo).filter, contains('grayscale'));
     });
@@ -67,7 +74,7 @@ void main() {
     testClient('two-tone keeps the logo colours in dark mode', (
       tester,
     ) async {
-      web.document.documentElement!.setAttribute('data-naki-theme', 'dark');
+      _setMode('dark');
       pump(tester, const NakiBadge(twoTone: true));
 
       final logo = _badge.querySelector('img')!;
@@ -76,16 +83,16 @@ void main() {
     });
 
     testClient('the default badge follows the theme', (tester) async {
-      web.document.documentElement!.setAttribute('data-naki-theme', 'dark');
+      _setMode('dark');
       pump(tester, const NakiBadge());
       expect(_bg, _dark);
 
-      web.document.documentElement!.setAttribute('data-naki-theme', 'light');
+      _setMode('light');
       expect(_bg, _light);
     });
 
     testClient('a nested light provider keeps it light', (tester) async {
-      web.document.documentElement!.setAttribute('data-naki-theme', 'dark');
+      _setMode('dark');
       pump(
         tester,
         NakiThemeProvider(

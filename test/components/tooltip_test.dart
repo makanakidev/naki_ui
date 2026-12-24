@@ -273,4 +273,32 @@ void main() {
     await _settle();
     expect(_shown, isTrue);
   });
+
+  for (final expand in [false, true]) {
+    testClient(
+      'the wrapper ${expand ? 'fills its parent' : 'hugs its child'} '
+      'when expand is $expand',
+      (tester) async {
+        tester.pumpComponent(
+          div(styles: const Styles(raw: {'width': '400px'}), [
+            Tooltip(
+              text: 'Tip',
+              expand: expand,
+              child: const div(
+                styles: Styles(raw: {'width': '100%', 'height': '20px'}),
+                [
+                  div(styles: Styles(raw: {'width': '80px'}), []),
+                ],
+              ),
+            ),
+          ]),
+        );
+        await _settle();
+
+        final wrapper = web.document.querySelector('naki-tooltip')!;
+
+        expect(wrapper.getBoundingClientRect().width, expand ? 400 : 80);
+      },
+    );
+  }
 }

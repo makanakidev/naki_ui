@@ -16,7 +16,9 @@ class CodeBlockStyle implements NakiStylable {
   /// Tab group background color.
   final Color? tabGroupBackgroundColor;
 
-  /// Radius of the tab group's top corners.
+  /// Radius of the tab group's top corners
+  /// (default: the top-left corner of [borderRadius],
+  /// when set). The tabs inside follow it.
   final Dim? tabGroupTopRadius;
 
   /// Selected tab background color.
@@ -31,6 +33,9 @@ class CodeBlockStyle implements NakiStylable {
   /// Highlighted line border color.
   final Color? highlightedLineBorderColor;
 
+  /// Font size of the code.
+  final Dim? fontSize;
+
   /// Creates a [CodeBlockStyle].
   const CodeBlockStyle({
     this.backgroundColor,
@@ -41,6 +46,7 @@ class CodeBlockStyle implements NakiStylable {
     this.selectedTabForegroundColor,
     this.highlightedLineBackgroundColor,
     this.highlightedLineBorderColor,
+    this.fontSize,
   });
 
   /// Creates a copy of this [CodeBlockStyle] with
@@ -54,6 +60,7 @@ class CodeBlockStyle implements NakiStylable {
     Color? selectedTabForegroundColor,
     Color? highlightedLineBackgroundColor,
     Color? highlightedLineBorderColor,
+    Dim? fontSize,
   }) => CodeBlockStyle(
     backgroundColor: backgroundColor ?? this.backgroundColor,
     borderRadius: borderRadius ?? this.borderRadius,
@@ -68,6 +75,7 @@ class CodeBlockStyle implements NakiStylable {
         highlightedLineBackgroundColor ?? this.highlightedLineBackgroundColor,
     highlightedLineBorderColor:
         highlightedLineBorderColor ?? this.highlightedLineBorderColor,
+    fontSize: fontSize ?? this.fontSize,
   );
 
   /// The CSS variables this style overrides.
@@ -77,7 +85,8 @@ class CodeBlockStyle implements NakiStylable {
     Tokens.current.codeBlockBorderRadius.name: ?borderRadius?.value,
     Tokens.current.codeBlockTabGroupBackgroundColor.name:
         ?tabGroupBackgroundColor?.value,
-    Tokens.current.codeBlockTabGroupTopRadius.name: ?tabGroupTopRadius?.cssText,
+    Tokens.current.codeBlockTabGroupTopRadius.name:
+        ?(tabGroupTopRadius ?? borderRadius?.topLeft)?.cssText,
     Tokens.current.codeBlockSelectedTabBackgroundColor.name:
         ?selectedTabBackgroundColor?.value,
     Tokens.current.codeBlockSelectedTabForegroundColor.name:
@@ -86,6 +95,7 @@ class CodeBlockStyle implements NakiStylable {
         ?highlightedLineBackgroundColor?.value,
     Tokens.current.codeBlockHighlightedLineBorderColor.name:
         ?highlightedLineBorderColor?.value,
+    Tokens.current.codeBlockFontSize.name: ?fontSize?.cssText,
   };
 
   @override
@@ -103,7 +113,8 @@ class CodeBlockStyle implements NakiStylable {
           other.selectedTabForegroundColor == selectedTabForegroundColor &&
           other.highlightedLineBackgroundColor ==
               highlightedLineBackgroundColor &&
-          other.highlightedLineBorderColor == highlightedLineBorderColor;
+          other.highlightedLineBorderColor == highlightedLineBorderColor &&
+          other.fontSize == fontSize;
 
   @override
   int get hashCode => Object.hash(
@@ -115,5 +126,6 @@ class CodeBlockStyle implements NakiStylable {
     selectedTabForegroundColor,
     highlightedLineBackgroundColor,
     highlightedLineBorderColor,
+    fontSize,
   );
 }

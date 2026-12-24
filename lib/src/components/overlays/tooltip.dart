@@ -59,6 +59,11 @@ class Tooltip extends StatefulComponent {
   /// Size constraints of the tooltip content.
   final SizeConstraints? sizeConstraints;
 
+  /// Whether the tooltip's wrapper fills its
+  /// parent's width, so a [child] that stretches
+  /// can span it. By default the wrapper hugs [child].
+  final bool expand;
+
   /// Optional CSS classes applied to the tooltip content.
   final String? classes;
 
@@ -85,6 +90,7 @@ class Tooltip extends StatefulComponent {
     this.borderRadius,
     this.padding,
     this.sizeConstraints,
+    this.expand = false,
     this.classes,
     this.id,
   }) : assert(
@@ -366,6 +372,7 @@ class _TooltipState extends State<Tooltip>
       Tokens.current.tooltipBorderRadius.name: ?component.borderRadius?.value,
       Tokens.current.tooltipPadding.name: ?component.padding?.value,
       ...?component.gradient?.props,
+      if (component.expand) 'width': '100%',
     };
 
     final baseClass = 'naki-tooltip-content tooltip-${component.position.name}';

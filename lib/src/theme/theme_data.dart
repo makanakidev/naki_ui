@@ -2,7 +2,7 @@ import 'package:jaspr/dom.dart';
 
 import '../models/naki/scroll_bar_configuration.dart';
 import '../models/styling/index.dart'
-    show BorderData, BorderRadiusData, Dim, EdgeInsets;
+    show BorderData, BorderRadiusData, Dim, EdgeInsets, Gradient;
 import '../utilities/enums/index.dart' show ThemeMode;
 import '../utilities/extensions/core_extensions.dart';
 import '../utilities/helpers/collection_helpers.dart'

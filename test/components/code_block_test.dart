@@ -57,6 +57,32 @@ void main() {
     );
   });
 
+  test('the tab group follows the block radius unless set', () {
+    final block = BorderRadiusData.all(const Dim.px(16));
+
+    expect(
+      CodeBlockStyle(borderRadius: block).props,
+      containsPair('--naki-codeblock-tab-group-top-radius', '16px'),
+    );
+    expect(
+      CodeBlockStyle(
+        borderRadius: block,
+        tabGroupTopRadius: const Dim.px(4),
+      ).props,
+      containsPair('--naki-codeblock-tab-group-top-radius', '4px'),
+    );
+    expect(
+      lightTokens(
+        NakiThemeData(
+          component: ComponentScheme(
+            codeBlock: CodeBlockScheme(borderRadius: block),
+          ),
+        ),
+      ).codeBlockTabGroupTopRadius.value,
+      '16px',
+    );
+  });
+
   testComponents('server renders readable source and a labeled copy button', (
     tester,
   ) async {

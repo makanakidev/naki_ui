@@ -7,6 +7,7 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/src/styles/rules.dart';
+import 'package:naki_ui/theme.dart' show Dim, SwitchStyle;
 import 'package:universal_web/web.dart' as web;
 
 import '../theme/theme_tokens.dart';
@@ -135,5 +136,72 @@ void main() {
       web.document.querySelector('naki-switch > input.naki-switch'),
       isNotNull,
     );
+  });
+
+  testClient('the border takes the inactive colour', (tester) async {
+    tester.pumpComponent(
+      Switch(
+        style: const SwitchStyle(inactiveColor: Color('#ff0000')),
+        onChange: (_) {},
+      ),
+    );
+    await _settle();
+
+    final style = web.window.getComputedStyle(_element('input.naki-switch'));
+
+    expect(style.borderTopColor, 'rgb(255, 0, 0)');
+  });
+
+  testClient('focus keeps the border in the switch colour', (tester) async {
+    tester.pumpComponent(
+      Switch(
+        style: const SwitchStyle(inactiveColor: Color('#ff0000')),
+        onChange: (_) {},
+      ),
+    );
+    await _settle();
+
+    final input = _element('input.naki-switch')..focus();
+    final style = web.window.getComputedStyle(input);
+
+    expect(web.document.activeElement, input);
+    expect(style.borderTopColor, 'rgb(255, 0, 0)');
+  });
+
+  testClient('a height scales the track from its 24px default', (
+    tester,
+  ) async {
+    tester.pumpComponent(
+      Switch(
+        style: const SwitchStyle(height: Dim.px(48)),
+        onChange: (_) {},
+      ),
+    );
+    await _settle();
+
+    final track = web.window.getComputedStyle(_element('input.naki-switch'));
+
+    expect(track.height, '48px');
+    expect(track.width, '80px');
+    expect(track.paddingTop, '10px');
+  });
+
+  testClient('a height scales the icon track and its glyphs', (tester) async {
+    tester.pumpComponent(
+      Switch(
+        activeIcon: MaterialSymbols.icon_dark_mode,
+        inactiveIcon: MaterialSymbols.icon_light_mode,
+        style: const SwitchStyle(height: Dim.px(48)),
+        onChange: (_) {},
+      ),
+    );
+    await _settle();
+
+    final track = web.window.getComputedStyle(_element('input.naki-switch'));
+    final glyph = _element('.naki-switch__icon .naki-icon');
+
+    expect(track.height, '64px');
+    expect(track.width, '104px');
+    expect(glyph.getBoundingClientRect().width, 36);
   });
 }

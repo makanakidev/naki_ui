@@ -14,12 +14,17 @@ class CardScheme {
   /// Backdrop blur for glass cards.
   final Dim? glassBlur;
 
+  /// How much of the card background colour
+  /// a glass card keeps, in percent.
+  final double? glassTint;
+
   /// Creates optional overrides for `Card` tokens.
   const CardScheme({
     this.backgroundColor,
     this.borderColor,
     this.borderRadius,
     this.glassBlur,
+    this.glassTint,
   });
 
   /// Returns a copy of this scheme with the given fields replaced.
@@ -28,11 +33,13 @@ class CardScheme {
     Color? borderColor,
     BorderRadiusData? borderRadius,
     Dim? glassBlur,
+    double? glassTint,
   }) => CardScheme(
     backgroundColor: backgroundColor ?? this.backgroundColor,
     borderColor: borderColor ?? this.borderColor,
     borderRadius: borderRadius ?? this.borderRadius,
     glassBlur: glassBlur ?? this.glassBlur,
+    glassTint: glassTint ?? this.glassTint,
   );
 
   @override
@@ -42,7 +49,8 @@ class CardScheme {
         other.backgroundColor == backgroundColor &&
         other.borderColor == borderColor &&
         other.borderRadius == borderRadius &&
-        other.glassBlur == glassBlur;
+        other.glassBlur == glassBlur &&
+        other.glassTint == glassTint;
   }
 
   @override
@@ -51,5 +59,6 @@ class CardScheme {
     borderColor,
     borderRadius,
     glassBlur,
+    glassTint,
   );
 }

@@ -69,25 +69,21 @@ void main() {
       expect(_images.every((i) => i.classList.contains('shot')), isTrue);
     });
 
-    test('rules hide the source that does not match the theme', () {
+    test('each mode class hands down which source shows', () {
       final css = Rules.nakiImageRules
           .map((StyleRule r) => r.toCss())
           .join('\n');
 
       expect(
         css,
-        contains('html.naki-dark-mode .naki-image-light'),
+        contains('display: var(--naki-image-light-display, block)'),
       );
-      expect(
-        css,
-        contains('html.naki-light-mode .naki-image-dark'),
-      );
-      expect(css, contains('.naki-dark-mode .naki-image-light'));
-      expect(css, contains('.naki-image-light.naki-dark-mode'));
-      expect(css, contains('.naki-light-mode .naki-image-dark'));
-      expect(css, contains('.naki-image-dark.naki-light-mode'));
+      expect(css, contains('display: var(--naki-image-dark-display, none)'));
+      expect(css, contains('.naki-light-mode, .naki-system-mode'));
+      expect(css, contains('.naki-dark-mode'));
       expect(css, contains('prefers-color-scheme: dark'));
-      expect(css, contains('prefers-color-scheme: light'));
+      // no descendant selectors, which a farther mode could win
+      expect(css, isNot(contains('.naki-dark-mode .naki-image')));
     });
   });
 }

@@ -289,6 +289,16 @@ mixin _ThemeOverrides on Tokens implements ThemedTokens {
       : super.fontFamily;
 
   @override
+  Token get faceCode =>
+      typography?.codeFontFamily != null &&
+          typography!.codeFontFamily!.isNotEmpty
+      ? Token(
+          value: _normaliseFontFamily(typography!.codeFontFamily!),
+          name: super.faceCode.name,
+        )
+      : super.faceCode;
+
+  @override
   Token get fontSizeError => typography?.fontSizeError != null
       ? Token(
           value: typography!.fontSizeError!.cssText,
@@ -594,10 +604,20 @@ mixin _ThemeOverrides on Tokens implements ThemedTokens {
   );
 
   @override
+  String? get sliderFillValue =>
+      components?.slider?.fillGradient?.cssText ??
+      components?.slider?.fillColor?.value ??
+      super.sliderFillValue;
+
+  @override
   String get switchThumbColorValue =>
       components?.switchBox?.thumbColor?.value ??
       component?.switchThumbColor?.value ??
       super.switchThumbColorValue;
+
+  @override
+  Token get switchHeight =>
+      _dimToken(components?.switchBox?.height, super.switchHeight);
 
   @override
   String get checkboxColorValue =>
@@ -905,6 +925,10 @@ mixin _ThemeOverrides on Tokens implements ThemedTokens {
   );
 
   @override
+  String? get cardGlassTintValue =>
+      components?.card?.glassTint?.toPct ?? super.cardGlassTintValue;
+
+  @override
   String get dialogBgColorValue =>
       components?.dialog?.backgroundColor?.value ??
       component?.dialogBackgroundColor?.value ??
@@ -1145,7 +1169,10 @@ mixin _ThemeOverrides on Tokens implements ThemedTokens {
   @override
   Token get codeBlockTabGroupTopRadius => _dimToken(
     components?.codeBlock?.tabGroupTopRadius ??
-        component?.codeBlock?.tabGroupTopRadius,
+        component?.codeBlock?.tabGroupTopRadius ??
+        (components?.codeBlock?.borderRadius ??
+                component?.codeBlock?.borderRadius)
+            ?.topLeft,
     super.codeBlockTabGroupTopRadius,
   );
 
@@ -1176,4 +1203,8 @@ mixin _ThemeOverrides on Tokens implements ThemedTokens {
         component?.codeBlock?.highlightedLineBorderColor?.value,
     super.codeBlockHighlightedLineBorderColor,
   );
+
+  @override
+  String? get codeBlockFontSizeValue =>
+      components?.codeBlock?.fontSize?.cssText ?? super.codeBlockFontSizeValue;
 }

@@ -3,11 +3,12 @@
 @TestOn('browser')
 library;
 
-import 'package:jaspr/dom.dart' show Color;
+import 'package:jaspr/dom.dart' show Color, Styles, div;
 import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/framework.dart';
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/src/styles/css.dart';
+import 'package:naki_ui/src/styles/rules.dart';
 import 'package:naki_ui/theme.dart';
 import 'package:universal_web/web.dart' as web;
 
@@ -174,6 +175,85 @@ void main() {
       expect(theme.glassRim.value, '50%');
       expect(theme.glassBlur.value, '8px');
       expect(theme.bottomNavbarGlassRefractionValue, 0);
+    });
+  });
+
+  group('Card glass tint', () {
+    final styles = web.document.createElement('style');
+
+    /// Puts [theme]'s light variables on the root, with the card rules.
+    void inject([NakiThemeData theme = const NakiThemeData()]) {
+      final variables = lightTokens(theme).variables.entries
+          .map((entry) => '${entry.key}: ${entry.value};')
+          .join(' ');
+
+      styles.textContent = [
+        ':root { $variables }',
+        Rules.nakiCardRules.toCss(),
+      ].join('\n');
+    }
+
+    setUpAll(() => web.document.head!.append(styles));
+
+    tearDownAll(() => styles.remove());
+
+    /// The rendered glass card's computed background colour.
+    String background() =>
+        web.window.getComputedStyle(_element('.naki-card')).backgroundColor;
+
+    /// What a red glass card computes to when it keeps [tint] percent.
+    String expected(int tint) {
+      final probe = web.document.createElement('div') as web.HTMLElement
+        ..style.backgroundColor =
+            'color-mix(in srgb, #ff0000 $tint%, transparent)';
+      web.document.body!.append(probe);
+      final value = web.window.getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      return value;
+    }
+
+    testClient('a style tint sets how much colour the card keeps', (
+      tester,
+    ) async {
+      inject();
+      tester.pumpComponent(
+        const Card.glass(
+          color: Color('#ff0000'),
+          style: CardStyle(glassTint: 60),
+          child: NakiText('Glass'),
+        ),
+      );
+      await _settle();
+
+      expect(background(), expected(60));
+    });
+
+    testClient('without one, the card follows the glass tint around it', (
+      tester,
+    ) async {
+      inject();
+      tester.pumpComponent(
+        const div(styles: Styles(raw: {'--naki-glass-tint': '45%'}), [
+          Card.glass(color: Color('#ff0000'), child: NakiText('Glass')),
+        ]),
+      );
+      await _settle();
+
+      expect(background(), expected(45));
+    });
+
+    testClient('a theme card tint reaches every glass card', (tester) async {
+      inject(
+        const NakiThemeData(
+          components: ComponentSchemes(card: CardScheme(glassTint: 70)),
+        ),
+      );
+      tester.pumpComponent(
+        const Card.glass(color: Color('#ff0000'), child: NakiText('Glass')),
+      );
+      await _settle();
+
+      expect(background(), expected(70));
     });
   });
 }

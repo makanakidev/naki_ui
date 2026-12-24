@@ -215,6 +215,18 @@ class _DrawerState extends State<Drawer>
     component.controller?.close();
   }
 
+  /// Keeps the enclosing [Scaffold] reachable from [drawer].
+  ///
+  /// A modal drawer renders in the app's overlay region, outside
+  /// its [Scaffold], so [Scaffold.maybeOf] would otherwise be null
+  /// in its content.
+  Component _withScaffold(Component drawer) {
+    final scaffold = ScaffoldScope.of(context);
+    if (scaffold == null) return drawer;
+
+    return ScaffoldScope(state: scaffold.state, child: drawer);
+  }
+
   @override
   Component build(BuildContext context) {
     syncOverlayAccessibility(component.modal && isInteractive, _close);
@@ -276,7 +288,7 @@ class _DrawerState extends State<Drawer>
       child: needsOverlayScope
           ? OverlayEntryScope(
               controller: OverlayCallbackController(_close),
-              child: OverlayScope(id: _id, child: _drawer),
+              child: OverlayScope(id: _id, child: _withScaffold(_drawer)),
             )
           : _drawer,
     );

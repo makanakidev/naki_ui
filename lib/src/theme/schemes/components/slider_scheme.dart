@@ -11,11 +11,19 @@ class SliderScheme {
   /// Slider thumb size.
   final Dim? thumbSize;
 
+  /// Colour of the track.
+  final Color? fillColor;
+
+  /// Gradient for the track.
+  final Gradient? fillGradient;
+
   /// Creates optional overrides for `Slider` tokens.
   const SliderScheme({
     this.thumbColor,
     this.trackColor,
     this.thumbSize,
+    this.fillColor,
+    this.fillGradient,
   });
 
   /// Returns a copy of this scheme with the given fields replaced.
@@ -23,10 +31,14 @@ class SliderScheme {
     Color? thumbColor,
     Color? trackColor,
     Dim? thumbSize,
+    Color? fillColor,
+    Gradient? fillGradient,
   }) => SliderScheme(
     thumbColor: thumbColor ?? this.thumbColor,
     trackColor: trackColor ?? this.trackColor,
     thumbSize: thumbSize ?? this.thumbSize,
+    fillColor: fillColor ?? this.fillColor,
+    fillGradient: fillGradient ?? this.fillGradient,
   );
 
   @override
@@ -35,7 +47,9 @@ class SliderScheme {
     return other is SliderScheme &&
         other.thumbColor == thumbColor &&
         other.trackColor == trackColor &&
-        other.thumbSize == thumbSize;
+        other.thumbSize == thumbSize &&
+        other.fillColor == fillColor &&
+        other.fillGradient == fillGradient;
   }
 
   @override
@@ -43,5 +57,7 @@ class SliderScheme {
     thumbColor,
     trackColor,
     thumbSize,
+    fillColor,
+    fillGradient,
   );
 }

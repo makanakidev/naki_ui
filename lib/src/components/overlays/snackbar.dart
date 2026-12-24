@@ -213,12 +213,8 @@ class _SnackbarState extends State<Snackbar>
     final scaffold = Scaffold.maybeOf(context);
 
     if (scaffold != null) {
-      String appbarHeight = Tokens.current.appbarHeight.name;
-      String bottomNavbarHeight = Tokens.current.bottomNavbarHeight.name;
-
-      appbarHeight = 'var($appbarHeight, ${Tokens.current.appbarHeight.value})';
-      bottomNavbarHeight =
-          'var($bottomNavbarHeight, ${Tokens.current.bottomNavbarHeight.value})';
+      final appbarHeight = Tokens.current.appbarHeight.css;
+      final bottomNavbarHeight = Tokens.current.bottomNavbarHeight.css;
 
       final appbarOffset =
           'var(${Tokens.current.appbarOffset}, '

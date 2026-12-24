@@ -16,12 +16,25 @@ class SliderStyle implements NakiStylable {
   /// Slider thumb size.
   final Dim? thumbSize;
 
+  /// Colour of the filled part of the track.
+  /// Defaults to [thumbColor].
+  final Color? fillColor;
+
+  /// Gradient for the filled part of the track.
+  /// Takes precedence over [fillColor].
+  final Gradient? fillGradient;
+
   /// Creates a [SliderStyle].
   const SliderStyle({
     this.thumbColor,
     this.trackColor,
     this.thumbSize,
+    this.fillColor,
+    this.fillGradient,
   });
+
+  /// The fill as a CSS background: [fillGradient], else [fillColor].
+  String? get fill => fillGradient?.cssText ?? fillColor?.value;
 
   /// Creates a copy of this [SliderStyle] with
   /// the given fields replaced.
@@ -29,10 +42,14 @@ class SliderStyle implements NakiStylable {
     Color? thumbColor,
     Color? trackColor,
     Dim? thumbSize,
+    Color? fillColor,
+    Gradient? fillGradient,
   }) => SliderStyle(
     thumbColor: thumbColor ?? this.thumbColor,
     trackColor: trackColor ?? this.trackColor,
     thumbSize: thumbSize ?? this.thumbSize,
+    fillColor: fillColor ?? this.fillColor,
+    fillGradient: fillGradient ?? this.fillGradient,
   );
 
   /// The CSS variables this style overrides.
@@ -41,6 +58,7 @@ class SliderStyle implements NakiStylable {
     Tokens.current.sliderThumbColor.name: ?thumbColor?.value,
     Tokens.current.sliderTrackColor.name: ?trackColor?.value,
     Tokens.current.sliderThumbSize.name: ?thumbSize?.cssText,
+    Tokens.current.sliderFill.name: ?fill,
   };
 
   @override
@@ -52,12 +70,16 @@ class SliderStyle implements NakiStylable {
       other is SliderStyle &&
           other.thumbColor == thumbColor &&
           other.trackColor == trackColor &&
-          other.thumbSize == thumbSize;
+          other.thumbSize == thumbSize &&
+          other.fillColor == fillColor &&
+          other.fillGradient == fillGradient;
 
   @override
   int get hashCode => Object.hash(
     thumbColor,
     trackColor,
     thumbSize,
+    fillColor,
+    fillGradient,
   );
 }

@@ -30,6 +30,8 @@ class GestureDetector extends StatelessComponent {
   final String? semanticRole;
 
   /// Additional attributes applied to the gesture surface.
+  ///
+  /// A `style` attribute is kept, after the surface's own styles.
   final Map<String, String>? attributes;
 
   /// {@macro GestureDetector}
@@ -61,6 +63,12 @@ class GestureDetector extends StatelessComponent {
       };
     }
 
+    // set as an attribute, so a style in attributes adds to it
+    final style = [
+      if (isClickable) 'cursor: pointer',
+      ?attributes?['style'],
+    ].join('; ');
+
     return StyleScope(
       id: 'naki.gestureDetector',
       rules: BasicsStyles.gestureDetector,
@@ -74,8 +82,8 @@ class GestureDetector extends StatelessComponent {
           },
           'aria-label': ?semanticLabel,
           ...?attributes,
+          if (style.isNotEmpty) 'style': style,
         },
-        styles: Styles(raw: {if (isClickable) 'cursor': 'pointer'}),
         events: events,
         [child],
       ),

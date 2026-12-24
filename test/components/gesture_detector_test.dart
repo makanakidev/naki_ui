@@ -78,5 +78,23 @@ void main() {
 
       expect(clicks, 1);
     });
+
+    testClient('keeps a style passed in attributes', (tester) async {
+      tester.pumpComponent(
+        GestureDetector(
+          gestures: GestureRecognizer(onClick: (_) {}),
+          attributes: const {'style': 'translate: 4px 2px'},
+          child: const NakiText('Drag'),
+        ),
+      );
+      await _settle();
+
+      final surface =
+          web.document.querySelector('.naki-gesture-detector')!
+              as web.HTMLElement;
+
+      expect(surface.style.getPropertyValue('translate'), '4px 2px');
+      expect(surface.style.getPropertyValue('cursor'), 'pointer');
+    });
   });
 }

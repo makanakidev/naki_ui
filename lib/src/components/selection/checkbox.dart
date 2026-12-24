@@ -118,7 +118,10 @@ class Checkbox extends StatelessComponent {
         name: name,
         value: value,
         type: InputType.checkbox,
-        attributes: {'shape': showRounded ? 'round' : 'square'},
+        attributes: {
+          'shape': showRounded ? 'round' : 'square',
+          'aria-label': ?label,
+        },
         classes: effectiveClasses,
         styles: Styles(
           raw: {

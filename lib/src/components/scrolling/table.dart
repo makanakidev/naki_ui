@@ -251,8 +251,7 @@ class Table extends StatelessComponent with NakiStatelessMixin {
     if (headers.isNotEmpty) {
       for (int i = 0; i < headers.length; i++) {
         final alignment = headerAlignment?.name;
-        final border =
-            '1px solid var(${Tokens.current.tableHeaderBorderColor})';
+        final border = '1px solid ${Tokens.current.tableHeaderBorderColor.css}';
 
         headCells.add(
           th(

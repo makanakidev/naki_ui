@@ -188,7 +188,7 @@ class _ExpansionPanelListState extends State<ExpansionPanelList> {
       if (component.elevation != null && component.elevation! > 0)
         'box-shadow':
             '0 ${component.elevation! * 2}px ${component.elevation! * 4}px '
-            'var(${Tokens.current.shadowColor.name}, ${Tokens.current.shadowColor.value})',
+            '${Tokens.current.shadowColor.css}',
     };
 
     for (int i = 0; i < component.children.length; i++) {

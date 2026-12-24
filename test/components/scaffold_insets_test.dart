@@ -6,6 +6,7 @@ library;
 import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/framework.dart';
 import 'package:naki_ui/naki_ui.dart';
+import 'package:naki_ui/src/styles/rules.dart' show Rules;
 import 'package:naki_ui/theme.dart';
 import 'package:universal_web/web.dart' as web;
 
@@ -166,5 +167,36 @@ void main() {
       expect(view.classList.contains(_insetClass), isFalse);
       expect(view.getAttribute('style'), isNot(contains('--naki-body-inset')));
     });
+  });
+
+  testClient('a sidebar starts below a fixed app bar', (tester) async {
+    final styles = web.document.createElement('style')
+      ..textContent = [
+        ...Rules.nakiFoundationRules,
+        Rules.nakiScaffoldRules,
+        Rules.nakiAppBarRules,
+        ...Rules.nakiSidebarRules,
+      ].map((rule) => rule.toCss()).join('\n');
+    web.document.head!.append(styles);
+    addTearDown(() => styles.remove());
+
+    tester.pumpComponent(
+      NakiThemeProvider(
+        builder: (_) => const Scaffold(
+          appBar: AppBar(titleText: 'Title'),
+          sideBar: Sidebar(child: NakiText('First')),
+          body: NakiText('Body'),
+        ),
+      ),
+    );
+    await _settle();
+    await _settle();
+
+    final bar = _element('.naki-appbar').getBoundingClientRect();
+    final first = _element(
+      '.naki-scaffold-sidebar .naki-text',
+    ).getBoundingClientRect();
+
+    expect(first.top, greaterThanOrEqualTo(bar.bottom));
   });
 }

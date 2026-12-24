@@ -3,12 +3,31 @@ Full release notes for every version are on the [Naki UI changelog](https://docs
 ## Unreleased
 
 - Added `NakiThemeProvider.colorSeed`, so a nested provider can have its own colours.
+- Added `fillColor` and `fillGradient` to `SliderStyle` and `SliderScheme` for the filled part of the track.
+- `Slider.thumbColor` colours the filled part of the track too.
+- Added `height` to `SwitchStyle` and `SwitchScheme`; the track, thumb and icons scale with it.
+- Added `fontSize` to `CodeBlockStyle` and `CodeBlockScheme`.
+- `CodeBlock.maxHeight` now caps the whole block, header included.
+- `CodeBlock` shows a thin scrollbar when its code scrolls.
+- Added `Tooltip.expand`, so the tooltip can fill its parent's width.
+- Added `glassTint` to `CardStyle` and `CardScheme`.
+- Added `TypographyScheme.codeFontFamily` for the code font.
 - Fixed a nested `NakiThemeProvider` changing the whole page's theme mode.
 - Fixed `@client` islands replacing the page's theme and styles, including a `NakiApp` in an island.
 - Fixed generated ids repeating across `@client` islands.
 - Fixed glass `BottomNavigationBar` layers escaping the bar outside a `Scaffold`.
 - Fixed `Button.border` overriding the button's style with an inline border.
 - Fixed header text layout in `ExpansionTile` and `ExpansionPanelList`.
+- Fixed `Scaffold.maybeOf` returning null inside a modal `Drawer`.
+- An inactive `Switch` border now takes `SwitchStyle.inactiveColor`.
+- A focused `Switch` border keeps the switch's colour.
+- `Button.outlined` is transparent unless a background colour is set.
+- `CodeBlock` tabs follow the tab group's corner radius, which follows `CodeBlockStyle.borderRadius`.
+- Fixed a "fixed" `AppBar` covering the top of a `Scaffold` sidebar.
+- `GestureDetector` keeps a `style` passed in `attributes`.
+- `NakiBadge` inlines its logo, so it no longer loads it from another site.
+- Fixed a theme-following `NakiBadge` staying dark inside a nested light `NakiThemeProvider`.
+- Fixed `Image.darkSrc` hiding both sources inside a nested `NakiThemeProvider`.
 
 ## 1.1.0
 

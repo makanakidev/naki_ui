@@ -297,4 +297,54 @@ void main() {
       expect(declared.containsAll(reads), isTrue);
     });
   });
+
+  group('component sizes and fills', () {
+    test('leave the fallback variables unwritten by default', () {
+      final variables = lightTokens().variables;
+
+      expect(variables, isNot(contains('--naki-slider-fill')));
+      expect(variables, isNot(contains('--naki-card-glass-tint')));
+      expect(variables, isNot(contains('--naki-codeblock-font-size')));
+      expect(variables['--naki-switch-height'], '24px');
+    });
+
+    test('write each one a theme sets', () {
+      final variables = lightTokens(
+        const NakiThemeData(
+          typography: TypographyScheme(
+            codeFontFamily: ['JetBrains Mono', 'monospace'],
+          ),
+          components: ComponentSchemes(
+            slider: SliderScheme(fillColor: Color('#ff0000')),
+            switchBox: SwitchScheme(height: Dim.px(32)),
+            codeBlock: CodeBlockScheme(fontSize: Dim.px(12)),
+            card: CardScheme(glassTint: 60),
+          ),
+        ),
+      ).variables;
+
+      expect(variables['--naki-slider-fill'], '#ff0000');
+      expect(variables['--naki-switch-height'], '32px');
+      expect(variables['--naki-codeblock-font-size'], '12px');
+      expect(variables['--naki-card-glass-tint'], '60%');
+      expect(variables['--naki-face-code'], contains('"JetBrains Mono"'));
+    });
+
+    test('a slider gradient wins over its fill colour', () {
+      final variables = lightTokens(
+        const NakiThemeData(
+          components: ComponentSchemes(
+            slider: SliderScheme(
+              fillColor: Color('#ff0000'),
+              fillGradient: LinearGradient(
+                colors: [Color('#ff0000'), Color('#0000ff')],
+              ),
+            ),
+          ),
+        ),
+      ).variables;
+
+      expect(variables['--naki-slider-fill'], startsWith('linear-gradient('));
+    });
+  });
 }

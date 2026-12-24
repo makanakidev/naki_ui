@@ -121,16 +121,11 @@ class Switch extends StatelessComponent {
       value: value,
       type: InputType.checkbox,
       classes: effectiveClasses,
-      styles: Styles(
-        raw: {
-          ...?style?.props,
-          Tokens.current.switchThumbColor.name: ?thumbColor?.value,
-        },
-      ),
       attributes: {
         'role': 'switch',
         'fcs': ?(!disabled ? '' : null),
         if (hasIcons) 'data-icons': '',
+        'aria-label': ?label,
       },
       checked: isActive,
       disabled: disabled,
@@ -165,9 +160,13 @@ class Switch extends StatelessComponent {
       rules: SelectionStyles.nakiSwitch,
       child: .element(
         tag: 'naki-switch',
-        styles: shouldExpand
-            ? const Styles(justifyContent: .spaceBetween)
-            : null,
+        styles: Styles(
+          justifyContent: shouldExpand ? .spaceBetween : null,
+          raw: {
+            ...?style?.props,
+            Tokens.current.switchThumbColor.name: ?thumbColor?.value,
+          },
+        ),
         children: children,
       ),
     );

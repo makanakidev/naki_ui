@@ -6,6 +6,10 @@ class TypographyScheme {
   /// Font family stack.
   final List<String>? fontFamily;
 
+  /// Font family stack for code, such as a
+  /// `CodeBlock`'s source (default: system monospace).
+  final List<String>? codeFontFamily;
+
   /// Small font size.
   final Dim? fontSizeSm;
 
@@ -59,6 +63,7 @@ class TypographyScheme {
 
   const TypographyScheme({
     this.fontFamily,
+    this.codeFontFamily,
     this.fontSizeSm,
     this.fontSizeMd,
     this.fontSizeLg,
@@ -80,6 +85,7 @@ class TypographyScheme {
 
   TypographyScheme copyWith({
     List<String>? fontFamily,
+    List<String>? codeFontFamily,
     Dim? fontSizeSm,
     Dim? fontSizeMd,
     Dim? fontSizeLg,
@@ -100,6 +106,7 @@ class TypographyScheme {
   }) {
     return TypographyScheme(
       fontFamily: fontFamily ?? this.fontFamily,
+      codeFontFamily: codeFontFamily ?? this.codeFontFamily,
       fontSizeSm: fontSizeSm ?? this.fontSizeSm,
       fontSizeMd: fontSizeMd ?? this.fontSizeMd,
       fontSizeLg: fontSizeLg ?? this.fontSizeLg,
@@ -127,6 +134,7 @@ class TypographyScheme {
     if (identical(this, other)) return true;
     return other is TypographyScheme &&
         listEquals(other.fontFamily, fontFamily) &&
+        listEquals(other.codeFontFamily, codeFontFamily) &&
         other.fontSizeSm == fontSizeSm &&
         other.fontSizeMd == fontSizeMd &&
         other.fontSizeLg == fontSizeLg &&
@@ -149,6 +157,7 @@ class TypographyScheme {
   @override
   int get hashCode => Object.hashAll([
     Object.hashAll(fontFamily ?? const []),
+    Object.hashAll(codeFontFamily ?? const []),
     fontSizeSm,
     fontSizeMd,
     fontSizeLg,

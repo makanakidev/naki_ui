@@ -26,7 +26,10 @@ class CodeBlockScheme {
   /// Highlighted line border color.
   final Color? highlightedLineBorderColor;
 
-  /// Creates optional overrides for CodeBlock colors and dimensions.
+  /// Font size of the code.
+  final Dim? fontSize;
+
+  /// Creates optional overrides for `CodeBlock` tokens.
   const CodeBlockScheme({
     this.backgroundColor,
     this.borderRadius,
@@ -36,6 +39,7 @@ class CodeBlockScheme {
     this.selectedTabForegroundColor,
     this.highlightedLineBackgroundColor,
     this.highlightedLineBorderColor,
+    this.fontSize,
   });
 
   /// Copies this scheme with the supplied values replacing existing ones.
@@ -48,6 +52,7 @@ class CodeBlockScheme {
     Color? selectedTabForegroundColor,
     Color? highlightedLineBackgroundColor,
     Color? highlightedLineBorderColor,
+    Dim? fontSize,
   }) {
     return CodeBlockScheme(
       backgroundColor: backgroundColor ?? this.backgroundColor,
@@ -63,6 +68,7 @@ class CodeBlockScheme {
           highlightedLineBackgroundColor ?? this.highlightedLineBackgroundColor,
       highlightedLineBorderColor:
           highlightedLineBorderColor ?? this.highlightedLineBorderColor,
+      fontSize: fontSize ?? this.fontSize,
     );
   }
 
@@ -80,7 +86,8 @@ class CodeBlockScheme {
         selectedTabForegroundColor == other.selectedTabForegroundColor &&
         highlightedLineBackgroundColor ==
             other.highlightedLineBackgroundColor &&
-        highlightedLineBorderColor == other.highlightedLineBorderColor;
+        highlightedLineBorderColor == other.highlightedLineBorderColor &&
+        fontSize == other.fontSize;
   }
 
   @override
@@ -92,5 +99,6 @@ class CodeBlockScheme {
       selectedTabBackgroundColor.hashCode ^
       selectedTabForegroundColor.hashCode ^
       highlightedLineBackgroundColor.hashCode ^
-      highlightedLineBorderColor.hashCode;
+      highlightedLineBorderColor.hashCode ^
+      fontSize.hashCode;
 }

@@ -548,6 +548,11 @@ class Css {
     },
   };
 
+  /// [px] of a switch at its default 24px height, scaled to the
+  /// `--naki-switch-height` in use.
+  static String switchSize(num px) =>
+      'calc(${_var(Tokens.current.switchHeight)} * $px / 24)';
+
   /// The switch track's box and its three-column thumb grid, shared by the
   /// input and the thumb icon layer laid over it.
   static final _switchTrackGeometry = {
@@ -556,9 +561,9 @@ class Css {
     'place-content': 'center',
     'grid-template-columns': '0fr 1fr 1fr',
     'border-radius': _var(Tokens.current.roundPill),
-    'padding': '5px',
-    'width': '40px',
-    'height': '24px',
+    'padding': switchSize(5),
+    'width': switchSize(40),
+    'height': switchSize(24),
   };
 
   /// The thumb's cell in the track grid, shared by the input's `::before`
@@ -595,7 +600,10 @@ class Css {
       'margin': '0',
     },
 
-    'not-checked': {'color': _var(Tokens.current.switchInactiveColor)},
+    'not-checked': {
+      'color': _var(Tokens.current.switchInactiveColor),
+      'border-color': 'currentcolor',
+    },
 
     'before': {
       ..._switchThumbGeometry,
@@ -648,15 +656,17 @@ class Css {
     'icons-checked': {'grid-template-columns': '1fr 1fr 0fr'},
 
     'icon-track': {
-      'width': '52px',
-      'height': '32px',
-      'padding': '2px',
+      'width': switchSize(52),
+      'height': switchSize(32),
+      'padding': switchSize(2),
       'border-width': '2px',
       'border-radius': _var(Tokens.current.roundPill),
-      'grid-template-columns': '0fr 24px 1fr',
+      'grid-template-columns': '0fr ${switchSize(24)} 1fr',
     },
 
-    'icon-track-checked': {'grid-template-columns': '1fr 24px 0fr'},
+    'icon-track-checked': {
+      'grid-template-columns': '1fr ${switchSize(24)} 0fr',
+    },
 
     'icon-slot': {..._switchThumbGeometry, 'display': 'grid'},
 
@@ -670,6 +680,12 @@ class Css {
     },
 
     'icon-shown': {'opacity': '1'},
+
+    // the glyph sets its 18px size inline, so scaling it needs !important
+    'icon-glyph': {
+      for (final side in ['width', 'height', 'min-width', 'min-height'])
+        side: '${switchSize(18)} !important',
+    },
 
     'icon-disabled': {'color': _var(Tokens.current.disabledColor)},
   };
@@ -716,7 +732,7 @@ class Css {
       'top': '50%',
       'pointer-events': 'none',
       'translate': '0 -50%',
-      'background-color': _var(Tokens.current.sliderThumbColor),
+      'background': _var(Tokens.current.sliderFill),
     },
 
     'webkit-track': {
@@ -774,7 +790,7 @@ class Css {
     },
 
     'disabled-active-track': {
-      'background-color': _var(Tokens.current.disabledColor),
+      'background': _var(Tokens.current.disabledColor),
     },
   };
 
@@ -1096,6 +1112,8 @@ class Css {
       'overflow': 'auto',
       'height': '100%',
       'min-height': '0',
+      'box-sizing': 'border-box',
+      'padding-top': _scaffoldInsetTop,
     },
 
     'body': {
@@ -1763,8 +1781,6 @@ class Css {
           'nakiDialogFadeIn 50ms linear backwards',
     },
 
-    // scrolls the body between the fixed title and actions (M3), with room
-    // on every edge so focus rings and shadows of the content stay visible
     'body': {
       'display': 'flex',
       'flex-direction': 'column',
@@ -1874,8 +1890,6 @@ class Css {
       'width': '100%',
       'height': 'fit-content',
       'max-width': '640px',
-      // opens at no more than half the screen (M3); expands to the
-      // max height on scroll, handle drag or handle tap
       'max-height': 'min(50%, ${_var(Tokens.current.bottomSheetMaxHeight)})',
       'padding-bottom': safeAreaBottom,
       'background-color': _var(Tokens.current.bottomSheetBgColor),
@@ -2046,7 +2060,7 @@ class Css {
 
     'glass': _glassSurface(
       color: _cardGlassColor,
-      tint: _var(Tokens.current.glassTint),
+      tint: _var(Tokens.current.cardGlassTint),
       blur: _var(Tokens.current.cardGlassBlur),
       rim: Tokens.current.glassRim,
       shadow: _var(Tokens.current.glassShadow),
@@ -2065,7 +2079,8 @@ class Css {
     'glass-forced-colors': _glassForcedColors,
   };
 
-  /// Default CSS styles map for ExpansionPanelList and ExpansionTile components.
+  /// Default CSS styles map for ExpansionPanelList
+  /// and ExpansionTile components.
   static final nakiExpansionPanelStyle = {
     'list': {
       'display': 'flex',
@@ -2119,13 +2134,24 @@ class Css {
     'body-inner': {'padding': '5px 16px 16px 16px', 'box-sizing': 'border-box'},
   };
 
+  /// Top corners of a CodeBlock tab: the tab group's top radius
+  /// less its 6px padding, so the corners stay parallel.
+  static final _codeBlockTabRadius = () {
+    final corner =
+        'max(0px, calc(${_var(Tokens.current.codeBlockTabGroupTopRadius)}'
+        ' - 6px))';
+
+    return '$corner $corner 0 0';
+  }();
+
   /// Default CSS styles map for CodeBlock component.
   static final nakiCodeBlockStyle = {
     'wrapper': {
       'background-color': _var(Tokens.current.codeBlockBgColor),
       'color': _var(Tokens.current.baseTextColor),
       'border-radius': _var(Tokens.current.codeBlockBorderRadius),
-      'display': 'block',
+      'display': 'flex',
+      'flex-direction': 'column',
       'min-width': '0',
       'max-width': '100%',
       'box-sizing': 'border-box',
@@ -2149,6 +2175,7 @@ class Css {
 
     'tab-group': {
       'display': 'flex',
+      'flex-shrink': '0',
       'align-items': 'center',
       'justify-content': 'space-between',
       'gap': '8px',
@@ -2166,7 +2193,7 @@ class Css {
       'color': 'inherit',
       'flex-shrink': '0',
       'padding': '6px 12px',
-      'border-radius': '6px 6px 0 0',
+      'border-radius': _codeBlockTabRadius,
       'background-color': 'transparent',
       'cursor': 'pointer',
       '-webkit-user-select': 'none',
@@ -2187,7 +2214,7 @@ class Css {
       'bottom': '0',
       'left': '0',
       'width': '0',
-      'border-radius': '6px 6px 0 0',
+      'border-radius': _codeBlockTabRadius,
       'background-color': _var(
         Tokens.current.codeBlockSelectedTabBackgroundColor,
       ),
@@ -2203,7 +2230,13 @@ class Css {
 
     'scroll-wrapper': {
       'overflow': 'auto',
+      'min-height': '0',
+      'scrollbar-width': 'thin',
+      'scrollbar-color':
+          '${applyOpacity(Tokens.current.glyphQuiet, 0.5).value} transparent',
       ...Tokens.current.typeScript.styles,
+      'font-size': _var(Tokens.current.codeBlockFontSize),
+      'line-height': '1.5',
       '-webkit-text-size-adjust': '100%',
       'text-size-adjust': '100%',
     },

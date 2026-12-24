@@ -184,9 +184,11 @@ void main() {
       void expectLocal(Map<String, String> actual, bool dark) {
         // The glyph role: mist-90 in dark, mist-12 in light.
         final foreground = dark ? 'rgb(225, 226, 232)' : 'rgb(29, 32, 36)';
+        // The quiet glyph role: mist-80 in dark, mist-30 in light.
+        final quiet = dark ? 'rgb(197, 198, 204)' : 'rgb(68, 71, 76)';
         final selected = dark ? 'rgb(254, 220, 186)' : 'rgb(18, 52, 86)';
         expect(actual['root'], foreground);
-        expect(actual['gutter'], foreground);
+        expect(actual['gutter'], quiet);
         expect(actual['inactive tab'], foreground);
         expect(actual['inactive label'], foreground);
         expect(actual['selected tab'], selected);
@@ -318,7 +320,7 @@ void main() {
 
     expect(
       web.window.getComputedStyle(light.querySelector('.hljs-keyword')!).color,
-      'rgb(215, 58, 73)',
+      'rgb(164, 14, 38)',
     );
 
     expect(
@@ -516,4 +518,114 @@ void main() {
       );
     },
   );
+
+  testClient('a font size scales the code, gutter and highlight rows', (
+    tester,
+  ) async {
+    tester.pumpComponent(
+      CodeBlock.single(
+        content: 'first\nsecond',
+        showLineNumbers: true,
+        highlightLines: const ['2'],
+        style: const CodeBlockStyle(fontSize: Dim.px(12)),
+      ),
+    );
+    await settle();
+
+    final code = web.window.getComputedStyle(element('code'));
+    final gutter = web.window.getComputedStyle(
+      element('.naki-codeblock__line-num'),
+    );
+    final row = element('.naki-codeblock__line[data-highlighted]');
+
+    expect(code.fontSize, '12px');
+    expect(code.lineHeight, '18px');
+    expect(gutter.fontSize, '12px');
+    expect(row.getBoundingClientRect().height, 18);
+  });
+
+  testClient('a font size set in CSS keeps the highlight rows in step', (
+    tester,
+  ) async {
+    tester.pumpComponent(
+      div(styles: const Styles(raw: {'--naki-codeblock-font-size': '12px'}), [
+        CodeBlock.single(
+          content: 'first\nsecond',
+          highlightLines: const ['2'],
+        ),
+      ]),
+    );
+    await settle();
+
+    final code = web.window.getComputedStyle(element('code'));
+    final row = element('.naki-codeblock__line[data-highlighted]');
+
+    expect(code.fontSize, '12px');
+    expect(code.lineHeight, '18px');
+    expect(row.getBoundingClientRect().height, 18);
+  });
+
+  testClient('maxHeight caps the whole block, header included', (
+    tester,
+  ) async {
+    tester.pumpComponent(
+      div(styles: const Styles(raw: {'width': '320px'}), [
+        CodeBlock(
+          tabs: [
+            CodeTab(
+              content: List.generate(40, (i) => 'line $i').join('\n'),
+              label: 'long.dart',
+            ),
+          ],
+          maxHeight: const Dim.px(160),
+        ),
+      ]),
+    );
+    await settle();
+
+    final block = element('naki-codeblock').getBoundingClientRect();
+    final header = element('.naki-codeblock__tab-group');
+    final scroll = element('.naki-codeblock__scroll');
+
+    expect(block.height, 160);
+    expect(header.getBoundingClientRect().height, greaterThan(0));
+    expect(
+      scroll.getBoundingClientRect().bottom,
+      lessThanOrEqualTo(block.bottom),
+    );
+    expect(scroll.scrollHeight, greaterThan(scroll.clientHeight));
+  });
+
+  testClient('scrolling code shows a scrollbar over the page-wide reset', (
+    tester,
+  ) async {
+    // the foundation rules hide every scrollbar on the page
+    final foundation = web.document.createElement('style')
+      ..textContent = Rules.nakiFoundationRules
+          .map((StyleRule rule) => rule.toCss())
+          .join('\n');
+    web.document.head!.appendChild(foundation);
+    addTearDown(() => foundation.remove());
+
+    tester.pumpComponent(
+      div(styles: const Styles(raw: {'width': '320px'}), [
+        CodeBlock.single(
+          content: List.generate(40, (i) => 'line $i').join('\n'),
+          maxHeight: const Dim.px(160),
+        ),
+      ]),
+    );
+    await settle();
+
+    final scroll = element('.naki-codeblock__scroll');
+    final style = web.window.getComputedStyle(scroll);
+
+    // overlay scrollbars take no room, so the computed style is the check
+    expect(scroll.scrollHeight, greaterThan(scroll.clientHeight));
+    expect(style.getPropertyValue('scrollbar-width'), 'thin');
+    expect(
+      style.getPropertyValue('scrollbar-color'),
+      endsWith('rgba(0, 0, 0, 0)'),
+    );
+  });
 }

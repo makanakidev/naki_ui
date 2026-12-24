@@ -108,7 +108,11 @@ class RadioButton extends StatelessComponent {
         styles: Styles(raw: styles),
         checked: isSelected,
         disabled: disabled,
-        attributes: {'role': 'radio', 'fcs': ?(!disabled ? '' : null)},
+        attributes: {
+          'role': 'radio',
+          'fcs': ?(!disabled ? '' : null),
+          'aria-label': ?label,
+        },
         onChange: disabled ? null : onChange,
       ),
     );

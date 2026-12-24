@@ -194,9 +194,7 @@ class Card extends StatelessComponent {
     if (elevation == null) return null;
     if (elevation <= 0) return 'none';
 
-    final col =
-        shadowColor?.value ??
-        'var(${Tokens.current.shadowColor.name}, ${Tokens.current.shadowColor.value})';
+    final col = shadowColor?.value ?? Tokens.current.shadowColor.css;
     final y = (elevation * 2).clamp(1, 24).toInt();
     final blur = (elevation * 4).clamp(2, 48).toInt();
     final spread = (elevation * 0.5).clamp(0, 8).toInt();

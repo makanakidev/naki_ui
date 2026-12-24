@@ -929,7 +929,7 @@ abstract class Tokens {
   /// Default border styling (default: `1px solid var(--naki-border-color)`,
   /// CSS variable: `--naki-border`).
   Token get border => Token(
-    value: '1px solid var(${borderColor.name}, ${borderColor.value})',
+    value: '1px solid ${_alias(borderColor)}',
     name: '--naki-border',
   );
 
@@ -937,7 +937,7 @@ abstract class Tokens {
   /// (default: `2px solid var(--naki-focus-border-color)`,
   /// CSS variable: `--naki-focus-border`).
   Token get focusBorder => Token(
-    value: '2px solid var(${focusBorderColor.name}, ${focusBorderColor.value})',
+    value: '2px solid ${_alias(focusBorderColor)}',
     name: '--naki-focus-border',
   );
 
@@ -945,7 +945,7 @@ abstract class Tokens {
   /// (default: `1px solid var(--naki-error-color)`,
   /// CSS variable: `--naki-error-border`).
   Token get errorBorder => Token(
-    value: '1px solid var(${errorColor.name}, ${errorColor.value})',
+    value: '1px solid ${_alias(errorColor)}',
     name: '--naki-error-border',
   );
 
@@ -1084,8 +1084,7 @@ abstract class Tokens {
   /// solid var(--naki-spinner-track-color)`,
   /// CSS variable: `--naki-spinner-border`).
   Token get spinnerBorder => Token(
-    value:
-        'var(${spinnerBorderWidth.name}, ${spinnerBorderWidth.value}) solid var(${spinnerTrackColor.name}, ${spinnerTrackColor.value})',
+    value: '${_alias(spinnerBorderWidth)} solid ${_alias(spinnerTrackColor)}',
     name: '--naki-spinner-border',
   );
 
@@ -1179,8 +1178,7 @@ abstract class Tokens {
 
   /// A soft glow of [blur] in [color], the shadow style used
   /// before the lifts; theme data keeps it when a shadow colour is set.
-  String glowShadow(String blur, Token color) =>
-      '0 0 $blur var(${color.name}, ${color.value})';
+  String glowShadow(String blur, Token color) => '0 0 $blur ${_alias(color)}';
 
   /// Default value for [cardShadow].
   String get cardShadowValue => _alias(liftLow);
@@ -1418,6 +1416,17 @@ abstract class Tokens {
   Token get sliderThumbSize =>
       const Token(value: '20px', name: '--naki-slider-thumb-size');
 
+  /// Default value for [sliderFill]: unset,
+  /// so each slider's fill follows its own [sliderThumbColor].
+  String? get sliderFillValue => null;
+
+  /// Slider fill: the filled part of the track, a colour or a gradient
+  /// (default: [sliderThumbColor], CSS variable: `--naki-slider-fill`).
+  Token get sliderFill => Token(
+    value: _alias(sliderThumbColor),
+    name: '--naki-slider-fill',
+  );
+
   /// Default value for [checkboxColor]: the [tide] role.
   String get checkboxColorValue => _alias(tide);
 
@@ -1473,6 +1482,11 @@ abstract class Tokens {
     name: '--naki-switch-thumb-color',
     color: Color(switchThumbColorValue),
   );
+
+  /// Switch track height; its other sizes scale
+  /// with it (default: `24px`, CSS variable: `--naki-switch-height`).
+  Token get switchHeight =>
+      const Token(value: '24px', name: '--naki-switch-height');
 
   /// Radio button radius
   /// (default: `24px`, CSS variable: `--naki-radio-btn-radius`).
@@ -1669,6 +1683,17 @@ abstract class Tokens {
   Token get codeBlockHighlightedLineBorderColor => Token(
     value: codeBlockHighlightedLineBorderColorValue,
     name: '--naki-codeblock-highlighted-line-border-color',
+  );
+
+  /// Default value for [codeBlockFontSize]: unset,
+  /// so the code uses the script type size.
+  String? get codeBlockFontSizeValue => null;
+
+  /// CodeBlock code font size (default: the script type size,
+  /// CSS variable: `--naki-codeblock-font-size`).
+  Token get codeBlockFontSize => Token(
+    value: typeScript.size.css,
+    name: '--naki-codeblock-font-size',
   );
 
   // ===========================================================================
@@ -1917,6 +1942,17 @@ abstract class Tokens {
   /// CSS variable: `--naki-card-glass-blur`).
   Token get cardGlassBlur =>
       Token(value: _alias(glassBlur), name: '--naki-card-glass-blur');
+
+  /// Default value for [cardGlassTint]: unset, so a
+  /// glass card follows the [glassTint] in effect where it sits.
+  String? get cardGlassTintValue => null;
+
+  /// How much of the card background colour a glass card keeps (default:
+  /// [glassTint], CSS variable: `--naki-card-glass-tint`).
+  Token get cardGlassTint => Token(
+    value: _alias(glassTint),
+    name: '--naki-card-glass-tint',
+  );
 
   /// Default value for [dialogBgColor]: the [float] role.
   String get dialogBgColorValue => _alias(float);
@@ -2396,6 +2432,7 @@ abstract class Tokens {
     sliderThumbColor.name: sliderThumbColor.value,
     sliderTrackColor.name: sliderTrackColor.value,
     sliderThumbSize.name: sliderThumbSize.value,
+    sliderFill.name: ?sliderFillValue,
 
     // Switch
     checkboxColor.name: checkboxColor.value,
@@ -2404,6 +2441,7 @@ abstract class Tokens {
     switchActiveColor.name: switchActiveColor.value,
     switchInactiveColor.name: switchInactiveColor.value,
     switchThumbColor.name: switchThumbColor.value,
+    switchHeight.name: switchHeight.value,
     radioBtnRadius.name: radioBtnRadius.value,
     radioBtnColor.name: radioBtnColor.value,
 
@@ -2468,6 +2506,7 @@ abstract class Tokens {
     cardBorderColor.name: cardBorderColor.value,
     cardBorderRadius.name: cardBorderRadius.value,
     cardGlassBlur.name: cardGlassBlur.value,
+    cardGlassTint.name: ?cardGlassTintValue,
     dialogBgColor.name: dialogBgColor.value,
     dialogBorderRadius.name: dialogBorderRadius.value,
     dialogPadding.name: dialogPadding.value,
@@ -2527,6 +2566,7 @@ abstract class Tokens {
         codeBlockHighlightedLineBackgroundColor.value,
     codeBlockHighlightedLineBorderColor.name:
         codeBlockHighlightedLineBorderColor.value,
+    codeBlockFontSize.name: ?codeBlockFontSizeValue,
 
     // Custom styles
     ...?customVariables,

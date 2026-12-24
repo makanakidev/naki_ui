@@ -27,7 +27,8 @@ class CodeBlock extends StatefulComponent {
   /// Whether to expose the clipboard action.
   final bool allowCopy;
 
-  /// Maximum height of the code block before it becomes scrollable.
+  /// Maximum height of the whole block,
+  /// header included; the code scrolls inside it.
   final Dim? maxHeight;
 
   /// Theme token overrides for this CodeBlock and its descendants.
@@ -270,7 +271,12 @@ class CodeBlockState extends State<CodeBlock>
 
         .element(
           tag: 'naki-codeblock',
-          styles: Styles(raw: component.style?.props),
+          styles: Styles(
+            raw: {
+              ...?component.style?.props,
+              'max-height': ?component.maxHeight?.cssText,
+            },
+          ),
           attributes: {if (kIsWeb) 'data-code-theme': ?brightness?.name},
           children: [
             _buildHeader(active, multiple),
@@ -333,10 +339,7 @@ class CodeBlockState extends State<CodeBlock>
       classes: 'naki-codeblock__scroll',
       styles: Styles(
         raw: {
-          'max-height': ?component.maxHeight?.cssText,
-          Tokens.current.fontFamily.name:
-              'var(${Tokens.current.faceCode.name}, '
-              '${Tokens.current.faceCode.value})',
+          Tokens.current.fontFamily.name: Tokens.current.faceCode.css,
         },
       ),
       attributes: {

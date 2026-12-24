@@ -25,6 +25,11 @@ class CardStyle implements NakiStylable {
   /// Backdrop blur for glass cards.
   final Dim? glassBlur;
 
+  /// How much of the card background colour
+  /// a glass card keeps, in percent
+  /// (default: the theme glass tint).
+  final double? glassTint;
+
   /// Creates a [CardStyle].
   const CardStyle({
     this.backgroundColor,
@@ -33,6 +38,7 @@ class CardStyle implements NakiStylable {
     this.shadow,
     this.hoverShadow,
     this.glassBlur,
+    this.glassTint,
   });
 
   /// Creates a copy of this [CardStyle] with the
@@ -44,6 +50,7 @@ class CardStyle implements NakiStylable {
     Shadow? shadow,
     Shadow? hoverShadow,
     Dim? glassBlur,
+    double? glassTint,
   }) => CardStyle(
     backgroundColor: backgroundColor ?? this.backgroundColor,
     borderColor: borderColor ?? this.borderColor,
@@ -51,6 +58,7 @@ class CardStyle implements NakiStylable {
     shadow: shadow ?? this.shadow,
     hoverShadow: hoverShadow ?? this.hoverShadow,
     glassBlur: glassBlur ?? this.glassBlur,
+    glassTint: glassTint ?? this.glassTint,
   );
 
   /// The CSS variables this style overrides.
@@ -62,6 +70,7 @@ class CardStyle implements NakiStylable {
     Tokens.current.cardShadow.name: ?shadow?.value,
     Tokens.cardHoverShadowVariable: ?hoverShadow?.value,
     Tokens.current.cardGlassBlur.name: ?glassBlur?.cssText,
+    Tokens.current.cardGlassTint.name: ?glassTint?.toPct,
   };
 
   @override
@@ -76,7 +85,8 @@ class CardStyle implements NakiStylable {
           other.borderRadius == borderRadius &&
           other.shadow == shadow &&
           other.hoverShadow == hoverShadow &&
-          other.glassBlur == glassBlur;
+          other.glassBlur == glassBlur &&
+          other.glassTint == glassTint;
 
   @override
   int get hashCode => Object.hash(
@@ -86,5 +96,6 @@ class CardStyle implements NakiStylable {
     shadow,
     hoverShadow,
     glassBlur,
+    glassTint,
   );
 }

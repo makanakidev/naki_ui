@@ -187,6 +187,9 @@ class Button extends StatefulComponent {
 
   /// Creates an outlined button.
   ///
+  /// Its background is transparent unless [backgroundColor]
+  /// or [ButtonStyle.backgroundColor] is set.
+  ///
   /// ### Example
   /// ```dart
   /// Button.outlined(
@@ -216,7 +219,7 @@ class Button extends StatefulComponent {
     this.events,
     this.gradient,
     this.foregroundColor,
-    this.backgroundColor,
+    Color? backgroundColor,
     this.hoverColor,
     this.classes,
     this.padding,
@@ -227,6 +230,9 @@ class Button extends StatefulComponent {
     this.attributes,
     this.id,
   }) : border = outline,
+       backgroundColor =
+           backgroundColor ??
+           (style?.backgroundColor == null ? Colors.transparent : null),
        assert(
          !(validateForm && resetForm),
          'validateForm and resetForm cannot both be true',

@@ -937,9 +937,14 @@ class Rules {
 
       css('&::after').styles(raw: Css.hitbox),
 
-      css(
-        '&[fcs]:is(:focus)',
-      ).styles(raw: {...Css.nakiFocusBorderStyle, 'padding': '2px'}),
+      // the focus border, in the switch's own colour
+      css('&[fcs]:is(:focus)').styles(
+        raw: {
+          ...Css.nakiFocusBorderStyle,
+          'border-color': 'currentcolor !important',
+          'padding': Css.switchSize(2),
+        },
+      ),
 
       // track (default)
       css('&:not(:checked)').styles(raw: Css.nakiSwitchStyle['not-checked']),
@@ -1013,6 +1018,9 @@ class Rules {
     ).styles(raw: Css.nakiSwitchStyle['icon-slot']),
 
     css('.naki-switch__icon').styles(raw: Css.nakiSwitchStyle['icon']),
+    css(
+      '.naki-switch__icon .naki-icon',
+    ).styles(raw: Css.nakiSwitchStyle['icon-glyph']),
   ]);
 
   /// Slider rules
@@ -2193,33 +2201,33 @@ class Rules {
   static final List<StyleRule> nakiImageRules = () {
     const light = '.naki-image-light';
     const dark = '.naki-image-dark';
-    const local = ':is(.naki-light-mode, .naki-dark-mode, .naki-system-mode)';
-    const app = ':not($local *):not($local)';
     const rootSystem = 'html:not(.naki-light-mode):not(.naki-dark-mode)';
-    const hidden = {'display': 'none'};
 
-    String inMode(String mode, String image) => '.$mode $image, $image.$mode';
+    // Each mode class hands down which source shows, so the nearest
+    // NakiThemeProvider wins; with none, the light source shows.
+    const showLight = {
+      '--naki-image-light-display': 'block',
+      '--naki-image-dark-display': 'none',
+    };
+    const showDark = {
+      '--naki-image-light-display': 'none',
+      '--naki-image-dark-display': 'block',
+    };
 
     return <StyleRule>[
       css(':where(.naki-image)').styles(raw: {'display': 'block'}),
 
       css(
-        'html.naki-dark-mode $light$app, '
-        'html.naki-light-mode $dark$app, '
-        '${inMode('naki-dark-mode', light)}, '
-        '${inMode('naki-light-mode', dark)}',
-      ).styles(raw: hidden),
+        '.naki-image$light',
+      ).styles(raw: {'display': 'var(--naki-image-light-display, block)'}),
+      css(
+        '.naki-image$dark',
+      ).styles(raw: {'display': 'var(--naki-image-dark-display, none)'}),
 
+      css('.naki-light-mode, .naki-system-mode').styles(raw: showLight),
+      css('.naki-dark-mode').styles(raw: showDark),
       css.media(const MediaQuery.all(prefersColorScheme: ColorScheme.dark), [
-        css(
-          '$rootSystem $light$app, ${inMode('naki-system-mode', light)}',
-        ).styles(raw: hidden),
-      ]),
-
-      css.media(const MediaQuery.all(prefersColorScheme: ColorScheme.light), [
-        css(
-          '$rootSystem $dark$app, ${inMode('naki-system-mode', dark)}',
-        ).styles(raw: hidden),
+        css('$rootSystem, .naki-system-mode').styles(raw: showDark),
       ]),
     ];
   }();
@@ -2243,12 +2251,21 @@ class Rules {
           'grayscale(0.9) brightness(1.5) contrast(1.6)',
     };
 
-    // same theme sources as Image.darkSrc: the pre-paint html attribute,
-    // a nested NakiThemeProvider's mode class, then the OS preference
-    const local = ':is(.naki-light-mode, .naki-dark-mode, .naki-system-mode)';
-    const app = ':not($local *):not($local)';
+    // Each mode class hands its colours down as --naki-badge-mode-*, so the
+    // nearest NakiThemeProvider wins; the auto badge reads them, or light.
+    Map<String, String> mode(Map<String, String> colours) => {
+      for (final MapEntry(:key, :value) in colours.entries)
+        key.replaceFirst('--naki-badge-', '--naki-badge-mode-'): value,
+    };
+
+    final followMode = {
+      for (final MapEntry(:key, :value) in light.entries)
+        key:
+            'var(${key.replaceFirst('--naki-badge-', '--naki-badge-mode-')}, '
+            '$value)',
+    };
+
     const rootSystem = 'html:not(.naki-light-mode):not(.naki-dark-mode)';
-    String inMode(String mode) => '.$mode $auto, $auto.$mode';
 
     return <StyleRule>[
       css(badge, [
@@ -2275,6 +2292,7 @@ class Rules {
           },
         ),
         css('&.naki-badge--dark').styles(raw: dark),
+        css('&$auto').styles(raw: followMode),
         css(
           '&.naki-badge--two-tone',
         ).styles(raw: {'--naki-badge-two-tone': 'none'}),
@@ -2348,13 +2366,10 @@ class Rules {
         ),
       ]),
 
-      css(
-        'html.naki-dark-mode $auto$app, ${inMode('naki-dark-mode')}',
-      ).styles(raw: dark),
+      css('.naki-light-mode, .naki-system-mode').styles(raw: mode(light)),
+      css('.naki-dark-mode').styles(raw: mode(dark)),
       css.media(const MediaQuery.all(prefersColorScheme: ColorScheme.dark), [
-        css(
-          '$rootSystem $auto$app, ${inMode('naki-system-mode')}',
-        ).styles(raw: dark),
+        css('$rootSystem, .naki-system-mode').styles(raw: mode(dark)),
       ]),
     ];
   }();

@@ -42,8 +42,11 @@ class Slider extends StatelessComponent {
   /// The current value of the slider.
   final double value;
 
-  /// Whether to display a floating value indicator tooltip
-  /// when the user interacts with the slider.
+  /// This is useful for showing the user the current value
+  /// while they are interacting with the slider.
+  ///
+  /// This is only available when [enable] is true
+  /// and [onChange] is not null.
   final bool showValueIndicator;
 
   /// The minimum selectable value for the slider.
@@ -59,7 +62,8 @@ class Slider extends StatelessComponent {
   /// snaps to the nearest division.
   final int? divisions;
 
-  /// Callback invoked when the slider value changes.
+  /// Callback invoked when the slider value changes after
+  /// the parent rebuilds using [value] as the new value.
   final ValueChanged<double>? onChange;
 
   /// Whether user interaction with the slider is allowed.
@@ -108,23 +112,16 @@ class Slider extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    final String _id = 'nsl_$id';
-    final showTooltip = enable && showValueIndicator;
+    final _id = 'nsl_$id';
+    final showTooltip = enable && showValueIndicator && onChange != null;
 
     // Offset from the track position to the thumb center, which travels
     // half a thumb less than the track at each end.
-    final double percent = (value - minValue) * 100 / (maxValue - minValue);
-    final String thumbSize = Tokens.current.sliderThumbSize.css;
-    final String position =
-        'calc($percent% + $thumbSize * ${0.5 - percent / 100})';
+    final percent = (value - minValue) * 100 / (maxValue - minValue);
+    final thumbSize = Tokens.current.sliderThumbSize.css;
+    final position = 'calc($percent% + $thumbSize * ${0.5 - percent / 100})';
 
-    const String baseClass = 'naki-slider';
-    final String effectiveClasses = joinClasses([?classes, baseClass]);
-
-    final _style = {
-      Tokens.current.sliderThumbColor.name: ?thumbColor?.value,
-      Tokens.current.sliderTrackColor.name: ?color?.value,
-    };
+    final effectiveClasses = joinClasses([?classes, 'naki-slider']);
 
     return StyleScope(
       id: 'naki.slider',
@@ -134,6 +131,8 @@ class Slider extends StatelessComponent {
         styles: Styles(
           raw: {
             ...?style?.props,
+            Tokens.current.sliderThumbColor.name: ?thumbColor?.value,
+            Tokens.current.sliderTrackColor.name: ?color?.value,
             Tokens.current.sliderThumbSize.name: ?height?.cssText,
             'width': ?width?.cssText,
           },
@@ -146,7 +145,6 @@ class Slider extends StatelessComponent {
             name: name,
             type: InputType.range,
             classes: effectiveClasses,
-            styles: Styles(raw: _style),
             disabled: !enable,
             value: value.toCleanString,
             attributes: {
@@ -157,19 +155,16 @@ class Slider extends StatelessComponent {
                   : ((maxValue - minValue) / divisions!).toCleanString,
               'aria-label': ?semanticLabel,
             },
-            onInput: enable
-                ? (value) {
-                    onChange?.call(value);
-                  }
-                : null,
+            onInput: enable ? (v) => onChange?.call(v) : null,
           ),
 
           // active track
-          .element(
-            tag: 'span',
-            classes: 'naki-slider-active-track',
-            styles: Styles(raw: {'width': position}),
-          ),
+          if (onChange != null)
+            .element(
+              tag: 'span',
+              classes: 'naki-slider-active-track',
+              styles: Styles(raw: {'width': position}),
+            ),
 
           // Tooltip
           if (showTooltip)

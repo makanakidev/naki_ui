@@ -41,10 +41,7 @@ class PageNotFound extends StatelessComponent {
           SubHeading(
             errorText ?? 'The page you are looking for does not exist.',
             style: TextStyle(
-              fontSize: Dim.variable(
-                Tokens.current.fontSize2xl.name,
-                defaultValue: '20px',
-              ),
+              fontSize: Dim.raw(Tokens.current.fontSize2xl.css),
               textAlign: TextAlign.center,
             ),
           ),

@@ -121,8 +121,8 @@ class ResponsiveLayout extends StatelessComponent {
     Component child, [
     List<StyleRule>? styles,
   ]) {
-    final area = source == BreakPointSource.parent;
-    final className = area
+    final measuresParent = source == BreakPointSource.parent;
+    final className = measuresParent
         ? '${breakpoint.className}-area'
         : breakpoint.className;
 
@@ -138,7 +138,7 @@ class ResponsiveLayout extends StatelessComponent {
       className: stylesClass,
       styles: styles,
       query: (rules) => _breakPointQuery(
-        area: area,
+        measuresParent,
         minWidth: index == 0 ? null : BreakPoint.values[index - 1].value,
         maxWidth: breakpoint == BreakPoint.values.last
             ? null

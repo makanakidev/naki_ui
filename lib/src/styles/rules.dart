@@ -179,11 +179,14 @@ class Rules {
       ),
     ]),
 
-    // while the theme's color variables fade on <html>, everything else
-    // follows them directly; a component's own transition would trail behind
+    // while the theme's color variables fade on <html>, or on a nested
+    // theme's element, everything inside follows them directly; a
+    // component's own transition would trail behind
     css(
-      'html.switching-theme *, html.switching-theme *::before, '
-      'html.switching-theme *::after',
+      'html.switching-theme *:not(.naki-switching-theme), '
+      'html.switching-theme *::before, html.switching-theme *::after, '
+      '.naki-switching-theme *, .naki-switching-theme *::before, '
+      '.naki-switching-theme *::after',
     ).styles(raw: {'transition': 'none !important'}),
 
     css.supports('(view-transition-name: root)', [

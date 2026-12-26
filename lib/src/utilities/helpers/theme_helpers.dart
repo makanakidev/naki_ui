@@ -38,28 +38,39 @@ void updateRootTheme(String mode) {
   // nested heading lags ~120ms behind each ancestor that is fading too.
   void fadeTheme() {
     final root = document.documentElement as HTMLElement;
+    final isFirstFade = _themeColorVars == null;
     final colorVars = _registerThemeColorVars();
 
     root.classList.add('switching-theme');
-    root.style.setProperty(
-      'transition',
-      [for (final name in colorVars) '$name 120ms ease-out'].join(', '),
-    );
+    root.style.setProperty('transition', _colorTransition(colorVars));
 
-    // start from the current values rather than the pre-registration ones
-    window.getComputedStyle(root).getPropertyValue('transition');
+    void fade() {
+      applyTheme();
 
-    applyTheme();
+      Timer(const Duration(milliseconds: 150), () {
+        root.classList.remove('switching-theme');
+        if (root.classList.length < 1) root.removeAttribute('class');
+        root.style.removeProperty('transition');
+        if (root.style.length < 1) root.removeAttribute('style');
+      });
+    }
 
-    Timer(const Duration(milliseconds: 150), () {
-      root.classList.remove('switching-theme');
-      if (root.classList.length < 1) root.removeAttribute('class');
-      root.style.removeProperty('transition');
-      if (root.style.length < 1) root.removeAttribute('style');
-    });
+    // A variable registered in this task has no registered value to fade
+    // from yet, so the first switch waits for a frame to paint one.
+    if (!isFirstFade) return fade();
+
+    window.requestAnimationFrame(((num _) => fade()).toJS);
   }
 
-  if (isWebKit) return fadeTheme();
+  // A page that turns off the root cross-fade, as a scrolling page may,
+  // still fades its colors together rather than element by element.
+  final isCrossFadeOff =
+      window
+          .getComputedStyle(document.documentElement!)
+          .getPropertyValue('view-transition-name') ==
+      'none';
+
+  if (isWebKit || isCrossFadeOff) return fadeTheme();
 
   try {
     document.startViewTransition(applyTheme.toJS);
@@ -71,10 +82,26 @@ void updateRootTheme(String mode) {
 /// Theme color variables registered as `<color>`, so they can transition.
 List<String>? _themeColorVars;
 
-/// Registers the variables the light and dark themes both set to a plain
-/// color, and returns their names. A registered variable must always hold a
-/// color, so those set to anything else (a var(), currentcolor) are skipped;
-/// they still follow the registered ones they reference.
+/// A `transition` that fades [colorVars] together.
+String _colorTransition(List<String> colorVars) =>
+    [for (final name in colorVars) '$name 120ms ease-out'].join(', ');
+
+/// The `transition` that fades the theme's color variables on an element
+/// that sets its own mode, as the page's fade does on `<html>`.
+///
+/// Registers the variables on first use. One registered in the same task as
+/// a switch has no value to fade from yet, so call this ahead of the first.
+String themeColorTransition() =>
+    kIsServer ? '' : _colorTransition(_registerThemeColorVars());
+
+/// Registers the variables the light and dark themes both set to a color,
+/// and returns their names.
+///
+/// A role usually points at a palette tone, as `var(--naki-mist-100, #FFF)`,
+/// and the tones are the same in both modes, so the roles are what change.
+/// A registered variable must always hold a color, so a `var()` counts only
+/// when its last fallback is one; currentcolor and anything else are
+/// skipped, and still follow the registered ones they reference.
 List<String> _registerThemeColorVars() {
   if (_themeColorVars case final names?) return names;
 
@@ -119,16 +146,41 @@ List<String> _registerThemeColorVars() {
     }
   }
 
-  bool _isPlainColor(String? value) =>
-      value != null &&
-      !value.contains('var(') &&
-      value.toLowerCase() != 'currentcolor' &&
-      CSS.supports('color', value);
+  bool isColor(String value) =>
+      value.toLowerCase() != 'currentcolor' && CSS.supports('color', value);
+
+  // `var(--a, var(--b, #FFF))` holds a color when its last fallback is one
+  bool fades(String? value) {
+    var rest = value?.trim();
+
+    while (rest != null && rest.startsWith('var(') && rest.endsWith(')')) {
+      final inner = rest.substring(4, rest.length - 1);
+      var depth = 0;
+      String? fallback;
+
+      // the first comma outside brackets starts the fallback
+      for (var i = 0; i < inner.length; i++) {
+        final char = inner[i];
+
+        if (char == '(') depth++;
+        if (char == ')') depth--;
+
+        if (char == ',' && depth == 0) {
+          fallback = inner.substring(i + 1).trim();
+          break;
+        }
+      }
+
+      rest = fallback;
+    }
+
+    return rest != null && !rest.contains('var(') && isColor(rest);
+  }
 
   final names = <String>[];
 
   for (final name in light.keys) {
-    if (!_isPlainColor(light[name]) || !_isPlainColor(dark[name])) continue;
+    if (!fades(light[name]) || !fades(dark[name])) continue;
 
     try {
       CSS.registerProperty(

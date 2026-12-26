@@ -354,10 +354,7 @@ class _NakiDatePickerDialogState extends State<NakiDatePickerDialog>
                             border: BorderData(
                               color: context.primaryColor,
                               radius: BorderRadiusData.all(
-                                Dim.variable(
-                                  Tokens.current.paddingXs.name,
-                                  defaultValue: Tokens.current.paddingXs.value,
-                                ),
+                                Dim.raw(Tokens.current.paddingXs.css),
                               ),
                             ),
                             onTap: () => setState(() {

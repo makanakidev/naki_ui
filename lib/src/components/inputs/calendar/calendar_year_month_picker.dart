@@ -88,10 +88,7 @@ class NakiCalendarYearMonthPicker extends StatelessComponent {
                   border: BorderData(
                     color: context.popoverBorderColor,
                     radius: BorderRadiusData.all(
-                      Dim.variable(
-                        Tokens.current.radiusSm.name,
-                        defaultValue: Tokens.current.radiusSm.value,
-                      ),
+                      Dim.raw(Tokens.current.radiusSm.css),
                     ),
                   ),
                   attributes: {

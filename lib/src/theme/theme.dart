@@ -14,7 +14,8 @@ import '../models/overlays/index.dart' show OverlayHost;
 import '../models/styles/index.dart' show StyleHost;
 import '../styles/rules.dart';
 import '../utilities/enums/index.dart' show Brightness, ThemeMode;
-import '../utilities/helpers/index.dart' show joinClasses, updateRootTheme;
+import '../utilities/helpers/index.dart'
+    show joinClasses, themeColorTransition, updateRootTheme;
 import '../utilities/storage.dart';
 
 import 'styles.dart';

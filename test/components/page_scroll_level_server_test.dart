@@ -180,13 +180,16 @@ void main() {
           child: const span(classes: 'probe', []),
         ),
       );
-      final wrapper = response.document!.querySelector('.probe')!.parent!;
+      final probe = response.document!.querySelector('.probe')!;
+      final scope = probe.classes.firstWhere(
+        (name) => name.startsWith('naki-br-mx559-'),
+      );
       final styles = stylesOf(response);
 
-      expect(wrapper.classes, contains('naki-br-show'));
-      expect(wrapper.classes, isNot(contains('naki-br-mx559')));
+      // the class sits on the child, with no element of its own
+      expect(probe.parent!.localName, isNot('span'));
       expect(styles, isNot(contains('.naki-br-mx559{')));
-      expect(styles, contains('order'));
+      expect(styles, contains('.$scope .probe, .$scope:is(.probe){order:2'));
     });
 
     testServer('writes higher priority styles later', (tester) async {

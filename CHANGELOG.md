@@ -4,6 +4,8 @@ Full release notes for every version are on the [Naki UI changelog](https://docs
 
 - Added `NakiThemeProvider.colorSeed`, so a nested provider can have its own colours.
 - Deprecated `NakiThemeData.styles`; use `NakiThemeData.variables` instead.
+- Switching the theme mode fades every colour together in Safari, and on a page that sets `view-transition-name: none` on `html`.
+- A nested `NakiThemeProvider` fades its colours when its mode changes.
 - Added `fillColor` and `fillGradient` to `SliderStyle` and `SliderScheme` for the filled part of the track.
 - `Slider.thumbColor` colours the filled part of the track too.
 - A `Slider`'s filled track and value indicator follow its thumb without `onChange`, and on server-rendered pages.

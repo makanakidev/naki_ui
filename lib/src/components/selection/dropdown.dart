@@ -591,10 +591,7 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
       decoration: InputDecoration(
         placeholderText: component.searchPlaceholder,
         inputStyle: TextStyle(
-          fontSize: Dim.variable(
-            Tokens.current.dropdownOptionFontSize.name,
-            defaultValue: Tokens.current.dropdownOptionFontSize.value,
-          ),
+          fontSize: Dim.raw(Tokens.current.dropdownOptionFontSize.css),
         ),
         border: BorderData.only(
           bottom: BorderSideData(color: context.borderColor),
@@ -604,10 +601,7 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
           radius: BorderRadiusData.zero,
         ),
         padding: EdgeInsets.symmetric(
-          horizontal: Dim.variable(
-            Tokens.current.paddingSm.name,
-            defaultValue: Tokens.current.paddingSm.value,
-          ),
+          horizontal: Dim.raw(Tokens.current.paddingSm.css),
         ),
       ),
       onTyping: (query) {

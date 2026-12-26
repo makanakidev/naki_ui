@@ -1,17 +1,17 @@
 part of 'index.dart';
 
 /// Wraps [styles] in the query for a breakpoint's bounds,
-/// in pixels: a media query on the viewport, or with [area]
+/// in pixels: a media query on the viewport, or with [measureParent]
 /// a container query on the nearest breakpoint area.
-StyleRule _breakPointQuery({
-  required bool area,
+StyleRule _breakPointQuery(
+  bool measureParent, {
   required List<StyleRule> styles,
   double? minWidth,
   double? maxWidth,
   double? minHeight,
   double? maxHeight,
 }) {
-  if (area) {
+  if (measureParent) {
     return ContainerStyleRule(
       name: Rules.breakpointAreaName,
       query: [
@@ -37,14 +37,15 @@ StyleRule _breakPointQuery({
 
 /// Wraps [styles] in a query that holds while any of [ranges]
 /// does, as [_breakPointQuery] does for one.
-StyleRule _breakPointQueryAny({
-  required bool area,
+StyleRule _breakPointQueryAny(
+  bool measureParent, {
   required List<BreakPointRange> ranges,
   required List<StyleRule> styles,
 }) {
+  // when a single range is provided, use the simpler query
   if (ranges case [final range]) {
     return _breakPointQuery(
-      area: area,
+      measureParent,
       styles: styles,
       minWidth: range.minWidth,
       maxWidth: range.maxWidth,
@@ -53,7 +54,7 @@ StyleRule _breakPointQueryAny({
     );
   }
 
-  if (area) {
+  if (measureParent) {
     // each range in brackets of its own, as `and` and `or` can't mix
     final groups = [
       for (final range in ranges)
@@ -103,8 +104,8 @@ String _stylesClass(String base, List<StyleRule> styles) {
   return '$base-${hash.toRadixString(36)}';
 }
 
-/// Registers [styles] for the descendants of the components
-/// with [className], inside the rule [query] builds, at [priority].
+/// Registers [styles] for the component with [className] and its
+/// descendants, inside the rule [query] builds, at [priority].
 Component _scopeStyles({
   required String className,
   required List<StyleRule> styles,
@@ -115,7 +116,73 @@ Component _scopeStyles({
   id: 'naki.breakpoint.$className',
   priority: priority,
   rules: [
-    query([css('.$className', styles)]),
+    query([
+      for (final rule in styles)
+        for (final resolved in rule.resolve('.$className'))
+          _matchingScope(className, resolved),
+    ]),
   ],
   child: child,
 );
+
+/// Adds to each selector of a [rule] resolved under [className] a copy
+/// in which the component carrying the class can be its first part.
+///
+/// The class sits on the child's own element when no element is rendered
+/// for it, so `.scope .moods .title` alone would miss a child that is
+/// `.moods`. The copy, `.scope:is(.moods) .title`, keeps the specificity.
+StyleRule _matchingScope(String className, StyleRule rule) => switch (rule) {
+  BlockStyleRule() => BlockStyleRule(
+    selector: Selector(_withScope(className, rule.selector.selector)),
+    styles: rule.styles,
+  ),
+  MediaStyleRule() => MediaStyleRule(
+    query: rule.query,
+    styles: [
+      for (final style in rule.styles) _matchingScope(className, style),
+    ],
+  ),
+  _ => rule,
+};
+
+/// `.scope .moods .title` as `.scope .moods .title, .scope:is(.moods) .title`.
+///
+/// A selector that starts with `&` already names the scope element, so it
+/// stays as it is. A pseudo-element can't sit inside `:is()`, so it follows it.
+String _withScope(String className, String selector) {
+  final scope = '.$className';
+
+  if (!selector.startsWith(scope)) return selector;
+
+  final rest = selector.substring(scope.length);
+
+  // `&` joined the scope, or the rule is on the scope itself
+  if (!rest.startsWith(' ')) return selector;
+
+  final descendants = rest.trimLeft();
+  var depth = 0;
+  var end = descendants.length;
+
+  // the first part ends at the first combinator outside brackets
+  for (var i = 0; i < descendants.length; i++) {
+    final char = descendants[i];
+
+    if (char == '(' || char == '[') depth++;
+    if (char == ')' || char == ']') depth--;
+
+    if (depth == 0 && ' >+~'.contains(char)) {
+      end = i;
+      break;
+    }
+  }
+
+  final first = descendants.substring(0, end);
+  final pseudo = first.indexOf('::');
+  final subject = pseudo < 0 ? first : first.substring(0, pseudo);
+
+  if (subject.isEmpty) return selector;
+
+  final element = pseudo < 0 ? '' : first.substring(pseudo);
+
+  return '$selector, $scope:is($subject)$element${descendants.substring(end)}';
+}

@@ -207,8 +207,7 @@ class _DialogState extends State<Dialog>
   }
 
   /// [token] as a [Dim] that reads its CSS variable.
-  Dim _typeDim(Token token) =>
-      Dim.variable(token.name, defaultValue: token.value);
+  Dim _typeDim(Token token) => Dim.raw(token.css);
 
   @override
   Component build(BuildContext context) {
@@ -253,10 +252,7 @@ class _DialogState extends State<Dialog>
               letterSpacing: _typeDim(Tokens.current.typeSection.tracking),
               fontWeight: FontWeight.w600,
               padding: EdgeInsets.only(
-                bottom: Dim.variable(
-                  Tokens.current.paddingXs.name,
-                  defaultValue: Tokens.current.paddingXs.value,
-                ),
+                bottom: Dim.raw(Tokens.current.paddingXs.css),
               ),
             ),
           ),
@@ -268,10 +264,7 @@ class _DialogState extends State<Dialog>
               component.subtitle!,
               style: TextStyle(
                 padding: EdgeInsets.only(
-                  bottom: Dim.variable(
-                    Tokens.current.paddingSm.name,
-                    defaultValue: Tokens.current.paddingSm.value,
-                  ),
+                  bottom: Dim.raw(Tokens.current.paddingSm.css),
                 ),
               ),
             ),

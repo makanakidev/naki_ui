@@ -82,6 +82,10 @@ class BreakPointWrapper extends StatelessComponent {
   ///
   /// When `false`, [child] is always shown, and only [styles]
   /// follow the bounds, as a media query in a stylesheet would.
+  ///
+  /// No element is added: [child] takes the class that scopes
+  /// [styles]. A `@client` component drops that class when it
+  /// hydrates, so place the wrapper inside its `build` instead.
   final bool hideChild;
 
   /// Cascade priority of [styles] (default: `0`).
@@ -96,9 +100,6 @@ class BreakPointWrapper extends StatelessComponent {
   /// [BreakPointSource.parent] measures the parent component. With
   /// [minHeight] or [maxHeight], the parent needs a set height.
   final BreakPointSource source;
-
-  /// The class of a wrapper that keeps its child shown.
-  static const _shownClass = 'naki-br-show';
 
   /// {@macro BreakPointWrapper}
   const BreakPointWrapper({
@@ -170,30 +171,18 @@ class BreakPointWrapper extends StatelessComponent {
     // nothing follows the bounds when the child stays shown without styles
     if (ranges.isEmpty || (!hideChild && styles.isEmpty)) return child;
 
-    final area = source == BreakPointSource.parent;
+    final measuresParent = source == BreakPointSource.parent;
 
     // one class per set of bounds, shared by every wrapper with them
     final id = [
-      if (area) 'a',
+      if (measuresParent) 'a',
       ranges.map((range) => range._id).join('o'),
     ].join();
 
     // turns a list of style rules into a single style rule
     // that applies when any of the ranges holds.
     StyleRule within(List<StyleRule> rules) =>
-        _breakPointQueryAny(area: area, ranges: ranges, styles: rules);
-
-    // a wrapper that keeps its child shown is never hidden
-    final rules = hideChild
-        ? [
-            css('.naki-br-$id').styles(raw: {'display': 'none'}),
-            within([
-              css('.naki-br-$id').styles(raw: {'display': 'contents'}),
-            ]),
-          ]
-        : [
-            css('.$_shownClass').styles(raw: {'display': 'contents'}),
-          ];
+        _breakPointQueryAny(measuresParent, ranges: ranges, styles: rules);
 
     // a class of their own keeps these rules off other wrappers' children
     final stylesClass = styles.isEmpty
@@ -203,13 +192,10 @@ class BreakPointWrapper extends StatelessComponent {
             styles,
           );
 
-    Component content = span(
-      classes: joinClasses([
-        hideChild ? 'naki-br-$id' : _shownClass,
-        ?stylesClass,
-      ]),
-      [child],
-    );
+    // a shown child carries the class itself, so no element is added
+    Component content = hideChild
+        ? span(classes: joinClasses(['naki-br-$id', ?stylesClass]), [child])
+        : NakiWrapElement(classes: stylesClass, child: child);
 
     if (stylesClass != null) {
       content = _scopeStyles(
@@ -221,15 +207,24 @@ class BreakPointWrapper extends StatelessComponent {
       );
     }
 
+    if (measuresParent) {
+      content = _BreakPointArea(
+        measuresHeight: ranges.any((range) => range._measuresHeight),
+        child: content,
+      );
+    }
+
+    if (!hideChild) return content;
+
     return StyleScope(
-      id: hideChild ? 'naki.breakpoint.$id' : 'naki.breakpoint.show',
-      rules: rules,
-      child: area
-          ? _BreakPointArea(
-              measuresHeight: ranges.any((range) => range._measuresHeight),
-              child: content,
-            )
-          : content,
+      id: 'naki.breakpoint.$id',
+      rules: [
+        css('.naki-br-$id').styles(raw: {'display': 'none'}),
+        within([
+          css('.naki-br-$id').styles(raw: {'display': 'contents'}),
+        ]),
+      ],
+      child: content,
     );
   }
 }

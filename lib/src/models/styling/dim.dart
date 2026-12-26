@@ -42,11 +42,11 @@ class Dim {
   static const normal = Dim(null, unit: 'normal');
 
   /// Variable (e.g. variable name: `--naki-primary-color`).
-  const Dim.variable(String variableName, {String? defaultValue})
+  const Dim.variable(String variableName, [String? fallback])
     : this(
         null,
-        unit: defaultValue != null && defaultValue != ''
-            ? 'var($variableName, $defaultValue)'
+        unit: fallback != null && fallback != ''
+            ? 'var($variableName, $fallback)'
             : 'var($variableName)',
       );
 

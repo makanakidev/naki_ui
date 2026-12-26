@@ -200,6 +200,12 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
   bool _initialized = false;
   bool _allowCache = false;
 
+  /// Whether this provider's colors are fading to a new mode.
+  bool _isFading = false;
+
+  /// Ends the fade.
+  Timer? _fadeTimer;
+
   final BrowserLifecycleListeners _lifecycle = BrowserLifecycleListeners();
   final _domIdRegistry = NakiDomIdRegistry();
 
@@ -228,6 +234,9 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
 
   @override
   FutureOr<VoidCallback?> afterRender(BuildContext context) {
+    // registers the colors ahead, so the first switch fades too
+    if (!_isRoot && kIsWeb) themeColorTransition();
+
     if (_isRoot) {
       _lifecycle.whenSystemThemeChanged = (mode) {
         _systemBrightness = mode == ThemeMode.dark
@@ -266,6 +275,7 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
 
   @override
   void dispose() {
+    _fadeTimer?.cancel();
     _lifecycle.dispose();
     super.dispose();
   }
@@ -304,6 +314,8 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
     // sync tokens
     _syncTokens(refresh: refresh);
 
+    if (refresh) _fadeMode();
+
     // a `@client` component's own mode leaves the page around it alone,
     // unless the provider holds the page's configuration
     if (refresh && (_isRoot || !_isClientComponent)) _updateRootTheme();
@@ -337,9 +349,23 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
     _mode = newMode;
     _syncTokens(refresh: true);
     _updateRootTheme();
+    _fadeMode();
 
     component.onModeChanged?.call(_mode);
     setState(() {});
+  }
+
+  /// Fades this provider's colors to its new mode, when it sets the mode on
+  /// its own element; the page's fade on `<html>` can't reach them there.
+  void _fadeMode() {
+    if (_isRoot || !kIsWeb) return;
+
+    _isFading = true;
+    _fadeTimer?.cancel();
+    _fadeTimer = Timer(
+      const Duration(milliseconds: 150),
+      () => setState(() => _isFading = false),
+    );
   }
 
   /// Toggle theme mode (light <-> dark <-> system).
@@ -446,6 +472,7 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
       onToggleMode: toggleMode,
       child: _ThemeBuilder(
         mode: _mode,
+        isFading: _isFading,
         styles: styles,
         builder: component.builder,
         hasConfig: _isRoot,
@@ -549,10 +576,14 @@ class _LocalThemeBuilder extends StatelessComponent {
   final ThemeMode mode;
   final ({String className, List<StyleRule> rules})? seedStyles;
 
+  /// Whether the colors are fading to [mode].
+  final bool isFading;
+
   const _LocalThemeBuilder({
     required this.builder,
     required this.mode,
     this.seedStyles,
+    this.isFading = false,
   });
 
   @override
@@ -569,8 +600,15 @@ class _LocalThemeBuilder extends StatelessComponent {
       id: seedStyles?.className ?? 'naki-seed',
       rules: seedStyles?.rules ?? const [],
       child: NakiWrapElement(
+        classes: joinClasses([
+          modeClass,
+          ?seedStyles?.className,
+          if (isFading) 'naki-switching-theme',
+        ]),
+        styles: isFading
+            ? Styles(raw: {'transition': themeColorTransition()})
+            : null,
         child: builder(context),
-        classes: joinClasses([modeClass, ?seedStyles?.className]),
       ),
     );
   }
@@ -583,12 +621,16 @@ class _ThemeBuilder extends StatelessComponent {
   final bool hasConfig;
   final ({String className, List<StyleRule> rules})? seedStyles;
 
+  /// Whether the colors are fading to [mode].
+  final bool isFading;
+
   _ThemeBuilder({
     required this.styles,
     required this.builder,
     required this.mode,
     this.hasConfig = false,
     this.seedStyles,
+    this.isFading = false,
   });
 
   @override
@@ -599,6 +641,7 @@ class _ThemeBuilder extends StatelessComponent {
             builder: (context) => _withOverlayHost(context, builder(context)),
             mode: mode,
             seedStyles: seedStyles,
+            isFading: isFading,
           );
 
     return styles.isEmpty

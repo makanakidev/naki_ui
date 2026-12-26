@@ -13,7 +13,7 @@ void main() {
         'calc(100% - 48px) !important',
       );
       expect(
-        const Dim.variable('--gap', defaultValue: '8px').important.cssText,
+        const Dim.variable('--gap', '8px').important.cssText,
         'var(--gap, 8px) !important',
       );
     });
@@ -95,8 +95,8 @@ void main() {
     });
 
     test('drops floating-point noise', () {
-      expect(Dim.px(0.1 + 0.2).cssText, '0.3px');
-      expect(Dim.px(100 / 3).cssText, '33.3333px');
+      expect(const Dim.px(0.1 + 0.2).cssText, '0.3px');
+      expect(const Dim.px(100 / 3).cssText, '33.3333px');
     });
 
     test('drops a whole number\'s decimals', () {

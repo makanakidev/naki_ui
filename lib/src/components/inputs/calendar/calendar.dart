@@ -886,12 +886,7 @@ class _CalendarState extends State<Calendar>
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             mainAxisSize: MainAxisSize.max,
             width: component.width,
-            height:
-                component.height ??
-                Dim.variable(
-                  Tokens.current.inputHeight.name,
-                  defaultValue: Tokens.current.inputHeight.value,
-                ),
+            height: component.height ?? Dim.raw(Tokens.current.inputHeight.css),
             border: decoration?.border,
             padding: decoration?.padding,
             textStyle: decoration?.inputStyle,
@@ -1110,12 +1105,8 @@ class _CalendarState extends State<Calendar>
                                         border: BorderData(
                                           color: context.primaryColor,
                                           radius: BorderRadiusData.all(
-                                            Dim.variable(
-                                              Tokens.current.paddingXs.name,
-                                              defaultValue: Tokens
-                                                  .current
-                                                  .paddingXs
-                                                  .value,
+                                            Dim.raw(
+                                              Tokens.current.paddingXs.css,
                                             ),
                                           ),
                                         ),

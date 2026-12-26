@@ -9,26 +9,25 @@ import 'package:naki_ui/framework.dart' show ThemeMode;
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/src/styles/rules.dart';
 import 'package:naki_ui/theme.dart';
-import 'package:universal_web/web.dart' as web;
+import 'package:universal_web/web.dart';
 
-web.HTMLElement get _badge =>
-    web.document.querySelector('.naki-badge')! as web.HTMLElement;
+HTMLElement get _badge => document.querySelector('.naki-badge')! as HTMLElement;
 
-String get _bg => web.window.getComputedStyle(_badge).backgroundColor;
+String get _bg => window.getComputedStyle(_badge).backgroundColor;
 
 const _light = 'rgb(245, 245, 245)';
 const _dark = 'rgb(14, 17, 23)';
 
 void _injectRules() {
-  final style = web.document.createElement('style')
+  final style = document.createElement('style')
     ..textContent = Rules.nakiBadgeRules
         .map((StyleRule r) => r.toCss())
         .join('\n');
-  web.document.head!.append(style);
+  document.head!.append(style);
 }
 
 /// Puts the page in [mode], as a root `NakiThemeProvider` does.
-void _setMode(String mode) => web.document.documentElement!.classList
+void _setMode(String mode) => document.documentElement!.classList
   ..remove('naki-light-mode')
   ..remove('naki-dark-mode')
   ..add('naki-$mode-mode');
@@ -36,7 +35,7 @@ void _setMode(String mode) => web.document.documentElement!.classList
 void main() {
   setUpAll(_injectRules);
   tearDown(
-    () => web.document.documentElement!.classList
+    () => document.documentElement!.classList
       ..remove('naki-light-mode')
       ..remove('naki-dark-mode'),
   );
@@ -64,11 +63,11 @@ void main() {
       tester,
     ) async {
       pump(tester, const NakiBadge.dark());
-      final logo = _badge.querySelector('img')! as web.HTMLImageElement;
+      final logo = _badge.querySelector('img')! as HTMLImageElement;
       expect(logo.getAttribute('src'), NakiBadge.logoSrc);
       expect(NakiBadge.logoSrc, startsWith('data:image/png;base64,'));
       expect(logo.getAttribute('alt'), '');
-      expect(web.window.getComputedStyle(logo).filter, contains('grayscale'));
+      expect(window.getComputedStyle(logo).filter, contains('grayscale'));
     });
 
     testClient('two-tone keeps the logo colours in dark mode', (
@@ -79,7 +78,7 @@ void main() {
 
       final logo = _badge.querySelector('img')!;
       expect(_bg, _dark);
-      expect(web.window.getComputedStyle(logo).filter, 'none');
+      expect(window.getComputedStyle(logo).filter, 'none');
     });
 
     testClient('the default badge follows the theme', (tester) async {

@@ -14,7 +14,6 @@ import 'package:naki_ui/framework.dart';
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/src/styles/rules.dart';
 import 'package:naki_ui/theme.dart';
-import 'package:universal_web/web.dart' as web;
 
 import '../theme/theme_tokens.dart';
 
@@ -29,22 +28,22 @@ const _items = [
 Future<void> _settle() =>
     Future<void>.delayed(const Duration(milliseconds: 100));
 
-web.HTMLElement _element(String selector) =>
-    web.document.querySelector(selector)! as web.HTMLElement;
+HTMLElement _element(String selector) =>
+    document.querySelector(selector)! as HTMLElement;
 
 String _fabBottom() =>
-    web.window.getComputedStyle(_element('.naki-scaffold-fab')).bottom;
+    window.getComputedStyle(_element('.naki-scaffold-fab')).bottom;
 
 String _bodyPadding() =>
-    web.window.getComputedStyle(_element('.naki-scaffold-body')).paddingBottom;
+    window.getComputedStyle(_element('.naki-scaffold-body')).paddingBottom;
 
 /// Server-rendered Scaffold markup, before any client code has run.
-web.HTMLElement _serverMarkup({
+HTMLElement _serverMarkup({
   required String type,
   bool extendBody = false,
   String? height,
 }) {
-  final host = web.document.createElement('div') as web.HTMLElement;
+  final host = document.createElement('div') as HTMLElement;
   final style = height == null
       ? ''
       : ' style="--naki-bottom-navbar-height: $height"';
@@ -62,12 +61,12 @@ web.HTMLElement _serverMarkup({
               '</naki-scaffold>'
           .toJS;
 
-  web.document.body!.append(host);
+  document.body!.append(host);
   return host;
 }
 
 void main() {
-  final styles = web.document.createElement('style');
+  final styles = document.createElement('style');
 
   setUpAll(() {
     final variables = lightTokens().variables.entries
@@ -83,14 +82,14 @@ void main() {
       ].map((StyleRule rule) => rule.toCss()),
     ].join('\n');
 
-    web.document.head!.append(styles);
+    document.head!.append(styles);
   });
 
   tearDownAll(() => styles.remove());
 
   // The Scaffold writes the measured offsets on the document body.
   tearDown(() {
-    web.document.body!.style
+    document.body!.style
       ..removeProperty('--naki-bottom-navbar-offset')
       ..removeProperty('--naki-appbar-offset');
   });
@@ -163,7 +162,7 @@ void main() {
       final body = _element('.naki-scaffold-body');
 
       expect(
-        web.document.body!.style.getPropertyValue(
+        document.body!.style.getPropertyValue(
           '--naki-bottom-navbar-offset',
         ),
         '84px',

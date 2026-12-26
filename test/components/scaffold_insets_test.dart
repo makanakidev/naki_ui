@@ -8,12 +8,11 @@ import 'package:naki_ui/framework.dart';
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/src/styles/rules.dart' show Rules;
 import 'package:naki_ui/theme.dart';
-import 'package:universal_web/web.dart' as web;
 
 const _insetClass = 'naki-inset-owner';
 
-web.HTMLElement _element(String selector) =>
-    web.document.querySelector(selector)! as web.HTMLElement;
+HTMLElement _element(String selector) =>
+    document.querySelector(selector)! as HTMLElement;
 
 Future<void> _settle() =>
     Future<void>.delayed(const Duration(milliseconds: 50));
@@ -104,9 +103,9 @@ void main() {
       );
       await _settle();
 
-      final lists = web.document.querySelectorAll('.naki-listview');
-      final fills = lists.item(0)! as web.Element;
-      final shrinks = lists.item(1)! as web.Element;
+      final lists = document.querySelectorAll('.naki-listview');
+      final fills = lists.item(0)! as Element;
+      final shrinks = lists.item(1)! as Element;
 
       expect(fills.classList.contains('naki-fill-scroll'), isTrue);
       expect(shrinks.classList.contains('naki-fill-scroll'), isFalse);
@@ -170,14 +169,14 @@ void main() {
   });
 
   testClient('a sidebar starts below a fixed app bar', (tester) async {
-    final styles = web.document.createElement('style')
+    final styles = document.createElement('style')
       ..textContent = [
         ...Rules.nakiFoundationRules,
         Rules.nakiScaffoldRules,
         Rules.nakiAppBarRules,
         ...Rules.nakiSidebarRules,
       ].map((rule) => rule.toCss()).join('\n');
-    web.document.head!.append(styles);
+    document.head!.append(styles);
     addTearDown(() => styles.remove());
 
     tester.pumpComponent(

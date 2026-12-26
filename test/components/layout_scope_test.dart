@@ -8,21 +8,20 @@ import 'package:naki_ui/framework.dart';
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/src/styles/rules.dart';
 import 'package:naki_ui/theme.dart';
-import 'package:universal_web/web.dart' as web;
 
 Future<void> settle() =>
     Future<void>.delayed(const Duration(milliseconds: 150));
 
 /// Adds [rules] to the page for one test.
 void inject(List<StyleRule> rules) {
-  final style = web.document.createElement('style')
+  final style = document.createElement('style')
     ..textContent = rules.map((rule) => rule.toCss()).join('\n');
-  web.document.head!.appendChild(style);
+  document.head!.appendChild(style);
   addTearDown(() => style.remove());
 }
 
 String display(String selector) =>
-    web.window.getComputedStyle(web.document.querySelector(selector)!).display;
+    window.getComputedStyle(document.querySelector(selector)!).display;
 
 Component box(double width, Component child) =>
     div(styles: Styles(raw: {'width': '${width}px'}), [child]);
@@ -60,14 +59,14 @@ void main() {
       tester.pumpComponent(div([box(300, narrowOnly), box(600, narrowOnly)]));
       await settle();
 
-      final wrappers = web.document.querySelectorAll('.naki-br-amn400');
+      final wrappers = document.querySelectorAll('.naki-br-amn400');
       expect(wrappers.length, 2);
       expect(
-        web.window.getComputedStyle(wrappers.item(0)! as web.Element).display,
+        window.getComputedStyle(wrappers.item(0)! as Element).display,
         'none',
       );
       expect(
-        web.window.getComputedStyle(wrappers.item(1)! as web.Element).display,
+        window.getComputedStyle(wrappers.item(1)! as Element).display,
         'contents',
       );
     });
@@ -102,8 +101,7 @@ void main() {
       );
       await settle();
 
-      final scaffold =
-          web.document.querySelector('.naki-scaffold')! as web.HTMLElement;
+      final scaffold = document.querySelector('.naki-scaffold')! as HTMLElement;
       expect(scaffold.offsetHeight, 240);
     });
   });
@@ -115,7 +113,7 @@ void main() {
       tester.pumpComponent(const NakiText('no scaffold'));
       await settle();
       expect(
-        web.window.getComputedStyle(web.document.body!).overflow,
+        window.getComputedStyle(document.body!).overflow,
         isNot('hidden'),
       );
     });
@@ -126,7 +124,7 @@ void main() {
       tester.pumpComponent(const Scaffold(body: NakiText('body')));
       await settle();
       expect(
-        web.window.getComputedStyle(web.document.body!).overflow,
+        window.getComputedStyle(document.body!).overflow,
         'hidden',
       );
     });
@@ -139,16 +137,15 @@ void main() {
       );
       await settle();
       expect(
-        web.window.getComputedStyle(web.document.body!).overflow,
+        window.getComputedStyle(document.body!).overflow,
         isNot('hidden'),
       );
     });
   });
 
   group('breakpoint styles', () {
-    String padding(String selector) => web.window
-        .getComputedStyle(web.document.querySelector(selector)!)
-        .paddingTop;
+    String padding(String selector) =>
+        window.getComputedStyle(document.querySelector(selector)!).paddingTop;
 
     testClient("ResponsiveLayout scopes each breakpoint's rules to its child", (
       tester,
@@ -257,7 +254,7 @@ void main() {
     testClient('the viewport height shows or hides the child', (
       tester,
     ) async {
-      final height = web.window.innerHeight;
+      final height = window.innerHeight;
 
       tester.pumpComponent(
         div([
@@ -273,8 +270,8 @@ void main() {
       );
       await settle();
 
-      expect(web.document.querySelector('.short')!.getClientRects().length, 1);
-      expect(web.document.querySelector('.tall')!.getClientRects().length, 0);
+      expect(document.querySelector('.short')!.getClientRects().length, 1);
+      expect(document.querySelector('.tall')!.getClientRects().length, 0);
     });
 
     testClient("a parent's height shows or hides the child", (tester) async {
@@ -292,7 +289,7 @@ void main() {
       );
       await settle();
 
-      expect(web.document.querySelector('.short')!.getClientRects().length, 1);
+      expect(document.querySelector('.short')!.getClientRects().length, 1);
     });
 
     testClient("a parent's height can hide the child", (tester) async {
@@ -310,7 +307,7 @@ void main() {
       );
       await settle();
 
-      expect(web.document.querySelector('.tall')!.getClientRects().length, 0);
+      expect(document.querySelector('.tall')!.getClientRects().length, 0);
     });
   });
 }

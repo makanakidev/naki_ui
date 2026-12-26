@@ -656,11 +656,20 @@ class _NakiAppState extends State<NakiApp> {
               // default theme tokens
               StyleRules(ThemeConfig.defaultStyles, id: 'naki-tokens'),
 
+              // keeps the server's head elements on the client
+              const script(content: headKeysScript),
+
               // theme caching script
               script(content: themeScript),
 
+              // keeps script from scrolling a page an overlay locks
+              const script(content: scrollLockScript),
+
               // keeps slider tracks and value indicators on their thumbs
               const script(src: _sliderScript, defer: true),
+
+              // turns wheel gestures into pages for a global PageView
+              const script(src: _pageWheelScript, defer: true),
 
               // highlights server-rendered code blocks
               const script(src: _cbScript, defer: true),

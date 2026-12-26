@@ -9,14 +9,14 @@ import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/src/models/styles/index.dart'
     show StyleHost, StyleRegistry;
-import 'package:universal_web/web.dart' as web;
+import 'package:universal_web/web.dart';
 
 import 'fixtures/component_style_cases.dart';
 
 /// Samples DOM and CSS before the browser paints, without a settling timer.
 Future<void> _frame() {
   final completed = Completer<void>();
-  web.window.requestAnimationFrame(((double _) => completed.complete()).toJS);
+  window.requestAnimationFrame(((double _) => completed.complete()).toJS);
   return completed.future;
 }
 
@@ -72,10 +72,10 @@ void main() {
       );
       await _frame();
 
-      final region = web.document.getElementById('naki-styles')!;
+      final region = document.getElementById('naki-styles')!;
       expect(region.textContent, contains(sample.selector));
       expect(registry.length, greaterThan(0));
-      expect(web.document.querySelectorAll('#naki-styles').length, 1);
+      expect(document.querySelectorAll('#naki-styles').length, 1);
 
       harness.hide();
       await _frame();

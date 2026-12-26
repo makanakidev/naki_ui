@@ -10,7 +10,7 @@ import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/src/styles/css.dart';
 import 'package:naki_ui/src/styles/rules.dart';
 import 'package:naki_ui/src/utilities/enums/index.dart';
-import 'package:universal_web/web.dart' as web;
+import 'package:universal_web/web.dart';
 
 Future<void> _settle() =>
     Future<void>.delayed(const Duration(milliseconds: 80));
@@ -37,35 +37,34 @@ Component _pinned({
   ],
 );
 
-web.HTMLElement get _tip =>
-    web.document.querySelector('.naki-tooltip-content')! as web.HTMLElement;
+HTMLElement get _tip =>
+    document.querySelector('.naki-tooltip-content')! as HTMLElement;
 
-web.DOMRect get _target =>
-    web.document.querySelector('.naki-tooltip')!.getBoundingClientRect();
+DOMRect get _target =>
+    document.querySelector('.naki-tooltip')!.getBoundingClientRect();
 
 /// Focuses the target, which shows the tooltip as a hover would.
 Future<void> _show() async {
-  (web.document.querySelector('.naki-tooltip-target button')!
-          as web.HTMLElement)
+  (document.querySelector('.naki-tooltip-target button')! as HTMLElement)
       .focus();
   await _settle();
 }
 
 /// Dispatches a one-finger touch [type] on the tooltip's button at [x], [y].
 void _touch(String type, {double x = 0, double y = 0}) {
-  final target = web.document.querySelector('.naki-tooltip-target button')!;
-  final touch = web.Touch(
-    web.TouchInit(identifier: 1, target: target, clientX: x, clientY: y),
+  final target = document.querySelector('.naki-tooltip-target button')!;
+  final touch = Touch(
+    TouchInit(identifier: 1, target: target, clientX: x, clientY: y),
   );
   final ended = type == 'touchend' || type == 'touchcancel';
 
   target.dispatchEvent(
-    web.TouchEvent(
+    TouchEvent(
       type,
-      web.TouchEventInit(
+      TouchEventInit(
         bubbles: true,
         cancelable: true,
-        touches: (ended ? <web.Touch>[] : [touch]).toJS,
+        touches: (ended ? <Touch>[] : [touch]).toJS,
         changedTouches: [touch].toJS,
       ),
     ),
@@ -74,7 +73,7 @@ void _touch(String type, {double x = 0, double y = 0}) {
 
 Future<void> _wait(int ms) => Future<void>.delayed(Duration(milliseconds: ms));
 
-bool get _shown => web.window.getComputedStyle(_tip).display != 'none';
+bool get _shown => window.getComputedStyle(_tip).display != 'none';
 
 String _var(String name) => _tip.style.getPropertyValue(name);
 
@@ -84,17 +83,17 @@ double _px(String name) => double.parse(_var(name).replaceAll('px', ''));
 /// `@starting-style`, since an element shown from `display: none` has no
 /// earlier style to transition from. Unlike sampling the opacity, this doesn't
 /// depend on how fast the frames come.
-bool _fadingIn(web.Element element) {
-  web.window.getComputedStyle(element).opacity; // flush the style change
+bool _fadingIn(Element element) {
+  window.getComputedStyle(element).opacity; // flush the style change
   return element.getAnimations().toDart.any(
     (animation) =>
-        animation.isA<web.CSSTransition>() &&
-        (animation as web.CSSTransition).transitionProperty == 'opacity',
+        animation.isA<CSSTransition>() &&
+        (animation as CSSTransition).transitionProperty == 'opacity',
   );
 }
 
 void main() {
-  final styles = web.document.createElement('style');
+  final styles = document.createElement('style');
 
   setUpAll(() {
     // tests don't get the rules a server render would inline; the foundation
@@ -103,7 +102,7 @@ void main() {
       ...Rules.nakiFoundationRules,
       ...Rules.nakiTooltipRules,
     ].map((StyleRule rule) => rule.toCss()).join('\n');
-    web.document.head!.append(styles);
+    document.head!.append(styles);
   });
 
   tearDownAll(() => styles.remove());
@@ -184,8 +183,7 @@ void main() {
     );
     await _settle();
 
-    (web.document.querySelector('.naki-tooltip-target button')!
-            as web.HTMLElement)
+    (document.querySelector('.naki-tooltip-target button')! as HTMLElement)
         .focus();
 
     expect(_fadingIn(_tip), isTrue);
@@ -228,10 +226,10 @@ void main() {
     await _settle();
     expect(_shown, isTrue);
 
-    web.document.body!.dispatchEvent(
-      web.PointerEvent(
+    document.body!.dispatchEvent(
+      PointerEvent(
         'pointerup',
-        web.PointerEventInit(bubbles: true, pointerType: 'touch'),
+        PointerEventInit(bubbles: true, pointerType: 'touch'),
       ),
     );
     await _wait(300);
@@ -295,7 +293,7 @@ void main() {
         );
         await _settle();
 
-        final wrapper = web.document.querySelector('naki-tooltip')!;
+        final wrapper = document.querySelector('naki-tooltip')!;
 
         expect(wrapper.getBoundingClientRect().width, expand ? 400 : 80);
       },

@@ -9,26 +9,26 @@ import 'package:jaspr/jaspr.dart' hide Element;
 import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/src/styles/rules.dart';
-import 'package:universal_web/web.dart' as web;
+import 'package:universal_web/web.dart';
 
 Future<void> _settle([int ms = 400]) =>
     Future<void>.delayed(Duration(milliseconds: ms));
 
-web.HTMLElement? _q(String selector) =>
-    web.document.querySelector(selector) as web.HTMLElement?;
+HTMLElement? _q(String selector) =>
+    document.querySelector(selector) as HTMLElement?;
 
-web.HTMLElement get _sheet => _q('.naki-bottomsheet-content')!;
-web.HTMLElement get _handle => _q('.naki-bottomsheet-handle')!;
+HTMLElement get _sheet => _q('.naki-bottomsheet-content')!;
+HTMLElement get _handle => _q('.naki-bottomsheet-handle')!;
 
-double get _vh => web.window.innerHeight.toDouble();
+double get _vh => window.innerHeight.toDouble();
 
 /// Loads the sheet rules so heights can be measured.
 void _injectRules() {
-  final style = web.document.createElement('style')
+  final style = document.createElement('style')
     ..textContent = Rules.nakiBottomSheetRules
         .map((StyleRule r) => r.toCss())
         .join('\n');
-  web.document.head!.append(style);
+  document.head!.append(style);
 }
 
 Component _shell(void Function(BuildContext) onContext) => Scaffold(
@@ -56,9 +56,9 @@ Future<void> _open(ClientTester tester, {required int lines}) async {
 }
 
 void _pointer(String type, double y) => _handle.dispatchEvent(
-  web.PointerEvent(
+  PointerEvent(
     type,
-    web.PointerEventInit(
+    PointerEventInit(
       bubbles: true,
       pointerId: 1,
       button: 0,
@@ -111,7 +111,7 @@ void main() {
       await _open(tester, lines: 200);
 
       _sheet.scrollTop = 40;
-      _sheet.dispatchEvent(web.Event('scroll'));
+      _sheet.dispatchEvent(Event('scroll'));
       await _settle();
 
       expect(_sheet.getAttribute('data-expanded'), 'true');

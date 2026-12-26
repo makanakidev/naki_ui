@@ -9,6 +9,26 @@ enum ScrollDirection {
   vertical,
 }
 
+/// What `PageScrollPhysics` moves one page at a time.
+///
+/// See `PageScrollPhysics.level`.
+enum PageScrollLevel {
+  /// The pageview scrolls inside its own box, and the page around it
+  /// scrolls as usual.
+  pageView,
+
+  /// The document scrolls, and each of the pageview's pages is a stop.
+  ///
+  /// For a pageview that makes up the page, such as a feed of
+  /// full-screen sections. Section links, the browser's find and the
+  /// keyboard keep scrolling the page without a click into the pageview
+  /// first.
+  ///
+  /// NOTE: This applies to a vertical pageview; a horizontal
+  /// one keeps [pageView] behavior.
+  global,
+}
+
 /// Determines the scrolling physics behavior.
 enum ScrollPhysicsType {
   /// Standard browser scrolling behavior.

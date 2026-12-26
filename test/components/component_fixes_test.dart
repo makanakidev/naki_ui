@@ -8,22 +8,21 @@ import 'package:naki_ui/framework.dart';
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/src/styles/rules.dart';
 import 'package:naki_ui/theme.dart';
-import 'package:universal_web/web.dart' as web;
 
 Future<void> _settle([int ms = 400]) =>
     Future<void>.delayed(Duration(milliseconds: ms));
 
-web.HTMLElement _q(String selector) =>
-    web.document.querySelector(selector)! as web.HTMLElement;
+HTMLElement _q(String selector) =>
+    document.querySelector(selector)! as HTMLElement;
 
-web.DOMRect _rect(String selector) => _q(selector).getBoundingClientRect();
+DOMRect _rect(String selector) => _q(selector).getBoundingClientRect();
 
-web.CSSStyleDeclaration _style(String selector) =>
-    web.window.getComputedStyle(_q(selector));
+CSSStyleDeclaration _style(String selector) =>
+    window.getComputedStyle(_q(selector));
 
 void main() {
   setUpAll(() {
-    final style = web.document.createElement('style')
+    final style = document.createElement('style')
       ..textContent = [
         Rules.nakiButtonRules,
         ...Rules.nakiExpansionPanelRules,
@@ -32,7 +31,7 @@ void main() {
         ...Rules.nakiTooltipRules,
         ...Rules.nakiTableRules,
       ].map((StyleRule r) => r.toCss()).join('\n');
-    web.document.head!.append(style);
+    document.head!.append(style);
   });
 
   group('ExpansionPanelList', () {
@@ -51,11 +50,11 @@ void main() {
       );
       await _settle();
 
-      final bodies = web.document.querySelectorAll(
+      final bodies = document.querySelectorAll(
         '.naki-expansion-panel__body-wrapper',
       );
       double height(int i) =>
-          (bodies.item(i)! as web.HTMLElement).getBoundingClientRect().height;
+          (bodies.item(i)! as HTMLElement).getBoundingClientRect().height;
 
       expect(height(0), greaterThan(0));
       expect(height(1), 0);
@@ -93,7 +92,7 @@ void main() {
       expect(_style('.naki-bottombar').position, 'relative');
       // the text above the bar is not covered by its background layer
       final text = _rect('.host > .naki-text');
-      final hit = web.document.elementFromPoint(text.left + 2, text.top + 2);
+      final hit = document.elementFromPoint(text.left + 2, text.top + 2);
       expect(_q('.host > .naki-text').contains(hit), isTrue);
     });
   });

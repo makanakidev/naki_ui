@@ -93,10 +93,39 @@ class SnappingScrollPhysics extends ScrollPhysics {
 }
 
 /// Scroll physics that moves a `PageView` one page per gesture.
+///
+/// ### Example: a feed of full-screen sections
+/// ```dart
+/// PageView(
+///   direction: ScrollDirection.vertical,
+///   physics: const PageScrollPhysics(level: PageScrollLevel.global),
+///   children: [
+///     Section1(),
+///     Section2(),
+///   ],
+/// )
+/// ```
 class PageScrollPhysics extends ScrollPhysics {
+  /// What moves one page at a time (default: [PageScrollLevel.pageView]).
+  ///
+  /// With [PageScrollLevel.global] the document scrolls instead of the
+  /// page view, and a page taller than the screen scrolls through before
+  /// the next one. The page's wheel handling is a script that `NakiApp`
+  /// loads, so it works on a server-rendered page too.
+  final PageScrollLevel level;
+
   /// Creates a scroll physics that moves one page per gesture.
-  const PageScrollPhysics();
+  const PageScrollPhysics({this.level = PageScrollLevel.pageView});
 
   @override
   ScrollPhysicsType get type => ScrollPhysicsType.page;
+
+  /// Whether this moves the document in [direction].
+  bool isGlobal(ScrollDirection direction) =>
+      level == PageScrollLevel.global && direction == ScrollDirection.vertical;
+
+  // the document scrolls, so the page view itself does not
+  @override
+  Map<String, String> props(ScrollDirection direction) =>
+      isGlobal(direction) ? const {} : super.props(direction);
 }

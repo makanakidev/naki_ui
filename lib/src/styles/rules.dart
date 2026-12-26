@@ -2035,8 +2035,9 @@ class Rules {
     // container scroll snap configuration
     css('&').styles(raw: Css.nakiPageViewStyle),
 
-    // pages receive the Scaffold insets, those that scroll apply them themselves
-    css('& > :not(.$kInsetOwnerClass)', [
+    // pages receive the Scaffold insets, those that scroll apply them
+    // themselves; a global pageview's pages are the page's own sections
+    css('&:not([data-level="global"]) > :not(.$kInsetOwnerClass)', [
       css('&').styles(raw: Css.nakiPageViewStaticPageStyle),
       css('& > *').styles(raw: Css.nakiInsetConsumedStyle),
     ]),
@@ -2059,7 +2060,37 @@ class Rules {
         'height': '100%',
       },
     ),
+
+    // a global pageview grows with its pages, which scroll with the
+    // document; a page is at least the screen's height
+    css('&[data-level="global"]').styles(
+      raw: {
+        'flex': 'none',
+        'height': 'auto',
+        'overflow': 'visible',
+      },
+    ),
+    css('&[data-level="global"] > *').styles(
+      raw: {
+        'flex': 'none',
+        'height': 'auto',
+        'min-height': '100dvh',
+      },
+    ),
   ]);
+
+  /// Snaps the document to the pages of a global PageView.
+  static final nakiGlobalPageViewRules = css(
+    ':root:has(.naki-pageview[data-level="global"][snap])',
+    [
+      css('&').styles(raw: {'scroll-snap-type': 'y mandatory'}),
+
+      // PageController.animateToPage drives the scroll position itself
+      css(
+        '&[data-animating]',
+      ).styles(raw: {'scroll-snap-type': 'none !important'}),
+    ],
+  );
 
   /// CarouselView rules
   static final nakiCarouselRules = css('.naki-carouselview', [

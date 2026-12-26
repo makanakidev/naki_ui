@@ -67,6 +67,13 @@ class PageView extends StatefulComponent {
   /// Additional CSS classes applied to the page view component.
   final String? classes;
 
+  /// Whether the document scrolls in place of this page view,
+  /// see [PageScrollLevel.global].
+  bool get _isGlobal => switch (physics) {
+    final PageScrollPhysics physics => physics.isGlobal(direction),
+    _ => false,
+  };
+
   /// {@macro PageView}
   const PageView({
     super.key,
@@ -176,6 +183,7 @@ class _PageViewState extends State<PageView> with NakiStatefulMixin {
 
       refreshAfterRender();
     } else if (oldComponent.physics?.type != component.physics?.type ||
+        oldComponent._isGlobal != component._isGlobal ||
         oldComponent.reverse != component.reverse) {
       refreshAfterRender();
     }
@@ -195,10 +203,16 @@ class _PageViewState extends State<PageView> with NakiStatefulMixin {
     if (element == null) return null;
 
     final controller = _effectiveController;
-    controller.attach(element);
+    final isGlobal = component._isGlobal;
 
-    // one page per wheel or trackpad gesture
-    final wheel = component.physics?.type == ScrollPhysicsType.page
+    // a global page view's pages scroll with the document
+    controller.attach(
+      isGlobal ? document.scrollingElement! as HTMLElement : element,
+    );
+
+    // one page per wheel or trackpad gesture; on the document,
+    // NakiApp's page script turns them
+    final wheel = component.physics?.type == ScrollPhysicsType.page && !isGlobal
         ? _PageWheel(
             element: element,
             controller: controller,
@@ -227,12 +241,16 @@ class _PageViewState extends State<PageView> with NakiStatefulMixin {
   @override
   Component build(BuildContext context) {
     final isHoriz = component.direction == ScrollDirection.horizontal;
+    final isGlobal = component._isGlobal;
 
     final effectiveStyles = {
-      'overflow-x': isHoriz ? 'auto' : 'hidden',
-      'overflow-y': !isHoriz ? 'auto' : 'hidden',
-      if (component.pageSnapping)
-        'scroll-snap-type': '${isHoriz ? 'x' : 'y'} mandatory',
+      // a global page view leaves scrolling and snapping to the document
+      if (!isGlobal) ...{
+        'overflow-x': isHoriz ? 'auto' : 'hidden',
+        'overflow-y': !isHoriz ? 'auto' : 'hidden',
+        if (component.pageSnapping)
+          'scroll-snap-type': '${isHoriz ? 'x' : 'y'} mandatory',
+      },
       'flex-direction': isHoriz
           ? (component.reverse ? 'row-reverse' : 'row')
           : (component.reverse ? 'column-reverse' : 'column'),
@@ -257,6 +275,7 @@ class _PageViewState extends State<PageView> with NakiStatefulMixin {
             component.physics?.type == ScrollPhysicsType.snapping ||
             component.physics?.type == ScrollPhysicsType.page)
           'snap': '',
+        if (isGlobal) 'data-level': 'global',
       },
       children: component.children,
     );
@@ -330,6 +349,7 @@ class _PageViewBuilderState extends State<_PageViewBuilder>
 
       refreshAfterRender();
     } else if (oldComponent.physics?.type != component.physics?.type ||
+        oldComponent._isGlobal != component._isGlobal ||
         oldComponent.reverse != component.reverse) {
       refreshAfterRender();
     }
@@ -349,10 +369,16 @@ class _PageViewBuilderState extends State<_PageViewBuilder>
     if (element == null) return null;
 
     final controller = _effectiveController;
-    controller.attach(element);
+    final isGlobal = component._isGlobal;
 
-    // one page per wheel or trackpad gesture
-    final wheel = component.physics?.type == ScrollPhysicsType.page
+    // a global page view's pages scroll with the document
+    controller.attach(
+      isGlobal ? document.scrollingElement! as HTMLElement : element,
+    );
+
+    // one page per wheel or trackpad gesture; on the document,
+    // NakiApp's page script turns them
+    final wheel = component.physics?.type == ScrollPhysicsType.page && !isGlobal
         ? _PageWheel(
             element: element,
             controller: controller,
@@ -381,12 +407,16 @@ class _PageViewBuilderState extends State<_PageViewBuilder>
   @override
   Component build(BuildContext context) {
     final isHoriz = component.direction == ScrollDirection.horizontal;
+    final isGlobal = component._isGlobal;
 
     final effectiveStyles = {
-      'overflow-x': isHoriz ? 'auto' : 'hidden',
-      'overflow-y': !isHoriz ? 'auto' : 'hidden',
-      if (component.pageSnapping)
-        'scroll-snap-type': '${isHoriz ? 'x' : 'y'} mandatory',
+      // a global page view leaves scrolling and snapping to the document
+      if (!isGlobal) ...{
+        'overflow-x': isHoriz ? 'auto' : 'hidden',
+        'overflow-y': !isHoriz ? 'auto' : 'hidden',
+        if (component.pageSnapping)
+          'scroll-snap-type': '${isHoriz ? 'x' : 'y'} mandatory',
+      },
       'flex-direction': isHoriz
           ? (component.reverse ? 'row-reverse' : 'row')
           : (component.reverse ? 'column-reverse' : 'column'),
@@ -416,6 +446,7 @@ class _PageViewBuilderState extends State<_PageViewBuilder>
             component.physics?.type == ScrollPhysicsType.snapping ||
             component.physics?.type == ScrollPhysicsType.page)
           'snap': '',
+        if (isGlobal) 'data-level': 'global',
       },
       children: pages,
     );

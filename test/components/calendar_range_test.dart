@@ -9,18 +9,17 @@ import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/framework.dart';
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/theme.dart';
-import 'package:universal_web/web.dart' as web;
 
-web.HTMLElement _element(String selector) =>
-    web.document.querySelector(selector)! as web.HTMLElement;
+HTMLElement _element(String selector) =>
+    document.querySelector(selector)! as HTMLElement;
 
 String get _trigger => _element('.default_trigger').textContent!.trim();
 
-web.HTMLElement _day(int year, int month, int day) =>
+HTMLElement _day(int year, int month, int day) =>
     _element('[id\$="_day_${year}_${month}_$day"]');
 
 List<int> get _selectedDays {
-  final nodes = web.document.querySelectorAll(
+  final nodes = document.querySelectorAll(
     '.naki-calendar-date[aria-pressed="true"]',
   );
 
@@ -30,11 +29,11 @@ List<int> get _selectedDays {
   ];
 }
 
-web.HTMLButtonElement _action(String text) {
-  final nodes = web.document.querySelectorAll('.naki-calendar-action');
+HTMLButtonElement _action(String text) {
+  final nodes = document.querySelectorAll('.naki-calendar-action');
 
   for (var index = 0; index < nodes.length; index++) {
-    final node = nodes.item(index)! as web.HTMLButtonElement;
+    final node = nodes.item(index)! as HTMLButtonElement;
     if (node.textContent!.trim() == text) return node;
   }
 
@@ -44,15 +43,15 @@ web.HTMLButtonElement _action(String text) {
 Future<void> _settle() =>
     Future<void>.delayed(const Duration(milliseconds: 50));
 
-Future<void> _click(web.HTMLElement element) async {
+Future<void> _click(HTMLElement element) async {
   element.click();
   await _settle();
 }
 
 /// A finger lifting off the page, away from the calendar and its trigger.
 Future<void> _tapOutside() async {
-  web.document.body!.dispatchEvent(
-    web.PointerEvent('pointerup', web.PointerEventInit(bubbles: true)),
+  document.body!.dispatchEvent(
+    PointerEvent('pointerup', PointerEventInit(bubbles: true)),
   );
   await _settle();
 }
@@ -256,7 +255,7 @@ void main() {
             div(
               id: 'spacer',
               styles: Styles(
-                raw: {'height': '${web.window.innerHeight - 60}px'},
+                raw: {'height': '${window.innerHeight - 60}px'},
               ),
               const [],
             ),
@@ -287,7 +286,7 @@ void main() {
     testClient('an open picker stays clear of the app bar and navbar', (
       tester,
     ) async {
-      final height = web.window.innerHeight;
+      final height = window.innerHeight;
 
       // no space on either side of the trigger, and nothing to scroll
       tester.pumpComponent(
@@ -375,8 +374,8 @@ void main() {
       await _open();
 
       await _pick(2026, 10, 5);
-      web.document.dispatchEvent(
-        web.KeyboardEvent('keydown', web.KeyboardEventInit(key: 'Escape')),
+      document.dispatchEvent(
+        KeyboardEvent('keydown', KeyboardEventInit(key: 'Escape')),
       );
       await _settle();
 
@@ -422,12 +421,12 @@ void main() {
       expect(emitted, isNull);
       expect(_trigger, 'Select date range');
       expect(_selectedDays, isEmpty);
-      final inputs = web.document.querySelectorAll(
+      final inputs = document.querySelectorAll(
         'input[name="trip"], input[name="trip_end"]',
       );
       expect(inputs.length, 2);
       for (var index = 0; index < inputs.length; index++) {
-        expect((inputs.item(index)! as web.HTMLInputElement).value, isEmpty);
+        expect((inputs.item(index)! as HTMLInputElement).value, isEmpty);
       }
 
       await _click(_action('Cancel'));
@@ -484,7 +483,7 @@ void main() {
       await _pick(2026, 10, 8);
       await _click(_action('Submit'));
 
-      final input = _element('input[name="trip"]') as web.HTMLInputElement;
+      final input = _element('input[name="trip"]') as HTMLInputElement;
 
       expect(_element('naki-error').textContent, 'Trips can be up to 3 days');
       expect(input.validationMessage, 'Trips can be up to 3 days');
@@ -494,7 +493,7 @@ void main() {
       await _pick(2026, 10, 7);
       await _click(_action('Submit'));
 
-      expect(web.document.querySelector('naki-error'), isNull);
+      expect(document.querySelector('naki-error'), isNull);
       expect(input.validationMessage, isEmpty);
     });
 
@@ -507,8 +506,8 @@ void main() {
       );
       await _settle();
 
-      final start = _element('input[name="trip"]') as web.HTMLInputElement;
-      final end = _element('input[name="trip_end"]') as web.HTMLInputElement;
+      final start = _element('input[name="trip"]') as HTMLInputElement;
+      final end = _element('input[name="trip_end"]') as HTMLInputElement;
 
       expect(start.value, '2026-10-25');
       expect(end.value, '2026-10-30');

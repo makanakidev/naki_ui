@@ -5,16 +5,15 @@ import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/framework.dart';
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/theme.dart';
-import 'package:universal_web/web.dart' as web;
 
 Future<void> _settle() =>
     Future<void>.delayed(const Duration(milliseconds: 80));
 
-void _tapOutside() => web.document.body!.dispatchEvent(
-  web.PointerEvent('pointerup', web.PointerEventInit(bubbles: true)),
+void _tapOutside() => document.body!.dispatchEvent(
+  PointerEvent('pointerup', PointerEventInit(bubbles: true)),
 );
 
-web.Element? _query(String selector) => web.document.querySelector(selector);
+Element? _query(String selector) => document.querySelector(selector);
 
 void main() {
   group('Dropdown', () {
@@ -30,7 +29,7 @@ void main() {
       );
       await _settle();
 
-      (_query('.naki-dropdown-trigger')! as web.HTMLElement).click();
+      (_query('.naki-dropdown-trigger')! as HTMLElement).click();
       await _settle();
     }
 
@@ -49,7 +48,7 @@ void main() {
       await open(tester);
 
       _query('.naki-dropdown-menu')!.dispatchEvent(
-        web.PointerEvent('pointerup', web.PointerEventInit(bubbles: true)),
+        PointerEvent('pointerup', PointerEventInit(bubbles: true)),
       );
       await _settle();
 
@@ -69,9 +68,9 @@ void main() {
     );
     await _settle();
 
-    final input = _query('naki-autocomplete input')! as web.HTMLInputElement
+    final input = _query('naki-autocomplete input')! as HTMLInputElement
       ..value = 'Ap';
-    input.dispatchEvent(web.Event('input', web.EventInit(bubbles: true)));
+    input.dispatchEvent(Event('input', EventInit(bubbles: true)));
     await Future<void>.delayed(const Duration(milliseconds: 250));
 
     expect(_query('.naki-autocomplete-option'), isNotNull);

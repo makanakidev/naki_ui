@@ -10,7 +10,7 @@ import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/src/components/basics/styles.dart' show BasicsStyles;
 import 'package:naki_ui/src/models/styles/index.dart'
     show StyleHost, StyleRegistry;
-import 'package:universal_web/web.dart' as web;
+import 'package:universal_web/web.dart';
 
 import 'fixtures/custom_style_rules.dart';
 
@@ -18,8 +18,7 @@ import 'fixtures/custom_style_rules.dart';
 Future<void> _settle() =>
     Future<void>.delayed(const Duration(milliseconds: 50));
 
-String get _css =>
-    web.document.getElementById('naki-styles')?.textContent ?? '';
+String get _css => document.getElementById('naki-styles')?.textContent ?? '';
 
 /// Controls mounted owners and the registry supplied to one persistent host.
 class _StyleHarness extends StatefulComponent {
@@ -89,9 +88,8 @@ void main() {
     final lease = registry.register('custom-rules', customStyleRules())!;
     await _settle();
 
-    final probe = web.document.querySelector('.custom-rule-probe')!;
-    final region =
-        web.document.getElementById('naki-styles')! as web.HTMLStyleElement;
+    final probe = document.querySelector('.custom-rule-probe')!;
+    final region = document.getElementById('naki-styles')! as HTMLStyleElement;
     final rules = region.sheet!.cssRules;
 
     expect(rules.length, 3);
@@ -99,12 +97,12 @@ void main() {
     expect(rules.item(1)!.cssText, startsWith('@container'));
     expect(rules.item(2)!.cssText, startsWith('@starting-style'));
     expect(region.textContent, isNot(contains('\n')));
-    expect(web.window.getComputedStyle(probe).width, '7px');
-    expect(web.window.getComputedStyle(probe).height, '11px');
+    expect(window.getComputedStyle(probe).width, '7px');
+    expect(window.getComputedStyle(probe).height, '11px');
 
     lease.update(customStyleRules(height: 17));
     await _settle();
-    expect(web.window.getComputedStyle(probe).height, '17px');
+    expect(window.getComputedStyle(probe).height, '17px');
 
     lease.release();
     await _settle();
@@ -126,7 +124,7 @@ void main() {
     expect(registry.length, 2);
     expect(_css, contains('.naki-button'));
     expect(
-      web.document.head!.querySelectorAll('#naki-styles').length,
+      document.head!.querySelectorAll('#naki-styles').length,
       1,
     );
 
@@ -167,12 +165,12 @@ void main() {
 
       expect(second.length, 0);
       expect(second.isDisposed, isFalse);
-      expect(web.document.getElementById('naki-styles'), isNull);
+      expect(document.getElementById('naki-styles'), isNull);
 
       final lease = second.register('late', BasicsStyles.button);
       await _settle();
 
-      expect(web.document.getElementById('naki-styles'), isNull);
+      expect(document.getElementById('naki-styles'), isNull);
       lease!.release();
       first.dispose();
       second.dispose();
@@ -197,14 +195,12 @@ void main() {
 
     expect(_css, isNot(contains('.naki-spinner')));
 
-    (web.document.querySelector('button')! as web.HTMLElement).click();
+    (document.querySelector('button')! as HTMLElement).click();
     await _settle();
 
     expect(_css, contains('.naki-spinner'));
     expect(
-      web.window
-          .getComputedStyle(web.document.querySelector('naki-spinner')!)
-          .display,
+      window.getComputedStyle(document.querySelector('naki-spinner')!).display,
       isNot('inline'),
     );
 
@@ -233,7 +229,7 @@ void main() {
     await _settle();
 
     expect(
-      web.document.head!.querySelectorAll('#naki-styles').length,
+      document.head!.querySelectorAll('#naki-styles').length,
       1,
     );
     expect(_css, contains('.naki-column'));
@@ -249,7 +245,7 @@ void main() {
     await _settle();
 
     expect(
-      web.document.head!.querySelectorAll('#naki-styles').length,
+      document.head!.querySelectorAll('#naki-styles').length,
       1,
     );
     expect(_css, contains('.naki-spinner'));
@@ -272,8 +268,8 @@ void main() {
     ]);
     await _settle();
 
-    final probe = web.document.querySelector('.style-probe')!;
-    expect(web.window.getComputedStyle(probe).color, 'rgb(255, 0, 0)');
+    final probe = document.querySelector('.style-probe')!;
+    expect(window.getComputedStyle(probe).color, 'rgb(255, 0, 0)');
     expect(_css, '.style-probe{color:red;}');
 
     lease!.update([
@@ -281,9 +277,9 @@ void main() {
     ]);
     await _settle();
 
-    expect(web.window.getComputedStyle(probe).color, 'rgb(0, 0, 255)');
+    expect(window.getComputedStyle(probe).color, 'rgb(0, 0, 255)');
     expect(_css, '.style-probe{color:blue;}');
-    expect(web.document.querySelectorAll('#naki-styles').length, 1);
+    expect(document.querySelectorAll('#naki-styles').length, 1);
 
     lease.release();
     await _settle();
@@ -294,21 +290,21 @@ void main() {
   testClient('hydration adopts SSR styles without duplicating the node', (
     tester,
   ) async {
-    final existing = web.HTMLStyleElement()
+    final existing = HTMLStyleElement()
       ..id = 'naki-styles'
       ..textContent = BasicsStyles.button
           .map((rule) => rule.toCss())
           .join('\n');
-    web.document.head!.appendChild(existing);
+    document.head!.appendChild(existing);
 
     tester.pumpComponent(StyleHost(child: Button.text('Hydrated')));
     await _settle();
 
     expect(
-      web.document.getElementById('naki-styles'),
+      document.getElementById('naki-styles'),
       same(existing),
     );
-    expect(web.document.querySelectorAll('#naki-styles').length, 1);
+    expect(document.querySelectorAll('#naki-styles').length, 1);
     expect(existing.textContent, contains('.naki-button'));
 
     tester.binding.detachRootComponent();
@@ -339,6 +335,6 @@ void main() {
 
     expect(registry.isDisposed, isTrue);
     expect(registry.length, 0);
-    expect(web.document.getElementById('naki-styles'), isNull);
+    expect(document.getElementById('naki-styles'), isNull);
   });
 }

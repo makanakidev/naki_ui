@@ -3,26 +3,25 @@ library;
 
 import 'package:naki_ui/framework.dart';
 import 'package:test/test.dart';
-import 'package:universal_web/web.dart' as web;
 
 /// A 200px-wide horizontal scroller with [contentWidth] of content.
-web.HTMLElement _scroller(int contentWidth) {
-  final content = web.document.createElement('div') as web.HTMLElement
+HTMLElement _scroller(int contentWidth) {
+  final content = document.createElement('div') as HTMLElement
     ..style.width = '${contentWidth}px'
     ..style.height = '10px'
     ..style.flexShrink = '0';
-  final element = web.document.createElement('div') as web.HTMLElement
+  final element = document.createElement('div') as HTMLElement
     ..style.display = 'flex'
     ..style.width = '200px'
     ..style.overflowX = 'auto'
     ..append(content);
-  web.document.body!.append(element);
+  document.body!.append(element);
   return element;
 }
 
 void main() {
   group('ScrollController edge getters', () {
-    late web.HTMLElement element;
+    late HTMLElement element;
     late ScrollController controller;
 
     setUp(() {

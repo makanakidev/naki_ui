@@ -8,7 +8,7 @@ import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/src/styles/rules.dart';
 import 'package:naki_ui/theme.dart' show Dim, SwitchStyle;
-import 'package:universal_web/web.dart' as web;
+import 'package:universal_web/web.dart';
 
 import '../theme/theme_tokens.dart';
 
@@ -16,16 +16,16 @@ import '../theme/theme_tokens.dart';
 Future<void> _settle() =>
     Future<void>.delayed(const Duration(milliseconds: 350));
 
-web.HTMLElement _element(String selector) =>
-    web.document.querySelector(selector)! as web.HTMLElement;
+HTMLElement _element(String selector) =>
+    document.querySelector(selector)! as HTMLElement;
 
 /// The input's `::before` thumb box, from the track's content box and the
 /// thumb's computed size.
 ({double left, double top, double size}) _thumb(bool active) {
   final input = _element('input.naki-switch');
   final rect = input.getBoundingClientRect();
-  final style = web.window.getComputedStyle(input);
-  final thumb = web.window.getComputedStyle(input, '::before');
+  final style = window.getComputedStyle(input);
+  final thumb = window.getComputedStyle(input, '::before');
 
   double px(String value) => double.parse(value.replaceAll('px', ''));
 
@@ -41,7 +41,7 @@ web.HTMLElement _element(String selector) =>
 }
 
 void main() {
-  final styles = web.document.createElement('style');
+  final styles = document.createElement('style');
 
   setUpAll(() {
     final variables = lightTokens().variables.entries
@@ -56,7 +56,7 @@ void main() {
       ].map((StyleRule rule) => rule.toCss()),
     ].join('\n');
 
-    web.document.head!.append(styles);
+    document.head!.append(styles);
   });
 
   tearDownAll(() => styles.remove());
@@ -96,7 +96,7 @@ void main() {
       );
 
       String opacity(String state) =>
-          web.window.getComputedStyle(_element('[data-state=$state]')).opacity;
+          window.getComputedStyle(_element('[data-state=$state]')).opacity;
 
       expect(opacity('active'), active ? '1' : '0');
       expect(opacity('inactive'), active ? '0' : '1');
@@ -112,7 +112,7 @@ void main() {
     );
     await _settle();
 
-    final input = _element('input.naki-switch') as web.HTMLInputElement;
+    final input = _element('input.naki-switch') as HTMLInputElement;
     final before = _element('.naki-switch__icon-slot').getBoundingClientRect();
 
     input.click();
@@ -130,10 +130,10 @@ void main() {
     tester.pumpComponent(Switch(onChange: (_) {}));
     await _settle();
 
-    expect(web.document.querySelector('.naki-switch__control'), isNull);
+    expect(document.querySelector('.naki-switch__control'), isNull);
     expect(_thumb(false).size, 14);
     expect(
-      web.document.querySelector('naki-switch > input.naki-switch'),
+      document.querySelector('naki-switch > input.naki-switch'),
       isNotNull,
     );
   });
@@ -147,7 +147,7 @@ void main() {
     );
     await _settle();
 
-    final style = web.window.getComputedStyle(_element('input.naki-switch'));
+    final style = window.getComputedStyle(_element('input.naki-switch'));
 
     expect(style.borderTopColor, 'rgb(255, 0, 0)');
   });
@@ -162,9 +162,9 @@ void main() {
     await _settle();
 
     final input = _element('input.naki-switch')..focus();
-    final style = web.window.getComputedStyle(input);
+    final style = window.getComputedStyle(input);
 
-    expect(web.document.activeElement, input);
+    expect(document.activeElement, input);
     expect(style.borderTopColor, 'rgb(255, 0, 0)');
   });
 
@@ -179,7 +179,7 @@ void main() {
     );
     await _settle();
 
-    final track = web.window.getComputedStyle(_element('input.naki-switch'));
+    final track = window.getComputedStyle(_element('input.naki-switch'));
 
     expect(track.height, '48px');
     expect(track.width, '80px');
@@ -197,7 +197,7 @@ void main() {
     );
     await _settle();
 
-    final track = web.window.getComputedStyle(_element('input.naki-switch'));
+    final track = window.getComputedStyle(_element('input.naki-switch'));
     final glyph = _element('.naki-switch__icon .naki-icon');
 
     expect(track.height, '64px');

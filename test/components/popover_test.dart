@@ -9,7 +9,7 @@ import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/src/styles/rules.dart';
 import 'package:naki_ui/src/utilities/enums/index.dart';
-import 'package:universal_web/web.dart' as web;
+import 'package:universal_web/web.dart';
 
 Future<void> _settle() =>
     Future<void>.delayed(const Duration(milliseconds: 80));
@@ -44,25 +44,24 @@ Component _pinned({
   ],
 );
 
-web.Element _node(String selector) => web.document.querySelector(selector)!;
+Element _node(String selector) => document.querySelector(selector)!;
 
-web.DOMRect _rect(String selector) => _node(selector).getBoundingClientRect();
+DOMRect _rect(String selector) => _node(selector).getBoundingClientRect();
 
-void _click(web.Element element) => (element as web.HTMLElement).click();
+void _click(Element element) => (element as HTMLElement).click();
 
-void _pointer(String type, web.Element element) => element.dispatchEvent(
-  web.PointerEvent(type, web.PointerEventInit(bubbles: true)),
+void _pointer(String type, Element element) => element.dispatchEvent(
+  PointerEvent(type, PointerEventInit(bubbles: true)),
 );
 
 /// A finger lifting off [element] and the click that follows.
-void _tap(web.Element element) {
+void _tap(Element element) {
   _pointer('pointerup', element);
   _click(element);
 }
 
 bool _hidden() =>
-    web.window.getComputedStyle(_node('.naki-popover-content')).display ==
-    'none';
+    window.getComputedStyle(_node('.naki-popover-content')).display == 'none';
 
 bool _canFocus() => _node('.naki-popover-trigger').hasAttribute('canfocus');
 
@@ -93,24 +92,24 @@ class _OpenerState extends State<_Opener> {
 /// `@starting-style`, since an element shown from `display: none` has no
 /// earlier style to transition from. Unlike sampling the opacity, this doesn't
 /// depend on how fast the frames come.
-bool _fadingIn(web.Element element) {
-  web.window.getComputedStyle(element).opacity; // flush the style change
+bool _fadingIn(Element element) {
+  window.getComputedStyle(element).opacity; // flush the style change
   return element.getAnimations().toDart.any(
     (animation) =>
-        animation.isA<web.CSSTransition>() &&
-        (animation as web.CSSTransition).transitionProperty == 'opacity',
+        animation.isA<CSSTransition>() &&
+        (animation as CSSTransition).transitionProperty == 'opacity',
   );
 }
 
 void main() {
-  final styles = web.document.createElement('style');
+  final styles = document.createElement('style');
 
   setUpAll(() {
     // tests don't get the rules a server render would inline
     styles.textContent = Rules.nakiPopoverRules
         .map((rule) => rule.toCss())
         .join();
-    web.document.head!.append(styles);
+    document.head!.append(styles);
   });
 
   tearDownAll(() => styles.remove());
@@ -147,7 +146,7 @@ void main() {
       await _settle();
 
       final content = _rect('.naki-popover-content');
-      final viewport = web.document.documentElement!.clientWidth;
+      final viewport = document.documentElement!.clientWidth;
 
       expect(content.right, closeTo(viewport - 8, 1));
       expect(content.top, closeTo(_rect('.naki-popover').bottom + 8, 1));
@@ -176,7 +175,7 @@ void main() {
       );
       await _settle();
 
-      final content = _node('.naki-popover-content') as web.HTMLElement;
+      final content = _node('.naki-popover-content') as HTMLElement;
 
       expect(content.style.getPropertyValue('translate'), isEmpty);
     });
@@ -186,14 +185,14 @@ void main() {
       );
       await _settle();
 
-      final content = _node('.naki-popover-content') as web.HTMLElement;
+      final content = _node('.naki-popover-content') as HTMLElement;
       final placed = content.style.getPropertyValue('translate');
       expect(placed, isNotEmpty);
 
       // the trigger has room below now, but scrolling must not move it there
-      (_node('.naki-popover').parentElement! as web.HTMLElement).style.bottom =
+      (_node('.naki-popover').parentElement! as HTMLElement).style.bottom =
           '400px';
-      web.window.dispatchEvent(web.Event('scroll'));
+      window.dispatchEvent(Event('scroll'));
       await _settle();
 
       expect(content.style.getPropertyValue('translate'), placed);
@@ -208,7 +207,7 @@ void main() {
       tester.pumpComponent(_pinned(offset: offset, onClose: () => closed++));
       await _settle();
 
-      _tap(web.document.body!);
+      _tap(document.body!);
 
       expect(closed, 1);
     });
@@ -218,8 +217,8 @@ void main() {
       tester.pumpComponent(_pinned(offset: offset, onClose: () => closed++));
       await _settle();
 
-      final above = web.document.createElement('div');
-      web.document.body!.append(above);
+      final above = document.createElement('div');
+      document.body!.append(above);
       _tap(above);
       above.remove();
 
@@ -241,8 +240,8 @@ void main() {
       tester.pumpComponent(_pinned(offset: offset, onClose: () => closed++));
       await _settle();
 
-      _pointer('pointerdown', web.document.body!);
-      _pointer('pointercancel', web.document.body!);
+      _pointer('pointerdown', document.body!);
+      _pointer('pointercancel', document.body!);
 
       expect(closed, 0);
     });
@@ -252,7 +251,7 @@ void main() {
       tester.pumpComponent(_pinned(offset: offset, onClose: () => closed++));
       await _settle();
 
-      web.document.dispatchEvent(web.Event('scroll'));
+      document.dispatchEvent(Event('scroll'));
 
       expect(closed, 1);
     });
@@ -274,7 +273,7 @@ void main() {
       );
       await _settle();
 
-      _node('#list').dispatchEvent(web.Event('scroll'));
+      _node('#list').dispatchEvent(Event('scroll'));
 
       expect(closed, 0);
     });
@@ -283,7 +282,7 @@ void main() {
       tester.pumpComponent(_pinned(offset: offset));
       await _settle();
 
-      expect(web.document.querySelector('.naki-popover-barrier'), isNull);
+      expect(document.querySelector('.naki-popover-barrier'), isNull);
     });
 
     testClient('inside the content leaves it open', (tester) async {
@@ -311,7 +310,7 @@ void main() {
 
       expect(_node('.naki-popover').getAttribute('aria-expanded'), 'true');
 
-      _tap(web.document.body!);
+      _tap(document.body!);
       await _settle();
 
       expect(_node('.naki-popover').getAttribute('aria-expanded'), 'false');
@@ -324,7 +323,7 @@ void main() {
       );
       await _settle();
 
-      _tap(web.document.body!);
+      _tap(document.body!);
 
       expect(closed, 0);
     });
@@ -345,7 +344,7 @@ void main() {
 
       final open = _rect('.naki-popover-content');
 
-      _tap(web.document.body!);
+      _tap(document.body!);
       await Future<void>.delayed(const Duration(milliseconds: 40));
 
       final closing = _rect('.naki-popover-content');
@@ -385,13 +384,13 @@ void main() {
       );
       await _settle();
 
-      (_node('#hover') as web.HTMLElement).focus();
+      (_node('#hover') as HTMLElement).focus();
       await _settle();
 
       expect(_hidden(), isFalse);
 
-      web.document.body!.dispatchEvent(
-        web.PointerEvent('pointerdown', web.PointerEventInit(bubbles: true)),
+      document.body!.dispatchEvent(
+        PointerEvent('pointerdown', PointerEventInit(bubbles: true)),
       );
       await Future<void>.delayed(const Duration(milliseconds: 300));
 
@@ -400,7 +399,7 @@ void main() {
       expect(closed, 1);
 
       // the trigger brings it back
-      (_node('#hover') as web.HTMLElement).focus();
+      (_node('#hover') as HTMLElement).focus();
       await _settle();
 
       expect(_canFocus(), isTrue);

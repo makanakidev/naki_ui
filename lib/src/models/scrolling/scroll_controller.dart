@@ -101,6 +101,9 @@ class ScrollController {
   bool get canScroll => maxScrollExtent > 1;
 
   /// Attaches the controller to a rendered HTML element.
+  ///
+  /// Attached to `document.scrollingElement`, it follows the page's
+  /// scrolling and keeps the page where it is.
   void attach(HTMLElement element) {
     detach();
 
@@ -111,16 +114,22 @@ class ScrollController {
     // store the scrollable element
     _attachedElement = element;
 
+    // the document scrolls the window, and keeps where
+    // a link or a reload left it
+    final isDocument = element == document.scrollingElement;
+
     // update scroll position to initial offset
-    if (direction == ScrollDirection.vertical) {
-      _attachedElement!.scrollTop = _offset;
-    } else {
-      _attachedElement!.scrollLeft = _offset;
+    if (!isDocument) {
+      if (direction == ScrollDirection.vertical) {
+        _attachedElement!.scrollTop = _offset;
+      } else {
+        _attachedElement!.scrollLeft = _offset;
+      }
     }
 
     // listen to scroll events
     _subscription = EventStreamProviders.scrollEvent
-        .forTarget(_attachedElement!)
+        .forTarget(isDocument ? window : _attachedElement!)
         .listen((_) => notifyListeners());
   }
 

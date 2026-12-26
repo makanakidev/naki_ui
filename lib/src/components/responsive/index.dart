@@ -12,6 +12,7 @@ import '../style_scope.dart';
 import 'styles.dart';
 
 part 'break_point_area.dart';
+part 'break_point_range.dart';
 part 'break_point_styles.dart';
 part 'break_point_wrapper.dart';
 part 'responsive_builder.dart';

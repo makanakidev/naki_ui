@@ -4,12 +4,12 @@ library;
 
 import 'package:jaspr/client.dart' show ClientAppBinding;
 import 'package:jaspr/dom.dart' show Color, css, div;
-import 'package:jaspr/jaspr.dart';
+import 'package:jaspr/jaspr.dart' hide Element;
 import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/framework.dart' show ThemeMode;
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/theme.dart';
-import 'package:universal_web/web.dart' as web;
+import 'package:universal_web/web.dart' hide Document;
 
 const _teal = ColorSeed(tide: Color('#0f766e'));
 
@@ -19,10 +19,10 @@ const _pageStyles = '.server-only{color:red;}';
 Future<void> _settle() =>
     Future<void>.delayed(const Duration(milliseconds: 50));
 
-web.HTMLElement get _root => web.document.documentElement! as web.HTMLElement;
+HTMLElement get _root => document.documentElement! as HTMLElement;
 
-String _variable(String name, String selector) => web.window
-    .getComputedStyle(web.document.querySelector(selector)!)
+String _variable(String name, String selector) => window
+    .getComputedStyle(document.querySelector(selector)!)
     .getPropertyValue(name)
     .trim();
 
@@ -31,8 +31,8 @@ String _tide(String selector) => _variable('--naki-tide', selector);
 
 Component _probe(String id) => div(id: id, const []);
 
-web.Element _add(web.Element parent, String tag, {String? id, String? text}) {
-  final element = web.document.createElement(tag);
+Element _add(Element parent, String tag, {String? id, String? text}) {
+  final element = document.createElement(tag);
   if (id != null) element.id = id;
   if (text != null) element.textContent = text;
 
@@ -43,16 +43,16 @@ web.Element _add(web.Element parent, String tag, {String? id, String? text}) {
 /// Adds what a server-rendered [NakiApp] leaves on the page, and roots for
 /// two `@client` components.
 void _renderPage() {
-  final head = web.document.head!;
-  final body = web.document.body!;
+  final head = document.head!;
+  final body = document.body!;
 
   _root.setAttribute('data-naki-app', '');
 
   // Jaspr updates the head between these markers
-  head.appendChild(web.document.createComment(r'$'));
+  head.appendChild(document.createComment(r'$'));
   _add(head, 'style', id: 'naki-styles', text: _pageStyles);
   _add(head, 'style', id: 'naki-tokens', text: _pageTokens);
-  head.appendChild(web.document.createComment('/'));
+  head.appendChild(document.createComment('/'));
 
   _add(body, 'div', id: 'client-a');
   _add(body, 'div', id: 'client-b');
@@ -71,10 +71,10 @@ ClientAppBinding _mount(String id, Component component) {
   return binding;
 }
 
-String _text(String id) => web.document.getElementById(id)?.textContent ?? '';
+String _text(String id) => document.getElementById(id)?.textContent ?? '';
 
 void _setText(String id, String text) =>
-    web.document.getElementById(id)?.textContent = text;
+    document.getElementById(id)?.textContent = text;
 
 void main() {
   setUpAll(_renderPage);
@@ -97,10 +97,10 @@ void main() {
       expect(_tide('html'), '#123456');
 
       // the client components' own styles go in one element, after the page's head
-      final sheets = web.document.querySelectorAll('#naki-client-styles');
+      final sheets = document.querySelectorAll('#naki-client-styles');
 
       expect(sheets.length, 1);
-      expect((sheets.item(0)! as web.Element).previousSibling?.nodeValue, '/');
+      expect((sheets.item(0)! as Element).previousSibling?.nodeValue, '/');
       expect(_text('naki-client-styles'), contains('.naki-text'));
     });
 
@@ -149,9 +149,9 @@ void main() {
       await _settle();
 
       final ids = <String>[];
-      final elements = web.document.querySelectorAll('[id*="_nakidom_"]');
+      final elements = document.querySelectorAll('[id*="_nakidom_"]');
       for (var i = 0; i < elements.length; i++) {
-        ids.add((elements.item(i)! as web.Element).id);
+        ids.add((elements.item(i)! as Element).id);
       }
 
       expect(ids, isNotEmpty);
@@ -177,7 +177,7 @@ void main() {
       _mount('client-b', const Document.head(meta: {'late': 'true'}));
       await _settle();
 
-      expect(web.document.querySelector('meta[name="late"]'), isNotNull);
+      expect(document.querySelector('meta[name="late"]'), isNotNull);
       expect(_text('naki-client-styles'), contains('.lasting'));
       expect(_text('naki-styles'), _pageStyles);
     });
@@ -214,7 +214,7 @@ void main() {
       await _settle();
 
       expect(
-        web.document.querySelector('#mode')!.className,
+        document.querySelector('#mode')!.className,
         contains('naki-dark-mode'),
       );
       expect(_root.className, isEmpty);
@@ -269,7 +269,7 @@ void main() {
       expect(_text('client-b'), contains('Beside'));
 
       // the page's head, theme and styles stay as the server left them
-      expect(web.document.title, isNot('Client app'));
+      expect(document.title, isNot('Client app'));
       expect(_text('naki-tokens'), _pageTokens);
       expect(_text('naki-styles'), _pageStyles);
       expect(_tide('html'), '#123456');

@@ -9,21 +9,21 @@ import 'package:jaspr/jaspr.dart' hide Element;
 import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/src/styles/rules.dart';
-import 'package:universal_web/web.dart' as web;
+import 'package:universal_web/web.dart';
 
 Future<void> _settle([int ms = 400]) =>
     Future<void>.delayed(Duration(milliseconds: ms));
 
-web.HTMLElement _q(String selector) =>
-    web.document.querySelector(selector)! as web.HTMLElement;
+HTMLElement _q(String selector) =>
+    document.querySelector(selector)! as HTMLElement;
 
 int _z(String selector) =>
-    int.parse(web.window.getComputedStyle(_q(selector)).zIndex);
+    int.parse(window.getComputedStyle(_q(selector)).zIndex);
 
 /// Whether the element at the centre of [selector] belongs to it.
 bool _onTop(String selector) {
   final r = _q(selector).getBoundingClientRect();
-  final hit = web.document.elementFromPoint(
+  final hit = document.elementFromPoint(
     r.left + r.width / 2,
     r.top + r.height / 2,
   );
@@ -31,13 +31,13 @@ bool _onTop(String selector) {
 }
 
 void _injectRules() {
-  final style = web.document.createElement('style')
+  final style = document.createElement('style')
     ..textContent = [
       ...Rules.nakiDialogRules,
       ...Rules.nakiBottomSheetRules,
       ...Rules.nakiCalendarRules,
     ].map((StyleRule r) => r.toCss()).join('\n');
-  web.document.head!.append(style);
+  document.head!.append(style);
 }
 
 Component _shell(void Function(BuildContext) onContext) => Scaffold(
@@ -155,7 +155,7 @@ void main() {
 
         closeDialog<void>(dialog);
         await _settle();
-        expect(web.document.querySelector('naki-dialog'), isNull);
+        expect(document.querySelector('naki-dialog'), isNull);
       }
     });
   });

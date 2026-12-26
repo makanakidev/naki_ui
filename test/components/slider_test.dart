@@ -6,7 +6,7 @@ library;
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/naki_ui.dart';
-import 'package:universal_web/web.dart' as web;
+import 'package:universal_web/web.dart';
 
 class _Host extends StatefulComponent {
   const _Host();
@@ -37,11 +37,11 @@ class _HostState extends State<_Host> {
   );
 }
 
-web.HTMLElement get _tooltip =>
-    web.document.getElementById('nsl_volume-tooltip')! as web.HTMLElement;
+HTMLElement get _tooltip =>
+    document.getElementById('nsl_volume-tooltip')! as HTMLElement;
 
-web.HTMLInputElement get _input =>
-    web.document.getElementById('nsl_volume')! as web.HTMLInputElement;
+HTMLInputElement get _input =>
+    document.getElementById('nsl_volume')! as HTMLInputElement;
 
 Future<void> _settle() =>
     Future<void>.delayed(const Duration(milliseconds: 50));
@@ -60,7 +60,7 @@ void main() {
     expect(_left(), startsWith('calc(75%'));
 
     _input.value = '60';
-    _input.dispatchEvent(web.Event('input'));
+    _input.dispatchEvent(Event('input'));
     await _settle();
     expect(_left(), startsWith('calc(60%'));
     expect(_tooltip.textContent, '60');
@@ -70,7 +70,7 @@ void main() {
     tester.pumpComponent(const _Host());
     await _settle();
 
-    _input.dispatchEvent(web.Event('blur'));
+    _input.dispatchEvent(Event('blur'));
     await _settle();
     expect(_tooltip.style.getPropertyValue('opacity'), isEmpty);
   });

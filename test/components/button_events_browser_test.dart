@@ -8,15 +8,13 @@ import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/framework.dart';
 import 'package:naki_ui/naki_ui.dart';
-import 'package:universal_web/web.dart' as web;
 
 /// Waits for button rebuilds and async callback completion.
 Future<void> _settle() =>
     Future<void>.delayed(const Duration(milliseconds: 50));
 
 /// Finds the native button rendered by the current test component.
-web.HTMLElement get _button =>
-    web.document.querySelector('button')! as web.HTMLElement;
+HTMLElement get _button => document.querySelector('button')! as HTMLElement;
 
 /// Rebuilds one Button state with replacement callbacks and disabled flags.
 class _ButtonHarness extends StatefulComponent {
@@ -58,7 +56,7 @@ class _ButtonHarnessState extends State<_ButtonHarness> {
 
 void main() {
   testClient('Events.onClick alone receives the browser click', (tester) async {
-    web.Event? received;
+    Event? received;
 
     tester.pumpComponent(
       Button.text(
@@ -67,7 +65,7 @@ void main() {
       ),
     );
 
-    final event = web.MouseEvent('click');
+    final event = MouseEvent('click');
     _button.dispatchEvent(event);
     await _settle();
 
@@ -80,7 +78,7 @@ void main() {
 
     tester.pumpComponent(
       FormBuilder(
-        formKey: GlobalNodeKey<web.HTMLFormElement>(),
+        formKey: GlobalNodeKey<HTMLFormElement>(),
         children: [
           TextField(
             id: 'button-event-field',
@@ -173,7 +171,7 @@ void main() {
       ),
     );
 
-    _button.dispatchEvent(web.MouseEvent('click'));
+    _button.dispatchEvent(MouseEvent('click'));
     await _settle();
 
     expect(calls, 0);
@@ -217,7 +215,7 @@ void main() {
 
     tester.pumpComponent(
       FormBuilder(
-        formKey: GlobalNodeKey<web.HTMLFormElement>(),
+        formKey: GlobalNodeKey<HTMLFormElement>(),
         onSubmit: () => submits++,
         children: [
           Button.text(

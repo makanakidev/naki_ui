@@ -45,7 +45,7 @@ mixin _ThemeOverrides on Tokens implements ThemedTokens {
   ComponentSchemes? get components => theme.components;
 
   @override
-  Map<String, String>? get customVariables => theme.styles;
+  Map<String, String>? get customVariables => theme.variables ?? theme.styles;
 
   // ===========================================================================
   // Color Families Overrides

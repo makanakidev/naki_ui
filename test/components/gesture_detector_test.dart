@@ -6,17 +6,16 @@ library;
 import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/framework.dart';
 import 'package:naki_ui/naki_ui.dart';
-import 'package:universal_web/web.dart' as web;
 
 Future<void> _settle() =>
     Future<void>.delayed(const Duration(milliseconds: 50));
 
-void _press(String key) => web.document
+void _press(String key) => document
     .querySelector('[role="button"]')!
     .dispatchEvent(
-      web.KeyboardEvent(
+      KeyboardEvent(
         'keydown',
-        web.KeyboardEventInit(key: key, bubbles: true, cancelable: true),
+        KeyboardEventInit(key: key, bubbles: true, cancelable: true),
       ),
     );
 
@@ -90,8 +89,7 @@ void main() {
       await _settle();
 
       final surface =
-          web.document.querySelector('.naki-gesture-detector')!
-              as web.HTMLElement;
+          document.querySelector('.naki-gesture-detector')! as HTMLElement;
 
       expect(surface.style.getPropertyValue('translate'), '4px 2px');
       expect(surface.style.getPropertyValue('cursor'), 'pointer');

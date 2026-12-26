@@ -1,5 +1,5 @@
 import 'package:jaspr/client.dart';
-import 'package:universal_web/web.dart' as web;
+import 'package:universal_web/web.dart';
 
 /// Creates the platform-appropriate [RenderFragment] for [parent].
 RenderFragment createNakiRenderFragment(RenderObject parent) {
@@ -25,17 +25,17 @@ class _NakiDomRenderFragment extends DomRenderFragment {
     return current;
   }
 
-  web.Node? _firstNodeOf(DomRenderObject child) {
+  Node? _firstNodeOf(DomRenderObject child) {
     if (child is DomRenderFragment) return child.firstChildNode;
     return child.node;
   }
 
-  web.Node? _lastNodeOf(DomRenderObject child) {
+  Node? _lastNodeOf(DomRenderObject child) {
     if (child is DomRenderFragment) return child.lastChildNode;
     return child.node;
   }
 
-  void _collectNodes(DomRenderObject child, List<web.Node> out) {
+  void _collectNodes(DomRenderObject child, List<Node> out) {
     if (child is _NakiDomRenderFragment) {
       for (final nested in child._children) {
         _collectNodes(nested, out);
@@ -48,7 +48,7 @@ class _NakiDomRenderFragment extends DomRenderFragment {
       final last = child.lastChildNode;
       if (first == null || last == null) return;
 
-      web.Node? current = first;
+      Node? current = first;
       while (current != null) {
         out.add(current);
         if (identical(current, last)) break;
@@ -100,10 +100,10 @@ class _NakiDomRenderFragment extends DomRenderFragment {
     return insertIndex;
   }
 
-  web.Node? _resolveAfterNode(
+  Node? _resolveAfterNode(
     int insertIndex,
-    web.Node targetNode,
-    web.Node? existingFirstNode,
+    Node targetNode,
+    Node? existingFirstNode,
   ) {
     for (var i = insertIndex - 1; i >= 0; i--) {
       final node = _lastNodeOf(_children[i]);
@@ -126,7 +126,7 @@ class _NakiDomRenderFragment extends DomRenderFragment {
   }
 
   @override
-  web.Node? get firstChildNode {
+  Node? get firstChildNode {
     for (final child in _children) {
       final node = _firstNodeOf(child);
       if (node != null) return node;
@@ -135,7 +135,7 @@ class _NakiDomRenderFragment extends DomRenderFragment {
   }
 
   @override
-  web.Node? get lastChildNode {
+  Node? get lastChildNode {
     for (var i = _children.length - 1; i >= 0; i--) {
       final node = _lastNodeOf(_children[i]);
       if (node != null) return node;
@@ -180,14 +180,14 @@ class _NakiDomRenderFragment extends DomRenderFragment {
   }
 
   @override
-  void move(DomRenderObject parent, web.Node targetNode, web.Node? afterNode) {
+  void move(DomRenderObject parent, Node targetNode, Node? afterNode) {
     if (!isAttached) return;
 
-    final nodes = <web.Node>[];
+    final nodes = <Node>[];
     _collectNodes(this, nodes);
     if (nodes.isEmpty) return;
 
-    web.Node? beforeNode = afterNode == null
+    Node? beforeNode = afterNode == null
         ? targetNode.childNodes.item(0)
         : afterNode.nextSibling;
 
@@ -204,11 +204,11 @@ class _NakiDomRenderFragment extends DomRenderFragment {
   void removeChildren(DomRenderObject parent) {
     if (!isAttached) return;
 
-    final nodes = <web.Node>[];
+    final nodes = <Node>[];
     _collectNodes(this, nodes);
 
     final targetNode = attachTargetNode;
-    web.Node? beforeNode;
+    Node? beforeNode;
 
     for (var i = nodes.length - 1; i >= 0; i--) {
       final currentNode = nodes[i];

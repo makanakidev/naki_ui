@@ -36,6 +36,9 @@ const String _cbScript =
 const String _sliderScript =
     'packages/naki_ui/src/utilities/scripts/slider.min.js';
 
+const String _pageWheelScript =
+    'packages/naki_ui/src/utilities/scripts/page_wheel.min.js';
+
 /// A builder that builds a component given a child.
 /// The child should typically be part of the returned
 /// component tree.

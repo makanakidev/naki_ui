@@ -160,6 +160,7 @@ extension ThemeConfigTokens on ThemeConfig? {
               component: dark.component,
               components: dark.components,
               styles: dark.styles,
+              variables: dark.variables,
             ),
 
       styles: styleRules,
@@ -179,6 +180,10 @@ NakiThemeData _over(NakiThemeData dark, NakiThemeData light) {
       ? null
       : {...light.styles!, ...dark.styles!};
 
+  final variables = dark.variables == null || light.variables == null
+      ? null
+      : {...light.variables!, ...dark.variables!};
+
   return light.copyWith(
     colorSeed: dark.colorSeed,
     typography: dark.typography,
@@ -189,7 +194,9 @@ NakiThemeData _over(NakiThemeData dark, NakiThemeData light) {
     // ignore: deprecated_member_use_from_same_package
     component: dark.component,
     components: dark.components,
+    // ignore: deprecated_member_use_from_same_package
     styles: styles ?? dark.styles,
+    variables: variables ?? dark.variables,
   );
 }
 

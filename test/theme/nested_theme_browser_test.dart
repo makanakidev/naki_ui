@@ -9,7 +9,7 @@ import 'package:naki_ui/framework.dart' show ThemeMode;
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/src/theme/palette.dart' show NakiPalette;
 import 'package:naki_ui/theme.dart';
-import 'package:universal_web/web.dart' as web;
+import 'package:universal_web/web.dart';
 
 const _teal = ColorSeed(tide: Color('#0f766e'));
 const _rose = ColorSeed(tide: Color('#be123c'));
@@ -17,10 +17,10 @@ const _rose = ColorSeed(tide: Color('#be123c'));
 Future<void> _settle() =>
     Future<void>.delayed(const Duration(milliseconds: 50));
 
-web.HTMLElement get _root => web.document.documentElement! as web.HTMLElement;
+HTMLElement get _root => document.documentElement! as HTMLElement;
 
-String _variable(String name, String selector) => web.window
-    .getComputedStyle(web.document.querySelector(selector)!)
+String _variable(String name, String selector) => window
+    .getComputedStyle(document.querySelector(selector)!)
     .getPropertyValue(name)
     .trim();
 
@@ -73,7 +73,7 @@ void main() {
       tester.pumpComponent(_SeedHarness(onReady: (state) => harness = state));
       await _settle();
 
-      final box = web.document.querySelector('#box');
+      final box = document.querySelector('#box');
       expect(_tide('#box'), NakiPalette.standard.tide[40].value);
 
       for (final seed in [_teal, _rose]) {
@@ -81,14 +81,14 @@ void main() {
         await _settle();
 
         expect(_tide('#box'), seed.palette.tide[40].value);
-        expect(web.document.querySelector('#box'), same(box));
+        expect(document.querySelector('#box'), same(box));
       }
 
       harness.seed = null;
       await _settle();
 
       expect(_tide('#box'), NakiPalette.standard.tide[40].value);
-      expect(web.document.querySelector('#box'), same(box));
+      expect(document.querySelector('#box'), same(box));
     });
   });
 
@@ -114,7 +114,7 @@ void main() {
       await _settle();
 
       expect(
-        web.document.querySelector('#nested')!.className,
+        document.querySelector('#nested')!.className,
         contains('naki-dark-mode'),
       );
       expect(_root.className, isNot(contains('naki-dark-mode')));

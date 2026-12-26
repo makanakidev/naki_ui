@@ -4,13 +4,12 @@
 library;
 
 import 'package:jaspr/dom.dart' show Color;
-import 'package:jaspr/jaspr.dart';
+import 'package:jaspr/jaspr.dart' hide Element;
 import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/framework.dart';
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/src/styles/rules.dart' show Rules;
 import 'package:naki_ui/theme.dart';
-import 'package:universal_web/web.dart' as web;
 
 const _items = [
   BottomNavigationBarItem(icon: MaterialIcons.icon_round_home, label: 'Home'),
@@ -24,22 +23,20 @@ const _items = [
   ),
 ];
 
-web.HTMLElement get _bar =>
-    web.document.querySelector('.naki-bottombar')! as web.HTMLElement;
+HTMLElement get _bar =>
+    document.querySelector('.naki-bottombar')! as HTMLElement;
 
-web.Element? get _indicator =>
-    web.document.querySelector('.naki-navbar-indicator');
+Element? get _indicator => document.querySelector('.naki-navbar-indicator');
 
 String _index() => _bar.style.getPropertyValue('--naki-navbar-index');
 
-web.HTMLElement _action(int index) =>
-    web.document
+HTMLElement _action(int index) =>
+    document
             .querySelectorAll('.naki-navbar-tile .naki-gesture-detector')
             .item(index)!
-        as web.HTMLElement;
+        as HTMLElement;
 
-web.Element? get _refraction =>
-    web.document.querySelector('.naki-navbar-refraction');
+Element? get _refraction => document.querySelector('.naki-navbar-refraction');
 
 String _tile(int index) => _action(index).outerHTML.toString();
 
@@ -75,11 +72,11 @@ void main() {
         await _settle();
       }
 
-      final filters = web.document.querySelectorAll(
+      final filters = document.querySelectorAll(
         '.naki-navbar-refraction filter',
       );
-      final bar = filters.item(0)! as web.Element;
-      final droplet = filters.item(1)! as web.Element;
+      final bar = filters.item(0)! as Element;
+      final droplet = filters.item(1)! as Element;
 
       expect(filters.length, 2);
       expect(
@@ -194,16 +191,16 @@ void main() {
   });
 
   testClient('holds its glass layers outside a Scaffold', (tester) async {
-    final styles = web.document.createElement('style')
+    final styles = document.createElement('style')
       ..textContent = Rules.nakiBottomNavBarRules.toCss();
-    web.document.head!.append(styles);
+    document.head!.append(styles);
     addTearDown(() => styles.remove());
 
     pumpBar(tester);
 
-    final indicator = _indicator! as web.HTMLElement;
+    final indicator = _indicator! as HTMLElement;
 
-    expect(web.window.getComputedStyle(_bar).position, 'relative');
+    expect(window.getComputedStyle(_bar).position, 'relative');
     expect(indicator.offsetParent, same(_bar));
   });
 }

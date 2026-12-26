@@ -6,27 +6,26 @@ import 'package:jaspr/jaspr.dart' show Component;
 import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/framework.dart';
 import 'package:naki_ui/naki_ui.dart';
-import 'package:universal_web/web.dart' as web;
 
 Future<void> wait([int ms = 50]) =>
     Future<void>.delayed(Duration(milliseconds: ms));
 
-web.Element get surface => web.document.querySelector('.naki-draggable')!;
+Element get surface => document.querySelector('.naki-draggable')!;
 
 /// The child's offset, read from its `translate`.
 (double, double) get offset {
-  final parts = (surface as web.HTMLElement).style.translate
+  final parts = (surface as HTMLElement).style.translate
       .split(' ')
       .map((part) => double.parse(part.replaceAll('px', '')))
       .toList();
   return (parts.first, parts.length > 1 ? parts[1] : 0);
 }
 
-void pointer(String type, web.EventTarget target, num x, num y) {
+void pointer(String type, EventTarget target, num x, num y) {
   target.dispatchEvent(
-    web.PointerEvent(
+    PointerEvent(
       type,
-      web.PointerEventInit(
+      PointerEventInit(
         bubbles: true,
         cancelable: true,
         clientX: x.toInt(),
@@ -39,7 +38,7 @@ void pointer(String type, web.EventTarget target, num x, num y) {
 }
 
 /// Drags from inside [target] by ([dx], [dy]).
-Future<void> drag(web.Element target, num dx, num dy) async {
+Future<void> drag(Element target, num dx, num dy) async {
   final box = target.getBoundingClientRect();
   final x = box.left + 10;
   final y = box.top + 10;
@@ -106,7 +105,7 @@ void main() {
       );
       await wait();
 
-      await drag(web.document.querySelector('.control')!, 40, 30);
+      await drag(document.querySelector('.control')!, 40, 30);
 
       expect(offset, (0, 0));
     });
@@ -117,9 +116,9 @@ void main() {
 
       for (final key in ['ArrowRight', 'ArrowRight', 'ArrowDown']) {
         surface.dispatchEvent(
-          web.KeyboardEvent(
+          KeyboardEvent(
             'keydown',
-            web.KeyboardEventInit(key: key, bubbles: true, cancelable: true),
+            KeyboardEventInit(key: key, bubbles: true, cancelable: true),
           ),
         );
         await wait();

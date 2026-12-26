@@ -9,12 +9,11 @@ import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/framework.dart';
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/theme.dart';
-import 'package:universal_web/web.dart' as web;
 
 Future<void> _settle([int ms = 80]) =>
     Future<void>.delayed(Duration(milliseconds: ms));
 
-web.Element? _query(String selector) => web.document.querySelector(selector);
+Element? _query(String selector) => document.querySelector(selector);
 
 class _TestInheritedScope extends InheritedComponent {
   final String value;
@@ -80,7 +79,7 @@ void main() {
       );
       await _settle();
 
-      (_query('naki-dialog')! as web.HTMLElement).click();
+      (_query('naki-dialog')! as HTMLElement).click();
 
       expect(await result, isNull);
     });
@@ -154,7 +153,7 @@ void main() {
       );
       await _settle();
 
-      (_query('naki-bottomsheet')! as web.HTMLElement).click();
+      (_query('naki-bottomsheet')! as HTMLElement).click();
 
       expect(await result, isNull);
     });
@@ -205,7 +204,7 @@ void main() {
       );
       await _settle();
 
-      final snackbar = _query('naki-snackbar')! as web.HTMLElement;
+      final snackbar = _query('naki-snackbar')! as HTMLElement;
       expect(
         snackbar.style.getPropertyValue('--naki-snackbar-offset-y'),
         contains('appbar'),
@@ -244,7 +243,7 @@ void main() {
         );
         await _settle();
 
-        final snackbar = _query('naki-snackbar')! as web.HTMLElement;
+        final snackbar = _query('naki-snackbar')! as HTMLElement;
         expect(
           snackbar.style.getPropertyValue('--naki-snackbar-offset-y'),
           contains('appbar'),
@@ -317,7 +316,7 @@ void main() {
         );
         await _settle();
 
-        final topSnackbar = _query('naki-snackbar')! as web.HTMLElement;
+        final topSnackbar = _query('naki-snackbar')! as HTMLElement;
         expect(
           topSnackbar.style.getPropertyValue('--naki-snackbar-offset-y'),
           contains('appbar'),
@@ -332,7 +331,7 @@ void main() {
         );
         await _settle(400);
 
-        final bottomSnackbar = _query('naki-snackbar')! as web.HTMLElement;
+        final bottomSnackbar = _query('naki-snackbar')! as HTMLElement;
         expect(
           bottomSnackbar.style.getPropertyValue('--naki-snackbar-offset-y'),
           isEmpty,
@@ -389,7 +388,7 @@ void main() {
         );
         await _settle();
 
-        final snackbar = _query('naki-snackbar')! as web.HTMLElement;
+        final snackbar = _query('naki-snackbar')! as HTMLElement;
         expect(
           snackbar.style.getPropertyValue('--naki-snackbar-offset-y'),
           contains('appbar'),
@@ -410,7 +409,7 @@ void main() {
       showSnackbar(shell, const Snackbar(content: NakiText('Second')));
       await _settle(400);
 
-      final snackbars = web.document.querySelectorAll('naki-snackbar');
+      final snackbars = document.querySelectorAll('naki-snackbar');
       expect(snackbars.length, 1);
       expect(snackbars.item(0)!.textContent, contains('Second'));
     });
@@ -426,7 +425,7 @@ void main() {
       showSnackbar(shell, const Snackbar(content: NakiText('Second')));
       await _settle(400);
 
-      final snackbars = web.document.querySelectorAll('naki-snackbar');
+      final snackbars = document.querySelectorAll('naki-snackbar');
       expect(snackbars.length, 1);
       expect(snackbars.item(0)!.textContent, contains('Second'));
     });
@@ -452,7 +451,7 @@ void main() {
       expect(first.isOpen, isFalse);
       expect(second.isOpen, isTrue);
 
-      final snackbars = web.document.querySelectorAll('naki-snackbar');
+      final snackbars = document.querySelectorAll('naki-snackbar');
       expect(snackbars.length, 1);
       expect(snackbars.item(0)!.textContent, contains('Second'));
     });
@@ -533,12 +532,12 @@ void main() {
       expect(dayButton, isNotNull);
 
       final okButton =
-          web.document
+          document
                   .querySelectorAll(
                     '.naki-calendar-footer .naki-calendar-action',
                   )
                   .item(2)
-              as web.HTMLElement;
+              as HTMLElement;
       okButton.click();
 
       expect(await future, DateTime(2026, 6, 15));
@@ -558,12 +557,12 @@ void main() {
       await _settle();
 
       final cancelButton =
-          web.document
+          document
                   .querySelectorAll(
                     '.naki-calendar-footer .naki-calendar-action',
                   )
                   .item(1)
-              as web.HTMLElement;
+              as HTMLElement;
       cancelButton.click();
 
       expect(await future, isNull);
@@ -585,12 +584,12 @@ void main() {
       await _settle();
 
       final okButton =
-          web.document
+          document
                   .querySelectorAll(
                     '.naki-calendar-footer .naki-calendar-action',
                   )
                   .item(2)
-              as web.HTMLElement;
+              as HTMLElement;
       okButton.click();
 
       final result = await future;
@@ -615,22 +614,22 @@ void main() {
       expect(_query('.naki-time-picker'), isNotNull);
 
       final okButton =
-          web.document
+          document
                   .querySelectorAll(
                     '.naki-calendar-footer .naki-calendar-action',
                   )
                   .item(2)
-              as web.HTMLElement;
+              as HTMLElement;
       okButton.click();
 
       expect(await future, initial);
     });
 
-    web.HTMLElement footerAction(int index) =>
-        web.document
+    HTMLElement footerAction(int index) =>
+        document
                 .querySelectorAll('.naki-calendar-footer .naki-calendar-action')
                 .item(index)
-            as web.HTMLElement;
+            as HTMLElement;
 
     testClient('showDateAndTimePicker submits the date at its initial time', (
       tester,
@@ -772,7 +771,7 @@ void main() {
 
         expect(pushedRouteScopeValue, 'router-scope');
 
-        (_query('.naki-button')! as web.HTMLElement).click();
+        (_query('.naki-button')! as HTMLElement).click();
         await _settle();
         expect(pushedDialogScopeValue, 'router-scope');
 

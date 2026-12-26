@@ -4,10 +4,10 @@ library;
 
 import 'package:jaspr/client.dart' show ClientAppBinding;
 import 'package:jaspr/dom.dart' show css, div;
-import 'package:jaspr/jaspr.dart';
+import 'package:jaspr/jaspr.dart' hide Element;
 import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/naki_ui.dart';
-import 'package:universal_web/web.dart' as web;
+import 'package:universal_web/web.dart' hide Document;
 
 /// What a server-rendered `NakiApp` writes for [_probe]: its rule, then the
 /// key list. The hash is the one the server computes, so a match here also
@@ -27,8 +27,8 @@ Component _probe({String color = 'rgb(1, 2, 3)'}) => StyleScope(
 Future<void> _settle() =>
     Future<void>.delayed(const Duration(milliseconds: 50));
 
-web.Element _add(web.Element parent, String tag, {String? id, String? text}) {
-  final element = web.document.createElement(tag);
+Element _add(Element parent, String tag, {String? id, String? text}) {
+  final element = document.createElement(tag);
   if (id != null) element.id = id;
   if (text != null) element.textContent = text;
 
@@ -39,15 +39,15 @@ web.Element _add(web.Element parent, String tag, {String? id, String? text}) {
 /// Adds what a server-rendered `NakiApp` leaves on the page, and roots for
 /// `@client` components.
 void _renderPage() {
-  final head = web.document.head!;
-  final body = web.document.body!;
+  final head = document.head!;
+  final body = document.body!;
 
-  web.document.documentElement!.setAttribute('data-naki-app', '');
+  document.documentElement!.setAttribute('data-naki-app', '');
 
   // Jaspr updates the head between these markers
-  head.appendChild(web.document.createComment(r'$'));
+  head.appendChild(document.createComment(r'$'));
   _add(head, 'style', id: 'naki-styles', text: _serverStyles);
-  head.appendChild(web.document.createComment('/'));
+  head.appendChild(document.createComment('/'));
   _add(head, 'link', id: 'site-css');
 
   _add(body, 'div', id: 'client-a');
@@ -67,7 +67,7 @@ ClientAppBinding _mount(String id, Component component) {
   return binding;
 }
 
-String _text(String id) => web.document.getElementById(id)?.textContent ?? '';
+String _text(String id) => document.getElementById(id)?.textContent ?? '';
 
 void main() {
   setUpAll(_renderPage);
@@ -78,8 +78,8 @@ void main() {
       _mount('client-a', Button.text('Like'));
       await _settle();
 
-      expect(web.document.getElementById('naki.button-style'), isNull);
-      expect(web.document.getElementById('naki.text-style'), isNull);
+      expect(document.getElementById('naki.button-style'), isNull);
+      expect(document.getElementById('naki.text-style'), isNull);
       expect(_text('naki-client-styles'), contains('.naki-button'));
     },
   );
@@ -88,7 +88,7 @@ void main() {
     _mount('client-a', Button.text('Like'));
     await _settle();
 
-    final sheet = web.document.getElementById('naki-client-styles')!;
+    final sheet = document.getElementById('naki-client-styles')!;
 
     expect(sheet.previousSibling?.nodeValue, '/');
     expect(sheet.nextElementSibling?.id, 'site-css');
@@ -121,8 +121,8 @@ void main() {
     expect(_text('naki-client-styles'), isNot(contains('.client-probe')));
     expect(_text('naki-styles'), _serverStyles);
     expect(
-      web.window
-          .getComputedStyle(web.document.querySelector('div.client-probe')!)
+      window
+          .getComputedStyle(document.querySelector('div.client-probe')!)
           .color,
       'rgb(1, 2, 3)',
     );

@@ -16,7 +16,10 @@ abstract final class ScrollingStyles {
   static List<StyleRule> get table => Rules.nakiTableRules;
 
   /// Runtime rules for mounted page view components.
-  static List<StyleRule> get pageView => [Rules.nakiPageViewRules];
+  static List<StyleRule> get pageView => [
+    Rules.nakiPageViewRules,
+    Rules.nakiGlobalPageViewRules,
+  ];
 
   /// Runtime rules for mounted grid view components.
   static List<StyleRule> get gridView => [Rules.nakiGridViewRules];

@@ -8,24 +8,23 @@ import 'package:naki_ui/framework.dart';
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/src/styles/rules.dart';
 import 'package:naki_ui/theme.dart';
-import 'package:universal_web/web.dart' as web;
 
 /// Waits for rendering and the asynchronous script load in browser tests.
 Future<void> settle() =>
     Future<void>.delayed(const Duration(milliseconds: 150));
 
 /// Finds a rendered element for interaction and computed-style assertions.
-web.HTMLElement element(String selector) =>
-    web.document.querySelector(selector)! as web.HTMLElement;
+HTMLElement element(String selector) =>
+    document.querySelector(selector)! as HTMLElement;
 
 /// Captures both control text and code colors, including inherited gutter text.
-Map<String, String> _colors(web.HTMLElement block) {
-  String read(String selector, String property) => web.window
+Map<String, String> _colors(HTMLElement block) {
+  String read(String selector, String property) => window
       .getComputedStyle(block.querySelector(selector)!)
       .getPropertyValue(property);
 
   return {
-    'root': web.window.getComputedStyle(block).color,
+    'root': window.getComputedStyle(block).color,
     'gutter': read('.naki-codeblock__line-num', 'color'),
     'inactive tab': read('[role=tab][aria-selected=false]', 'color'),
     'inactive label': read(
@@ -66,9 +65,8 @@ CodeBlock _themedBlock() => CodeBlock(
 /// Waits for the real package CSS resources rather than embedding test colors.
 Future<void> _waitForPalettes() async {
   for (var attempt = 0; attempt < 60; attempt++) {
-    final light =
-        web.document.getElementById('cb-light') as web.HTMLLinkElement?;
-    final dark = web.document.getElementById('cb-dark') as web.HTMLLinkElement?;
+    final light = document.getElementById('cb-light') as HTMLLinkElement?;
+    final dark = document.getElementById('cb-dark') as HTMLLinkElement?;
 
     final lightRules = light?.sheet?.cssRules.length ?? 0;
     final darkRules = dark?.sheet?.cssRules.length ?? 0;
@@ -97,22 +95,22 @@ window.hljs = {highlightElement(el) {
 void main() {
   // The test server uses a per-run URL prefix; resolve its asset root.
   // This mirrors NakiApp's base URL while keeping package links same-origin.
-  final base = web.HTMLBaseElement()
-    ..href = Uri.parse(web.window.location.href).resolve('../../').toString();
+  final base = HTMLBaseElement()
+    ..href = Uri.parse(window.location.href).resolve('../../').toString();
 
   tearDownAll(() => base.remove());
 
   setUpAll(() async {
-    web.document.head!.insertBefore(base, web.document.head!.firstChild);
+    document.head!.insertBefore(base, document.head!.firstChild);
 
-    final style = web.document.createElement('style')
+    final style = document.createElement('style')
       ..textContent = Rules.nakiCodeBlockRules.toCss();
-    web.document.head!.appendChild(style);
+    document.head!.appendChild(style);
 
-    final script = web.HTMLScriptElement()..src = scriptUrl;
-    final loaded = web.EventStreamProviders.loadEvent.forTarget(script).first;
+    final script = HTMLScriptElement()..src = scriptUrl;
+    final loaded = EventStreamProviders.loadEvent.forTarget(script).first;
 
-    web.document.head!.appendChild(script);
+    document.head!.appendChild(script);
     await loaded.timeout(const Duration(seconds: 3));
   });
 
@@ -232,34 +230,34 @@ void main() {
       await _waitForPalettes();
 
       expect(
-        web.document.querySelectorAll('#cb-light').length,
+        document.querySelectorAll('#cb-light').length,
         1,
       );
       expect(
-        web.document.querySelectorAll('#cb-dark').length,
+        document.querySelectorAll('#cb-dark').length,
         1,
       );
-      expect(web.document.querySelectorAll('code[data-highlighted]').length, 2);
+      expect(document.querySelectorAll('code[data-highlighted]').length, 2);
       final first = element('[role=tab]');
       first.focus();
       first.dispatchEvent(
-        web.KeyboardEvent(
+        KeyboardEvent(
           'keydown',
-          web.KeyboardEventInit(key: 'ArrowRight', bubbles: true),
+          KeyboardEventInit(key: 'ArrowRight', bubbles: true),
         ),
       );
       await settle();
 
       expect(element('[role=tab][aria-selected=true]').textContent, 'two.dart');
       expect(
-        web.document.activeElement,
+        document.activeElement,
         element('[role=tab][aria-selected=true]'),
       );
       expect(element('code').textContent, 'second');
       expect(element('code').querySelectorAll('.hljs-keyword').length, 1);
       final selected = element('[role=tab][aria-selected=true]');
       expect(
-        web.document.getElementById(selected.getAttribute('aria-controls')!),
+        document.getElementById(selected.getAttribute('aria-controls')!),
         isNotNull,
       );
     },
@@ -268,11 +266,11 @@ void main() {
   testClient('line boxes align and palettes stay local in nested themes', (
     tester,
   ) async {
-    final vars = web.document.createElement('style')
+    final vars = document.createElement('style')
       ..textContent = ThemeConfig.defaultStyles
           .map((StyleRule r) => r.toCss())
           .join('\n');
-    web.document.head!.appendChild(vars);
+    document.head!.appendChild(vars);
     tester.pumpComponent(
       NakiThemeProvider(
         mode: ThemeMode.dark,
@@ -297,37 +295,37 @@ void main() {
     final dark = element('naki-codeblock[data-code-theme=dark]');
     final light = element('naki-codeblock[data-code-theme=light]');
     final line = element('.naki-codeblock__line');
-    expect(web.window.getComputedStyle(line).display, 'block');
+    expect(window.getComputedStyle(line).display, 'block');
     expect(line.getBoundingClientRect().height, 21);
     expect(
-      web.window.getComputedStyle(dark.querySelector('code')!).color,
+      window.getComputedStyle(dark.querySelector('code')!).color,
       'rgb(201, 209, 217)',
     );
 
     expect(
-      web.window.getComputedStyle(light.querySelector('code')!).color,
+      window.getComputedStyle(light.querySelector('code')!).color,
       'rgb(36, 41, 46)',
     );
 
     expect(
-      web.window.getComputedStyle(dark.querySelector('code')!).paddingTop,
+      window.getComputedStyle(dark.querySelector('code')!).paddingTop,
       '0px',
     );
     expect(
-      web.window.getComputedStyle(dark.querySelector('.hljs-keyword')!).color,
+      window.getComputedStyle(dark.querySelector('.hljs-keyword')!).color,
       'rgb(255, 123, 114)',
     );
 
     expect(
-      web.window.getComputedStyle(light.querySelector('.hljs-keyword')!).color,
+      window.getComputedStyle(light.querySelector('.hljs-keyword')!).color,
       'rgb(164, 14, 38)',
     );
 
     expect(
-      web.document.querySelectorAll('#cb-light').length,
+      document.querySelectorAll('#cb-light').length,
       1,
     );
-    expect(web.document.querySelectorAll('#cb-dark').length, 1);
+    expect(document.querySelectorAll('#cb-dark').length, 1);
 
     vars.remove();
   });
@@ -356,15 +354,11 @@ void main() {
     await _waitForPalettes();
 
     expect(
-      web.document
-          .querySelectorAll('naki-codeblock[data-code-theme=light]')
-          .length,
+      document.querySelectorAll('naki-codeblock[data-code-theme=light]').length,
       1,
     );
     expect(
-      web.document
-          .querySelectorAll('naki-codeblock[data-code-theme=dark]')
-          .length,
+      document.querySelectorAll('naki-codeblock[data-code-theme=dark]').length,
       1,
     );
 
@@ -372,13 +366,11 @@ void main() {
     await settle();
 
     expect(
-      web.document
-          .querySelectorAll('naki-codeblock[data-code-theme=dark]')
-          .length,
+      document.querySelectorAll('naki-codeblock[data-code-theme=dark]').length,
       2,
     );
     expect(
-      web.window.getComputedStyle(element('code')).color,
+      window.getComputedStyle(element('code')).color,
       'rgb(201, 209, 217)',
     );
 
@@ -386,11 +378,11 @@ void main() {
     await settle();
 
     expect(
-      web.window.getComputedStyle(element('code')).color,
+      window.getComputedStyle(element('code')).color,
       'rgb(36, 41, 46)',
     );
     expect(
-      web.window
+      window
           .getComputedStyle(
             element('naki-codeblock[data-code-theme=dark] code'),
           )
@@ -398,10 +390,10 @@ void main() {
       'rgb(201, 209, 217)',
     );
     expect(
-      web.document.querySelectorAll('#cb-light').length,
+      document.querySelectorAll('#cb-light').length,
       1,
     );
-    expect(web.document.querySelectorAll('#cb-dark').length, 1);
+    expect(document.querySelectorAll('#cb-dark').length, 1);
   });
 
   testClient('long source scrolls within a narrow block', (tester) async {
@@ -454,14 +446,14 @@ void main() {
     expect(indicator.offsetWidth, element('[role=tab]').offsetWidth);
 
     final second =
-        web.document.querySelectorAll('[role=tab]').item(1)! as web.HTMLElement;
+        document.querySelectorAll('[role=tab]').item(1)! as HTMLElement;
     second.click();
     await settle();
     await Future<void>.delayed(const Duration(milliseconds: 300));
 
     expect(tabs.hasAttribute('data-slides'), isTrue);
     expect(
-      web.window.getComputedStyle(indicator).transitionProperty,
+      window.getComputedStyle(indicator).transitionProperty,
       contains('transform'),
     );
     expect(
@@ -470,7 +462,7 @@ void main() {
     );
     expect(indicator.offsetWidth, second.offsetWidth);
     expect(
-      web.window.getComputedStyle(second).backgroundColor,
+      window.getComputedStyle(second).backgroundColor,
       'rgba(0, 0, 0, 0)',
     );
   });
@@ -483,11 +475,11 @@ void main() {
     );
     await settle();
 
-    final scroll = web.window.getComputedStyle(
+    final scroll = window.getComputedStyle(
       element('.naki-codeblock__scroll'),
     );
-    final code = web.window.getComputedStyle(element('code'));
-    final gutter = web.window.getComputedStyle(
+    final code = window.getComputedStyle(element('code'));
+    final gutter = window.getComputedStyle(
       element('.naki-codeblock__line-num'),
     );
 
@@ -510,10 +502,10 @@ void main() {
       await settle();
 
       expect(element('code').textContent, '<b>source</b>');
-      expect(web.document.querySelector('code b'), isNull);
-      expect(web.document.querySelector('[role=tab]'), isNull);
+      expect(document.querySelector('code b'), isNull);
+      expect(document.querySelector('[role=tab]'), isNull);
       expect(
-        web.document.querySelector('button[aria-label="Copy code"]'),
+        document.querySelector('button[aria-label="Copy code"]'),
         isNotNull,
       );
     },
@@ -532,8 +524,8 @@ void main() {
     );
     await settle();
 
-    final code = web.window.getComputedStyle(element('code'));
-    final gutter = web.window.getComputedStyle(
+    final code = window.getComputedStyle(element('code'));
+    final gutter = window.getComputedStyle(
       element('.naki-codeblock__line-num'),
     );
     final row = element('.naki-codeblock__line[data-highlighted]');
@@ -557,7 +549,7 @@ void main() {
     );
     await settle();
 
-    final code = web.window.getComputedStyle(element('code'));
+    final code = window.getComputedStyle(element('code'));
     final row = element('.naki-codeblock__line[data-highlighted]');
 
     expect(code.fontSize, '12px');
@@ -600,11 +592,11 @@ void main() {
     tester,
   ) async {
     // the foundation rules hide every scrollbar on the page
-    final foundation = web.document.createElement('style')
+    final foundation = document.createElement('style')
       ..textContent = Rules.nakiFoundationRules
           .map((StyleRule rule) => rule.toCss())
           .join('\n');
-    web.document.head!.appendChild(foundation);
+    document.head!.appendChild(foundation);
     addTearDown(() => foundation.remove());
 
     tester.pumpComponent(
@@ -618,7 +610,7 @@ void main() {
     await settle();
 
     final scroll = element('.naki-codeblock__scroll');
-    final style = web.window.getComputedStyle(scroll);
+    final style = window.getComputedStyle(scroll);
 
     // overlay scrollbars take no room, so the computed style is the check
     expect(scroll.scrollHeight, greaterThan(scroll.clientHeight));

@@ -10,12 +10,11 @@ import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/src/styles/css.dart';
 import 'package:naki_ui/src/styles/rules.dart';
 import 'package:naki_ui/theme.dart';
-import 'package:universal_web/web.dart' as web;
 
 import '../theme/theme_tokens.dart';
 
-web.HTMLElement _element(String selector) =>
-    web.document.querySelector(selector)! as web.HTMLElement;
+HTMLElement _element(String selector) =>
+    document.querySelector(selector)! as HTMLElement;
 
 const _cardGlassColor = '--naki-card-glass-color';
 
@@ -179,7 +178,7 @@ void main() {
   });
 
   group('Card glass tint', () {
-    final styles = web.document.createElement('style');
+    final styles = document.createElement('style');
 
     /// Puts [theme]'s light variables on the root, with the card rules.
     void inject([NakiThemeData theme = const NakiThemeData()]) {
@@ -193,21 +192,21 @@ void main() {
       ].join('\n');
     }
 
-    setUpAll(() => web.document.head!.append(styles));
+    setUpAll(() => document.head!.append(styles));
 
     tearDownAll(() => styles.remove());
 
     /// The rendered glass card's computed background colour.
     String background() =>
-        web.window.getComputedStyle(_element('.naki-card')).backgroundColor;
+        window.getComputedStyle(_element('.naki-card')).backgroundColor;
 
     /// What a red glass card computes to when it keeps [tint] percent.
     String expected(int tint) {
-      final probe = web.document.createElement('div') as web.HTMLElement
+      final probe = document.createElement('div') as HTMLElement
         ..style.backgroundColor =
             'color-mix(in srgb, #ff0000 $tint%, transparent)';
-      web.document.body!.append(probe);
-      final value = web.window.getComputedStyle(probe).backgroundColor;
+      document.body!.append(probe);
+      final value = window.getComputedStyle(probe).backgroundColor;
       probe.remove();
       return value;
     }

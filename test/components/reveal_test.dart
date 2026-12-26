@@ -5,22 +5,21 @@ import 'package:jaspr/dom.dart' show Styles, div;
 import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/naki_ui.dart';
 import 'package:universal_web/js_interop.dart';
-import 'package:universal_web/web.dart' as web;
+import 'package:universal_web/web.dart';
 
 Future<void> wait([int ms = 150]) =>
     Future<void>.delayed(Duration(milliseconds: ms));
 
-web.Element card(String name) =>
-    web.document.querySelector('.$name:not(style)')!;
+Element card(String name) => document.querySelector('.$name:not(style)')!;
 
 void main() {
   // the test runner hides its frame, and nothing in a hidden frame is
   // ever reported as intersecting the viewport
   setUpAll(() {
-    (web.window.frameElement as web.HTMLElement?)?.style.visibility = 'visible';
+    (window.frameElement as HTMLElement?)?.style.visibility = 'visible';
   });
 
-  tearDown(() => web.window.scrollTo(0.toJS, 0));
+  tearDown(() => window.scrollTo(0.toJS, 0));
 
   testClient('a child in view at hydration shows without an entrance', (
     tester,
@@ -31,7 +30,7 @@ void main() {
     await wait();
 
     expect(card('near').hasAttribute('data-reveal'), isFalse);
-    expect(web.window.getComputedStyle(card('near')).opacity, '1');
+    expect(window.getComputedStyle(card('near')).opacity, '1');
   });
 
   testClient('a child below the fold waits, then plays and settles', (
@@ -52,7 +51,7 @@ void main() {
     await wait();
 
     expect(card('far').getAttribute('data-reveal'), 'waiting');
-    expect(web.window.getComputedStyle(card('far')).opacity, '0');
+    expect(window.getComputedStyle(card('far')).opacity, '0');
 
     card('far').scrollIntoView();
     await wait(50);
@@ -63,7 +62,7 @@ void main() {
     await wait(200);
 
     expect(card('far').hasAttribute('data-reveal'), isFalse);
-    expect(web.window.getComputedStyle(card('far')).opacity, '1');
+    expect(window.getComputedStyle(card('far')).opacity, '1');
   });
 
   testClient('once: false waits again after leaving the viewport', (
@@ -93,7 +92,7 @@ void main() {
     await wait(300);
     expect(card('far').hasAttribute('data-reveal'), isFalse);
 
-    web.window.scrollTo(0.toJS, 0);
+    window.scrollTo(0.toJS, 0);
     await wait();
     expect(card('far').getAttribute('data-reveal'), 'waiting');
   });
@@ -120,7 +119,7 @@ void main() {
       expect(card('tall').getAttribute('data-reveal'), 'waiting');
 
       // its top edge only, well short of half the screen
-      web.window.scrollTo(0.toJS, 3000 - web.window.innerHeight + 20);
+      window.scrollTo(0.toJS, 3000 - window.innerHeight + 20);
       await wait();
       expect(card('tall').getAttribute('data-reveal'), 'waiting');
 
@@ -149,7 +148,7 @@ void main() {
       await wait();
 
       expect(card('part').hasAttribute('data-reveal'), isFalse);
-      expect(web.window.getComputedStyle(card('part')).opacity, '1');
+      expect(window.getComputedStyle(card('part')).opacity, '1');
     });
   });
 
@@ -169,12 +168,12 @@ void main() {
     final element = card('own');
     expect(element.classList.contains('extra'), isTrue);
     expect(element.classList.contains('naki-reveal'), isTrue);
-    expect((element as web.HTMLElement).style.paddingTop, '3px');
+    expect((element as HTMLElement).style.paddingTop, '3px');
   });
 
   group('semanticLabel', () {
     String? name(String selector) =>
-        web.document.querySelector(selector)!.getAttribute('aria-label');
+        document.querySelector(selector)!.getAttribute('aria-label');
 
     testClient('names a selection control without a visible label', (
       tester,

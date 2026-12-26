@@ -5,13 +5,13 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/naki_ui.dart';
-import 'package:universal_web/web.dart' as web;
+import 'package:universal_web/web.dart';
 
 Future<void> _settle([int ms = 40]) =>
     Future<void>.delayed(Duration(milliseconds: ms));
 
 List<String> _childIds(String hostId) {
-  final host = web.document.getElementById(hostId)!;
+  final host = document.getElementById(hostId)!;
   return [
     for (var i = 0; i < host.children.length; i++) host.children.item(i)!.id,
   ];
@@ -70,7 +70,7 @@ void main() {
         );
         await _settle();
 
-        expect(web.document.querySelector('naki-fragment'), isNull);
+        expect(document.querySelector('naki-fragment'), isNull);
         expect(_childIds('scope-host'), ['one', 'two', 'three']);
       },
     );

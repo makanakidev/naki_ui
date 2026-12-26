@@ -33,6 +33,7 @@ export 'index.dart'
         ObjectFit,
         ObjectPosition,
         Orientation,
+        PageScrollLevel,
         Placement,
         PopoverPosition,
         Position,

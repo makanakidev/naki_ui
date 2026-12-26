@@ -8,16 +8,16 @@ import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/src/styles/rules.dart';
 import 'package:naki_ui/theme.dart';
-import 'package:universal_web/web.dart' as web;
+import 'package:universal_web/web.dart';
 
 import '../theme/theme_tokens.dart';
 
-web.CSSStyleDeclaration get _fill => web.window.getComputedStyle(
-  web.document.querySelector('.naki-slider-active-track')!,
+CSSStyleDeclaration get _fill => window.getComputedStyle(
+  document.querySelector('.naki-slider-active-track')!,
 );
 
 void main() {
-  final styles = web.document.createElement('style');
+  final styles = document.createElement('style');
 
   /// Puts [tokens]' variables on the root, with the slider rules.
   void inject([NakiThemeData theme = const NakiThemeData()]) {
@@ -32,17 +32,17 @@ void main() {
   }
 
   // NakiApp loads this script in the head; these tests render without one
-  final script = web.document.createElement('script') as web.HTMLScriptElement
+  final script = document.createElement('script') as HTMLScriptElement
     // the test server serves packages beside test/, under its own prefix
     ..src =
-        '${web.window.location.pathname.split('/test/').first}'
+        '${window.location.pathname.split('/test/').first}'
         '/packages/naki_ui/src/utilities/scripts/slider.min.js';
 
   setUpAll(() async {
-    web.document.head!.append(styles);
+    document.head!.append(styles);
 
-    final loaded = web.EventStreamProviders.loadEvent.forTarget(script).first;
-    web.document.head!.append(script);
+    final loaded = EventStreamProviders.loadEvent.forTarget(script).first;
+    document.head!.append(script);
     await loaded.timeout(const Duration(seconds: 5));
   });
 
@@ -137,14 +137,13 @@ void main() {
     );
 
     final track =
-        web.document.querySelector('.naki-slider-active-track')!
-            as web.HTMLElement;
+        document.querySelector('.naki-slider-active-track')! as HTMLElement;
     final before = track.getBoundingClientRect().width;
 
-    (web.document.querySelector('input')! as web.HTMLInputElement).value = '80';
-    web.document
+    (document.querySelector('input')! as HTMLInputElement).value = '80';
+    document
         .querySelector('input')!
-        .dispatchEvent(web.Event('input', web.EventInit(bubbles: true)));
+        .dispatchEvent(Event('input', EventInit(bubbles: true)));
     await pumpEventQueue();
 
     expect(track.getBoundingClientRect().width, greaterThan(before + 100));
@@ -163,12 +162,12 @@ void main() {
       ),
     );
 
-    final tooltip = web.document.querySelector('.slider-tooltip')!;
-    final input = web.document.querySelector('input')! as web.HTMLInputElement;
-    final before = (tooltip as web.HTMLElement).style.left;
+    final tooltip = document.querySelector('.slider-tooltip')!;
+    final input = document.querySelector('input')! as HTMLInputElement;
+    final before = (tooltip as HTMLElement).style.left;
 
     input.value = '80';
-    input.dispatchEvent(web.Event('input', web.EventInit(bubbles: true)));
+    input.dispatchEvent(Event('input', EventInit(bubbles: true)));
     await pumpEventQueue();
 
     expect(tooltip.textContent, '80');
@@ -176,8 +175,8 @@ void main() {
   });
 
   group('the value indicator', () {
-    web.CSSStyleDeclaration tooltip() => web.window.getComputedStyle(
-      web.document.querySelector('.slider-tooltip')!,
+    CSSStyleDeclaration tooltip() => window.getComputedStyle(
+      document.querySelector('.slider-tooltip')!,
     );
 
     testClient('keeps its size at the default thumb', (tester) async {
@@ -224,10 +223,10 @@ void main() {
   });
 
   group('step dots', () {
-    List<web.Element> dots() {
-      final found = web.document.querySelectorAll('.naki-slider-step');
+    List<Element> dots() {
+      final found = document.querySelectorAll('.naki-slider-step');
       return [
-        for (var i = 0; i < found.length; i++) found.item(i)! as web.Element,
+        for (var i = 0; i < found.length; i++) found.item(i)! as Element,
       ];
     }
 
@@ -270,7 +269,7 @@ void main() {
         ),
       );
 
-      final slider = web.document
+      final slider = document
           .querySelector('naki-slider')!
           .getBoundingClientRect();
       final dot = dots()[2].getBoundingClientRect();

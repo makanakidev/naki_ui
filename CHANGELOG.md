@@ -3,6 +3,7 @@ Full release notes for every version are on the [Naki UI changelog](https://docs
 ## Unreleased
 
 - Added `NakiThemeProvider.colorSeed`, so a nested provider can have its own colours.
+- Deprecated `NakiThemeData.styles`; use `NakiThemeData.variables` instead.
 - Added `fillColor` and `fillGradient` to `SliderStyle` and `SliderScheme` for the filled part of the track.
 - `Slider.thumbColor` colours the filled part of the track too.
 - A `Slider`'s filled track and value indicator follow its thumb without `onChange`, and on server-rendered pages.
@@ -10,8 +11,13 @@ Full release notes for every version are on the [Naki UI changelog](https://docs
 - Added `Slider.showSteps` to draw a dot on the track at each division.
 - Added `BreakPointWrapper.styles`, and `childStyles` and `mobileStyles` to `desktopStyles` on `ResponsiveLayout`, for rules scoped to a child at one breakpoint.
 - Added `minHeight` and `maxHeight` to `BreakPointWrapper`.
+- Added `BreakPointWrapper.any` and `BreakPointRange`, for a child shown while any of several ranges holds.
+- Added `BreakPointWrapper.hideChild` and `priority`, for styles that follow a breakpoint while the child stays shown.
 - Added the colour roles, such as `context.tideColor` and `context.groundColor`, to `ContextExtension`.
 - Added `PageScrollPhysics` for turning one page per wheel/trackpad gesture.
+- Added `PageScrollPhysics.level`; `PageScrollLevel.global` scrolls the document a page at a time, server-rendered pages included.
+- Script scrolling no longer moves a page that a dialog, modal drawer or bottom sheet locks.
+- A server-rendered `NakiApp` keeps its head links and scripts when `@client` components hydrate.
 - Added `Draggable`, for moving a component with a pointer or arrow keys.
 - Added `Reveal` component, which fades and slides a child in when it scrolls into view.
 - Added `Dim.clamp`, `Dim.min`, `Dim.max` and `Dim.calc`.

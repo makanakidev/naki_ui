@@ -6,7 +6,6 @@ import 'package:jaspr/jaspr.dart' show Component;
 import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/framework.dart';
 import 'package:naki_ui/naki_ui.dart';
-import 'package:universal_web/web.dart' as web;
 
 Future<void> wait(int ms) => Future<void>.delayed(Duration(milliseconds: ms));
 
@@ -28,15 +27,15 @@ Component pages(List<int> changes, {List<Component>? children}) => div(
   ],
 );
 
-web.HTMLElement get view =>
-    web.document.querySelector('.naki-pageview')! as web.HTMLElement;
+HTMLElement get view =>
+    document.querySelector('.naki-pageview')! as HTMLElement;
 
 /// Sends one wheel event to [target], and says whether it went through
 /// (`true`) or was taken (`false`).
-bool wheel(web.EventTarget target, num deltaY) => target.dispatchEvent(
-  web.WheelEvent(
+bool wheel(EventTarget target, num deltaY) => target.dispatchEvent(
+  WheelEvent(
     'wheel',
-    web.WheelEventInit(
+    WheelEventInit(
       deltaY: deltaY.toDouble(),
       bubbles: true,
       cancelable: true,
@@ -45,7 +44,7 @@ bool wheel(web.EventTarget target, num deltaY) => target.dispatchEvent(
 );
 
 /// A trackpad flick: a burst that fades out over about a second.
-Future<void> flick(web.EventTarget target, {int direction = 1}) async {
+Future<void> flick(EventTarget target, {int direction = 1}) async {
   for (var size = 90.0; size > 1; size *= .86) {
     wheel(target, size * direction);
     await wait(16);
@@ -118,7 +117,7 @@ void main() {
       );
       await wait(100);
 
-      final inner = web.document.querySelector('.inner')!;
+      final inner = document.querySelector('.inner')!;
 
       // the list still has room, so the browser scrolls it
       expect(wheel(inner, 100), isTrue);

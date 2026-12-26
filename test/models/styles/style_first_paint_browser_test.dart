@@ -5,7 +5,7 @@ import 'dart:async';
 import 'dart:js_interop';
 
 import 'package:jaspr/dom.dart' show InputType, Styles, div;
-import 'package:jaspr/jaspr.dart';
+import 'package:jaspr/jaspr.dart' hide Element;
 // ClientTester resets the body, but head adapters outlive its test bindings.
 // ignore: implementation_imports
 import 'package:jaspr/src/components/document/document_client.dart'
@@ -13,7 +13,7 @@ import 'package:jaspr/src/components/document/document_client.dart'
 import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/framework.dart' show NakiPageRoute, Navigator;
 import 'package:naki_ui/naki_ui.dart';
-import 'package:universal_web/web.dart' as web;
+import 'package:universal_web/web.dart' hide Navigator;
 
 const _probeSelector = '#first-paint-probe';
 
@@ -115,7 +115,7 @@ Future<Map<String, String>> _firstFrame(VoidCallback action) {
   var frameId = 0;
 
   void sample(double timestamp) {
-    final root = web.document.querySelector(_probeSelector);
+    final root = document.querySelector(_probeSelector);
 
     if (root == null) {
       if (++frames >= 60) {
@@ -123,7 +123,7 @@ Future<Map<String, String>> _firstFrame(VoidCallback action) {
           StateError('Probe did not mount within 60 frames.'),
         );
       } else {
-        frameId = web.window.requestAnimationFrame(sample.toJS);
+        frameId = window.requestAnimationFrame(sample.toJS);
       }
       return;
     }
@@ -132,7 +132,7 @@ Future<Map<String, String>> _firstFrame(VoidCallback action) {
       final element = root.querySelector(selector);
       if (element == null) return '<missing $selector>';
 
-      return web.window.getComputedStyle(element).getPropertyValue(name).trim();
+      return window.getComputedStyle(element).getPropertyValue(name).trim();
     }
 
     result.complete({
@@ -152,12 +152,12 @@ Future<Map<String, String>> _firstFrame(VoidCallback action) {
       'checkbox position': property('.naki-checkbox', 'position'),
       'input padding': property('.naki-input', 'padding-left'),
       'list box sizing': property('.naki-listview', 'box-sizing'),
-      'regions': '${web.document.querySelectorAll('#naki-styles').length}',
+      'regions': '${document.querySelectorAll('#naki-styles').length}',
     });
   }
 
-  frameId = web.window.requestAnimationFrame(sample.toJS);
-  addTearDown(() => web.window.cancelAnimationFrame(frameId));
+  frameId = window.requestAnimationFrame(sample.toJS);
+  addTearDown(() => window.cancelAnimationFrame(frameId));
   action();
 
   return result.future.timeout(const Duration(seconds: 5));
@@ -184,11 +184,11 @@ final _fallbackStyled = {..._styled, 'regions': '0'};
 
 /// Requires a cold fallback path so an earlier test cannot mask missing CSS.
 void _expectNoComponentStyles() {
-  expect(web.document.getElementById('naki-styles'), isNull);
+  expect(document.getElementById('naki-styles'), isNull);
 
   for (final id in _fallbackStyleIds) {
     expect(
-      web.document.getElementById(id)?.textContent ?? '',
+      document.getElementById(id)?.textContent ?? '',
       isEmpty,
       reason: id,
     );
@@ -197,12 +197,12 @@ void _expectNoComponentStyles() {
 
 /// Confirms the passing computed styles came from the dedicated head styles.
 void _expectFallbackStyles() {
-  expect(web.document.getElementById('naki-styles'), isNull);
+  expect(document.getElementById('naki-styles'), isNull);
 
   for (final id in _fallbackStyleIds) {
-    final element = web.document.getElementById(id);
-    expect(element, isA<web.HTMLStyleElement>(), reason: id);
-    expect(element!.parentElement, web.document.head, reason: id);
+    final element = document.getElementById(id);
+    expect(element, isA<HTMLStyleElement>(), reason: id);
+    expect(element!.parentElement, document.head, reason: id);
     expect(element.textContent, isNotEmpty, reason: id);
   }
 }
@@ -254,11 +254,11 @@ void _open(String action, BuildContext context) {
 /// Runs in the frame sample's microtask continuation, before the same paint.
 void _expectHostStyles(String action) {
   if (action == 'Navigator.push') {
-    final home = web.document.body!.querySelector('[navigator-home]')!;
-    expect(web.window.getComputedStyle(home).display, 'none');
+    final home = document.body!.querySelector('[navigator-home]')!;
+    expect(window.getComputedStyle(home).display, 'none');
   } else {
-    final portal = web.document.body!.querySelector('naki-overlayhost')!;
-    expect(web.window.getComputedStyle(portal).display, 'contents');
+    final portal = document.body!.querySelector('naki-overlayhost')!;
+    expect(window.getComputedStyle(portal).display, 'contents');
   }
 }
 
@@ -273,16 +273,15 @@ void main() {
     );
     for (final entry in head.renderObjects.toList()) {
       if (entry.children.any(
-        (node) =>
-            node.nodeType == 1 && (node as web.Element).id.endsWith('-style'),
+        (node) => node.nodeType == 1 && (node as Element).id.endsWith('-style'),
       )) {
         head.unregister(entry);
       }
     }
 
-    final styles = web.document.head!.querySelectorAll(r'style[id$="-style"]');
+    final styles = document.head!.querySelectorAll(r'style[id$="-style"]');
     for (var i = 0; i < styles.length; i++) {
-      final element = styles.item(i)! as web.Element;
+      final element = styles.item(i)! as Element;
       element.textContent = '';
       element.remove();
     }
@@ -308,9 +307,9 @@ void main() {
 
     // Let the empty parent paint once; the later update must supply its own CSS.
     final ready = Completer<void>();
-    web.window.requestAnimationFrame(
+    window.requestAnimationFrame(
       ((double _) {
-        web.window.requestAnimationFrame(((double _) => ready.complete()).toJS);
+        window.requestAnimationFrame(((double _) => ready.complete()).toJS);
       }).toJS,
     );
     await ready.future;
@@ -362,7 +361,7 @@ void main() {
     _expectFallbackStyles();
 
     final sheets = _fallbackStyleIds.map((id) {
-      final element = web.document.getElementById(id)! as web.HTMLStyleElement;
+      final element = document.getElementById(id)! as HTMLStyleElement;
       return element.sheet!;
     }).toList();
     addTearDown(() {
@@ -417,8 +416,8 @@ void main() {
         // Establish the shell before opening anything. Only navigator/portal
         // rules may be registered; consumer styles must still start cold.
         await Future<void>.delayed(Duration.zero);
-        expect(web.document.querySelector(_probeSelector), isNull);
-        final shellStyles = web.document
+        expect(document.querySelector(_probeSelector), isNull);
+        final shellStyles = document
             .getElementById('naki-styles')!
             .textContent!;
         expect(shellStyles, contains('.hide'));
@@ -450,8 +449,7 @@ void main() {
     tester.pumpComponent(NakiApp(home: _componentContent()));
     expect(await _firstFrame(() {}), _styled);
 
-    final element =
-        web.document.getElementById('naki-styles')! as web.HTMLStyleElement;
+    final element = document.getElementById('naki-styles')! as HTMLStyleElement;
     final sheet = element.sheet!;
     addTearDown(() => sheet.disabled = false);
 

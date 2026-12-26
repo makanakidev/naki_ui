@@ -8,21 +8,21 @@ import 'package:jaspr/jaspr.dart' hide Element;
 import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/src/styles/rules.dart';
-import 'package:universal_web/web.dart' as web;
+import 'package:universal_web/web.dart';
 
 Future<void> _settle([int ms = 120]) =>
     Future<void>.delayed(Duration(milliseconds: ms));
 
-web.HTMLElement _q(String selector) =>
-    web.document.querySelector(selector)! as web.HTMLElement;
+HTMLElement _q(String selector) =>
+    document.querySelector(selector)! as HTMLElement;
 
 /// Loads the dialog rules so layout can be measured.
 void _injectDialogRules() {
-  final style = web.document.createElement('style')
+  final style = document.createElement('style')
     ..textContent = Rules.nakiDialogRules
         .map((StyleRule r) => r.toCss())
         .join('\n');
-  web.document.head!.append(style);
+  document.head!.append(style);
 }
 
 Component _shell(void Function(BuildContext) onContext) => Scaffold(
@@ -65,7 +65,7 @@ void main() {
       expect(body.scrollHeight, greaterThan(body.clientHeight));
       expect(actions.bottom, lessThanOrEqualTo(panel.bottom + 0.5));
       expect(actions.height, greaterThan(0));
-      expect(panel.height, lessThanOrEqualTo(web.window.innerHeight * 0.7 + 1));
+      expect(panel.height, lessThanOrEqualTo(window.innerHeight * 0.7 + 1));
     });
 
     testClient('keeps the title outside the scrolling body', (tester) async {

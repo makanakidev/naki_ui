@@ -70,7 +70,12 @@ class NakiThemeData {
 
   /// Custom CSS key-value variables to inject into this
   /// theme's styles.
+  @Deprecated('Use variables instead. Will be removed in v2.0.0.')
   final Map<String, String>? styles;
+
+  /// Custom CSS key-value variables injected into
+  /// the application's root element.
+  final Map<String, String>? variables;
 
   /// {@macro NakiThemeData}
   const NakiThemeData({
@@ -83,6 +88,8 @@ class NakiThemeData {
     @Deprecated('Use components instead. Will be removed in v2.0.0.')
     this.component,
     this.components,
+    this.variables,
+    @Deprecated('Use variables instead. Will be removed in v2.0.0.')
     this.styles,
   });
 
@@ -97,6 +104,8 @@ class NakiThemeData {
     @Deprecated('Use components instead. Will be removed in v2.0.0.')
     ComponentScheme? component,
     ComponentSchemes? components,
+    Map<String, String>? variables,
+    @Deprecated('Use variables instead. Will be removed in v2.0.0.')
     Map<String, String>? styles,
   }) {
     return NakiThemeData(
@@ -109,7 +118,9 @@ class NakiThemeData {
       // ignore: deprecated_member_use_from_same_package
       component: component ?? this.component,
       components: components ?? this.components,
+      // ignore: deprecated_member_use_from_same_package
       styles: styles ?? this.styles,
+      variables: variables ?? this.variables,
     );
   }
 
@@ -126,7 +137,9 @@ class NakiThemeData {
         // ignore: deprecated_member_use_from_same_package
         other.component == component &&
         other.components == components &&
-        mapEquals(other.styles, styles);
+        // ignore: deprecated_member_use_from_same_package
+        mapEquals(other.styles, styles) &&
+        mapEquals(other.variables, variables);
   }
 
   @override
@@ -140,10 +153,17 @@ class NakiThemeData {
     // ignore: deprecated_member_use_from_same_package
     component,
     components,
+    // ignore: deprecated_member_use_from_same_package
     styles == null
         ? null
         : Object.hashAllUnordered([
             for (final MapEntry(:key, :value) in styles!.entries)
+              Object.hash(key, value),
+          ]),
+    variables == null
+        ? null
+        : Object.hashAllUnordered([
+            for (final MapEntry(:key, :value) in variables!.entries)
               Object.hash(key, value),
           ]),
   );

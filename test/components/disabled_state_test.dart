@@ -9,27 +9,27 @@ import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/src/styles/rules.dart';
 import 'package:naki_ui/src/theme/tokens.dart';
-import 'package:universal_web/web.dart' as web;
+import 'package:universal_web/web.dart';
 
 import '../theme/theme_tokens.dart';
 
 /// The computed color of on-surface ([Tokens.baseTextColorValue]) at
 /// [percent], read from a probe so the format matches the browser's.
 String _onSurfaceAt(String onSurface, int percent) {
-  final probe = web.document.createElement('div') as web.HTMLElement;
+  final probe = document.createElement('div') as HTMLElement;
   probe.style.color = 'color-mix(in srgb, $onSurface $percent%, transparent)';
-  web.document.body!.append(probe);
-  final color = web.window.getComputedStyle(probe).color;
+  document.body!.append(probe);
+  final color = window.getComputedStyle(probe).color;
   probe.remove();
   return color;
 }
 
-web.CSSStyleDeclaration _style(String selector) => web.window.getComputedStyle(
-  web.document.querySelector(selector)!,
+CSSStyleDeclaration _style(String selector) => window.getComputedStyle(
+  document.querySelector(selector)!,
 );
 
 void main() {
-  final styles = web.document.createElement('style');
+  final styles = document.createElement('style');
 
   void loadTheme(Tokens theme) {
     final variables = theme.variables.entries
@@ -48,7 +48,7 @@ void main() {
     ].join('\n');
   }
 
-  setUpAll(() => web.document.head!.append(styles));
+  setUpAll(() => document.head!.append(styles));
 
   tearDownAll(() => styles.remove());
 
@@ -94,8 +94,8 @@ void main() {
         tester.pumpComponent(Switch(disabled: true, onChange: (_) {}));
 
         final track = _style('.naki-switch');
-        final thumb = web.window.getComputedStyle(
-          web.document.querySelector('.naki-switch')!,
+        final thumb = window.getComputedStyle(
+          document.querySelector('.naki-switch')!,
           '::before',
         );
 

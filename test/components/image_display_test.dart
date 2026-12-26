@@ -8,19 +8,18 @@ import 'package:naki_ui/framework.dart' show ThemeMode;
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/src/styles/rules.dart';
 import 'package:naki_ui/theme.dart';
-import 'package:universal_web/web.dart' as web;
+import 'package:universal_web/web.dart';
 
-web.HTMLElement get _host =>
-    web.document.querySelector('.host')! as web.HTMLElement;
+HTMLElement get _host => document.querySelector('.host')! as HTMLElement;
 
-web.HTMLElement _image(String selector) =>
-    web.document.querySelector(selector)! as web.HTMLElement;
+HTMLElement _image(String selector) =>
+    document.querySelector(selector)! as HTMLElement;
 
 String _display(String selector) =>
-    web.window.getComputedStyle(_image(selector)).display;
+    window.getComputedStyle(_image(selector)).display;
 
 /// Puts the page in [mode], as a root `NakiThemeProvider` does.
-void _setMode(String mode) => web.document.documentElement!.classList
+void _setMode(String mode) => document.documentElement!.classList
   ..remove('naki-light-mode')
   ..remove('naki-dark-mode')
   ..add('naki-$mode-mode');
@@ -34,15 +33,15 @@ const _shot = Image(
 
 void main() {
   setUpAll(() {
-    final style = web.document.createElement('style')
+    final style = document.createElement('style')
       ..textContent = Rules.nakiImageRules
           .map((StyleRule r) => r.toCss())
           .join('\n');
-    web.document.head!.append(style);
+    document.head!.append(style);
   });
 
   tearDown(
-    () => web.document.documentElement!.classList
+    () => document.documentElement!.classList
       ..remove('naki-light-mode')
       ..remove('naki-dark-mode'),
   );

@@ -48,7 +48,9 @@ part of 'theme.dart';
 /// In a `@client` component on a page rendered by a server-side [NakiApp],
 /// the provider can't read the app's [NakiThemeData] in Dart, but its CSS
 /// still applies. [setMode] and [toggleMode] switch the whole page there,
-/// while changing [mode] switches only this subtree.
+/// while changing [mode] switches only this subtree. A provider made with
+/// [NakiThemeProvider.fromConfig] switches the whole page when its
+/// [ThemeConfig.initialMode] changes.
 /// {@endtemplate}
 class NakiThemeProvider extends StatefulComponent {
   /// Initial theme mode (default is [ThemeMode.system]).
@@ -194,7 +196,7 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
   ({String className, List<StyleRule> rules})? _seedStyles;
 
   bool _isRoot = false;
-  bool _isIsland = false;
+  bool _isClientComponent = false;
   bool _initialized = false;
   bool _allowCache = false;
 
@@ -211,13 +213,14 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
     super.didChangeDependencies();
 
     _parent = NakiThemeProvider.of(context);
-    _isIsland = isNakiIsland(context);
+    _isClientComponent = isNakiClientComponent(context);
 
     if (!_initialized) {
       _initialized = true;
       _initializeTheme();
     } else if (!_isRoot) {
-      // the surrounding theme changed; the mode is this provider's own
+      // the surrounding theme changed;
+      // the mode is this provider's own
       _syncConfig();
       _syncTokens();
     }
@@ -301,8 +304,9 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
     // sync tokens
     _syncTokens(refresh: refresh);
 
-    // an island's own mode leaves the page around it alone
-    if (refresh && !_isIsland) _updateRootTheme();
+    // a `@client` component's own mode leaves the page around it alone,
+    // unless the provider holds the page's configuration
+    if (refresh && (_isRoot || !_isClientComponent)) _updateRootTheme();
   }
 
   /// The configuration around this provider, before any [_seed].
@@ -391,43 +395,44 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
   @override
   Component build(BuildContext context) {
     final scrollBarConfig = _config?.scrollBarConfiguration;
-    final hasCustomTokens = _isRoot && _config.hasTheme;
+    final setCustomTokens =
+        _isRoot && (_config.hasTheme || _config.hasStyleRules);
 
     final styles = <StyleRule>[];
     final baseStyles = ThemeConfig.defaultStyles;
     final hasNakiApp = AppScope.of(context) != null;
 
-    // a provider inside another theme, or in an island,
+    // a provider inside another theme, or in a `@client` component,
     // uses the styles already on the page
-    final isTopLevel = _isRoot || (_parent == null && !_isIsland);
+    final isTopLevel = _isRoot || (_parent == null && !_isClientComponent);
 
     // Set default styles if NakiApp is not in the component tree and this
     // provider is the top-level theme component without custom tokens
-    if (!hasNakiApp && !hasCustomTokens && isTopLevel) {
-      // scroll bar styles
+    if (!hasNakiApp && !setCustomTokens && isTopLevel) {
+      // scroll bar style rules
       if (scrollBarConfig != null) {
         styles.addAll(Rules.buildScrollbarRules(':root', scrollBarConfig));
       }
 
-      // default style rules
-      styles.addAll(baseStyles);
-
-      // custom style rules
-      styles.addAll(_config?.styles ?? []);
+      // default and custom style rules
+      styles.addAll([...baseStyles, ..._config.styleRules]);
     }
 
     // Set custom theme styles if tokens are provided
-    if (hasCustomTokens) {
-      // scroll bar styles
+    if (setCustomTokens) {
+      // scroll bar style rules
       if (scrollBarConfig != null) {
         styles.addAll(Rules.buildScrollbarRules(':root', scrollBarConfig));
       }
 
-      // light and dark mode styles
-      styles.addAll(modeStyleRules(_config.lightTokens, _config.darkTokens));
-
-      // custom style rules
-      styles.addAll(_config?.styles ?? []);
+      // light/dark mode and custom style rules
+      styles.addAll(
+        modeStyleRules(
+          _config.lightTokens,
+          _config.darkTokens,
+          _config.styleRules,
+        ),
+      );
     }
 
     final themedContent = InheritedTheme(
@@ -451,8 +456,10 @@ class _NakiThemeProviderState extends State<NakiThemeProvider>
     if (NakiDomIdScope.maybeOf(context) != null) return themedContent;
 
     return NakiDomIdScope(
-      registry: _isIsland ? NakiDomIdRegistry.island : _domIdRegistry,
-      child: _isIsland ? StyleHost(child: themedContent) : themedContent,
+      registry: _isClientComponent ? NakiDomIdRegistry.client : _domIdRegistry,
+      child: _isClientComponent
+          ? StyleHost(child: themedContent)
+          : themedContent,
     );
   }
 }
@@ -525,8 +532,8 @@ class InheritedTheme extends InheritedComponent {
 }
 
 /// Gives [child] an [OverlayHost] when nothing above it hosts overlays,
-/// so `showSnackbar` and `showDialog` work in a `@client` island without a
-/// `Navigator`.
+/// so `showSnackbar` and `showDialog` work in a `@client` component
+/// without a `Navigator`.
 ///
 /// The host renders inside the provider's own element, or beside it under
 /// the same mode and seed classes, so overlays keep this provider's theme.
@@ -534,7 +541,6 @@ class InheritedTheme extends InheritedComponent {
 Component _withOverlayHost(BuildContext context, Component child) {
   final hasHost =
       OverlayHost.maybeOf(context) != null || AppScope.of(context) != null;
-
   return hasHost ? child : OverlayHost(region: false, child: child);
 }
 
@@ -557,7 +563,8 @@ class _LocalThemeBuilder extends StatelessComponent {
       _ => 'naki-system-mode',
     };
 
-    // Kept without a seed too, so setting one doesn't remount the child
+    // Kept without a seed too, so setting one
+    // doesn't remount the child
     return StyleScope(
       id: seedStyles?.className ?? 'naki-seed',
       rules: seedStyles?.rules ?? const [],

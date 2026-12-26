@@ -13,8 +13,8 @@ part of 'index.dart';
 /// > [DefaultTextStyle.of], [RouterState.push], etc.
 ///
 /// On a page whose own [NakiApp] was rendered by the server, a
-/// [NakiApp] in a `@client` island renders its body only. The
-/// page's app keeps the `<head>`, theme and styles, so the island
+/// [NakiApp] in a `@client` component renders its body only. The
+/// page's app keeps the `<head>`, theme and styles, so the inner
 /// app's head options, such as [title] and [fontFamily], are unused.
 ///
 /// ### Application Without Routing:
@@ -225,6 +225,9 @@ class NakiApp extends StatefulComponent {
   /// font loading components in the [head] property.
   final List<String>? fontFamily;
 
+  /// Additional CSS style definitions for the application.
+  final List<StyleRule> styles;
+
   /// Icon displayed in the browser tab and link previews for branding purposes.
   ///
   /// [favicon] can be a remote URL (e.g. "https://pinkbyte.com/favicon.png"),
@@ -246,6 +249,7 @@ class NakiApp extends StatefulComponent {
     super.key,
     this.metaTags = const {},
     this.head = const [],
+    this.styles = const [],
     this.cacheThemeMode = false,
     this.themeMode = ThemeMode.system,
     this.basePath,
@@ -350,6 +354,7 @@ class NakiApp extends StatefulComponent {
     super.key,
     this.metaTags = const {},
     this.head = const [],
+    this.styles = const [],
     this.cacheThemeMode = false,
     this.themeMode = ThemeMode.system,
     this.charset,
@@ -394,9 +399,9 @@ class NakiApp extends StatefulComponent {
 class _NakiAppState extends State<NakiApp> {
   late ThemeConfig _themeConfig;
 
-  /// Whether this app is hydrated in an island, under a page
+  /// Whether this app is hydrated as a `@client` component, under a page
   /// whose own [NakiApp] was rendered by the server.
-  bool _isIsland = false;
+  bool _isClientComponent = false;
 
   bool get _useRouter => component._isRouter;
 
@@ -414,13 +419,14 @@ class _NakiAppState extends State<NakiApp> {
       cacheThemeMode: component.cacheThemeMode,
       initialMode: component.themeMode,
       scrollBarConfiguration: component.scrollBarConfiguration,
+      styles: component.styles,
     );
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _isIsland = isNakiIsland(context);
+    _isClientComponent = isNakiClientComponent(context);
   }
 
   @override
@@ -434,7 +440,8 @@ class _NakiAppState extends State<NakiApp> {
         oldComponent.cacheThemeMode != component.cacheThemeMode ||
         oldComponent.themeMode != component.themeMode ||
         oldComponent.scrollBarConfiguration !=
-            component.scrollBarConfiguration) {
+            component.scrollBarConfiguration ||
+        !listEquals(oldComponent.styles, component.styles)) {
       _syncThemeConfig();
     }
   }
@@ -598,8 +605,9 @@ class _NakiAppState extends State<NakiApp> {
   @override
   Component build(BuildContext context) {
     // the server's app owns the page's head, theme and styles,
-    // so an island app adds its body only
-    if (_isIsland) return AppScope(isIsland: true, child: _appBody);
+    // so a `@client` app adds its body only
+    if (_isClientComponent)
+      return AppScope(isClientComponent: true, child: _appBody);
 
     final fontFamilyVar = Tokens.current.fontFamily.name;
     final fontFamilyCSS = css('body').styles(raw: {fontFamilyVar: ?fontFamily});

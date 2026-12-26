@@ -4,7 +4,7 @@ part of 'index.dart';
 /// A component that applies a CSS 2D or 3D transform
 /// transformation matrix to its child.
 ///
-/// It renders no element of its own: `transform` and
+/// It adds no component around [child]: `transform` and
 /// `transform-origin` go onto [child]'s styles, and a
 /// `transform` set by [child] itself takes precedence.
 ///

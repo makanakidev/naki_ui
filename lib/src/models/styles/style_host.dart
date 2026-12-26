@@ -5,13 +5,14 @@ part of 'index.dart';
 ///
 /// NakiApp and a standalone Scaffold install this automatically.
 ///
-/// Islands (`@client` components on a page rendered by a
-/// server-side NakiApp) share one registry and style element,
-/// so hydrating an island keeps the styles of the content
-/// around it. The server leaves that element after the app's
-/// own, so the stylesheets linked after it still win.
+/// `@client` components on a page rendered by a server-side
+/// NakiApp share one registry and style element, so hydrating
+/// one keeps the styles of the content around it. The first
+/// one to hydrate adds that element after the head's other
+/// styles, and it holds only the rules the app's own element
+/// does not.
 class StyleHost extends StatefulComponent {
-  static const _defaultId = 'naki-styles';
+  static const _defaultId = nakiStylesId;
 
   /// Application content whose components register styles.
   final Component child;
@@ -40,15 +41,14 @@ class StyleHost extends StatefulComponent {
 }
 
 class _StyleHostState extends State<StyleHost> {
-  /// Shared by every island of the page, so it is never disposed.
-  static final _island = StyleRegistry();
+  /// Shared by every `@client` component of the page, so it is never
+  /// disposed. It leaves out what the server's stylesheet already holds.
+  static final _client = StyleRegistry()
+    .._skipWritten(stylesText(StyleHost._defaultId));
 
   final _owned = StyleRegistry();
 
-  bool _isIsland = false;
-
-  /// Whether this is a server-side NakiApp's host.
-  bool _hostsIslands = false;
+  bool _isClientComponent = false;
 
   @override
   void didChangeDependencies() {
@@ -58,8 +58,10 @@ class _StyleHostState extends State<StyleHost> {
       return;
     }
 
-    _isIsland = isNakiIsland(context);
-    _hostsIslands = !kIsWeb && AppScope.of(context) != null;
+    _isClientComponent = isNakiClientComponent(context);
+
+    // `@client` components read the keys, to skip the rules the server wrote
+    _owned._listsKeys = !kIsWeb && AppScope.of(context) != null;
   }
 
   @override
@@ -75,18 +77,15 @@ class _StyleHostState extends State<StyleHost> {
     }
 
     return _StyleRegistryScope(
-      registry: component.registry ?? (_isIsland ? _island : _owned),
+      registry: component.registry ?? (_isClientComponent ? _client : _owned),
       child: NakiFragment([
         Document.head(
           key: ValueKey(this),
           children: [
             StyleRegion(
-              id: _isIsland ? nakiIslandStylesId : component.id,
+              id: _isClientComponent ? nakiClientStylesId : component.id,
               nonce: component.nonce,
             ),
-
-            if (_hostsIslands)
-              const Component.element(tag: 'style', id: nakiIslandStylesId),
           ],
         ),
 

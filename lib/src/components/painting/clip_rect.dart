@@ -3,7 +3,7 @@ part of 'index.dart';
 /// {@template ClipRect}
 /// A component that clips its child to a rectangular border bounds.
 ///
-/// It renders no element of its own: `overflow` and `border-radius`
+/// It adds no component around [child]: `overflow` and `border-radius`
 /// go onto [child]'s styles, and `border-radius` set by [child]
 /// itself takes precedence.
 ///

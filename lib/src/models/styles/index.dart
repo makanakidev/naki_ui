@@ -5,7 +5,7 @@ import 'package:jaspr/jaspr.dart';
 
 import '../../components/layout/index.dart' show NakiFragment;
 import '../../framework/inherited/index.dart'
-    show AppScope, isNakiIsland, nakiIslandStylesId;
+    show AppScope, isNakiClientComponent, nakiClientStylesId, nakiStylesId;
 
 import 'compact_style_rule.dart';
 import 'style_region_content.dart';

@@ -71,6 +71,10 @@ class Switch extends StatelessComponent {
   /// Additional CSS classes applied to the switch component.
   final String? classes;
 
+  /// Accessible name announced by screen readers.
+  /// Wins over [label] for the accessible name.
+  final String? semanticLabel;
+
   /// Force this component to occupy the entire available horizontal
   /// space (the `label` and `switch` will be evenly spaced).
   final bool expand;
@@ -93,6 +97,7 @@ class Switch extends StatelessComponent {
     this.name,
     this.value,
     this.classes,
+    this.semanticLabel,
     this.label,
     this.thumbColor,
     this.activeIcon,
@@ -125,7 +130,7 @@ class Switch extends StatelessComponent {
         'role': 'switch',
         'fcs': ?(!disabled ? '' : null),
         if (hasIcons) 'data-icons': '',
-        'aria-label': ?label,
+        'aria-label': ?(semanticLabel ?? label),
       },
       checked: isActive,
       disabled: disabled,

@@ -4,7 +4,7 @@ part of 'index.dart';
 /// A component that rotates its child by integral numbers
 /// of quarter turns.
 ///
-/// It renders no element of its own: the rotation goes
+/// It adds no component around [child]: the rotation goes
 /// onto [child]'s styles, and a `transform` set by [child]
 /// itself takes precedence.
 ///

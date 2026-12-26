@@ -1,15 +1,15 @@
-// dart test -p chrome test/components/page_not_found_test.dart
-@TestOn('browser')
+@TestOn('vm')
 library;
 
 import 'package:jaspr/dom.dart' show a;
 import 'package:jaspr/jaspr.dart' show Component;
-import 'package:jaspr_test/client_test.dart';
+import 'package:jaspr_test/jaspr_test.dart';
 import 'package:naki_ui/naki_ui.dart';
-import 'package:universal_web/web.dart' as web;
+
+import 'fixtures/rendered.dart';
 
 void main() {
-  testClient('renders the action below the text', (tester) async {
+  testComponents('renders the action below the text', (tester) async {
     tester.pumpComponent(
       const PageNotFound(
         errorTitle: '404',
@@ -19,18 +19,19 @@ void main() {
         ]),
       ),
     );
+    await tester.pump();
 
-    final link = web.document.querySelector('.home-link')!;
-    expect(link.getAttribute('href'), '/');
+    expect(tester.single('home-link').attributes?['href'], '/');
 
-    final body = web.document.body!.textContent!;
-    expect(body.indexOf('Gone.') < body.indexOf('Back to home'), isTrue);
+    final text = tester.text;
+    expect(text.indexOf('Gone.') < text.indexOf('Back to home'), isTrue);
   });
 
-  testClient('renders no action by default', (tester) async {
+  testComponents('renders no action by default', (tester) async {
     tester.pumpComponent(const PageNotFound());
+    await tester.pump();
 
-    expect(web.document.querySelector('a'), isNull);
-    expect(web.document.body!.textContent, contains('Page Not Found'));
+    expect(tester.elements.where((e) => e.tag == 'a'), isEmpty);
+    expect(tester.text, contains('Page Not Found'));
   });
 }

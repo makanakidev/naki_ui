@@ -306,7 +306,9 @@ class NavigatorState extends State<Navigator> {
       child: _NavigatorScope(
         state: this,
         generation: _generation,
-        child: OverlayHost.maybeOf(context) != null
+        // a host without the region, such as a theme provider
+        // still leaves this navigator to render it
+        child: OverlayHost.maybeOf(context)?.component.region ?? false
             ? stack
             : OverlayHost(child: stack),
       ),

@@ -175,6 +175,9 @@ class _PageViewState extends State<PageView> with NakiStatefulMixin {
       }
 
       refreshAfterRender();
+    } else if (oldComponent.physics?.type != component.physics?.type ||
+        oldComponent.reverse != component.reverse) {
+      refreshAfterRender();
     }
   }
 
@@ -194,6 +197,16 @@ class _PageViewState extends State<PageView> with NakiStatefulMixin {
     final controller = _effectiveController;
     controller.attach(element);
 
+    // one page per wheel or trackpad gesture
+    final wheel = component.physics?.type == ScrollPhysicsType.page
+        ? _PageWheel(
+            element: element,
+            controller: controller,
+            direction: component.direction,
+            reverse: component.reverse,
+          )
+        : null;
+
     void controllerListener() {
       final index = controller.page.round();
       if (index != _currentPage) {
@@ -205,6 +218,7 @@ class _PageViewState extends State<PageView> with NakiStatefulMixin {
     controller.addListener(controllerListener);
 
     return () {
+      wheel?.dispose();
       controller.removeListener(controllerListener);
       controller.detach();
     };
@@ -240,7 +254,8 @@ class _PageViewState extends State<PageView> with NakiStatefulMixin {
       styles: Styles(raw: effectiveStyles),
       attributes: {
         if (component.pageSnapping ||
-            component.physics?.type == ScrollPhysicsType.snapping)
+            component.physics?.type == ScrollPhysicsType.snapping ||
+            component.physics?.type == ScrollPhysicsType.page)
           'snap': '',
       },
       children: component.children,
@@ -314,6 +329,9 @@ class _PageViewBuilderState extends State<_PageViewBuilder>
       }
 
       refreshAfterRender();
+    } else if (oldComponent.physics?.type != component.physics?.type ||
+        oldComponent.reverse != component.reverse) {
+      refreshAfterRender();
     }
   }
 
@@ -333,6 +351,16 @@ class _PageViewBuilderState extends State<_PageViewBuilder>
     final controller = _effectiveController;
     controller.attach(element);
 
+    // one page per wheel or trackpad gesture
+    final wheel = component.physics?.type == ScrollPhysicsType.page
+        ? _PageWheel(
+            element: element,
+            controller: controller,
+            direction: component.direction,
+            reverse: component.reverse,
+          )
+        : null;
+
     void controllerListener() {
       final index = controller.page.round();
       if (index != _currentPage) {
@@ -344,6 +372,7 @@ class _PageViewBuilderState extends State<_PageViewBuilder>
     controller.addListener(controllerListener);
 
     return () {
+      wheel?.dispose();
       controller.removeListener(controllerListener);
       controller.detach();
     };
@@ -384,7 +413,8 @@ class _PageViewBuilderState extends State<_PageViewBuilder>
       styles: Styles(raw: effectiveStyles),
       attributes: {
         if (component.pageSnapping ||
-            component.physics?.type == ScrollPhysicsType.snapping)
+            component.physics?.type == ScrollPhysicsType.snapping ||
+            component.physics?.type == ScrollPhysicsType.page)
           'snap': '',
       },
       children: pages,

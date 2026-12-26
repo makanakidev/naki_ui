@@ -19,6 +19,9 @@ abstract final class PaintingStyles {
     Rules.nakiTransformRule,
   ];
 
+  /// Runtime rules for mounted reveal components.
+  static List<StyleRule> get reveal => [Rules.nakiRevealRules];
+
   /// Runtime rules for mounted opacity components.
   static List<StyleRule> get opacity => [
     ...Rules.nakiOpacityVars,

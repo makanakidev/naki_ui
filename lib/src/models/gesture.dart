@@ -4,6 +4,7 @@ import 'package:universal_web/web.dart'
     show
         ClipboardEvent,
         DragEvent,
+        Element,
         Event,
         FocusEvent,
         KeyboardEvent,
@@ -598,4 +599,22 @@ class InputEvents extends GestureRecognizer {
       customEvents: effectiveCustomEvents,
     );
   }
+}
+
+/// Where a `Draggable` is, and the element it moves.
+class DragDetails {
+  /// How far in the vertical axis the `Draggable`
+  /// sits from its place in the layout, in pixels.
+  final double y;
+
+  /// How far in the horizontal axis the `Draggable`
+  /// sits from its place in the layout, in pixels.
+  final double x;
+
+  /// The element being moved, to measure it
+  /// or what surrounds it.
+  final Element element;
+
+  /// Creates the details of a drag.
+  const DragDetails({required this.x, required this.y, required this.element});
 }

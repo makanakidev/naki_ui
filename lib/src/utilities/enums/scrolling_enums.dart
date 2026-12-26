@@ -24,7 +24,10 @@ enum ScrollPhysicsType {
   clamping('clamping'),
 
   /// Snaps scrolling to the nearest item.
-  snapping('snapping')
+  snapping('snapping'),
+
+  /// Moves one page per wheel or trackpad gesture.
+  page('page')
   ;
 
   /// The CSS value representing the scrolling physics type.

@@ -2,19 +2,31 @@ part of 'index.dart';
 
 /// {@template BreakPointWrapper}
 /// A utility component for defining custom breakpoints. It builds its
-/// descendant based on a [minWidth], [maxWidth] or both.
+/// descendant based on a [minWidth], [maxWidth], [minHeight], [maxHeight]
+/// or any of them together.
 ///
 /// ### Example:
 /// ```dart
 /// BreakPointWrapper(
 ///   minWidth: 100,
 ///   maxWidth: 200,
-///   child: NakiText('Show only when screen width >= 100px and width < 200px'),
+///   child: NakiText('Show only when screen width >= 100px and width <= 200px'),
+/// )
+/// ```
+///
+/// ### Example: Styles within the breakpoint
+/// ```dart
+/// BreakPointWrapper(
+///   maxHeight: 700,
+///   styles: [
+///     css('.hero-title').styles(fontSize: 32.px),
+///   ],
+///   child: NakiText('Welcome', classes: 'hero-title'),
 /// )
 /// ```
 /// {@endtemplate}
 class BreakPointWrapper extends StatelessComponent {
-  /// Component to display when the breakpoint conditions are met.
+  /// Component to display within the breakpoint bounds.
   final Component child;
 
   /// Minimum width (in px) that [child] will be displayed at.
@@ -23,75 +35,120 @@ class BreakPointWrapper extends StatelessComponent {
   /// Maximum width (in px) that [child] will be displayed at.
   final double? maxWidth;
 
-  /// What [minWidth] and [maxWidth] measure (default: the viewport).
+  /// Minimum height (in px) that [child] will be displayed at.
+  final double? minHeight;
+
+  /// Maximum height (in px) that [child] will be displayed at.
+  final double? maxHeight;
+
+  /// Rules that apply within the breakpoint, scoped to [child].
   ///
-  /// [BreakPointSource.parent] measures the box this wrapper sits in.
+  /// A selector matches [child] and its descendants.
+  /// A style set on [child] wins over a rule, unless the rule's
+  /// value is `!important`.
+  final List<StyleRule>? styles;
+
+  /// What the bounds measure (default: viewport).
+  ///
+  /// [BreakPointSource.parent] measures the parent component. With
+  /// [minHeight] or [maxHeight], the parent needs a set height.
   final BreakPointSource source;
 
   /// {@macro BreakPointWrapper}
   const BreakPointWrapper({
     super.key,
     required this.child,
+    this.source = BreakPointSource.viewport,
     this.minWidth,
     this.maxWidth,
-    this.source = BreakPointSource.viewport,
+    this.minHeight,
+    this.maxHeight,
+    this.styles,
   }) : assert(
-         minWidth != null || maxWidth != null,
-         'Either provide a minWidth or maxWidth',
+         minWidth != null ||
+             maxWidth != null ||
+             minHeight != null ||
+             maxHeight != null,
+         'Either provide a minWidth, maxWidth, minHeight or maxHeight',
        ),
        assert(
          minWidth == null || maxWidth == null || minWidth < maxWidth,
          'minWidth must be less than maxWidth',
+       ),
+       assert(
+         minHeight == null || maxHeight == null || minHeight < maxHeight,
+         'minHeight must be less than maxHeight',
        );
+
+  /// Whether the bounds are set and can match.
+  bool get _isValid =>
+      (minWidth != null ||
+          maxWidth != null ||
+          minHeight != null ||
+          maxHeight != null) &&
+      (minWidth == null || maxWidth == null || minWidth! < maxWidth!) &&
+      (minHeight == null || maxHeight == null || minHeight! < maxHeight!);
 
   @override
   Component build(BuildContext context) {
-    if ((minWidth == null && maxWidth == null) ||
-        (minWidth != null && maxWidth != null && maxWidth! <= minWidth!)) {
-      return child;
-    }
+    if (!_isValid) return child;
 
     final area = source == BreakPointSource.parent;
 
-    final String id;
-    final MediaQuery query;
+    // one class per set of bounds, shared by every wrapper with them
+    final id = [
+      if (area) 'a',
+      if (minWidth case final value?) 'mn${value.roundDown}',
+      if (maxWidth case final value?) 'mx${value.roundDown}',
+      if (minHeight case final value?) 'hmn${value.roundDown}',
+      if (maxHeight case final value?) 'hmx${value.roundDown}',
+    ].join();
 
-    if (minWidth != null && maxWidth != null) {
-      id = '${area ? 'a' : ''}mn${minWidth!.roundDown}mx${maxWidth!.roundDown}';
-      query = MediaQuery.screen(minWidth: minWidth!.px, maxWidth: maxWidth!.px);
-    } else if (minWidth != null) {
-      id = '${area ? 'a' : ''}mn${minWidth!.roundDown}';
-      query = MediaQuery.screen(minWidth: minWidth!.px);
-    } else {
-      id = '${area ? 'a' : ''}mx${maxWidth!.roundDown}';
-      query = MediaQuery.screen(maxWidth: maxWidth!.px);
-    }
+    StyleRule within(List<StyleRule> rules) => _breakPointQuery(
+      area: area,
+      styles: rules,
+      minWidth: minWidth,
+      maxWidth: maxWidth,
+      minHeight: minHeight,
+      maxHeight: maxHeight,
+    );
 
-    final shown = [
-      css('.naki-br-$id').styles(raw: {'display': 'contents'}),
-    ];
-
-    final styles = [
+    final rules = [
       css('.naki-br-$id').styles(raw: {'display': 'none'}),
-      if (area)
-        ContainerStyleRule(
-          name: Rules.breakpointAreaName,
-          query: [
-            if (minWidth != null) 'width >= ${minWidth!.toPx}',
-            if (maxWidth != null) 'width <= ${maxWidth!.toPx}',
-          ].join(') and ('),
-          styles: shown,
-        )
-      else
-        css.media(query, shown),
+      within([
+        css('.naki-br-$id').styles(raw: {'display': 'contents'}),
+      ]),
     ];
+
+    // a class of their own keeps these rules off other wrappers' children
+    final styles = this.styles ?? const [];
+    final stylesClass = styles.isEmpty
+        ? null
+        : _stylesClass('naki-br-$id', styles);
+
+    Component content = span(
+      classes: joinClasses(['naki-br-$id', ?stylesClass]),
+      [child],
+    );
+
+    if (stylesClass != null) {
+      content = _scopeStyles(
+        className: stylesClass,
+        styles: styles,
+        query: within,
+        child: content,
+      );
+    }
 
     return StyleScope(
       id: 'naki.breakpoint.$id',
-      rules: styles,
+      rules: rules,
       child: area
-          ? _BreakPointArea(child: span(classes: 'naki-br-$id', [child]))
-          : span(classes: 'naki-br-$id', [child]),
+          ? _BreakPointArea(
+              measuresHeight: minHeight != null || maxHeight != null,
+              child: content,
+            )
+          : content,
     );
   }
 }

@@ -47,6 +47,7 @@ export 'index.dart'
         TableHeaderCellAlignment,
         TableRowCellAlignment,
         TextDecorationStyle,
+        TextWrapStyle,
         ThemeMode,
         TooltipPosition,
         ValidationPattern;

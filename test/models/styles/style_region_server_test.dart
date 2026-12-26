@@ -37,6 +37,48 @@ void main() {
     expect(css, contains('@starting-style{.custom-rule-probe{opacity:0;}}'));
   });
 
+  group('key list for client components', () {
+    testServer('an app lists each key with the hash of its rules', (
+      tester,
+    ) async {
+      tester.pumpComponent(
+        Document(body: NakiApp(home: Button.text('Only a button'))),
+      );
+
+      final response = await tester.request('/');
+      final css = response.document!.querySelector('#naki-styles')!.text;
+      final list = RegExp(r'/\*naki-keys ([^*]+)\*/$').firstMatch(css.trim());
+
+      expect(list, isNotNull);
+      expect(
+        list!.group(1)!.split(' '),
+        contains(matches(RegExp(r'^naki\.button:[0-9a-f]+$'))),
+      );
+
+      // client components add their own sheet, so the server leaves no empty one
+      expect(response.document!.querySelector('#naki-client-styles'), isNull);
+    });
+
+    testServer('a host outside an app lists nothing', (tester) async {
+      tester.pumpComponent(
+        Document(
+          body: StyleHost(
+            child: StyleScope(
+              id: 'custom-rules',
+              rules: customStyleRules(),
+              child: const div([]),
+            ),
+          ),
+        ),
+      );
+
+      final response = await tester.request('/');
+      final css = response.document!.querySelector('#naki-styles')!.text;
+
+      expect(css, isNot(contains('naki-keys')));
+    });
+  });
+
   testServer('SSR head includes only mounted pilot components', (tester) async {
     tester.pumpComponent(
       Document(

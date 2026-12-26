@@ -1,4 +1,4 @@
-// dart test -p chrome test/theme/island_theme_browser_test.dart
+// dart test -p chrome test/theme/client_theme_browser_test.dart
 @TestOn('browser')
 library;
 
@@ -40,8 +40,8 @@ web.Element _add(web.Element parent, String tag, {String? id, String? text}) {
   return element;
 }
 
-/// Adds what a server-rendered [NakiApp] leaves on the page, and two island
-/// roots.
+/// Adds what a server-rendered [NakiApp] leaves on the page, and roots for
+/// two `@client` components.
 void _renderPage() {
   final head = web.document.head!;
   final body = web.document.body!;
@@ -51,12 +51,11 @@ void _renderPage() {
   // Jaspr updates the head between these markers
   head.appendChild(web.document.createComment(r'$'));
   _add(head, 'style', id: 'naki-styles', text: _pageStyles);
-  _add(head, 'style', id: 'naki-island-styles');
   _add(head, 'style', id: 'naki-tokens', text: _pageTokens);
   head.appendChild(web.document.createComment('/'));
 
-  _add(body, 'div', id: 'island-a');
-  _add(body, 'div', id: 'island-b');
+  _add(body, 'div', id: 'client-a');
+  _add(body, 'div', id: 'client-b');
 }
 
 /// Mounts [component] as an app of its own, as Jaspr does for each
@@ -74,32 +73,38 @@ ClientAppBinding _mount(String id, Component component) {
 
 String _text(String id) => web.document.getElementById(id)?.textContent ?? '';
 
+void _setText(String id, String text) =>
+    web.document.getElementById(id)?.textContent = text;
+
 void main() {
   setUpAll(_renderPage);
   tearDown(() => _root.className = '');
 
-  group('islands on a page rendered by NakiApp', () {
+  group('client components on a page rendered by NakiApp', () {
     test('keep the page theme and styles', () async {
       _mount(
-        'island-a',
+        'client-a',
         NakiThemeProvider(
           mode: ThemeMode.dark,
           builder: (_) => const Scaffold(body: NakiText('A')),
         ),
       );
-      _mount('island-b', const Scaffold(body: NakiText('B')));
+      _mount('client-b', const Scaffold(body: NakiText('B')));
       await _settle();
 
       expect(_text('naki-tokens'), _pageTokens);
       expect(_text('naki-styles'), _pageStyles);
       expect(_tide('html'), '#123456');
 
-      // the islands' own styles go in one element, after the page's
-      expect(web.document.querySelectorAll('#naki-island-styles').length, 1);
-      expect(_text('naki-island-styles'), contains('.naki-text'));
+      // the client components' own styles go in one element, after the page's head
+      final sheets = web.document.querySelectorAll('#naki-client-styles');
+
+      expect(sheets.length, 1);
+      expect((sheets.item(0)! as web.Element).previousSibling?.nodeValue, '/');
+      expect(_text('naki-client-styles'), contains('.naki-text'));
     });
 
-    test('keep their styles when another island is removed', () async {
+    test('keep their styles when another one is removed', () async {
       Component styled(String name) => NakiThemeProvider(
         builder: (_) => StyleScope(
           id: name,
@@ -110,26 +115,26 @@ void main() {
         ),
       );
 
-      final first = _mount('island-a', styled('first'));
-      final second = _mount('island-b', styled('second'));
+      final first = _mount('client-a', styled('first'));
+      final second = _mount('client-b', styled('second'));
       await _settle();
 
-      expect(_text('naki-island-styles'), contains('.first'));
-      expect(_text('naki-island-styles'), contains('.second'));
+      expect(_text('naki-client-styles'), contains('.first'));
+      expect(_text('naki-client-styles'), contains('.second'));
 
       first.detachRootComponent();
       await _settle();
 
-      expect(_text('naki-island-styles'), isNot(contains('.first')));
-      expect(_text('naki-island-styles'), contains('.second'));
+      expect(_text('naki-client-styles'), isNot(contains('.first')));
+      expect(_text('naki-client-styles'), contains('.second'));
 
       second.detachRootComponent();
       await _settle();
 
-      expect(_text('naki-island-styles'), isEmpty);
+      expect(_text('naki-client-styles'), isEmpty);
     });
 
-    test('allocate ids that no other island has', () async {
+    test('allocate ids that no other one has', () async {
       Component field() => NakiThemeProvider(
         builder: (_) => Column(
           children: [
@@ -139,8 +144,8 @@ void main() {
         ),
       );
 
-      _mount('island-a', field());
-      _mount('island-b', field());
+      _mount('client-a', field());
+      _mount('client-b', field());
       await _settle();
 
       final ids = <String>[];
@@ -151,12 +156,12 @@ void main() {
 
       expect(ids, isNotEmpty);
       expect(ids.toSet(), hasLength(ids.length));
-      expect(ids.every((id) => id.contains('_nakidom_island-')), isTrue);
+      expect(ids.every((id) => id.contains('_nakidom_client-')), isTrue);
     });
 
     test('keep their styles when the head changes', () async {
       _mount(
-        'island-a',
+        'client-a',
         NakiThemeProvider(
           builder: (_) => StyleScope(
             id: 'lasting',
@@ -169,17 +174,17 @@ void main() {
       );
       await _settle();
 
-      _mount('island-b', const Document.head(meta: {'late': 'true'}));
+      _mount('client-b', const Document.head(meta: {'late': 'true'}));
       await _settle();
 
       expect(web.document.querySelector('meta[name="late"]'), isNotNull);
-      expect(_text('naki-island-styles'), contains('.lasting'));
+      expect(_text('naki-client-styles'), contains('.lasting'));
       expect(_text('naki-styles'), _pageStyles);
     });
 
     test('take a colour seed', () async {
       _mount(
-        'island-a',
+        'client-a',
         NakiThemeProvider(
           mode: ThemeMode.light,
           colorSeed: _teal,
@@ -197,7 +202,7 @@ void main() {
       late BuildContext inner;
 
       _mount(
-        'island-a',
+        'client-a',
         _ModeHarness(
           onReady: (state) => harness = state,
           onBuild: (context) => inner = context,
@@ -221,36 +226,71 @@ void main() {
       expect(_root.className, contains('naki-light-mode'));
     });
 
-    test('render a NakiApp as its body only', () async {
-      _mount('island-b', const Scaffold(body: NakiText('Beside')));
+    test('switch the page when a configured provider changes mode', () async {
+      late _ModeHarnessState harness;
+
+      // a configured provider writes its theme over the page's tokens
+      addTearDown(() => _setText('naki-tokens', _pageTokens));
+
       _mount(
-        'island-a',
+        'client-a',
+        _ModeHarness(
+          fromConfig: true,
+          onReady: (state) => harness = state,
+          onBuild: (_) {},
+        ),
+      );
+      await _settle();
+
+      harness.mode = ThemeMode.dark;
+      await _settle();
+
+      expect(_root.className, contains('naki-dark-mode'));
+
+      harness.mode = ThemeMode.light;
+      await _settle();
+
+      expect(_root.className, contains('naki-light-mode'));
+      expect(_root.className, isNot(contains('naki-dark-mode')));
+    });
+
+    test('render a NakiApp as its body only', () async {
+      _mount('client-b', const Scaffold(body: NakiText('Beside')));
+      _mount(
+        'client-a',
         NakiApp(
-          title: 'Island',
+          title: 'Client app',
           home: const Scaffold(body: NakiText('Inside')),
         ),
       );
       await _settle();
 
-      expect(_text('island-a'), contains('Inside'));
-      expect(_text('island-b'), contains('Beside'));
+      expect(_text('client-a'), contains('Inside'));
+      expect(_text('client-b'), contains('Beside'));
 
       // the page's head, theme and styles stay as the server left them
-      expect(web.document.title, isNot('Island'));
+      expect(web.document.title, isNot('Client app'));
       expect(_text('naki-tokens'), _pageTokens);
       expect(_text('naki-styles'), _pageStyles);
       expect(_tide('html'), '#123456');
-      expect(_text('naki-island-styles'), contains('.naki-text'));
+      expect(_text('naki-client-styles'), contains('.naki-text'));
     });
   });
 }
 
-/// Changes the mode of an island's provider in place.
+/// Changes the mode of a client component's provider in place.
 class _ModeHarness extends StatefulComponent {
   final void Function(_ModeHarnessState) onReady;
   final ValueChanged<BuildContext> onBuild;
 
-  const _ModeHarness({required this.onReady, required this.onBuild});
+  /// Whether the provider holds a [ThemeConfig], as the page's would.
+  final bool fromConfig;
+
+  const _ModeHarness({
+    required this.onReady,
+    required this.onBuild,
+    this.fromConfig = false,
+  });
 
   @override
   State<_ModeHarness> createState() => _ModeHarnessState();
@@ -267,12 +307,16 @@ class _ModeHarnessState extends State<_ModeHarness> {
     component.onReady(this);
   }
 
+  Component _content(BuildContext context) {
+    component.onBuild(context);
+    return _probe('mode');
+  }
+
   @override
-  Component build(BuildContext context) => NakiThemeProvider(
-    mode: _mode,
-    builder: (context) {
-      component.onBuild(context);
-      return _probe('mode');
-    },
-  );
+  Component build(BuildContext context) => component.fromConfig
+      ? NakiThemeProvider.fromConfig(
+          configuration: ThemeConfig(initialMode: _mode),
+          builder: _content,
+        )
+      : NakiThemeProvider(mode: _mode, builder: _content);
 }

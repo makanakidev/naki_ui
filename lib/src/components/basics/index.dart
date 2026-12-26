@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:jaspr/dom.dart' hide Margin, Orientation, Padding, Position;
 import 'package:jaspr/jaspr.dart' hide Element;
@@ -12,6 +13,7 @@ import 'package:universal_web/web.dart'
         HTMLElement,
         HTMLScriptElement,
         KeyboardEvent,
+        PointerEvent,
         document,
         window;
 
@@ -41,6 +43,7 @@ part 'banner.dart';
 part 'button.dart';
 part 'column.dart';
 part 'component_span.dart';
+part 'draggable.dart';
 part 'gesture_detector.dart';
 part 'icon.dart';
 part 'image.dart';

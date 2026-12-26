@@ -30,8 +30,120 @@ extension ContextExtension on BuildContext {
   Tokens get themeTokens => NakiThemeProvider.tokensOf(this);
 
   // /////////////////////
-  // ACCESS COLOR TOKEN VALUES
+  // COLOUR ROLES
   // /////////////////////
+
+  // Planes
+
+  /// Plane for the page.
+  Color get groundColor => themeTokens.ground.color!;
+
+  /// Plane for cards, fields and sheets.
+  Color get paneColor => themeTokens.pane.color!;
+
+  /// Plane for menus, popovers and dialogs, which sit on a lift.
+  Color get floatColor => themeTokens.float.color!;
+
+  /// Plane for recessed areas: code, tab strips, table headers and
+  /// filled cards.
+  Color get hollowColor => themeTokens.hollow.color!;
+
+  /// Plane that stands out from [ground] and [pane] more than [hollow].
+  Color get shoalColor => themeTokens.shoal.color!;
+
+  /// Plane in the opposite mode, under tooltips and snackbars.
+  Color get flipColor => themeTokens.flip.color!;
+
+  // Glyphs and edges
+
+  /// Glyph colour for body text and headings.
+  Color get glyphColor => themeTokens.glyph.color!;
+
+  /// Glyph colour for supporting text, labels and icons.
+  Color get glyphQuietColor => themeTokens.glyphQuiet.color!;
+
+  /// Glyph colour for placeholders and line numbers.
+  Color get glyphFaintColor => themeTokens.glyphFaint.color!;
+
+  /// Glyph colour for text and icons on [flip].
+  Color get glyphFlipColor => themeTokens.glyphFlip.color!;
+
+  /// Edge colour for outlines that must be seen, such as fields and
+  /// checkboxes.
+  Color get edgeColor => themeTokens.edge.color!;
+
+  /// Edge colour for dividers, card borders and table lines.
+  Color get seamColor => themeTokens.seam.color!;
+
+  // Tide, the brand
+
+  /// Solid colour of the brand: filled buttons, links and selection.
+  Color get tideColor => themeTokens.tide.color!;
+
+  /// Text and icons on [tide].
+  Color get tideGlyphColor => themeTokens.tideGlyph.color!;
+
+  /// Soft tint of [tide] for tonal backgrounds.
+  Color get tideWashColor => themeTokens.tideWash.color!;
+
+  /// Text and icons on [tideWash].
+  Color get tideWashGlyphColor => themeTokens.tideWashGlyph.color!;
+
+  // Ember, danger
+
+  /// Solid colour of danger: errors and destructive actions.
+  Color get emberColor => themeTokens.ember.color!;
+
+  /// Text and icons on [ember].
+  Color get emberGlyphColor => themeTokens.emberGlyph.color!;
+
+  /// Soft tint of [ember] for tonal backgrounds.
+  Color get emberWashColor => themeTokens.emberWash.color!;
+
+  /// Text and icons on [emberWash].
+  Color get emberWashGlyphColor => themeTokens.emberWashGlyph.color!;
+
+  // Moss, success
+
+  /// Solid colour of success.
+  Color get mossColor => themeTokens.moss.color!;
+
+  /// Text and icons on [moss].
+  Color get mossGlyphColor => themeTokens.mossGlyph.color!;
+
+  /// Soft tint of [moss] for tonal backgrounds.
+  Color get mossWashColor => themeTokens.mossWash.color!;
+
+  /// Text and icons on [mossWash].
+  Color get mossWashGlyphColor => themeTokens.mossWashGlyph.color!;
+
+  // Honey, warning
+
+  /// Solid colour of warning.
+  Color get honeyColor => themeTokens.honey.color!;
+
+  /// Text and icons on [honey].
+  Color get honeyGlyphColor => themeTokens.honeyGlyph.color!;
+
+  /// Soft tint of [honey] for tonal backgrounds.
+  Color get honeyWashColor => themeTokens.honeyWash.color!;
+
+  /// Text and icons on [honeyWash].
+  Color get honeyWashGlyphColor => themeTokens.honeyWashGlyph.color!;
+
+  // States
+
+  /// Focus border colour; focus stays opt-in.
+  Color get beaconColor => themeTokens.beacon.color!;
+
+  /// Modal barrier colour.
+  Color get veilColor => themeTokens.veil.color!;
+
+  /// Glyph colour of disabled components.
+  Color get dormantColor => themeTokens.dormant.color!;
+
+  /// Container colour of disabled components.
+  Color get dormantPlaneColor => themeTokens.dormantPlane.color!;
 
   // Brand Colors
 

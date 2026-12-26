@@ -342,6 +342,14 @@ class Rules {
       },
     ),
 
+    // a height query needs a size container, so the parent sets its height
+    css('naki-breakpoint-area[data-height]').styles(
+      raw: {
+        'container-type': 'size',
+        'height': '100%',
+      },
+    ),
+
     // hide all by default
     css(
       '.naki-br-xs-area, .naki-br-sm-area, .naki-br-md-area, '
@@ -1189,6 +1197,52 @@ class Rules {
   static final nakiGestureDetectorRule = css(
     ':where(.naki-gesture-detector)',
   ).styles(raw: {'display': 'inline-block', 'vertical-align': 'top'});
+
+  /// Draggable rules
+  static final nakiDraggableRules = css('.naki-draggable', [
+    // the page keeps its touch scrolling outside the child only
+    css('&[data-draggable]').styles(
+      raw: {
+        'cursor': 'grab',
+        'touch-action': 'none',
+      },
+    ),
+
+    // no text is selected while the pointer moves it
+    css('&[data-dragging]').styles(
+      raw: {
+        'cursor': 'grabbing',
+        'user-select': 'none',
+      },
+    ),
+  ]);
+
+  /// Reveal rules
+  ///
+  /// Screens only, so a page that prints shows every child, and only
+  /// without reduced motion, so the child never waits for an entrance.
+  static final nakiRevealRules = css.media(
+    const MediaQuery.raw('screen and (prefers-reduced-motion: no-preference)'),
+    [
+      css('.naki-reveal[data-reveal="waiting"]').styles(
+        raw: {
+          'opacity': '0',
+          'translate': 'var(--naki-reveal-x) var(--naki-reveal-y)',
+          'scale': 'var(--naki-reveal-scale)',
+        },
+      ),
+
+      // only while it plays, so the child's own transitions return after
+      css('.naki-reveal[data-reveal="playing"]').styles(
+        raw: {
+          'transition-property': 'opacity, translate, scale',
+          'transition-duration': 'var(--naki-reveal-duration)',
+          'transition-delay': 'var(--naki-reveal-delay)',
+          'transition-timing-function': Tokens.current.arrive.css,
+        },
+      ),
+    ],
+  );
 
   /// BottomNavBar rules
   static final nakiBottomNavBarRules = css('.naki-bottombar', [

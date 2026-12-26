@@ -37,6 +37,9 @@ abstract final class BasicsStyles {
   /// Runtime rules for mounted gesture detector components.
   static List<StyleRule> get gestureDetector => [Rules.nakiGestureDetectorRule];
 
+  /// Runtime rules for mounted draggable components.
+  static List<StyleRule> get draggable => [Rules.nakiDraggableRules];
+
   /// Runtime rules registered by mounted Column components.
   static List<StyleRule> get column => [Rules.nakiColumnRules];
 

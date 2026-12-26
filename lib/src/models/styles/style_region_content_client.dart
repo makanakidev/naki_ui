@@ -1,7 +1,10 @@
-import 'package:jaspr/jaspr.dart';
-import 'package:universal_web/web.dart' as web;
+import 'package:jaspr/jaspr.dart' hide Element;
+import 'package:universal_web/web.dart';
 
-import '../../framework/inherited/index.dart' show nakiIslandStylesId;
+import '../../framework/inherited/index.dart' show nakiClientStylesId;
+
+/// The text of the style element [id], or an empty string.
+String stylesText(String id) => document.getElementById(id)?.textContent ?? '';
 
 /// Adopts SSR styles and updates their text without parsing CSS as HTML.
 Component styleRegionElement({
@@ -30,7 +33,7 @@ class _BrowserStyleRegionState extends State<_BrowserStyleRegion> {
   /// style hosts can share an element.
   static final _mounted = <String, int>{};
 
-  web.HTMLStyleElement? _element;
+  HTMLStyleElement? _element;
 
   @override
   void initState() {
@@ -40,19 +43,46 @@ class _BrowserStyleRegionState extends State<_BrowserStyleRegion> {
 
   /// Reuses the server node to keep styles available throughout hydration.
   void _attach() {
-    final existing = web.document.getElementById(component.id);
+    final existing = document.getElementById(component.id);
     if (existing != null && existing.tagName != 'STYLE') {
       assert(false, 'StyleRegion ID "${component.id}" is not a style element.');
       return;
     }
 
-    _element = existing as web.HTMLStyleElement? ?? web.HTMLStyleElement();
+    _element = existing as HTMLStyleElement? ?? HTMLStyleElement();
     _element!.id = component.id;
     _write();
 
     _mounted.update(component.id, (count) => count + 1, ifAbsent: () => 1);
+    if (existing == null) _insert(_element!);
+  }
 
-    if (existing == null) web.document.head!.appendChild(_element!);
+  /// Adds a new [element] to the head.
+  ///
+  /// The `@client` components' element goes right after
+  /// the section of the head that Jaspr manages (up to its
+  /// closing `<!--/-->` comment). Jaspr removes any element
+  /// in that section it did not render, but leaves the nodes
+  /// after it alone. The element stays ahead of what the page
+  /// writes there (such as its own stylesheet), so that still
+  /// overrides their rules.
+  void _insert(HTMLStyleElement element) {
+    final head = document.head!;
+    final end = component.id == nakiClientStylesId ? _jasprEnd(head) : null;
+    head.insertBefore(element, end?.nextSibling);
+  }
+
+  /// The comment that closes the section of [head]
+  /// Jaspr manages, or null. Jaspr takes the last
+  /// such comment, so this does too.
+  static Node? _jasprEnd(Element head) {
+    for (var node = head.lastChild; node != null; node = node.previousSibling) {
+      if (node.nodeType == Node.COMMENT_NODE && node.nodeValue == '/') {
+        return node;
+      }
+    }
+
+    return null;
   }
 
   void _write() {
@@ -60,7 +90,6 @@ class _BrowserStyleRegionState extends State<_BrowserStyleRegion> {
     if (element == null) return;
 
     final css = component.read();
-
     if (element.textContent != css) element.textContent = css;
 
     if (component.nonce case final nonce?) {
@@ -83,11 +112,8 @@ class _BrowserStyleRegionState extends State<_BrowserStyleRegion> {
   }
 
   /// Clears CSS before removal, including any SSR node
-  /// held by head adapters.
-  ///
-  /// The element stays while another region with the
-  /// same [id] is mounted, and the islands' element alway
-  /// keeps its place for the next island.
+  /// held by head adapters. The element stays while
+  /// another region with the same [id] is mounted.
   void _detach(String id) {
     final element = _element;
     if (element == null) return;
@@ -102,7 +128,7 @@ class _BrowserStyleRegionState extends State<_BrowserStyleRegion> {
 
     _mounted.remove(id);
     element.textContent = '';
-    if (id != nakiIslandStylesId) element.remove();
+    element.remove();
   }
 
   @override

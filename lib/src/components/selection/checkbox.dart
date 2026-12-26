@@ -49,7 +49,7 @@ class Checkbox extends StatelessComponent {
   /// The shape of the checkbox.
   final CheckboxShape shape;
 
-  /// Custom size of the checkbox (in pixels).
+  /// Custom height and width of the checkbox (in pixels).
   final double? size;
 
   /// Whether the checkbox is currently checked.
@@ -61,16 +61,20 @@ class Checkbox extends StatelessComponent {
   /// Whether the checkbox is disabled (non-interactive).
   final bool disabled;
 
-  /// Additional CSS classes applied to the checkbox component.
+  /// Additional CSS classes applied to the checkbox.
   final String? classes;
 
-  /// Force this component to occupy the entire available
-  /// horizontal space (the `label` and `checkbox` will be
-  /// evenly spaced).
+  /// Accessible name announced by screen readers.
+  /// Wins over [label] for the accessible name.
+  final String? semanticLabel;
+
+  /// Force this component to occupy the entire
+  /// horizontal space. Both [label] and the
+  /// checkbox will be evenly spaced.
   final bool expand;
 
-  /// Theme token overrides for this Checkbox and its
-  /// descendants. A property of this Checkbox that sets
+  /// Theme token overrides for this Checkbox.
+  /// A property of this Checkbox that sets
   /// the same value takes precedence.
   final CheckboxStyle? style;
 
@@ -90,6 +94,7 @@ class Checkbox extends StatelessComponent {
     this.name,
     this.value,
     this.classes,
+    this.semanticLabel,
     this.label,
     this.size,
     this.color,
@@ -120,7 +125,7 @@ class Checkbox extends StatelessComponent {
         type: InputType.checkbox,
         attributes: {
           'shape': showRounded ? 'round' : 'square',
-          'aria-label': ?label,
+          'aria-label': ?(semanticLabel ?? label),
         },
         classes: effectiveClasses,
         styles: Styles(

@@ -4,7 +4,7 @@ part of 'index.dart';
 /// A component that paints a background color or gradient
 /// behind its child.
 ///
-/// It renders no element of its own: the color or gradient
+/// It adds no component around [child]: the color or gradient
 /// goes onto [child]'s styles, and a background set by
 /// [child] itself takes precedence.
 ///

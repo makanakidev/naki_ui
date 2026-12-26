@@ -111,6 +111,56 @@ class Dim {
   /// Dimension in Gradians.
   const Dim.grad(double value) : this(value, unit: 'grad');
 
+  /// A size that follows [preferred] but never
+  /// goes below [min] or above [max].
+  ///
+  /// ```dart
+  /// // 28px on phones, 6.4% of the viewport width in between, 92px at most
+  /// Dim.clamp(Dim.px(28), Dim.vw(6.4), Dim.px(92))
+  /// ```
+  factory Dim.clamp(Dim min, Dim preferred, Dim max) =>
+      Dim.raw('clamp(${min._bare}, ${preferred._bare}, ${max._bare})');
+
+  /// The smallest of [values], such as the narrower
+  /// of a fixed width and a share of the viewport.
+  ///
+  /// ```dart
+  /// Dim.min([Dim.px(560), Dim.vw(100)])
+  /// ```
+  ///
+  /// A single value is returned as it is.
+  factory Dim.min(List<Dim> values) => _compare('min', values);
+
+  /// The largest of [values], such as a padding
+  /// that never drops below the safe-area inset.
+  ///
+  /// A single value is returned as it is.
+  factory Dim.max(List<Dim> values) => _compare('max', values);
+
+  /// A size computed from [expression], which
+  /// may mix units and variables.
+  ///
+  /// ```dart
+  /// Dim.calc('100svh - 316px')
+  /// ```
+  ///
+  /// Operators need spaces around them.
+  factory Dim.calc(String expression) {
+    assert(expression.trim().isNotEmpty, 'Dim.calc needs an expression.');
+    return Dim.raw('calc(${expression.trim()})');
+  }
+
+  /// `min()` or `max()` of [values], or the one value itself.
+  static Dim _compare(String function, List<Dim> values) {
+    assert(values.isNotEmpty, 'Dim.$function needs at least one value.');
+    if (values.length == 1) return values.single;
+    return Dim.raw('$function(${values.map((dim) => dim._bare).join(', ')})');
+  }
+
+  /// [cssText] without `!important`, for use inside a CSS function,
+  /// where the flag is not allowed.
+  String get _bare => copyWith(important: false).cssText;
+
   /// Creates a copy of this dimension with optional changes.
   Dim copyWith({double? value, String? unit, bool? important}) {
     return Dim(
@@ -157,7 +207,8 @@ class Dim {
   ///
   /// The returned string includes the unit and an optional `!important`
   /// suffix. Values are formatted without unnecessary decimal places
-  /// (e.g., `12px` instead of `12.0px`).
+  /// (e.g., `12px` instead of `12.0px`), and rounded to four, which keeps
+  /// small values such as `-0.045em` exact and drops floating-point noise.
   ///
   /// Example usage:
   /// ```
@@ -165,7 +216,7 @@ class Dim {
   /// print(dim.cssText); // Output: '12px !important'
   /// ```
   String get cssText {
-    final formattedValue = value == null ? '' : value!.roundTo(2).toCleanString;
+    final formattedValue = value == null ? '' : value!.roundTo(4).toCleanString;
     final suffix = isImportant ? ' !important' : '';
     return '$formattedValue${unit.trim()}$suffix';
   }

@@ -8,7 +8,7 @@ import '../components/layout/index.dart' show NakiFragment, NakiWrapElement;
 import '../components/style_scope.dart' show StyleScope;
 import '../framework/framework/index.dart' show NakiStatefulMixin;
 import '../framework/inherited/index.dart'
-    show AppScope, NakiDomIdRegistry, NakiDomIdScope, isNakiIsland;
+    show AppScope, NakiDomIdRegistry, NakiDomIdScope, isNakiClientComponent;
 import '../framework/lifecycle.dart' show BrowserLifecycleListeners;
 import '../models/overlays/index.dart' show OverlayHost;
 import '../models/styles/index.dart' show StyleHost;

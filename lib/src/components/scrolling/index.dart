@@ -2,7 +2,8 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:math';
 import 'package:jaspr/dom.dart' hide AspectRatio;
-import 'package:jaspr/jaspr.dart';
+import 'package:jaspr/jaspr.dart' hide Element;
+import 'package:universal_web/js_interop.dart';
 import 'package:universal_web/web.dart' hide Document;
 
 import '../../framework/framework/index.dart';
@@ -28,6 +29,7 @@ part 'grid_tile.dart';
 part 'grid_view.dart';
 part 'list_view.dart';
 part 'page_view.dart';
+part 'page_wheel.dart';
 part 'scrollbar_wrapper.dart';
 part 'single_child_scroll_view.dart';
 part 'staggered_tile.dart';

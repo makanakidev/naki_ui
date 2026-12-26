@@ -28,7 +28,7 @@ abstract class ScrollPhysics {
           'overflow-y': !isHoriz ? 'auto' : 'hidden',
           'overscroll-behavior-${isHoriz ? 'x' : 'y'}': 'none',
         };
-      case ScrollPhysicsType.snapping:
+      case ScrollPhysicsType.snapping || ScrollPhysicsType.page:
         return {
           'overflow-x': isHoriz ? 'auto' : 'hidden',
           'overflow-y': !isHoriz ? 'auto' : 'hidden',
@@ -90,4 +90,13 @@ class SnappingScrollPhysics extends ScrollPhysics {
 
   @override
   ScrollPhysicsType get type => ScrollPhysicsType.snapping;
+}
+
+/// Scroll physics that moves a `PageView` one page per gesture.
+class PageScrollPhysics extends ScrollPhysics {
+  /// Creates a scroll physics that moves one page per gesture.
+  const PageScrollPhysics();
+
+  @override
+  ScrollPhysicsType get type => ScrollPhysicsType.page;
 }

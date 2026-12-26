@@ -49,6 +49,10 @@ class RadioButton extends StatelessComponent {
   /// Additional CSS classes applied to the radio button component.
   final String? classes;
 
+  /// Accessible name announced by screen readers.
+  /// Wins over [label] for the accessible name.
+  final String? semanticLabel;
+
   /// The width and height of the radio button in pixels.
   final double? size;
 
@@ -72,6 +76,7 @@ class RadioButton extends StatelessComponent {
     this.expand = false,
     this.labelPosition = Position.left,
     this.classes,
+    this.semanticLabel,
     this.id,
     this.name,
     this.value,
@@ -111,7 +116,7 @@ class RadioButton extends StatelessComponent {
         attributes: {
           'role': 'radio',
           'fcs': ?(!disabled ? '' : null),
-          'aria-label': ?label,
+          'aria-label': ?(semanticLabel ?? label),
         },
         onChange: disabled ? null : onChange,
       ),

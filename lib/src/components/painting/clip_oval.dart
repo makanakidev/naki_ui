@@ -3,7 +3,7 @@ part of 'index.dart';
 /// {@template ClipOval}
 /// A component that clips its child using an oval/circular shape.
 ///
-/// It renders no element of its own: `overflow` and `border-radius`
+/// It adds no component around [child]: `overflow` and `border-radius`
 /// go onto [child]'s styles, and a `border-radius` set by [child]
 /// itself takes precedence.
 ///

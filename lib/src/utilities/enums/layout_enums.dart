@@ -134,6 +134,22 @@ enum TextDecorationStyle {
   inset,
 }
 
+/// How wrapped text chooses where its lines break
+/// (CSS `text-wrap-style`).
+enum TextWrapStyle {
+  /// Fills each line before breaking, the browser's default.
+  auto,
+
+  /// Evens out the line lengths, for headings and other short text.
+  balance,
+
+  /// Avoids a lone word on the last line, for paragraphs.
+  pretty,
+
+  /// Keeps earlier lines in place while the text is edited.
+  stable,
+}
+
 /// How the children within a Flex container (Row or Column)
 /// should be placed along the main axis.
 enum MainAxisAlignment {

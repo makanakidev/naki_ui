@@ -74,6 +74,9 @@ class Dropdown<T> extends StatefulComponent {
   /// Additional CSS classes applied to the dropdown menu.
   final String? classes;
 
+  /// Accessible name announced by screen readers.
+  final String? semanticLabel;
+
   /// Size of the dropdown default trigger component
   /// (**supported properties**: `width`, `height`).
   final SizeConstraints? size;
@@ -121,6 +124,7 @@ class Dropdown<T> extends StatefulComponent {
     this.id,
     this.child,
     this.classes,
+    this.semanticLabel,
     this.size,
     this.decoration,
     this.menuHeight,
@@ -561,6 +565,7 @@ class _DropdownState<T> extends State<Dropdown<T>> with NakiStatefulMixin {
       attributes: {
         'data-selected': ?(_selectedOption.value != null ? '' : null),
         'role': 'combobox',
+        'aria-label': ?component.semanticLabel,
         'tabindex': component.disabled ? '-1' : '0',
         'aria-haspopup': 'listbox',
         'aria-expanded': '$_isOpen',

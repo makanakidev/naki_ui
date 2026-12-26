@@ -8,11 +8,20 @@ Full release notes for every version are on the [Naki UI changelog](https://docs
 - A `Slider`'s filled track and value indicator follow its thumb without `onChange`, and on server-rendered pages.
 - A `Slider`'s value indicator grows with its thumb.
 - Added `Slider.showSteps` to draw a dot on the track at each division.
+- Added `BreakPointWrapper.styles`, and `childStyles` and `mobileStyles` to `desktopStyles` on `ResponsiveLayout`, for rules scoped to a child at one breakpoint.
+- Added `minHeight` and `maxHeight` to `BreakPointWrapper`.
+- Added the colour roles, such as `context.tideColor` and `context.groundColor`, to `ContextExtension`.
+- Added `PageScrollPhysics` for turning one page per wheel/trackpad gesture.
+- Added `Draggable`, for moving a component with a pointer or arrow keys.
+- Added `Reveal` component, which fades and slides a child in when it scrolls into view.
+- Added `Dim.clamp`, `Dim.min`, `Dim.max` and `Dim.calc`.
+- Added `wrapStyle` and `tabularFigures` to `TextStyle`.
+- Added `semanticLabel` to `Switch`, `Checkbox`, `RadioButton` and `Dropdown`.
 - Added `height` to `SwitchStyle` and `SwitchScheme`; the track, thumb and icons scale with it.
 - Added `fontSize` to `CodeBlockStyle` and `CodeBlockScheme`.
 - `CodeBlock.maxHeight` now caps the whole block, header included.
 - `CodeBlock` shows a thin scrollbar when its code scrolls.
-- Added `Tooltip.expand`, so the tooltip can fill its parent's width.
+- Added `Tooltip.expand`, for the tooltip to fill its parent's width.
 - Added `glassTint` to `CardStyle` and `CardScheme`.
 - Added `TypographyScheme.codeFontFamily` for the code font.
 - Added `Scaffold.height`, so a `Scaffold` can fill a box.
@@ -20,8 +29,10 @@ Full release notes for every version are on the [Naki UI changelog](https://docs
 - Added `BreakPointSource.parent`, so `ResponsiveLayout` and `BreakPointWrapper` can answer to the box they sit in.
 - `showSnackbar` and `showDialog` work under a `NakiThemeProvider` without a `Navigator`.
 - Fixed a nested `NakiThemeProvider` changing the whole page's theme mode.
-- Fixed `@client` islands replacing the page's theme and styles, including a `NakiApp` in an island.
-- Fixed generated ids repeating across `@client` islands.
+- Fixed `@client` components replacing the page's theme and styles, including a `NakiApp` in one.
+- `@client` components no longer repeat the rules the server wrote, or write a stylesheet each.
+- A `NakiThemeProvider.fromConfig` in a `@client` component switches the page's theme mode when its `initialMode` changes.
+- Fixed generated ids repeating across `@client` components.
 - Fixed glass `BottomNavigationBar` layers escaping the bar outside a `Scaffold`.
 - Fixed `Button.border` overriding the button's style with an inline border.
 - Fixed header text layout in `ExpansionTile` and `ExpansionPanelList`.

@@ -107,11 +107,17 @@ extension ThemeConfigTokens on ThemeConfig? {
   /// Whether a light or dark theme is set.
   bool get hasTheme => lightTheme != null || darkTheme != null;
 
+  /// Whether there are extra style rules.
+  bool get hasStyleRules => styleRules.isNotEmpty;
+
   /// The light mode tokens: the light theme's, else the defaults.
   Tokens get lightTokens => switch (lightTheme) {
     final theme? => _LightThemeTokens(theme),
     null => _LightModeTokens(),
   };
+
+  /// The additional style rules for the application.
+  List<StyleRule> get styleRules => this?.styles ?? [];
 
   /// The dark mode tokens: the dark theme's, over the light
   /// theme's; else the light theme's, its seed colours only
@@ -155,6 +161,11 @@ extension ThemeConfigTokens on ThemeConfig? {
               components: dark.components,
               styles: dark.styles,
             ),
+
+      styles: styleRules,
+      initialMode: this?.initialMode ?? ThemeMode.system,
+      cacheThemeMode: this?.cacheThemeMode ?? false,
+      scrollBarConfiguration: this?.scrollBarConfiguration,
     );
   }
 }
@@ -183,6 +194,7 @@ NakiThemeData _over(NakiThemeData dark, NakiThemeData light) {
 }
 
 /// (Internal) The CSS variable rules of [light] and [dark] tokens.
+/// It will add any extra [styles] to the end of the list.
 ///
 /// Variables with the same value in both modes are declared once
 /// on `:root`; the rest go to each mode's blocks. A value that
@@ -190,7 +202,11 @@ NakiThemeData _over(NakiThemeData dark, NakiThemeData light) {
 /// on `:root` too, since `var()` resolves where it is
 /// declared and would otherwise carry light values
 /// into nested dark subtrees.
-List<StyleRule> modeStyleRules(Tokens light, Tokens dark) {
+List<StyleRule> modeStyleRules(
+  Tokens light,
+  Tokens dark, [
+  List<StyleRule>? styles,
+]) {
   final (lightVariables, darkVariables) = _modeVariables(light, dark);
 
   final root = _rootVariables(lightVariables, darkVariables);
@@ -217,6 +233,8 @@ List<StyleRule> modeStyleRules(Tokens light, Tokens dark) {
     css.media(const MediaQuery.all(prefersColorScheme: ColorScheme.dark), [
       css('.naki-system-mode').styles(raw: darkOnly),
     ]),
+
+    if (styles != null) ...styles,
   ];
 }
 

@@ -910,7 +910,7 @@ void main() {
               Builder(
                 builder: (context) {
                   inner = context;
-                  return const NakiText('island');
+                  return const NakiText('client');
                 },
               ),
             ],
@@ -942,6 +942,31 @@ void main() {
 
       Navigator.pop(dialog, 'ok');
       expect(await result, 'ok');
+    });
+
+    testClient("a Scaffold's drawer still opens under the provider", (
+      tester,
+    ) async {
+      late ScaffoldState scaffold;
+      tester.pumpComponent(
+        NakiThemeProvider(
+          builder: (_) => Scaffold(
+            drawer: const Drawer(child: NakiText('Menu')),
+            body: Builder(
+              builder: (context) {
+                scaffold = Scaffold.maybeOf(context)!;
+                return const NakiText('body');
+              },
+            ),
+          ),
+        ),
+      );
+      await _settle();
+
+      scaffold.openDrawer();
+      await _settle();
+
+      expect(_query('naki-drawer'), isNotNull);
     });
   });
 }

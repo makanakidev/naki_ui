@@ -87,4 +87,82 @@ void main() {
       expect(dim.cssText, css);
     }
   });
+
+  group('rounding', () {
+    test('keeps small values exact', () {
+      expect(const Dim.em(-0.045).cssText, '-0.045em');
+      expect(const Dim.em(0.0125).cssText, '0.0125em');
+    });
+
+    test('drops floating-point noise', () {
+      expect(Dim.px(0.1 + 0.2).cssText, '0.3px');
+      expect(Dim.px(100 / 3).cssText, '33.3333px');
+    });
+
+    test('drops a whole number\'s decimals', () {
+      expect(const Dim.px(12.0).cssText, '12px');
+    });
+  });
+
+  group('CSS functions', () {
+    test('clamp keeps its three values in order', () {
+      expect(
+        Dim.clamp(
+          const Dim.px(28),
+          const Dim.vw(6.4),
+          const Dim.px(92),
+        ).cssText,
+        'clamp(28px, 6.4vw, 92px)',
+      );
+    });
+
+    test('min and max join their values', () {
+      expect(
+        Dim.min([const Dim.px(560), const Dim.vw(100)]).cssText,
+        'min(560px, 100vw)',
+      );
+      expect(
+        Dim.max([
+          const Dim.px(16),
+          const Dim.raw('env(safe-area-inset-left)'),
+        ]).cssText,
+        'max(16px, env(safe-area-inset-left))',
+      );
+    });
+
+    test('a single value needs no function', () {
+      expect(Dim.min([const Dim.px(16)]), const Dim.px(16));
+      expect(Dim.max([Dim.auto]), Dim.auto);
+    });
+
+    test('calc trims its expression', () {
+      expect(Dim.calc(' 100svh - 316px ').cssText, 'calc(100svh - 316px)');
+    });
+
+    test('functions nest', () {
+      expect(
+        Dim.clamp(
+          const Dim.px(320),
+          Dim.calc('100svh - 316px'),
+          const Dim.px(540),
+        ).cssText,
+        'clamp(320px, calc(100svh - 316px), 540px)',
+      );
+    });
+
+    test('important stays outside the function', () {
+      expect(
+        Dim.min([const Dim.px(300), const Dim.vw(72).important]).cssText,
+        'min(300px, 72vw)',
+      );
+      expect(
+        Dim.clamp(
+          const Dim.px(1),
+          const Dim.px(2),
+          const Dim.px(3),
+        ).important.cssText,
+        'clamp(1px, 2px, 3px) !important',
+      );
+    });
+  });
 }

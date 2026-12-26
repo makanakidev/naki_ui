@@ -1,58 +1,58 @@
-// Reads computed styles, so these tests run in a browser:
-// dart test -p chrome test/components/spinner_test.dart
-@TestOn('browser')
+@TestOn('vm')
 library;
 
 import 'package:jaspr/dom.dart' show Color;
-import 'package:jaspr_test/client_test.dart';
+import 'package:jaspr_test/jaspr_test.dart';
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/theme.dart';
-import 'package:universal_web/web.dart' as web;
 
-web.HTMLElement get _spinner =>
-    web.document.querySelector('.naki-spinner')! as web.HTMLElement;
-
-String get _type => _spinner.getAttribute('data-type')!;
+import 'fixtures/rendered.dart';
 
 void main() {
-  void pumpSpinner(ClientTester tester, Spinner spinner) {
+  Future<TestRenderElement> pumpSpinner(
+    ComponentTester tester,
+    Spinner spinner,
+  ) async {
     tester.pumpComponent(NakiThemeProvider(builder: (_) => spinner));
+    await tester.pump();
+
+    return tester.single('naki-spinner');
   }
 
   group('Spinner', () {
-    testClient('glass works without a surface color', (tester) async {
-      pumpSpinner(tester, const Spinner.glass());
+    testComponents('glass works without a surface color', (tester) async {
+      final spinner = await pumpSpinner(tester, const Spinner.glass());
 
-      expect(_type, 'glass');
-      expect(
-        _spinner.style.getPropertyValue('--naki-spinner-surface-color'),
-        isEmpty,
-      );
+      expect(spinner.attributes?['data-type'], 'glass');
+      expect(spinner.style('--naki-spinner-surface-color'), isEmpty);
     });
 
-    testClient('glass applies a custom surface color', (tester) async {
-      pumpSpinner(
+    testComponents('glass applies a custom surface color', (tester) async {
+      final spinner = await pumpSpinner(
         tester,
         const Spinner.glass(surfaceColor: Color('#ffffff')),
       );
 
-      expect(_type, 'glass');
+      expect(spinner.attributes?['data-type'], 'glass');
       expect(
-        _spinner.style.getPropertyValue('--naki-spinner-surface-color'),
+        spinner.style('--naki-spinner-surface-color'),
         'rgb(from #ffffff r g b / 0.4)',
       );
     });
 
-    testClient('surfaceColor keeps enabling glass', (tester) async {
-      pumpSpinner(tester, const Spinner(surfaceColor: Color('#ffffff')));
+    testComponents('surfaceColor keeps enabling glass', (tester) async {
+      final spinner = await pumpSpinner(
+        tester,
+        const Spinner(surfaceColor: Color('#ffffff')),
+      );
 
-      expect(_type, 'glass');
+      expect(spinner.attributes?['data-type'], 'glass');
     });
 
-    testClient('other spinners are not glass', (tester) async {
-      pumpSpinner(tester, const Spinner());
+    testComponents('other spinners are not glass', (tester) async {
+      final spinner = await pumpSpinner(tester, const Spinner());
 
-      expect(_type, 'rounded');
+      expect(spinner.attributes?['data-type'], 'rounded');
     });
   });
 }

@@ -2,6 +2,7 @@ import 'package:jaspr/dom.dart';
 import '../models/styling/index.dart';
 import '../theme/token_steps.dart';
 import '../theme/tokens.dart';
+import '../utilities/extensions/index.dart';
 import 'text_style.dart';
 
 /// CSS variable holding the selected index of a frosted bottom navigation bar.
@@ -805,19 +806,22 @@ class Css {
       'z-index': '1',
     },
 
-    'disabled': nakiDisabledStyle,
+    'disabled': nakiDisabledStyle.without(['color', 'border-color']),
 
     'disabled-track': {
       'background-color': _var(Tokens.current.disabledBgColor),
     },
 
     'disabled-thumb': {
-      'background-color': _var(Tokens.current.disabledColor),
+      'background-color': applyOpacity(
+        Tokens.current.sliderThumbColor,
+        50,
+      ).value,
       'box-shadow': 'none',
     },
 
     'disabled-active-track': {
-      'background': _var(Tokens.current.disabledColor),
+      'background': applyOpacity(Tokens.current.sliderFill, 20).value,
     },
   };
 

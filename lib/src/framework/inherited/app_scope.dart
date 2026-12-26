@@ -6,15 +6,15 @@ part of 'index.dart';
 /// {@endtemplate}
 class AppScope extends InheritedComponent {
   /// {@macro AppScope}
-  AppScope({this.isIsland = false, required super.child});
+  AppScope({this.isClientComponent = false, required super.child});
 
-  /// Whether the [NakiApp] that created this scope is an island:
-  /// a `@client` app hydrated on a page whose own [NakiApp] was
+  /// Whether the [NakiApp] that created this scope is a `@client`
+  /// component: an app hydrated on a page whose own [NakiApp] was
   /// rendered by the server.
   ///
-  /// Its descendants keep the page's theme and styles,
-  /// as in any other island. See [isNakiIsland].
-  final bool isIsland;
+  /// Its descendants keep the page's theme and styles, as in any
+  /// other `@client` component. See [isNakiClientComponent].
+  final bool isClientComponent;
 
   /// Finds the nearest [AppScope] instance in the component tree.
   /// This scans the component tree upwards from the component [context]
@@ -31,25 +31,30 @@ class AppScope extends InheritedComponent {
 /// (Internal) Attribute a server-rendered [NakiApp] sets on `<html>`.
 const String nakiAppAttribute = 'data-naki-app';
 
-/// (Internal) ID of the style element every island of a page shares.
-const String nakiIslandStylesId = 'naki-island-styles';
+/// (Internal) ID of the style element of a page's own [StyleHost].
+const String nakiStylesId = 'naki-styles';
 
-/// (Internal) Whether [context] belongs to an island: a
-/// `@client` component hydrated on its own, on a page whose
-/// [NakiApp] was rendered by the server.
+/// (Internal) ID of the style element every `@client` component of a
+/// page shares. The first one to hydrate adds it right after the section
+/// of the head that Jaspr manages.
+const String nakiClientStylesId = 'naki-client-styles';
+
+/// (Internal) Whether [context] belongs to a `@client` component
+/// hydrated on its own, on a page whose [NakiApp] was rendered by
+/// the server.
 ///
-/// An island can't see the app's scopes, but the page already
-/// has the app's theme and styles, so an island must add to
-/// them and never replace them. A [NakiApp] hydrated in an
-/// island passes this on through [AppScope.isIsland].
+/// Such a component can't see the app's scopes, but the page
+/// already has the app's theme and styles, so it must add to them
+/// and never replace them. A [NakiApp] hydrated as a `@client`
+/// component passes this on through [AppScope.isClientComponent].
 ///
-/// Always `false` in server-side, where islands
+/// Always `false` in server-side, where `@client` components
 /// render inside [NakiApp].
-bool isNakiIsland(BuildContext context) {
+bool isNakiClientComponent(BuildContext context) {
   if (!kIsWeb) return false;
 
   final scope = AppScope.of(context);
-  if (scope != null) return scope.isIsland;
+  if (scope != null) return scope.isClientComponent;
 
   return document.documentElement!.hasAttribute(nakiAppAttribute);
 }

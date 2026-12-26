@@ -2,9 +2,9 @@ part of 'index.dart';
 
 /// Allocates hydration-stable DOM ids within a root theme tree.
 final class NakiDomIdRegistry {
-  /// Shared by every island of the page, so that no two islands
+  /// Shared by every `@client` component of the page, so that no two
   /// allocate the same id.
-  static final island = NakiDomIdRegistry(namespace: 'island-');
+  static final client = NakiDomIdRegistry(namespace: 'client-');
 
   /// Sets this registry's ids apart from those of the page's
   /// other registries.

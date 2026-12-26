@@ -1,21 +1,15 @@
-// Wrappers nested in wrappers must all reach the child element, so these
-// tests run in a browser: dart test -p chrome test/components/nested_wrappers_test.dart
-@TestOn('browser')
+// Wrappers nested in wrappers must all reach the child element.
+@TestOn('vm')
 library;
 
 import 'package:jaspr/dom.dart' hide Padding, Transform;
 import 'package:jaspr/jaspr.dart';
-import 'package:jaspr_test/client_test.dart';
+import 'package:jaspr_test/jaspr_test.dart';
 import 'package:naki_ui/framework.dart';
 import 'package:naki_ui/naki_ui.dart';
 import 'package:naki_ui/theme.dart';
-import 'package:universal_web/web.dart' as web;
 
-Future<void> _settle() =>
-    Future<void>.delayed(const Duration(milliseconds: 50));
-
-web.HTMLElement get _box =>
-    web.document.querySelector('.naki-text')! as web.HTMLElement;
+import 'fixtures/rendered.dart';
 
 const _child = NakiText('Box');
 
@@ -41,19 +35,20 @@ final _rotated = Transform.rotate(-30, child: _child);
 
 void main() {
   group('nested wrappers', () {
-    testClient('Opacity keeps its class around Transform', (tester) async {
+    testComponents('Opacity keeps its class around Transform', (tester) async {
       tester.pumpComponent(
         Opacity(opacity: 0.6, child: Transform.rotate(-30, child: _child)),
       );
-      await _settle();
+      await tester.pump();
 
-      expect(_box.classList.contains('naki-opacity'), isTrue);
-      expect(_box.classList.contains('naki-transform'), isTrue);
-      expect(_box.style.getPropertyValue('--naki-opacity'), '0.6');
-      expect(_box.style.getPropertyValue('--naki-transform'), isNotEmpty);
+      final box = tester.single('naki-text');
+      expect(box.hasClass('naki-opacity'), isTrue);
+      expect(box.hasClass('naki-transform'), isTrue);
+      expect(box.style('--naki-opacity'), '0.6');
+      expect(box.style('--naki-transform'), isNotEmpty);
     });
 
-    testClient('three wrappers all reach the child', (tester) async {
+    testComponents('three wrappers all reach the child', (tester) async {
       tester.pumpComponent(
         const Padding(
           padding: EdgeInsets.all(Dim.px(4)),
@@ -63,24 +58,25 @@ void main() {
           ),
         ),
       );
-      await _settle();
+      await tester.pump();
 
-      expect(_box.style.padding, '4px');
+      final box = tester.single('naki-text');
+      expect(box.style('padding'), '4px');
       for (final c in ['naki-opacity', 'naki-coloredbox']) {
-        expect(_box.classList.contains(c), isTrue, reason: c);
+        expect(box.hasClass(c), isTrue, reason: c);
       }
     });
 
-    testClient('an outer wrapper update reaches the child', (tester) async {
+    testComponents('an outer wrapper update reaches the child', (tester) async {
       tester.pumpComponent(const _Toggle());
-      await _settle();
-      expect(_box.style.getPropertyValue('--naki-opacity'), '0.6');
+      await tester.pump();
+      expect(tester.single('naki-text').style('--naki-opacity'), '0.6');
 
-      _box.click();
-      await _settle();
+      await tester.click(find.byType(GestureDetector));
 
-      expect(_box.style.getPropertyValue('--naki-opacity'), '0.2');
-      expect(_box.classList.contains('naki-transform'), isTrue);
+      final box = tester.single('naki-text');
+      expect(box.style('--naki-opacity'), '0.2');
+      expect(box.hasClass('naki-transform'), isTrue);
     });
   });
 }

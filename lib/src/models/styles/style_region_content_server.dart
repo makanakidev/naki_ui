@@ -1,5 +1,8 @@
 import 'package:jaspr/server.dart';
 
+/// The text of the style element [id]. The server has no page to read.
+String stylesText(String id) => '';
+
 /// Defers CSS evaluation until the completed server tree is serialized.
 ///
 /// This includes registrations from async body content even when the style

@@ -13,7 +13,8 @@ import '../models/naki/naki_stylable.dart';
 import '../models/styling/index.dart' show Dim, EdgeInsets, Gradient;
 import '../styles/css.dart' show Css;
 import '../theme/tokens.dart' show Tokens;
-import '../utilities/enums/index.dart' show FontStyle, TextDecorationStyle;
+import '../utilities/enums/index.dart'
+    show FontStyle, TextDecorationStyle, TextWrapStyle;
 import '../utilities/extensions/core_extensions.dart'
     show CssPropsExtension, NumExtension;
 
@@ -86,8 +87,9 @@ class TextStyle implements NakiStylable {
   /// Margin of the text.
   final EdgeInsets? margin;
 
-  /// If `true`, the text will be truncated with an ellipsis if it overflows.
-  /// This property is ignored if [maxLines] is provided.
+  /// If `true`, the text will be truncated with
+  /// an ellipsis if it overflows. This property
+  /// is ignored if [maxLines] is provided.
   final bool truncate;
 
   /// If `true`, the text will be selectable.
@@ -96,15 +98,28 @@ class TextStyle implements NakiStylable {
   /// Whether the text should break at soft line breaks.
   final bool softWrap;
 
-  /// Maximum lines of text to display. If `null`, the full text will
-  /// be rendered, otherwise the text will be truncated with an ellipsis
-  /// if it overflows more than the allowed lines.
+  /// Where wrapped lines break.
+  /// Has no effect when [softWrap] is `false`.
+  final TextWrapStyle? wrapStyle;
+
+  /// Whether digits all take the same width, so numbers
+  /// that change, such as counters and prices, keep their
+  /// length and line up in columns.
+  ///
+  /// `false` asks for proportional digits;
+  /// `null` keeps the font's own.
+  final bool? tabularFigures;
+
+  /// Maximum number of lines of text to display.
+  /// If `null`, the full text will be rendered,
+  /// otherwise the text will be truncated with
+  /// an ellipsis if it exceeds allowed lines.
   final int? maxLines;
 
   /// Additional CSS style properties applied to the text.
   final Map<String, String>? extra;
 
-  /// Creates a new [TextStyle] with the given styling attributes.
+  /// Creates a new [TextStyle] with the given attributes.
   const TextStyle({
     this.truncate = false,
     this.selectable = false,
@@ -133,11 +148,13 @@ class TextStyle implements NakiStylable {
     this.selectionBackgroundColor,
     this.selectionTextColor,
     this.overflow,
+    this.wrapStyle,
+    this.tabularFigures,
   });
 
   /// Creates a copy of this text style with the existing style
-  /// attributes replaced with the new values, while null attributes
-  /// remain unchanged.
+  /// attributes replaced with the new values, while null
+  /// attributes remain unchanged.
   TextStyle copyWith({
     Display? display,
     Color? color,
@@ -166,6 +183,8 @@ class TextStyle implements NakiStylable {
     Color? selectionBackgroundColor,
     Color? selectionTextColor,
     TextOverflow? overflow,
+    TextWrapStyle? wrapStyle,
+    bool? tabularFigures,
   }) {
     return TextStyle(
       display: display ?? this.display,
@@ -195,6 +214,8 @@ class TextStyle implements NakiStylable {
           selectionBackgroundColor ?? this.selectionBackgroundColor,
       selectionTextColor: selectionTextColor ?? this.selectionTextColor,
       overflow: overflow ?? this.overflow,
+      wrapStyle: wrapStyle ?? this.wrapStyle,
+      tabularFigures: tabularFigures ?? this.tabularFigures,
       extra: (this.extra ?? {}).combine(extra ?? {}),
     );
   }
@@ -231,6 +252,8 @@ class TextStyle implements NakiStylable {
           other.selectionBackgroundColor ?? selectionBackgroundColor,
       selectionTextColor: other.selectionTextColor ?? selectionTextColor,
       overflow: other.overflow ?? overflow,
+      wrapStyle: other.wrapStyle ?? wrapStyle,
+      tabularFigures: other.tabularFigures ?? tabularFigures,
       extra: (extra ?? {}).combine(other.extra ?? {}),
     );
   }
@@ -269,6 +292,12 @@ class TextStyle implements NakiStylable {
       (true, true) => 'wrap',
       (true, false) => null,
     },
+    'text-wrap-style': ?(softWrap ? wrapStyle?.name : null),
+    'font-variant-numeric': ?switch (tabularFigures) {
+      true => 'tabular-nums',
+      false => 'proportional-nums',
+      null => null,
+    },
     'text-overflow': ?overflow?.value,
     ...?gradient?.props,
     ...?padding?.pProps,
@@ -283,11 +312,12 @@ class TextStyle implements NakiStylable {
 }
 
 /// {@template DefaultTextStyle}
-/// A Naki component that applies a default [style] to descendant Naki text
-/// components in the component tree.
+/// A Naki component that applies a default [style]
+/// to descendant Naki text components in the component tree.
 /// {@endtemplate}
 class DefaultTextStyle extends InheritedComponent {
-  /// The default text style to apply to descendant Naki text components.
+  /// The default text style to apply to
+  /// descendant Naki text components.
   final TextStyle style;
 
   /// {@macro DefaultTextStyle}
@@ -302,11 +332,12 @@ class DefaultTextStyle extends InheritedComponent {
     return context.dependOnInheritedComponentOfExactType<DefaultTextStyle>();
   }
 
-  /// Finds the nearest [DefaultTextStyle] instance in the component tree
-  /// and returns its style.
+  /// Finds the nearest [DefaultTextStyle] instance in
+  /// the component tree and returns its style.
   ///
-  /// If no [DefaultTextStyle] is found, it returns a [TextStyle] instance
-  /// with all properties set to their default values.
+  /// If no [DefaultTextStyle] is found, it returns a
+  /// [TextStyle] instance with all properties set to
+  /// their default values.
   static TextStyle of(BuildContext context) {
     return _of(context)?.style ?? const TextStyle();
   }

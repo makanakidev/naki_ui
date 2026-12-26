@@ -17,11 +17,15 @@ void updateRootTheme(String mode) {
 
   void applyTheme() {
     final root = document.documentElement as HTMLElement;
-    final modeClass = root.className
-        .split(' ')
-        .where((c) => c.startsWith('naki-') && c.endsWith('-mode'))
-        .firstOrNull;
-    if (modeClass != null) root.classList.remove(modeClass);
+
+    final modeClass =
+        root.className
+            .split(' ')
+            .where((c) => c.startsWith('naki-') && c.endsWith('-mode'))
+            .firstOrNull ??
+        '';
+
+    if (modeClass.isNotEmpty) root.classList.remove(modeClass);
     root.classList.add('naki-$mode-mode');
   }
 
@@ -47,7 +51,7 @@ void updateRootTheme(String mode) {
 
     applyTheme();
 
-    Future.delayed(const Duration(milliseconds: 150), () {
+    Timer(const Duration(milliseconds: 150), () {
       root.classList.remove('switching-theme');
       if (root.classList.length < 1) root.removeAttribute('class');
       root.style.removeProperty('transition');
@@ -78,6 +82,7 @@ List<String> _registerThemeColorVars() {
   final dark = <String, String>{};
 
   final sheets = document.styleSheets;
+
   for (var i = 0; i < sheets.length; i++) {
     final CSSRuleList rules;
 
@@ -90,17 +95,21 @@ List<String> _registerThemeColorVars() {
     for (var j = 0; j < rules.length; j++) {
       final rule = rules.item(j);
       if (rule == null || !rule.isA<CSSStyleRule>()) continue;
-      rule as CSSStyleRule;
 
-      final selector = rule.selectorText;
-      final target = selector.contains(':root')
+      final styleRule = rule as CSSStyleRule;
+      final selector = styleRule.selectorText;
+
+      final target =
+          selector.contains('.naki-light-mode') || selector.contains(':root')
           ? light
           : selector.contains('.naki-dark-mode')
           ? dark
           : null;
+
       if (target == null) continue;
 
-      final style = rule.style as CSSStyleDeclaration;
+      final style = styleRule.style as CSSStyleDeclaration;
+
       for (var k = 0; k < style.length; k++) {
         final name = style.item(k);
         if (name.startsWith('--')) {
@@ -110,15 +119,16 @@ List<String> _registerThemeColorVars() {
     }
   }
 
-  bool isPlainColor(String? value) =>
+  bool _isPlainColor(String? value) =>
       value != null &&
       !value.contains('var(') &&
       value.toLowerCase() != 'currentcolor' &&
       CSS.supports('color', value);
 
   final names = <String>[];
+
   for (final name in light.keys) {
-    if (!isPlainColor(light[name]) || !isPlainColor(dark[name])) continue;
+    if (!_isPlainColor(light[name]) || !_isPlainColor(dark[name])) continue;
 
     try {
       CSS.registerProperty(

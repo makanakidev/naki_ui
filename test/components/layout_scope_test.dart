@@ -1,7 +1,7 @@
 @TestOn('browser')
 library;
 
-import 'package:jaspr/dom.dart' show StyleRule, Styles, div;
+import 'package:jaspr/dom.dart' show StyleRule, Styles, css, div;
 import 'package:jaspr/jaspr.dart' show Component;
 import 'package:jaspr_test/client_test.dart';
 import 'package:naki_ui/framework.dart';
@@ -142,6 +142,175 @@ void main() {
         web.window.getComputedStyle(web.document.body!).overflow,
         isNot('hidden'),
       );
+    });
+  });
+
+  group('breakpoint styles', () {
+    String padding(String selector) => web.window
+        .getComputedStyle(web.document.querySelector(selector)!)
+        .paddingTop;
+
+    testClient("ResponsiveLayout scopes each breakpoint's rules to its child", (
+      tester,
+    ) async {
+      tester.pumpComponent(
+        box(
+          300,
+          ResponsiveLayout(
+            source: BreakPointSource.parent,
+            mobile: const NakiText('narrow'),
+            mobileStyles: [
+              css('.naki-text').styles(raw: {'padding-top': '8px'}),
+            ],
+            desktop: const NakiText('wide'),
+            desktopStyles: [
+              css('.naki-text').styles(raw: {'padding-top': '32px'}),
+            ],
+          ),
+        ),
+      );
+      await settle();
+
+      // only the breakpoint that matches applies its rules
+      expect(padding('.naki-br-xs-area > .naki-text'), '8px');
+      expect(padding('.naki-br-xl-area > .naki-text'), '0px');
+      expect(padding('.naki-br-xs-area'), '0px');
+    });
+
+    testClient('BreakPointWrapper scopes its rules to its child', (
+      tester,
+    ) async {
+      tester.pumpComponent(
+        box(
+          600,
+          BreakPointWrapper(
+            minWidth: 400,
+            source: BreakPointSource.parent,
+            styles: [
+              css('.naki-text').styles(raw: {'padding-top': '12px'}),
+            ],
+            child: const NakiText('wide'),
+          ),
+        ),
+      );
+      await settle();
+
+      expect(display('.naki-br-amn400'), 'contents');
+      expect(padding('.naki-br-amn400 > .naki-text'), '12px');
+    });
+
+    testClient('wrappers with the same bounds keep their own rules', (
+      tester,
+    ) async {
+      tester.pumpComponent(
+        div([
+          BreakPointWrapper(
+            minWidth: 1,
+            styles: [
+              css('.naki-text').styles(raw: {'padding-top': '4px'}),
+            ],
+            child: const NakiText('one', classes: 'one'),
+          ),
+          BreakPointWrapper(
+            minWidth: 1,
+            styles: [
+              css('.naki-text').styles(raw: {'padding-top': '6px'}),
+            ],
+            child: const NakiText('two', classes: 'two'),
+          ),
+          const BreakPointWrapper(
+            minWidth: 1,
+            child: NakiText('three', classes: 'three'),
+          ),
+        ]),
+      );
+      await settle();
+
+      expect(padding('.one'), '4px');
+      expect(padding('.two'), '6px');
+      expect(padding('.three'), '0px');
+    });
+
+    testClient('an important rule beats the child\'s inline style', (
+      tester,
+    ) async {
+      tester.pumpComponent(
+        BreakPointWrapper(
+          minWidth: 1,
+          styles: [
+            css('.box').styles(raw: {'padding-top': '9px !important'}),
+          ],
+          child: const div(
+            classes: 'box',
+            styles: Styles(raw: {'padding-top': '2px'}),
+            [],
+          ),
+        ),
+      );
+      await settle();
+
+      expect(padding('.box'), '9px');
+    });
+  });
+
+  group('BreakPointWrapper heights', () {
+    testClient('the viewport height shows or hides the child', (
+      tester,
+    ) async {
+      final height = web.window.innerHeight;
+
+      tester.pumpComponent(
+        div([
+          BreakPointWrapper(
+            maxHeight: height + 100.0,
+            child: const NakiText('short', classes: 'short'),
+          ),
+          BreakPointWrapper(
+            minHeight: height + 100.0,
+            child: const NakiText('tall', classes: 'tall'),
+          ),
+        ]),
+      );
+      await settle();
+
+      expect(web.document.querySelector('.short')!.getClientRects().length, 1);
+      expect(web.document.querySelector('.tall')!.getClientRects().length, 0);
+    });
+
+    testClient("a parent's height shows or hides the child", (tester) async {
+      tester.pumpComponent(
+        const div(
+          styles: Styles(raw: {'height': '300px'}),
+          [
+            BreakPointWrapper(
+              source: BreakPointSource.parent,
+              maxHeight: 400,
+              child: NakiText('short', classes: 'short'),
+            ),
+          ],
+        ),
+      );
+      await settle();
+
+      expect(web.document.querySelector('.short')!.getClientRects().length, 1);
+    });
+
+    testClient("a parent's height can hide the child", (tester) async {
+      tester.pumpComponent(
+        const div(
+          styles: Styles(raw: {'height': '300px'}),
+          [
+            BreakPointWrapper(
+              source: BreakPointSource.parent,
+              minHeight: 400,
+              child: NakiText('tall', classes: 'tall'),
+            ),
+          ],
+        ),
+      );
+      await settle();
+
+      expect(web.document.querySelector('.tall')!.getClientRects().length, 0);
     });
   });
 }

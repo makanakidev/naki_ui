@@ -8,6 +8,16 @@ class StyleRegistry {
   bool _scheduled = false;
   bool _disposed = false;
 
+  /// Whether [css] ends with the list of its keys,
+  /// for `@client` components to read. Set by a
+  /// server-side app's [StyleHost].
+  bool _listsKeys = false;
+
+  /// Keys the server already wrote, each with the
+  /// hash of its rules. [css] leaves out an entry
+  /// whose rules still match.
+  Map<String, String> _written = const {};
+
   StyleRegistry();
 
   /// Finds the nearest registry without subscribing to stylesheet changes.
@@ -31,11 +41,61 @@ class StyleRegistry {
         return priority != 0 ? priority : a.key.compareTo(b.key);
       });
 
-    for (final entry in entries) {
-      rules.addAll(entry.value.rules);
+    for (final MapEntry(:key, :value) in entries) {
+      if (_written[key] case final written?
+          when written == _hash(value.rules)) {
+        continue;
+      }
+      rules.addAll(value.rules);
     }
 
-    return rules.join();
+    if (!_listsKeys || entries.isEmpty) return rules.join();
+
+    final keys = [
+      for (final MapEntry(:key, :value) in entries)
+        '${Uri.encodeComponent(key)}:${_hash(value.rules)}',
+    ];
+
+    return '${rules.join()}/*$_keysMarker ${keys.join(' ')}*/';
+  }
+
+  /// Opens the list of keys at the end of a server-written stylesheet.
+  static const _keysMarker = 'naki-keys';
+
+  /// Skips the entries that [serverCss], a stylesheet whose registry
+  /// listed its keys, already holds with the same rules.
+  void _skipWritten(String serverCss) {
+    final start = serverCss.lastIndexOf('/*$_keysMarker ');
+    if (start < 0) return;
+
+    final end = serverCss.indexOf('*/', start);
+    if (end < 0) return;
+
+    final list = serverCss.substring(start + _keysMarker.length + 3, end);
+
+    _written = {
+      for (final pair in list.split(' '))
+        if (pair.lastIndexOf(':') case final colon when colon > 0)
+          Uri.decodeComponent(pair.substring(0, colon)): pair.substring(
+            colon + 1,
+          ),
+    };
+  }
+
+  /// A 32-bit FNV-1a hash of [rules], in hex. Built from 32-bit steps,
+  /// so the server and the browser compute the same value.
+  static String _hash(List<String> rules) {
+    var hash = 0x811c9dc5;
+
+    for (final rule in rules) {
+      for (final unit in '$rule\n'.codeUnits) {
+        hash = (hash ^ unit) & 0xffffffff;
+        // hash * 16777619, as (hash << 24) + hash * 403, within 32 bits
+        hash = (((hash << 24) & 0xffffffff) + hash * 403) & 0xffffffff;
+      }
+    }
+
+    return hash.toRadixString(16);
   }
 
   StyleRegistration? register(

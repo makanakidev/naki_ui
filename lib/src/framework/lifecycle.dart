@@ -1,7 +1,14 @@
 import 'dart:async';
 import 'package:jaspr/jaspr.dart' hide Element;
 import 'package:universal_web/js_interop.dart'
-    show FunctionToJSExportedDartFunction, JSArray, JSArrayToList, JSFunction;
+    show
+        DoubleToJSNumber,
+        FunctionToJSExportedDartFunction,
+        JSAny,
+        JSArray,
+        JSArrayToList,
+        JSFunction,
+        ListToJSArray;
 import 'package:universal_web/web.dart';
 
 import '../models/styling/index.dart';
@@ -283,13 +290,24 @@ class BrowserLifecycleListeners {
   /// ### Observes viewport visibility state of a component.
   /// ============================
   ///
+  /// [threshold], from 0 to 1, is how much of the component must be in
+  /// the viewport for it to count as visible. 0 counts any part of it.
+  /// A component larger than the viewport is measured against the
+  /// viewport instead, so it can still reach 1 by filling the viewport.
+  ///
   /// {@macro BrowserLifecycle}
   void observeComponentVisibility<T extends HTMLElement>(
     LifecycleValueCallback<bool> onVisible, {
     GlobalNodeKey<T>? key,
     String? id,
     HTMLElement? element,
+    double threshold = 0,
   }) {
+    assert(
+      threshold >= 0 && threshold <= 1,
+      'threshold must be from 0 to 1, but was $threshold',
+    );
+
     if (id.isNullOrEmpty && key == null && element == null) {
       printLog('Component key, id or element must be provided');
       return;
@@ -307,12 +325,16 @@ class BrowserLifecycleListeners {
         return;
       }
 
-      _elementVisibilityCallbacks[target] = onVisible;
+      // observed afresh, in case it moves to another threshold
+      _intersectionObservers[_elementVisibilityThresholds[target]]?.unobserve(
+        target,
+      );
+      _lastElementVisibility.remove(target);
 
-      if (_isRegistered) {
-        _ensureIntersectionObserver();
-        _intersectionObserver?.observe(target);
-      }
+      _elementVisibilityCallbacks[target] = onVisible;
+      _elementVisibilityThresholds[target] = threshold;
+
+      if (_isRegistered) _observeVisibility(target);
     });
   }
 
@@ -339,7 +361,8 @@ class BrowserLifecycleListeners {
     if (target != null) {
       _elementVisibilityCallbacks.remove(target);
       _lastElementVisibility.remove(target);
-      _intersectionObserver?.unobserve(target);
+      final threshold = _elementVisibilityThresholds.remove(target);
+      _intersectionObservers[threshold]?.unobserve(target);
 
       if (_elementVisibilityCallbacks.isEmpty) {
         _unlistenIntersectionObserver();
@@ -410,8 +433,10 @@ class BrowserLifecycleListeners {
   final Map<Element, LifecycleResizeCallback> _elementResizeCallbacks = {};
   final Map<Element, (double, double)> _lastElementSizes = {};
 
-  IntersectionObserver? _intersectionObserver;
+  /// One per threshold, as an observer's thresholds are set when it is made.
+  final Map<double, IntersectionObserver> _intersectionObservers = {};
   final Map<Element, bool> _lastElementVisibility = {};
+  final Map<Element, double> _elementVisibilityThresholds = {};
   final Map<Element, LifecycleValueCallback<bool>> _elementVisibilityCallbacks =
       {};
 
@@ -830,16 +855,29 @@ class BrowserLifecycleListeners {
     }
   }
 
-  void _ensureIntersectionObserver() {
-    if (_intersectionObserver != null) return;
+  /// Observes [element] with the observer for its threshold.
+  void _observeVisibility(Element element) {
+    final threshold = _elementVisibilityThresholds[element] ?? 0;
+    _intersectionObserverFor(threshold).observe(element);
+  }
 
-    _intersectionObserver = IntersectionObserver(
+  IntersectionObserver _intersectionObserverFor(double threshold) {
+    if (_intersectionObservers[threshold] case final observer?) {
+      return observer;
+    }
+
+    if (_intersectionObservers.isEmpty) {
+      _cleanups.add(_unlistenIntersectionObserver);
+    }
+
+    return _intersectionObservers[threshold] = IntersectionObserver(
       ((JSArray<IntersectionObserverEntry> entries) {
         final list = entries.toDart;
 
         for (final entry in list) {
           final element = entry.target;
-          final isVisible = entry.isIntersecting;
+          final isVisible =
+              entry.isIntersecting && _visibleShare(entry) >= threshold;
 
           final lastVisibility = _lastElementVisibility[element];
           if (lastVisibility == isVisible) continue;
@@ -850,24 +888,59 @@ class BrowserLifecycleListeners {
           );
         }
       }).toJS,
+      IntersectionObserverInit(threshold: _steps(threshold)),
     );
+  }
 
-    _cleanups.add(_unlistenIntersectionObserver);
+  /// The ratios an observer for [threshold] reports at.
+  ///
+  /// 0 needs only the moment it enters and leaves. Otherwise it reports
+  /// every 5% as well, since a component larger than the viewport reaches
+  /// [threshold] of the viewport at a ratio of its own that can't be known
+  /// ahead, and changes as the window is resized.
+  JSAny _steps(double threshold) {
+    if (threshold == 0) return 0.0.toJS;
+
+    return [
+      for (var step = 0; step <= 20; step++) step / 20,
+      threshold,
+    ].map((ratio) => ratio.toJS).toList().toJS;
+  }
+
+  /// How much of [entry]'s component is in view, from 0 to 1: on each
+  /// axis, the share of the component, or of the viewport if the
+  /// component is larger, and the smaller of the two axes.
+  double _visibleShare(IntersectionObserverEntry entry) {
+    final box = entry.boundingClientRect;
+    final seen = entry.intersectionRect;
+    final viewportWidth = entry.rootBounds?.width ?? window.innerWidth;
+    final viewportHeight = entry.rootBounds?.height ?? window.innerHeight;
+
+    double share(double seen, double size, double viewport) {
+      final whole = size < viewport ? size : viewport;
+      return whole <= 0 ? 1 : (seen / whole).clamp(0, 1).toDouble();
+    }
+
+    final across = share(seen.width, box.width, viewportWidth.toDouble());
+    final down = share(seen.height, box.height, viewportHeight.toDouble());
+    return across < down ? across : down;
   }
 
   void _unlistenIntersectionObserver() {
-    if (_intersectionObserver != null) {
-      _intersectionObserver?.disconnect();
-      _cleanups.remove(_unlistenIntersectionObserver);
-      _intersectionObserver = null;
+    if (_intersectionObservers.isEmpty) return;
+
+    for (final observer in _intersectionObservers.values) {
+      observer.disconnect();
     }
+    _intersectionObservers.clear();
+    _cleanups.remove(_unlistenIntersectionObserver);
   }
 
   /// Start listening to browser and component events.
   ///
   /// This must not be called within the builder of a component.
-  /// It should be called once in the main entry point of a stateful component
-  /// or main entry point of the application.
+  /// It should be called once in the main entry point of a
+  /// stateful component or main entry point of the application.
   ///
   /// #### NOTE: Calling this in server-side will do nothing.
   void register() {
@@ -901,12 +974,8 @@ class BrowserLifecycleListeners {
       }
     }
 
-    if (_elementVisibilityCallbacks.isNotEmpty) {
-      _ensureIntersectionObserver();
-
-      for (final element in _elementVisibilityCallbacks.keys) {
-        _intersectionObserver?.observe(element);
-      }
+    for (final element in _elementVisibilityCallbacks.keys) {
+      _observeVisibility(element);
     }
   }
 
@@ -927,6 +996,7 @@ class BrowserLifecycleListeners {
     for (final cleanup in List.of(_cleanups)) cleanup();
 
     _elementVisibilityCallbacks.clear();
+    _elementVisibilityThresholds.clear();
     _elementResizeCallbacks.clear();
     _lastElementVisibility.clear();
     _lastElementSizes.clear();
@@ -951,6 +1021,6 @@ class BrowserLifecycleListeners {
     _resetIdleListener = null;
     _orientationQuery = null;
     _resizeObserver = null;
-    _intersectionObserver = null;
+    _intersectionObservers.clear();
   }
 }
